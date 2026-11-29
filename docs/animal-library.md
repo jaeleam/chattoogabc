@@ -18,6 +18,8 @@ Joe's plan (Nov 29): build a library of animal spec sheets in one consistent sty
 |---|---|---|
 | White-tailed deer, doe | `art/animals/whitetail_doe_sheet.png` | Style master. No antlers. |
 | White-tailed deer, buck | `art/animals/whitetail_buck_sheet.png` | Lean and athletic, slightly heavier neck and shoulders, symmetrical 8-point rack. Joe rejected a heavier "fat" version. |
+| Elk, cow | `art/animals/elk_cow_sheet.png` | Tall and long-legged, dark brown neck and head, pale cream rump patch, no antlers. |
+| Elk, bull | `art/animals/elk_bull_sheet.png` | Lean but powerful, shaggy dark rut mane, 6×6 rack sweeping back. |
 
 ## Vibe guide
 `art/vibe/chattooga_valley_from_lookout.png`: the view from the Lookout Mountain bluff east across the wide valley to the lower Taylor's Ridge line.
