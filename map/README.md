@@ -14,7 +14,9 @@ Don't edit these files by hand; ask for a change and the pipeline gets re-run.**
 - **East:** Taylor's Ridge is the border. The crest is walkable with a view east; the wall sits 150 m down the far side.
   The far side is future (DLC) ground.
 - **Middle:** ridge-and-valley with the Chattooga River on the east side, named creeks, swamps and grassy openings.
-- Lookout's brow to Taylor's crest is about **6.9 km**, about 23 minutes at a 5 m/s walk in a straight line.
+- Lookout's brow to Taylor's crest is about **7.7 km**, about 26 minutes at a 5 m/s walk in a straight line.
+- **Inner valley (Nov 29):** the strip from Lookout's foot ~1.6 km east gets near-real width, so there's an open valley
+  floor (~0.6–1.3 km) under the mountain and the first small ridge stands on its own instead of crowding the slope.
 - **Ridges are real obstacles and real destinations:** near-real heights, steep sides, a continuous walkable crest on
   every ridge (people used ridges as highways), and about a third of crest segments with flatter-than-real tops for
   building (sanctuaries with a view).
@@ -22,12 +24,12 @@ Don't edit these files by hand; ask for a change and the pipeline gets re-run.**
 ## Coordinates and scale (applies to every file)
 | | |
 |---|---|
-| Grid | **5233 × 2948** samples, **2 m** vertex spacing |
-| World size | 10,466 m (X) × 5,896 m (Z) |
+| Grid | **5759 × 2948** samples, **2 m** vertex spacing |
+| World size | 11,516 m (X) × 5,896 m (Z) |
 | Godot axes | **X = east** (image columns), **Z = south** (image rows), Y = up. Origin = top-left corner of every image. Pixel (row r, col c) → X = 2c, Z = 2r. |
 | Heights | Meters, 0 to 377. 0 = lowest valley floor (real elevation 180.5 m). |
 | Vertical | Near real: real heights ÷ 1.15 on the Lookout side, ÷ 1.25 for the valley and Taylor's Ridge. |
-| Horizontal | Z (north–south): real ÷ 2.9. X (west–east): **uneven**. Flat ground (valley floors, plateau top) is squeezed about 3–4×, rugged ground (ridges, escarpment) about 1.3–1.6×, average 2.32×. That keeps ridges wide and the crossing short. |
+| Horizontal | Z (north–south): real ÷ 2.9. X (west–east): **uneven**. Flat ground (valley floors, plateau top) is squeezed about 3–4×, rugged ground (ridges, escarpment) about 1.3–1.6×, average 2.11×. Exception: the inner valley at Lookout's foot (~1.6 km real) is squeezed only about 1.1–1.5×. |
 | Rotation | Rotated 32° so the ridges run straight north–south. **Real north points up-left.** |
 
 Real lon/lat → game: `pipeline/mapxform.py` → `lonlat_to_game_px(lon, lat)` returns (row, col); multiply by 2 for meters.
@@ -75,7 +77,8 @@ ridges and open ground, which is what makes the ridgetops overlooks.
 |---|---|
 | `chattooga_water_surface_meters.exr` | Water surface height where there's water or swamp; **-10** elsewhere. |
 | `chattooga_water_masks.png` | **R** = flowing water, **G** = swamp/wet ground, B unused. |
-| `chattooga_streams.json` | 113 stream centerlines: `name`, `order` (7 = Chattooga River), `width_m`, `depth_m`, `points_xyz`. |
+| `chattooga_streams.json` | 113 stream centerlines: `name`, `order` (7 = Chattooga River), `width_m`, `depth_m`, `points_xyz`. Y = water surface on the final terrain (bed + 0.85 × depth, never below ground; fast drops are bluff waterfalls). |
+| `chattooga_swamps.json` | 29 swamp patches (62 ha) as outline polygons in X/Z with a `water_y` for a flat water plane. |
 
 River 14 m wide, ~3 m deep (swim it); creeks 2.4–12 m. Modern ponds, reservoirs and ditches removed.
 
@@ -102,14 +105,15 @@ project doc `claude/seven-sages-plant-list.md`.
 
 | Value | Zone | Share |
 |---|---|---|
-| 1 | Grass, sedge & burn openings (fire- and grazing-kept) | 13% |
-| 2 | Beech–hophornbeam forest (the default; coppery beech leaves held into winter) | 44% |
-| 3 | Plateau mixed forest: hemlock, white pine, beech, rare spruce relics; plateau top and cold north-facing slopes | 30% |
-| 4 | Cove forest (beech, hemlock, magnolia): sheltered low hollows | 5% |
+| 1 | Grass, sedge & burn openings (fire- and grazing-kept; includes the open inner-valley floor) | 19% |
+| 2 | Beech–hophornbeam forest (the default; coppery beech leaves held into winter) | 41% |
+| 3 | Plateau mixed forest: hemlock, white pine, beech, rare spruce relics; plateau top and cold north-facing slopes | 25% |
+| 4 | Cove forest (beech, hemlock, magnolia): sheltered low hollows | 4% |
 | 5 | Bottomland thicket (alder, willow, birch, elm, ash, sedge) | 1% |
 | 6 | Marsh & fen (sedge, arrowhead; Atlantic white cedar at springs) | 1% |
-| 7 | Rocky barrens & bluffs (stunted pine, oak scrub) | 6% |
+| 7 | Rocky barrens & bluffs (stunted pine, oak scrub) | 5% |
 | 8 | Water | |
+| 9 | Open talus woodland: scattered oak and beech among boulders on Lookout's lower slope | 4% |
 
 ### fauna/
 `chattooga_fauna.json`:

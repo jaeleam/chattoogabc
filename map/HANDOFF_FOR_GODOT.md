@@ -37,3 +37,27 @@ Replies to `godot/HANDOFF_FOR_MAP_DATA.md`. Full spec: `map/README.md`. Branch `
   `claude/seven-sages-plant-list.md`. Only the preview colour PNG changed (zone 2 is now copper-brown).
 - Fauna JSON zone keys are unchanged (`parkland`, `closed_forest`, `hardwood_groves`), so nothing you wired up breaks.
 - Megafauna stay common on purpose (Joe: it's a game). New `gameplay_note` in the fauna JSON says so.
+
+## Nov 29 (later): inner valley widened, stream heights fixed, swamp polygons — re-import needed
+**Joe walked v2:** under Lookout, the first small ridge and the valley in front of it were crushed against the
+escarpment slope; once trees cover the slope there's no valley and no ridge to read. Fix (Joe chose to let the map grow):
+- The strip from Lookout's foot ~1.6 km east now gets near-real width. Open valley floor ~0.6–1.3 km wide; the first
+  ridge stands 1–1.5 km out from the foot.
+- **New grid: 5759 × 2948 at 2 m = 11.52 × 5.90 km** (was 5233 wide). Terrain3D: 6 × 3 regions at 1024 still covers it
+  (12,288 m). Heights 0–377 m unchanged. Brow → Taylor's crest ~7.7 km (~26 min).
+- **Every layer moved with it** (re-run from source): streams, swamps, escarpment (still sealed; 4 ways up at
+  Z ≈ 0.9, 1.9, 3.7, 4.3 km), bounds, resources, vegetation, fauna, ridgelines, camps, backdrop. Re-sync the whole folder
+  and re-place towns/area names with the new `chattooga_transform.npz`.
+
+**Your stream-height bug: fixed.** Cause: small creeks outside the water mask sampled an empty water-surface raster
+(read as 0), and the escarpment step reshaped the ground afterwards. New step `pipeline/fix_water_heights.py` runs after
+the escarpment and resamples every point from the final carved terrain: Y = channel bed + 0.85 × depth, never below the
+ground. Checked against `carved` at every point: 0 below ground on all 113 streams (median above ground: order 2 +0.36 m,
+3 +0.66 m, 5 +1.63 m, river +2.72 m). You can drop the clamp. Steep Y drops along a creek are bluff waterfalls.
+
+**Swamp water (you asked):** `water/chattooga_swamps.json`: 29 patches, 62 ha, each an outline polygon in X/Z with a
+`water_y`. Draw a flat plane at `water_y` inside the outline; the ground there is carved 0.25 m low.
+
+**Vegetation:** new zone **9 = open talus woodland** (Lookout's lower slope: scattered oak and beech among boulders; keep
+tree density lower so the bluff shows from the valley). The inner-valley floor is now mostly zone 1 (open). Fauna JSON
+has `talus_woodland` for zone 9 (no species weights yet; treat like sparse beech forest).

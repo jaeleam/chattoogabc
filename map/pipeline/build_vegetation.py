@@ -50,6 +50,7 @@ ZONES = {
     6: ('Marsh & fen (sedge, arrowhead; Atlantic white cedar at springs)', (80, 140, 160)),
     7: ('Rocky barrens & bluffs (stunted pine, oak scrub)', (150, 140, 130)),
     8: ('Water', (50, 100, 180)),
+    9: ('Open talus woodland (scattered oak, beech, boulders): Lookout lower slope', (140, 120, 90)),
 }
 z = np.full((GH, GW), 2, 'uint8')                                   # default: beech-hophornbeam forest
 valley = (H < 45 * K) & (slope < 10)
@@ -61,6 +62,14 @@ z[(northness > 0.35) & (slope > 12)] = 3                             # cold nort
 z[plateau & (slope < 5) & (n2 > 1.2)] = 2                           # beech stands in plateau glades
 grove = (hollow < -1.5 * K) & (northness < 0.1) & (H < 80 * K) & (slope > 5) & (slope < 32) & (n2 > 0.0)
 z[grove] = 4                                                        # sheltered hollows: cove forest
+# inner valley at the Lookout foot (Joe, Nov 29): keep its floor open so the valley and the first small ridge read,
+# and thin the trees on Lookout's lower slope so the bluff shows from the valley
+gfoot = np.load(f'{T}/gfoot.npy')[:, None]; ginner = np.load(f'{T}/ginner.npy')[:, None]
+gbrow = np.load(f'{T}/gbrow.npy')[:, None]; cc = np.arange(GW)[None, :]
+inner = (cc >= gfoot - 20) & (cc <= ginner)
+low_floor = (Hs - ndimage.minimum_filter(Hs, size=(31, 301)) < 8 * K) & (slope < 7)
+z[inner & low_floor & (n1 + 0.5 * n2 > -0.9)] = 1                     # open floor, a few beech islands left
+z[(cc > gbrow + 30) & (cc < gfoot + 15) & (slope > 12)] = 9             # talus woodland on the lower escarpment slope
 z[(slope > 38) | ((slope > 28) & (hollow > 4 * K))] = 7                 # bluffs, escarpment faces, bare crests
 z[(dwater < 45) & (H - ndimage.minimum_filter(Hs, 31) < 3 * K) & (slope < 14)] = 5   # streamside thickets
 z[swamp] = 6

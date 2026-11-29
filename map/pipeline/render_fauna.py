@@ -14,7 +14,7 @@ vz = np.array(Image.fromarray(veg).resize((W, H), Image.NEAREST))
 tz = np.array(Image.fromarray(tr.astype('uint8') * 255).resize((W, H), Image.BILINEAR)) > 60
 gy, gx = np.gradient(s, cell); sl = np.pi / 2 - np.arctan(np.hypot(gx, gy)); asp = np.arctan2(-gx, gy)
 hs = np.clip(np.sin(np.radians(40)) * np.sin(sl) + np.cos(np.radians(40)) * np.cos(sl) * np.cos(np.radians(315) - asp), 0, 1)
-pal = {1: (214, 200, 120), 2: (150, 170, 90), 3: (60, 105, 70), 4: (196, 128, 56), 5: (110, 160, 140), 6: (80, 140, 160), 7: (150, 140, 130), 8: (50, 100, 180)}
+pal = {1: (214, 200, 120), 2: (176, 120, 70), 3: (60, 105, 70), 4: (120, 150, 80), 5: (110, 160, 140), 6: (80, 140, 160), 7: (150, 140, 130), 8: (50, 100, 180), 9: (140, 120, 90)}
 col = np.zeros((H, W, 3))
 for k, v in pal.items(): col[vz == k] = np.array(v) / 255
 col = (col * 0.6 + 0.4) * (0.45 + 0.55 * hs[..., None])          # faded backdrop

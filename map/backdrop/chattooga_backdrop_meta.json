@@ -1,23 +1,23 @@
 {
  "coord_note": "Same game frame as the map: X east, Z south, meters. Pixel (row r, col c) -> X = nw_x + 16c, Z = nw_z + 16r.",
- "width": 1905,
+ "width": 1970,
  "height": 1619,
  "spacing_m": 16.0,
  "nw_corner_x": -10000.0,
  "nw_corner_z": -10000.0,
  "covers_x_m": [
   -10000.0,
-  20464.0
+  21504.0
  ],
  "covers_z_m": [
   -10000.0,
   15888.0
  ],
  "height_min_m": -8.0,
- "height_max_m": 458.2,
+ "height_max_m": 462.4,
  "play_map_rect_x_m": [
   0,
-  10464.0
+  11516.0
  ],
  "play_map_rect_z_m": [
   0,

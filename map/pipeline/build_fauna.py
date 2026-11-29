@@ -146,7 +146,7 @@ for cv, sp in zip(caves, den_species):
 # ---------- species spawn rules ----------
 # zone keys kept stable for the build; parkland = beech-hophornbeam forest, closed_forest = plateau mixed forest,
 # hardwood_groves = cove forest (names changed for the ~12,500-yr snapshot, geometry did not)
-Z = {1: 'grass_openings', 2: 'parkland', 3: 'closed_forest', 4: 'hardwood_groves', 5: 'bottomland_thicket', 6: 'marsh', 7: 'rocky_barrens'}
+Z = {1: 'grass_openings', 2: 'parkland', 3: 'closed_forest', 4: 'hardwood_groves', 5: 'bottomland_thicket', 6: 'marsh', 7: 'rocky_barrens', 9: 'talus_woodland'}
 species = [
  # name, zones (weights), group, activity, season, threat, evidence, notes
  dict(id='white_tailed_deer', name='White-tailed deer', zones={2: 3, 4: 3, 5: 2, 1: 1, 3: 1}, group=[1, 6], active='dawn/dusk', season='all year', threat='prey',

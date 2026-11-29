@@ -72,7 +72,10 @@ d_conf = dist_to(pts_mask(conf)) if conf else np.full((GH, GW), 1e9)
 _, (wr, wc) = ndimage.distance_transform_edt(~water, return_indices=True)
 above_water = H - H[wr, wc]
 cols = np.arange(GW)[None, :]
-d_escfoot = np.abs(cols * S - (gbrow[:, None] * S + 450))            # the escarpment foot (physiographic boundary)
+gfoot = np.load(f'{WORK}/gfoot.npy')
+d_escfoot = np.abs(cols * S - gfoot[:, None] * S)                   # the escarpment foot (physiographic boundary)
+ginner = np.load(f'{WORK}/ginner.npy')
+inner_valley = (cols >= gfoot[:, None] - 25) & (cols <= ginner[:, None])   # floor between Lookout and the first ridge
 flat_ok = (slope < 7) & ~water & ~swamp & inside & (veg != 7)
 # a camp needs ~1 ha of flat ground around it
 flat_area = ndimage.uniform_filter(flat_ok.astype('float32'), size=int(100 / S))
@@ -112,11 +115,11 @@ big_mask = d_creek < 400
 place('settled_camp', big_score, 3, lambda q: 2200, big_mask, fmt_near,
       lambda r, c: {'size': 'large', 'people': '25-60 (several families)', 'structures': 'hide-and-pole lodges, drying racks, hearths, a work floor'})
 
-# the escarpment foot is the strongest physiographic boundary: make sure one gathering camp sits there
-if not any(q['type'] == 'settled_camp' and d_escfoot[q['_rc']] < 900 for q in camps):
-    foot = (1.5 * near(d_spring, 400) + 1.5 * near(d_creek, 300) + 1.5 * near(d_chert, 800) + 1.0 * near(d_up, 900)
+# the escarpment foot is the strongest physiographic boundary: make sure one gathering camp sits in the inner valley below it
+if not any(q['type'] == 'settled_camp' and inner_valley[q['_rc']] for q in camps):
+    foot = (1.5 * near(d_spring, 400) + 1.5 * near(np.minimum(d_creek, d_water), 300) + 1.5 * near(d_chert, 800) + 1.0 * near(d_up, 900)
             + 0.8 * near(d_cave, 800) + 0.6 * np.clip(-northness, 0, 1) + 0.5 * near(d_graze, 900))
-    place('settled_camp', foot, 1, lambda q: 2000, (d_escfoot < 700) & ((d_creek < 400) | (d_spring < 400)), fmt_near,
+    place('settled_camp', foot, 1, lambda q: 2000, inner_valley & ((d_creek < 400) | (d_spring < 400) | (d_water < 200)), fmt_near,
           lambda r, c: {'size': 'large', 'people': '25-60 (several families)', 'structures': 'hide-and-pole lodges, drying racks, hearths, a work floor; a bluff shelter nearby'})
 
 # ---------- small nomadic camps (task camps) ----------

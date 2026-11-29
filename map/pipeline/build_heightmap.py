@@ -20,6 +20,7 @@ os.makedirs(OUT, exist_ok=True); os.makedirs(f'{MAP}/terrain', exist_ok=True)
 RIDGE_TO_RIDGE_M = 6900.0
 VF_WEST, VF_EAST = 1.15, 1.25                    # vertical condense: Lookout side / rest
 SANCTUARY_SHARE = 1 / 3
+INNER_BAND_CELLS, INNER_WEIGHT = 160, 4.6           # inner valley at the Lookout foot: 1.6 km real, near-rugged spacing
 rng = np.random.default_rng(11)
 
 # ---------- reproject + rotate + crop (real 10 m cells) ----------
@@ -63,6 +64,19 @@ cum = np.cumsum(wgt, axis=1); cum -= cum[:, :1]
 # scale so that brow -> crest spans RIDGE_TO_RIDGE_M (median over rows), one global meters-per-weight
 span_w = cum[np.arange(NR), crest] - cum[np.arange(NR), brow]
 m_per_w = RIDGE_TO_RIDGE_M / np.median(span_w)
+# inner valley (Joe, Nov 29): the strip from the Lookout escarpment foot ~1.6 km east was squeezed like open flats,
+# crushing the valley and the first small ridge against the mountain. Give its flat ground near-rugged spacing.
+# m_per_w is fixed above, so the map grows instead of the rest shrinking (Joe's call).
+foot = np.zeros(NR, int)
+for i in range(NR):
+    seg = np.nonzero(Rs[i, brow[i]:brow[i] + 600] < base + 75)[0]
+    foot[i] = brow[i] + (seg[0] if len(seg) else 150)
+foot = ndimage.median_filter(foot, 61).astype(int)
+d = cols - foot[:, None]                                               # real cells east of the foot
+band = np.clip((d + 10) / 20.0, 0, 1) * np.clip((INNER_BAND_CELLS - d) / 20.0, 0, 1)
+band = ndimage.gaussian_filter1d(band, 40, axis=0)
+wgt = np.maximum(wgt, 1 + (INNER_WEIGHT - 1) * band)
+cum = np.cumsum(wgt, axis=1); cum -= cum[:, :1]
 # each row keeps its own total width; rows are then shifted/stretched to a common width so the grid is rectangular
 Xrow = cum * m_per_w
 W = float(np.median(Xrow[:, -1]))
@@ -84,6 +98,8 @@ G = ndimage.map_coordinates(Hrel, [np.repeat(src_r[:, None], GW, 1), src_c], ord
 G = np.clip(G, 0, None)
 gbrow = np.array([np.interp(brow[min(int(sr), NR - 1)], np.arange(NC), Xrow[min(int(sr), NR - 1)]) for sr in src_r]) / M.SPACING
 gcrest = np.array([np.interp(crest[min(int(sr), NR - 1)], np.arange(NC), Xrow[min(int(sr), NR - 1)]) for sr in src_r]) / M.SPACING
+gfoot = np.array([np.interp(foot[min(int(sr), NR - 1)], np.arange(NC), Xrow[min(int(sr), NR - 1)]) for sr in src_r]) / M.SPACING
+ginner = np.array([np.interp(foot[min(int(sr), NR - 1)] + INNER_BAND_CELLS, np.arange(NC), Xrow[min(int(sr), NR - 1)]) for sr in src_r]) / M.SPACING
 
 # ---------- crests: ridge highways everywhere, sanctuary benches on ~1/3 ----------
 S = M.SPACING
@@ -118,6 +134,7 @@ G = G.astype('float32')
 np.save(f'{WORK}/game_h.npy', G)
 np.save(f'{WORK}/crest_px.npy', crest_px); np.save(f'{WORK}/sanctuary_px.npy', sel & crest_px)
 np.save(f'{WORK}/gbrow.npy', gbrow); np.save(f'{WORK}/gcrest.npy', gcrest)
+np.save(f'{WORK}/gfoot.npy', gfoot); np.save(f'{WORK}/ginner.npy', ginner)
 hmax = float(G.max())
 import OpenEXR
 with OpenEXR.File({"compression": OpenEXR.ZIP_COMPRESSION, "type": OpenEXR.scanlineimage},
