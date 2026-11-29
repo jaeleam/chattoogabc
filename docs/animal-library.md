@@ -22,6 +22,7 @@ Joe's plan (Nov 29): build a library of animal spec sheets in one consistent sty
 | Elk, bull | `art/animals/elk_bull_sheet.png` | Lean but powerful, shaggy dark rut mane, 6×6 rack sweeping back. |
 | Mastodon, bull | `art/animals/mastodon_bull_sheet.png` | True mastodon (not mammoth): long, low body, flat back, short thick legs, long upturned tusks, shaggy reddish-brown coat. |
 | Mastodon, cow | `art/animals/mastodon_cow_sheet.png` | About four-fifths of the bull's height, lighter build, slimmer head, short thin tusks. |
+| Dire wolf | `art/animals/dire_wolf_sheet.png` | Lean, long-bodied big wolf, a little lower-legged with thicker bones, wider skull and fuller snout, broader shoulders. Not stocky. Took four tries: the image model swings between pudgy and stilt-legged, so make small targeted edits to the closest version. |
 
 ## Vibe guide
 `art/vibe/chattooga_valley_from_lookout.png`: the view from the Lookout Mountain bluff east across the wide valley to the lower Taylor's Ridge line.
