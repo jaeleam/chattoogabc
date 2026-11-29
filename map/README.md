@@ -147,6 +147,49 @@ Joe's call: it's a game, so keep more of them around. Spawn weights are game num
 | Giant short-faced bear | roams; drawn to carcasses | 1 | apex |
 | Black bear | forest, coves; winter cave dens | 1–3 | medium |
 
+### poi/ — gameplay regions, landmarks, points of interest (Nov 29)
+Gamification on top of the real map (Joe: "based off of true but more game appropriate"). Real geology and vegetation decide
+**what** can go where; the spacing is for pacing.
+- `chattooga_regions.png`: 8-bit region id per 2 m pixel (0 = outside the bounds). `chattooga_poi.json` → `regions` has the
+  name, gameplay notes and a danger rating (1–5):
+  1 Lookout Plateau (4) · 2 Lookout Bluffs & Boulder Field (4) · 3 Inner Valley (2) · 4 Ridge & Valley (2) ·
+  **5 Summerville Bottoms (3)** · 6 Taylor's Ridge (2).
+- **10 landmarks** (`landmarks`): one-of-a-kind silhouettes to steer by, each with what it is, its real basis and a
+  silhouette height: Split Rock (hints at a way up), Pour-off Falls (on the main bluff), Rock City, Lightning Pine
+  (Taylor's crest beacon), Stepping Stones Ford, Mastodon Lick, Great Beech, Sentinel Knob, The Sink, Cedar Spring.
+- **~470 points of interest** (`pois`), 12 types: sinkhole, canebrake, slough, beaver dam, burned glade, deadfall tangle,
+  giant beech, ledge overlook, rock-ledge shelter, bone scatter, plateau bog, caprock pavement. Together with camps,
+  shelters, springs, fords, licks, caves, quarries and ways up, **every walkable spot is within ~250 m of something**.
+- `chattooga_poi_preview.png`: the regions, landmarks and POIs.
+
+**Summerville Bottoms** (Joe): the river floodplain around Summerville is the swampiest ground in the county. Inside it the
+wet-ground test is looser (`build_water.py`), so marsh and sloughs spread wider (swamp 1.0% → 1.5% of the map) and the
+low ground around them is bottomland thicket. Gameplay: slow going, fog at dawn, ambush predators, tapir and giant beaver,
+rich in cane, cattail, fish and furs.
+
+### ground/ — texture region map (Nov 29)
+Ground textures for Terrain3D, same 2 m grid as the heightmap. Rules from the project doc `claude/lookout-ground-textures.md`;
+textures from the art chat (`art/textures/ground_*.png`, branch `art/animal-library`).
+- `chattooga_ground_control.png`: RGB. **R = base slot, G = overlay slot, B = blend** (0 = base only; base always dominates).
+- `chattooga_ground_index.png`: the dominant slot only. `chattooga_ground_preview.png`: coloured preview.
+- `chattooga_boulders.png`: **R = boulder density**, **G = max size class** (1 small, 2 medium, 3 large, 4 giant), **B = 255 keep clear**
+  (the 4 ways up and streams). The Lookout boulder field: giant blocks right under the bluff, thinning downslope.
+- `chattooga_ground.json`: slot table, fallbacks, rules, and **12 rock-shelter points** (artifact/scavenging spots at the bluff base).
+
+| Slot | Texture | Where | Share |
+|---|---|---|---|
+| 0 | plateau_duff | plateau top; also cold north slopes in the valley | 28% |
+| 1 | sandy_opening | plateau openings | 0.5% |
+| 2 | lichen_sandstone | ~40 m band on the real rim, the bluff face, Lookout ground > 35° | 3.5% |
+| 3 | boulder_field | upper escarpment slope (sandstone) | 2.2% |
+| 4 | seep_moss | within 10 m of water or swamp on the plateau and slope | 0.2% |
+| 5 | limestone_rubble *(pending art → use 3)* | lower escarpment slope and foot | 2.2% |
+| 6 | beech_litter *(pending → use 0)* | valley default: beech and cove forest | 38% |
+| 7 | grass_opening *(pending → use 1)* | valley openings incl. the inner-valley floor | 19% |
+| 8 | bottomland_mud_sedge *(pending → use 4)* | bottomland and marsh | 1.8% |
+| 9 | stream_bank_gravel *(pending → use 5 → 3)* | channels and a 5 m bank strip | 0.4% |
+| 10 | ridge_rock *(pending → use 2)* | valley barrens, valley ground > 35° | 4.7% |
+
 ### people/ — camps for a fall snapshot ~12,500 years ago
 `chattooga_camps.json` → `camps[]`: `type`, `pos_xyz`, `size`, `people`, `near` (what's close and how far), `fall_activities`,
 `real_world` (lat/lon and nearest town, for comparing with known sites), plus `structures` / `role` / `tactic` by type.

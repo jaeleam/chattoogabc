@@ -61,3 +61,36 @@ ground. Checked against `carved` at every point: 0 below ground on all 113 strea
 **Vegetation:** new zone **9 = open talus woodland** (Lookout's lower slope: scattered oak and beech among boulders; keep
 tree density lower so the bluff shows from the valley). The inner-valley floor is now mostly zone 1 (open). Fauna JSON
 has `talus_woodland` for zone 9 (no species weights yet; treat like sparse beech forest).
+
+## Nov 29 (evening): ground texture region map — `map/ground/`
+For the art chat's five ground textures you prepped. Full spec in README → ground/.
+- **`chattooga_ground_control.png`** (5759 × 2948, 1 px per 2 m vertex): R = base slot, G = overlay slot, B = blend 0–255.
+  Base always dominates (blend ≤ 127); edges are soft over ~6–10 m with a little noise. Write it straight into Terrain3D's
+  control map (base id, overlay id, blend), or use `chattooga_ground_index.png` for a hard splat.
+- **11 slots.** 0–4 have art now (duff, sandy opening, lichen sandstone, boulder field, seep moss). 5–10 are pending art
+  and have a fallback slot in `chattooga_ground.json` (e.g. valley beech litter → duff, valley grass → sandy opening) so
+  you can wire all 11 now and swap textures in later without touching the map.
+- **Boulders:** `chattooga_boulders.png` R = density, G = max size class (4 = giant), B = keep clear. Scatter the art kit's
+  boulder meshes by it; mix smaller classes in under the max. B covers the 4 ways up and the streams, so the routes stay
+  walkable — please keep boulders off those pixels or the ways up get blocked.
+- **12 rock-shelter points** in `chattooga_ground.json` → `rock_shelters`: giant blocks at the bluff base, every ~280 m+
+  along Lookout, all inside the bounds. Each has `pos_xyz`, downslope direction and a kind (every 4th is a bigger "rock
+  house"). Put the kit's shelter slabs and dressing there; they're the artifact/scavenging spots.
+
+**Your question on the low ridge at X ≈ 3.5 km:** it's real ground from the DEM (the pipeline only warps and lowers
+crests; it doesn't make ridges), a low knob line just off Lookout's foot. Moving the widening to start east of it is
+doable; it's Joe's call whether to do that next.
+
+## Nov 29 (night): gameplay layer — regions, landmarks, POIs; Summerville Bottoms — `map/poi/`
+Joe asked to gamify the map while keeping it true. Re-sync all of `map/` (water, vegetation, ground and fauna shifted a
+little with the new swamp region; terrain grid unchanged at 5759 × 2948).
+- **`poi/chattooga_regions.png`**: region id per pixel (1–6, 0 outside). Use it for the area readout, ambient sound/fog,
+  and spawn tables. Names, notes and danger ratings are in `poi/chattooga_poi.json` → `regions`.
+- **10 landmarks** → `landmarks`: build these as hero meshes (big, readable silhouettes). `silhouette_height_m` is the
+  suggested height above the ground. Split Rock sits ~140 m off the foot of a way up on purpose (a hint).
+- **~470 POIs** → `pois`: 12 types, each with `pos_xyz`, region, what it is and its gameplay use. Placed so nothing walkable
+  is more than ~250 m from a point of interest (camps, shelters, springs, fords, licks, caves, quarries and ways up count).
+- **Summerville Bottoms (region 5)**: more marsh and sloughs along the river around Summerville (swamp polygons 62 → 104 ha;
+  `water/chattooga_swamps.json` updated), bottomland around them. Suggested rules: slower movement and noisy footing in
+  marsh, morning fog, jaguar/tapir/giant beaver weighted up, waterfowl and fish, cane and cattail to harvest.
+- Side effect: with more of the floor now swamp, the fords list dropped from 6 to 4 and grazing grounds from 11 to 9.

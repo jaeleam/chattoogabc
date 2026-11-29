@@ -117,6 +117,16 @@ dbig, (br, bc) = ndimage.distance_transform_edt(~big, return_indices=True)
 hand = H - Hs[br, bc]                                      # height above nearest larger stream
 K = float(H.max()) / 218.77
 wet = (hand < 1.2 * K) & (slope < 2.5 * 2.0) & (dbig * M.SPACING < 260) & ~water   # valley floors are ~2x steeper after the X squeeze
+# Summerville Bottoms (Joe, Nov 29): the river floodplain around Summerville is the swampiest ground in the county and
+# becomes its own gameplay region. Inside it the wet-ground test is looser, so marsh, sloughs and wet flats spread wider.
+_sr, _sc = M.lonlat_to_game_px(np.array([-85.3477]), np.array([34.4806])); _sr, _sc = float(_sr[0]), float(_sc[0])
+_rr, _cc = np.mgrid[0:GH, 0:GW]
+_d = np.hypot((_rr - _sr) * 1.0, (_cc - _sc) * 1.6) * M.SPACING          # elongated N-S along the river
+_rng = np.random.default_rng(31); _nz = ndimage.gaussian_filter(_rng.random((GH // 8 + 1, GW // 8 + 1)), 2)
+_nz = ndimage.zoom((_nz - _nz.mean()) / _nz.std(), 8, order=1)[:GH, :GW]
+summ_region = (_d < 2600) & (hand < 5.0 * K) & (dbig * M.SPACING < 700)
+wet |= summ_region & (hand + 0.6 * K * _nz < 2.6 * K) & (slope < 7.0) & (dbig * M.SPACING < 520) & ~water
+np.save(f'{WORK}/summ_region.npy', summ_region); np.save(f'{WORK}/hand.npy', hand.astype('float32'))
 wet = ndimage.binary_opening(wet, iterations=2)
 wet = ndimage.binary_closing(wet, iterations=3)
 lab, n = ndimage.label(wet); sizes = ndimage.sum(wet, lab, range(1, n + 1))

@@ -1,0 +1,5364 @@
+{
+ "coord_note": "Godot X east, Z south, meters, origin at the map NW corner; chattooga_regions.png is 1 px per 2 m vertex",
+ "regions": [
+  {
+   "id": 1,
+   "name": "Lookout Plateau",
+   "gameplay": "cold, high, dangerous; hemlock and white pine, rare spruce; coal, rock city, best views; fewer people, bigger predators; weather hits hardest here",
+   "danger_1to5": 4,
+   "share_of_playable_pct": 17.8
+  },
+  {
+   "id": 2,
+   "name": "Lookout Bluffs & Boulder Field",
+   "gameplay": "the cliff and the giant-boulder slope below it; rock shelters with artifacts, cave dens, ambush cover; only 4 ways up (plus a hidden scramble later)",
+   "danger_1to5": 4,
+   "share_of_playable_pct": 7.0
+  },
+  {
+   "id": 3,
+   "name": "Inner Valley",
+   "gameplay": "open floor under Lookout; the Chelsea settled camp, chert quarry, grazing; the cliff wall always in view to the west",
+   "danger_1to5": 2,
+   "share_of_playable_pct": 16.2
+  },
+  {
+   "id": 4,
+   "name": "Ridge & Valley",
+   "gameplay": "the folded middle: wooded ridges as highways and sanctuaries, beech forest, creeks, sinkholes and glades between them",
+   "danger_1to5": 2,
+   "share_of_playable_pct": 48.0
+  },
+  {
+   "id": 5,
+   "name": "Summerville Bottoms",
+   "gameplay": "the swampiest ground in the county: marsh, sloughs, canebrake and cedar along the river; slow going and wet feet, fog at dawn, ambush predators (jaguar), tapir, giant beaver, waterfowl; rich in cane, cattail, fish and furs; two settled camps on the higher river terraces",
+   "danger_1to5": 3,
+   "share_of_playable_pct": 7.0
+  },
+  {
+   "id": 6,
+   "name": "Taylor's Ridge",
+   "gameplay": "the long eastern wall; walkable crest highway with the view east into future ground",
+   "danger_1to5": 2,
+   "share_of_playable_pct": 4.1
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "Split Rock",
+   "pos_xyz": [
+    3440.0,
+    61.04,
+    2032.0
+   ],
+   "what": "a house-sized sandstone block split clean in two, fallen far out from the bluff; you can walk through the gap",
+   "real_basis": "giant caprock blocks do roll far out from Lookout's bluffs",
+   "note": "stands ~140 m from the foot of a way up: a hint for players who notice",
+   "silhouette_height_m": 12
+  },
+  {
+   "name": "Pour-off Falls",
+   "pos_xyz": [
+    2024.0,
+    151.54,
+    3552.0
+   ],
+   "what": "a notch in the caprock bluff where runoff from the plateau pours over into a plunge pool; a thin veil of water in the fall, a roaring sheet after storms, with a dry overhang behind it",
+   "real_basis": "Lookout's bluffs have many wet-weather pour-offs in rim notches",
+   "note": "the overhang behind the water is a hidden shelter; a good marker for the bluff from the valley",
+   "silhouette_height_m": 25
+  },
+  {
+   "name": "Rock City",
+   "pos_xyz": [
+    2408.0,
+    295.59,
+    1632.0
+   ],
+   "what": "a maze of giant sandstone blocks split by narrow lanes, with a natural arch at its heart",
+   "real_basis": "Lookout Mountain's real rock cities (weathered caprock blocks near the brow)",
+   "note": "easy to get lost in; dens and caches inside",
+   "silhouette_height_m": 15
+  },
+  {
+   "name": "Lightning Pine",
+   "pos_xyz": [
+    10176.0,
+    223.48,
+    4240.0
+   ],
+   "what": "a huge dead pine on Taylor's crest, split and blackened by lightning; visible from most of the valley",
+   "real_basis": "ridge-crest lightning strikes (fire history is documented on the ridges)",
+   "note": "the eastern beacon: if you see it, you know which way is east",
+   "silhouette_height_m": 30
+  },
+  {
+   "name": "Stepping Stones Ford",
+   "pos_xyz": [
+    8746.0,
+    1.09,
+    3534.0
+   ],
+   "what": "a wide shoal on the Chattooga with a line of big flat stones across it",
+   "real_basis": "shoals and fords drew people and game (site density is higher at shoals)",
+   "note": "the safe crossing; also where predators and raiders wait",
+   "silhouette_height_m": 2
+  },
+  {
+   "name": "Mastodon Lick",
+   "pos_xyz": [
+    5158.0,
+    42.67,
+    2956.0
+   ],
+   "what": "a trampled salt lick with mastodon tracks and a scatter of old bones and tusks",
+   "real_basis": "mastodons gathered at springs and licks (spring deposits)",
+   "note": "herds come here; so do hunters and scavengers",
+   "silhouette_height_m": 3
+  },
+  {
+   "name": "Great Beech",
+   "pos_xyz": [
+    3416.0,
+    60.88,
+    3000.0
+   ],
+   "what": "a single enormous beech alone in the open, its copper leaves holding into winter",
+   "real_basis": "beech dominated this landscape ~12,500 years ago",
+   "note": "a gathering and rest spot; beechnut mast brings bears and turkeys",
+   "silhouette_height_m": 28
+  },
+  {
+   "name": "Sentinel Knob",
+   "pos_xyz": [
+    4272.0,
+    102.59,
+    4648.0
+   ],
+   "what": "a broad flat-topped knob with a 360-degree view over the valley",
+   "real_basis": "real ridge high point, flattened for gameplay (sanctuary)",
+   "note": "the best build spot in the valley; lookout over the bottoms and the bluff",
+   "silhouette_height_m": 0
+  },
+  {
+   "name": "The Sink",
+   "pos_xyz": [
+    7016.0,
+    13.88,
+    4152.0
+   ],
+   "what": "a deep round sinkhole holding a dark pond, ringed by ledges and old cedars",
+   "real_basis": "karst sinkhole ponds in dolomite (the same kind that hold the Ice Age pollen records)",
+   "note": "water, fish, ambush at the rim",
+   "silhouette_height_m": 0
+  },
+  {
+   "name": "Cedar Spring",
+   "pos_xyz": [
+    6854.0,
+    16.09,
+    3098.0
+   ],
+   "what": "a dark spire grove of Atlantic white cedar around a clear spring in the middle of the swamp",
+   "real_basis": "Atlantic white cedar grew inland in spring-fed swamps then (Cahaba Pond)",
+   "note": "the one firm, dry, clean-water spot deep in the Bottoms",
+   "silhouette_height_m": 20
+  }
+ ],
+ "poi_spacing_note": "Every walkable spot inside the bounds is within ~250 m of a POI, landmark, camp, shelter, spring, ford, lick, cave, quarry or way up.",
+ "pois": [
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    736.0,
+    274.73,
+    3136.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    752.0,
+    195.89,
+    4688.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    4896.0,
+    49.07,
+    576.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    768.0,
+    317.49,
+    600.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5512.0,
+    68.1,
+    1448.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1736.0,
+    280.67,
+    2432.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    7160.0,
+    101.25,
+    568.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    10360.0,
+    188.45,
+    2984.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10480.0,
+    184.07,
+    5056.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    3520.0,
+    39.08,
+    4976.0
+   ],
+   "region": "Inner Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5736.0,
+    71.64,
+    3856.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    7904.0,
+    14.85,
+    3912.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9312.0,
+    68.38,
+    520.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1024.0,
+    259.6,
+    3808.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5552.0,
+    79.12,
+    2416.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7160.0,
+    60.53,
+    1432.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8728.0,
+    7.6,
+    2464.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    776.0,
+    267.49,
+    2456.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1520.0,
+    276.68,
+    1336.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    9368.0,
+    53.79,
+    2088.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4416.0,
+    63.75,
+    1296.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9488.0,
+    35.92,
+    3384.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    9832.0,
+    47.51,
+    5088.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1344.0,
+    256.12,
+    3072.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7528.0,
+    43.98,
+    2640.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    8624.0,
+    7.16,
+    4152.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1296.0,
+    252.42,
+    4664.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5056.0,
+    35.21,
+    4472.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6592.0,
+    37.59,
+    1200.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5192.0,
+    39.63,
+    1944.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4248.0,
+    55.57,
+    544.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    7296.0,
+    13.27,
+    3472.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6192.0,
+    80.55,
+    3600.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    10328.0,
+    168.21,
+    1248.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    2248.0,
+    285.54,
+    2792.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    9912.0,
+    51.91,
+    2400.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5072.0,
+    31.59,
+    4984.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4328.0,
+    51.28,
+    3832.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5696.0,
+    80.64,
+    3216.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5568.0,
+    82.96,
+    736.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    9280.0,
+    70.74,
+    4024.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7536.0,
+    21.72,
+    4400.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1408.0,
+    287.19,
+    632.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6992.0,
+    28.44,
+    2072.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1320.0,
+    336.23,
+    2016.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3976.0,
+    68.92,
+    4160.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    4912.0,
+    33.36,
+    1232.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8216.0,
+    61.07,
+    2528.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6168.0,
+    62.63,
+    5072.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8608.0,
+    13.94,
+    520.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6456.0,
+    38.08,
+    640.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5680.0,
+    70.66,
+    4512.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    5856.0,
+    64.54,
+    1840.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6040.0,
+    65.68,
+    2360.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3256.0,
+    53.09,
+    608.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    6088.0,
+    69.0,
+    1136.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7424.0,
+    23.68,
+    5048.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4616.0,
+    55.29,
+    3328.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    968.0,
+    298.2,
+    984.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9176.0,
+    61.52,
+    1640.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8864.0,
+    6.87,
+    2992.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9776.0,
+    61.38,
+    1904.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5208.0,
+    43.47,
+    3592.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1352.0,
+    271.55,
+    4072.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9064.0,
+    33.49,
+    1112.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "plateau_bog",
+   "pos_xyz": [
+    712.0,
+    199.12,
+    4232.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a small sphagnum bog in a plateau hollow",
+   "gameplay": "water, moss, medicinal plants"
+  },
+  {
+   "type": "plateau_bog",
+   "pos_xyz": [
+    1384.0,
+    215.29,
+    3464.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a small sphagnum bog in a plateau hollow",
+   "gameplay": "water, moss, medicinal plants"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9832.0,
+    113.71,
+    808.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3416.0,
+    50.23,
+    1328.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9792.0,
+    46.13,
+    3032.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    4792.0,
+    49.1,
+    2168.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    7792.0,
+    38.45,
+    616.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3944.0,
+    54.21,
+    4984.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3344.0,
+    60.74,
+    2592.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8160.0,
+    65.32,
+    4296.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9200.0,
+    40.76,
+    4952.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10376.0,
+    192.55,
+    2560.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8704.0,
+    8.38,
+    2088.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1768.0,
+    241.7,
+    3064.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1272.0,
+    303.0,
+    2480.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1680.0,
+    277.63,
+    1752.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    2072.0,
+    294.78,
+    1448.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    6360.0,
+    49.79,
+    4040.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7296.0,
+    74.4,
+    1064.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3704.0,
+    53.33,
+    4368.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3128.0,
+    52.94,
+    4904.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3384.0,
+    60.81,
+    3576.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    10232.0,
+    199.29,
+    4792.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    4888.0,
+    41.64,
+    1728.0
+   ],
+   "region": "Inner Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9672.0,
+    42.69,
+    3888.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    10336.0,
+    195.64,
+    3352.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    2320.0,
+    275.47,
+    2440.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    7640.0,
+    22.95,
+    3592.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    720.0,
+    275.03,
+    2048.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    5376.0,
+    65.57,
+    4248.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8536.0,
+    18.97,
+    4800.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7568.0,
+    62.29,
+    1592.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7640.0,
+    31.51,
+    3056.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5120.0,
+    37.85,
+    2608.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5904.0,
+    41.66,
+    2904.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    4696.0,
+    46.61,
+    808.0
+   ],
+   "region": "Inner Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    6528.0,
+    38.72,
+    3392.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    7968.0,
+    9.23,
+    3648.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4168.0,
+    38.57,
+    976.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    8424.0,
+    26.4,
+    2784.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    3080.0,
+    90.69,
+    3176.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    9936.0,
+    75.18,
+    1560.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "plateau_bog",
+   "pos_xyz": [
+    688.0,
+    211.01,
+    3656.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a small sphagnum bog in a plateau hollow",
+   "gameplay": "water, moss, medicinal plants"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    6824.0,
+    24.6,
+    1728.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9824.0,
+    50.51,
+    3544.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1896.0,
+    285.78,
+    928.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    7360.0,
+    10.95,
+    4080.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    8872.0,
+    11.5,
+    4232.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1616.0,
+    248.83,
+    4720.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4544.0,
+    48.61,
+    4320.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6832.0,
+    36.36,
+    800.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7152.0,
+    97.62,
+    2824.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4400.0,
+    44.32,
+    2424.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7352.0,
+    47.07,
+    2152.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    2048.0,
+    268.79,
+    1984.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    672.0,
+    336.57,
+    1184.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3856.0,
+    52.54,
+    1928.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5240.0,
+    35.94,
+    992.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    920.0,
+    250.39,
+    2808.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9296.0,
+    60.57,
+    4512.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8376.0,
+    5.02,
+    3960.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3832.0,
+    76.06,
+    2816.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7904.0,
+    36.2,
+    2288.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6136.0,
+    58.29,
+    1576.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2344.0,
+    262.8,
+    3168.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9072.0,
+    35.14,
+    3576.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5960.0,
+    57.37,
+    4328.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9264.0,
+    20.44,
+    2448.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    9536.0,
+    47.52,
+    856.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    3712.0,
+    55.6,
+    632.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    8944.0,
+    27.39,
+    856.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3392.0,
+    49.04,
+    4512.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2392.0,
+    82.76,
+    4840.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2632.0,
+    82.77,
+    4064.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6392.0,
+    77.11,
+    4848.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9584.0,
+    24.59,
+    4864.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3480.0,
+    72.21,
+    3864.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5472.0,
+    74.99,
+    2896.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3840.0,
+    53.41,
+    1296.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3240.0,
+    58.25,
+    1528.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6408.0,
+    31.4,
+    2464.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5640.0,
+    75.99,
+    1240.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10288.0,
+    190.52,
+    1560.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5408.0,
+    97.72,
+    4776.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3656.0,
+    65.53,
+    3352.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1072.0,
+    227.64,
+    3528.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    4040.0,
+    60.69,
+    3368.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4408.0,
+    47.57,
+    2752.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1104.0,
+    234.08,
+    4248.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    9808.0,
+    54.59,
+    1312.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1528.0,
+    280.78,
+    3904.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3536.0,
+    57.77,
+    2224.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1240.0,
+    337.71,
+    1640.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9992.0,
+    103.68,
+    2760.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2512.0,
+    115.63,
+    4448.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    9128.0,
+    9.21,
+    3200.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5192.0,
+    31.86,
+    608.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1232.0,
+    289.82,
+    912.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1480.0,
+    258.5,
+    4432.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9808.0,
+    63.59,
+    4680.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1568.0,
+    246.21,
+    2720.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4440.0,
+    52.71,
+    5048.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7224.0,
+    63.69,
+    1704.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    8000.0,
+    29.6,
+    2840.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7008.0,
+    33.57,
+    2328.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4272.0,
+    54.46,
+    1544.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    7064.0,
+    11.89,
+    3344.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5632.0,
+    93.08,
+    1960.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6192.0,
+    32.87,
+    3384.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7632.0,
+    36.29,
+    4792.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5088.0,
+    41.14,
+    3384.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3016.0,
+    53.69,
+    640.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8240.0,
+    69.99,
+    3104.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    4800.0,
+    47.04,
+    3552.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5856.0,
+    53.2,
+    4824.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8720.0,
+    5.33,
+    3984.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6696.0,
+    56.46,
+    3800.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1096.0,
+    338.8,
+    1320.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    6568.0,
+    51.41,
+    4328.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8408.0,
+    11.05,
+    2336.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6640.0,
+    42.73,
+    2704.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6808.0,
+    32.19,
+    1184.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2984.0,
+    76.98,
+    2528.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5224.0,
+    33.28,
+    1632.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6576.0,
+    33.21,
+    1496.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    5576.0,
+    57.41,
+    3472.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7568.0,
+    61.86,
+    616.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    2744.0,
+    54.47,
+    4664.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    8000.0,
+    25.66,
+    4648.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7328.0,
+    31.49,
+    4736.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    8136.0,
+    24.09,
+    512.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5272.0,
+    57.39,
+    3816.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8704.0,
+    10.2,
+    1896.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9568.0,
+    37.21,
+    1696.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1120.0,
+    317.85,
+    2304.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8936.0,
+    67.24,
+    2104.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1728.0,
+    267.91,
+    2088.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3976.0,
+    66.71,
+    4504.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9040.0,
+    39.92,
+    560.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9752.0,
+    86.22,
+    520.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8872.0,
+    7.61,
+    2760.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8512.0,
+    16.77,
+    4568.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    2016.0,
+    258.05,
+    2648.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    8872.0,
+    39.81,
+    1352.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5184.0,
+    40.13,
+    2144.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1848.0,
+    254.61,
+    3264.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1680.0,
+    293.65,
+    976.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3096.0,
+    53.81,
+    4088.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3248.0,
+    62.22,
+    2704.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9296.0,
+    61.28,
+    3688.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1592.0,
+    233.57,
+    3480.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3264.0,
+    52.79,
+    2376.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    9952.0,
+    95.39,
+    1168.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1184.0,
+    302.06,
+    632.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9488.0,
+    56.12,
+    2648.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7448.0,
+    15.82,
+    2984.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7504.0,
+    84.98,
+    1192.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7760.0,
+    29.25,
+    1632.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7856.0,
+    22.37,
+    4136.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    4984.0,
+    34.2,
+    4640.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3688.0,
+    43.25,
+    4568.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7080.0,
+    19.31,
+    4456.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10264.0,
+    185.2,
+    4408.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8256.0,
+    58.94,
+    4960.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3760.0,
+    56.31,
+    2584.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    6056.0,
+    58.61,
+    3992.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8200.0,
+    71.45,
+    3528.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5936.0,
+    83.92,
+    912.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4568.0,
+    63.6,
+    1520.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6400.0,
+    49.21,
+    824.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9984.0,
+    90.23,
+    3408.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4496.0,
+    54.44,
+    3160.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5440.0,
+    56.77,
+    3096.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9664.0,
+    49.52,
+    2384.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4720.0,
+    57.31,
+    3936.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3640.0,
+    64.73,
+    1624.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    4328.0,
+    54.79,
+    3600.0
+   ],
+   "region": "Inner Valley",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6088.0,
+    60.16,
+    1984.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3368.0,
+    44.84,
+    936.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9920.0,
+    95.68,
+    4024.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4088.0,
+    52.94,
+    2104.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    3144.0,
+    78.28,
+    1752.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6600.0,
+    47.08,
+    2320.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    8576.0,
+    14.92,
+    3056.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1584.0,
+    277.88,
+    4184.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4872.0,
+    64.31,
+    5000.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7656.0,
+    40.91,
+    4952.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4472.0,
+    47.17,
+    576.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    2248.0,
+    280.39,
+    536.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1088.0,
+    258.18,
+    3288.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    888.0,
+    275.51,
+    1832.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7976.0,
+    17.01,
+    3424.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5240.0,
+    31.92,
+    1280.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5960.0,
+    59.03,
+    1568.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1920.0,
+    260.04,
+    2304.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5944.0,
+    45.9,
+    2560.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5792.0,
+    96.86,
+    592.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    8344.0,
+    21.55,
+    1592.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5624.0,
+    73.28,
+    4192.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    4744.0,
+    45.52,
+    2432.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6016.0,
+    63.23,
+    3424.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    10040.0,
+    84.34,
+    2120.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5232.0,
+    38.87,
+    5056.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1720.0,
+    270.61,
+    1168.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    6568.0,
+    58.87,
+    3024.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4064.0,
+    57.42,
+    3776.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    4976.0,
+    34.88,
+    4376.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9376.0,
+    63.89,
+    2984.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    10392.0,
+    171.69,
+    3712.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4400.0,
+    52.93,
+    4200.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    7256.0,
+    9.28,
+    3680.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10056.0,
+    99.09,
+    4984.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7680.0,
+    81.86,
+    2440.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6592.0,
+    34.45,
+    5032.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9288.0,
+    74.67,
+    1248.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1272.0,
+    277.22,
+    2800.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7136.0,
+    30.06,
+    2400.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8440.0,
+    12.5,
+    848.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8880.0,
+    7.52,
+    3896.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3216.0,
+    59.78,
+    3840.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3224.0,
+    55.85,
+    4496.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    10336.0,
+    202.01,
+    2224.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    6944.0,
+    12.89,
+    3440.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10088.0,
+    213.73,
+    568.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9976.0,
+    84.65,
+    3024.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    6792.0,
+    45.25,
+    536.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    7592.0,
+    11.69,
+    3768.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6360.0,
+    47.43,
+    1392.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    792.0,
+    329.07,
+    744.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7728.0,
+    33.28,
+    784.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4064.0,
+    47.0,
+    616.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1120.0,
+    256.24,
+    4400.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1968.0,
+    270.55,
+    3128.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3816.0,
+    65.76,
+    3840.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6712.0,
+    30.64,
+    4504.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1760.0,
+    272.81,
+    3824.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9120.0,
+    23.72,
+    840.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8456.0,
+    10.24,
+    1336.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2184.0,
+    271.72,
+    2184.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    10208.0,
+    215.47,
+    1808.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1472.0,
+    300.03,
+    2400.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4008.0,
+    47.04,
+    1872.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    9848.0,
+    72.18,
+    4520.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4400.0,
+    47.6,
+    936.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3240.0,
+    60.85,
+    3608.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    8864.0,
+    67.83,
+    1776.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    8024.0,
+    21.3,
+    1104.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    2512.0,
+    134.1,
+    3840.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5816.0,
+    53.99,
+    2296.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10400.0,
+    171.79,
+    3912.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6256.0,
+    70.81,
+    2208.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4176.0,
+    52.13,
+    2728.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    4744.0,
+    35.25,
+    992.0
+   ],
+   "region": "Inner Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5792.0,
+    71.76,
+    2784.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8864.0,
+    7.29,
+    4440.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    896.0,
+    225.84,
+    4752.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    8728.0,
+    12.43,
+    5008.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "plateau_bog",
+   "pos_xyz": [
+    872.0,
+    203.74,
+    3952.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a small sphagnum bog in a plateau hollow",
+   "gameplay": "water, moss, medicinal plants"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1704.0,
+    274.52,
+    1392.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8328.0,
+    13.13,
+    2152.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    4256.0,
+    50.96,
+    1248.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3424.0,
+    71.87,
+    3416.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    2296.0,
+    140.72,
+    1096.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    4672.0,
+    62.2,
+    4480.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3776.0,
+    65.58,
+    2128.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    4944.0,
+    45.24,
+    816.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    672.0,
+    345.7,
+    1376.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    3184.0,
+    81.85,
+    1936.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    4600.0,
+    47.54,
+    1952.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7912.0,
+    21.96,
+    4304.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3568.0,
+    72.05,
+    2944.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3776.0,
+    100.16,
+    4040.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1600.0,
+    294.86,
+    568.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7184.0,
+    50.49,
+    936.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7592.0,
+    59.76,
+    3272.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6112.0,
+    56.86,
+    4656.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1856.0,
+    272.66,
+    1608.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "plateau_bog",
+   "pos_xyz": [
+    1216.0,
+    212.58,
+    3600.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a small sphagnum bog in a plateau hollow",
+   "gameplay": "water, moss, medicinal plants"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7744.0,
+    34.36,
+    1408.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    680.0,
+    227.22,
+    2840.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3176.0,
+    57.28,
+    1192.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    2600.0,
+    288.28,
+    3000.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    2984.0,
+    61.87,
+    4968.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6000.0,
+    50.99,
+    3120.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1704.0,
+    272.42,
+    4368.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7096.0,
+    30.52,
+    5040.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    2848.0,
+    105.23,
+    872.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7880.0,
+    30.53,
+    2432.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8816.0,
+    10.78,
+    3280.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    760.0,
+    263.15,
+    3304.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9128.0,
+    45.84,
+    4176.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4744.0,
+    47.88,
+    3264.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8624.0,
+    1.25,
+    3792.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    6784.0,
+    28.8,
+    1432.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9256.0,
+    44.85,
+    1856.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8864.0,
+    10.5,
+    2440.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    6544.0,
+    38.44,
+    3672.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    6088.0,
+    57.67,
+    2560.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    5104.0,
+    44.74,
+    4160.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1888.0,
+    291.44,
+    1312.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7472.0,
+    80.28,
+    1864.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3744.0,
+    58.85,
+    3120.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    8984.0,
+    17.83,
+    2776.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7112.0,
+    52.04,
+    2984.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    10128.0,
+    213.2,
+    936.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    3032.0,
+    83.85,
+    3488.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    8520.0,
+    17.06,
+    1760.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    3024.0,
+    114.69,
+    2896.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    2448.0,
+    254.81,
+    1264.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2752.0,
+    194.38,
+    3072.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5344.0,
+    41.13,
+    1792.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6584.0,
+    37.95,
+    4152.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7904.0,
+    64.2,
+    1616.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5144.0,
+    37.64,
+    2488.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3624.0,
+    56.34,
+    4296.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    5376.0,
+    30.38,
+    1112.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3920.0,
+    47.45,
+    912.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6704.0,
+    69.28,
+    4672.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    4696.0,
+    67.46,
+    3760.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9424.0,
+    55.28,
+    4056.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    4304.0,
+    93.44,
+    4880.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    9408.0,
+    17.99,
+    4976.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5488.0,
+    86.39,
+    2768.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5720.0,
+    74.47,
+    1640.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    6832.0,
+    15.33,
+    2960.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5344.0,
+    94.83,
+    4480.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8216.0,
+    58.49,
+    4552.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    9696.0,
+    36.62,
+    3528.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    9816.0,
+    71.78,
+    1176.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5576.0,
+    94.45,
+    2096.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5840.0,
+    50.68,
+    3536.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    3720.0,
+    45.52,
+    1208.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    7168.0,
+    44.16,
+    3136.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    2976.0,
+    60.37,
+    3960.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    7600.0,
+    72.02,
+    936.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    960.0,
+    310.91,
+    1952.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    7784.0,
+    80.54,
+    2752.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9728.0,
+    41.72,
+    2760.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    6272.0,
+    66.4,
+    992.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    4904.0,
+    36.04,
+    1456.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3064.0,
+    52.61,
+    4576.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    6616.0,
+    45.88,
+    2096.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1408.0,
+    280.19,
+    1200.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1072.0,
+    287.87,
+    2896.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    2176.0,
+    226.21,
+    4336.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7752.0,
+    69.5,
+    4464.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5640.0,
+    95.87,
+    928.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4904.0,
+    37.11,
+    4120.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8560.0,
+    10.5,
+    696.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    776.0,
+    278.21,
+    1672.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    2128.0,
+    262.17,
+    3296.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5480.0,
+    91.74,
+    4048.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1144.0,
+    308.26,
+    2456.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6304.0,
+    70.92,
+    3256.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    5440.0,
+    84.15,
+    5088.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    7376.0,
+    53.26,
+    2400.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8424.0,
+    7.14,
+    4200.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    4144.0,
+    73.31,
+    4416.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6312.0,
+    45.78,
+    648.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5832.0,
+    74.29,
+    1352.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9488.0,
+    25.36,
+    1392.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4440.0,
+    58.39,
+    3232.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7712.0,
+    59.75,
+    3952.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "plateau_bog",
+   "pos_xyz": [
+    800.0,
+    195.65,
+    4520.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a small sphagnum bog in a plateau hollow",
+   "gameplay": "water, moss, medicinal plants"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    1936.0,
+    257.2,
+    4456.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3728.0,
+    38.47,
+    4888.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    9688.0,
+    47.12,
+    2000.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    5320.0,
+    48.63,
+    3248.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3424.0,
+    44.8,
+    4728.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    5320.0,
+    36.39,
+    512.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    7600.0,
+    77.89,
+    2296.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4472.0,
+    53.16,
+    2176.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    1424.0,
+    220.71,
+    3248.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "caprock_pavement",
+   "pos_xyz": [
+    2480.0,
+    272.96,
+    3304.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "a bare lichen-covered rock pavement on the plateau",
+   "gameplay": "open view, dry campsite, flint-striking stones"
+  },
+  {
+   "type": "beaver_dam",
+   "pos_xyz": [
+    8072.0,
+    5.12,
+    3840.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a giant-beaver dam backing up a creek into a pond",
+   "gameplay": "crossing point, furs, wood; the dam can be broken"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    8592.0,
+    16.72,
+    4952.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4296.0,
+    48.57,
+    2880.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    6968.0,
+    38.38,
+    1088.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    3072.0,
+    100.52,
+    1664.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1680.0,
+    245.25,
+    2688.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    5640.0,
+    61.51,
+    3824.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    2928.0,
+    69.49,
+    544.0
+   ],
+   "region": "Lookout Bluffs & Boulder Field",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6112.0,
+    75.17,
+    4328.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6488.0,
+    49.82,
+    2824.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    10048.0,
+    104.21,
+    3528.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    8496.0,
+    8.53,
+    3776.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    9512.0,
+    33.95,
+    4632.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1928.0,
+    244.62,
+    4624.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    6600.0,
+    38.53,
+    976.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3224.0,
+    56.38,
+    2296.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    10064.0,
+    68.61,
+    2408.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    6104.0,
+    72.87,
+    3688.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9840.0,
+    50.59,
+    3296.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "ledge_overlook",
+   "pos_xyz": [
+    9200.0,
+    76.42,
+    1120.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a rock ledge on a ridge crest with a view",
+   "gameplay": "scouting point; spot herds and camps"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    10200.0,
+    100.98,
+    1360.0
+   ],
+   "region": "Taylor's Ridge",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    7904.0,
+    27.2,
+    2144.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "deadfall_tangle",
+   "pos_xyz": [
+    9832.0,
+    90.6,
+    4176.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a windthrow tangle of fallen trunks and root plates",
+   "gameplay": "firewood, hiding, small game dens; slow to cross"
+  },
+  {
+   "type": "bone_scatter",
+   "pos_xyz": [
+    3376.0,
+    78.53,
+    536.0
+   ],
+   "region": "Inner Valley",
+   "what": "an old kill: scattered bones, maybe a tusk or antler",
+   "gameplay": "bone and antler for tools; scavengers nearby"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7216.0,
+    112.68,
+    728.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "canebrake",
+   "pos_xyz": [
+    6888.0,
+    19.52,
+    2680.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a dense stand of river cane along the bank",
+   "gameplay": "cover, cane for shafts and baskets; hard to see through"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    3976.0,
+    43.71,
+    4704.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    9824.0,
+    56.92,
+    3864.0
+   ],
+   "region": "Ridge & Valley",
+   "what": "a karst sinkhole: dry pit or small pond, sometimes a crawl-in cave",
+   "gameplay": "water, small cave, fall hazard"
+  },
+  {
+   "type": "slough",
+   "pos_xyz": [
+    7408.0,
+    12.38,
+    4216.0
+   ],
+   "region": "Summerville Bottoms",
+   "what": "a still, dark slough or old channel with standing dead trees",
+   "gameplay": "fish, waterfowl, beaver; deep in places"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4064.0,
+    57.07,
+    4016.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  },
+  {
+   "type": "rock_ledge_shelter",
+   "pos_xyz": [
+    4544.0,
+    49.01,
+    1152.0
+   ],
+   "region": "Inner Valley",
+   "what": "a low limestone ledge with a shallow overhang",
+   "gameplay": "small dry shelter, sometimes a den"
+  },
+  {
+   "type": "giant_beech",
+   "pos_xyz": [
+    1392.0,
+    324.51,
+    1488.0
+   ],
+   "region": "Lookout Plateau",
+   "what": "an old giant beech with a hollow base",
+   "gameplay": "beechnuts, shelter in the hollow, squirrels and bears in mast years"
+  },
+  {
+   "type": "burned_glade",
+   "pos_xyz": [
+    4688.0,
+    51.25,
+    3104.0
+   ],
+   "region": "Inner Valley",
+   "what": "a recent lightning-burn: charred snags and fresh green regrowth",
+   "gameplay": "grazing animals, charcoal, open sightlines"
+  }
+ ]
+}
