@@ -1,13 +1,20 @@
 {
- "width": 4483,
+ "width": 5233,
  "height": 2948,
  "vertex_spacing_m": 2.0,
- "height_max_m": 218.77,
+ "height_max_m": 377.1,
  "lite_width": 1025,
- "lite_height": 674,
- "lite_spacing_m": 8.747,
- "horizontal_condense": 2.9,
- "vertical_condense": 2.0,
+ "lite_height": 577,
+ "lite_spacing_m": 10.211,
+ "z_condense": 2.9,
+ "x_condense_mean": 2.322,
+ "vertical_condense": {
+  "lookout_side": 1.15,
+  "valley_and_taylors": 1.25
+ },
+ "ridge_to_ridge_m_median": 6900.0,
  "real_base_elevation_m": 180.5,
- "rotation_deg": 32.0
+ "rotation_deg": 32.0,
+ "sanctuary_segments": 43,
+ "crest_segments": 128
 }

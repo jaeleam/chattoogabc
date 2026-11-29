@@ -16,11 +16,14 @@ rng = np.random.default_rng(42)
 H = np.load(f'{WORK}/carved.npy').astype('float64'); rock = np.load(f'{WORK}/rock.npy'); veg = np.load(f'{WORK}/veg.npy')
 water = np.load(f'{WORK}/water.npy'); swamp = np.load(f'{WORK}/swamp.npy')
 S = M.SPACING; GH, GW = H.shape
+K = float(np.load(f'{WORK}/game_h.npy').max()) / 218.77          # height scale vs v1 (thresholds were tuned on v1)
+
 gy, gx = np.gradient(ndimage.gaussian_filter(H, 2), S); slope = np.degrees(np.arctan(np.hypot(gx, gy)))
 res = json.load(open(f'{MAP}/geology/chattooga_resources.json'))
 streams = json.load(open(f'{MAP}/water/chattooga_streams.json'))['streams']
 edge = 50
-def inside(r, c): return edge <= r < GH - edge and edge <= c < GW - edge
+_ins = np.load(f'{WORK}/inside.npy') if os.path.exists(f'{WORK}/inside.npy') else np.ones((GH, GW), bool)
+def inside(r, c): return edge <= r < GH - edge and edge <= c < GW - edge and bool(_ins[r, c])
 def pos(r, c): r, c = int(np.clip(r, 0, GH - 1)), int(np.clip(c, 0, GW - 1)); return [round(c * S, 1), round(float(H[r, c]), 2), round(r * S, 1)]
 def far_enough(r, c, pts, m): return all((r - a) ** 2 + (c - b) ** 2 >= (m / S) ** 2 for a, b in pts)
 
@@ -75,7 +78,7 @@ for k in np.argsort(sizes)[::-1][:10]:
         hubs.append((r, c)); add('grazing_ground', r, c, area_ha=round(float(sizes[k]) * S * S / 1e4, 1))
 
 # plateau glades as hubs up top
-pl = (veg == 2) & (rock == 1) & (H > 90)
+pl = (veg == 2) & (rock == 1) & (H > 90 * K)
 lab2, n2 = ndimage.label(pl); s2 = ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))
 for k in np.argsort(s2)[::-1][:3]:
     rr, cc = np.nonzero(lab2 == k + 1); j = len(rr) // 2; r, c = rr[j], cc[j]
@@ -87,12 +90,19 @@ cost = 1 + (slope / 12.0) ** 2
 cost[slope > 32] = 200                                             # bluffs: nearly impassable
 cost += np.where(veg == 3, 0.6, 0) + np.where(veg == 6, 2.5, 0) + np.where(veg == 5, 0.8, 0)
 cost += np.where(water, 30, 0)                                     # rivers are crossed only where worthwhile
+barrier = np.load(f'{WORK}/escarpment_barrier.npy')
+cost[ndimage.binary_dilation(barrier, iterations=2)] = 1e4          # the bluff: trails must use the ways up
 cs = cost[::D, ::D].copy()
 wig = ndimage.zoom(rng.random((cs.shape[0] // 25 + 2, cs.shape[1] // 25 + 2)), 25, order=3)[:cs.shape[0], :cs.shape[1]]
 cs *= 0.7 + 0.8 * wig                                              # gentle wander so trails aren't ruler-straight
 rr_, cc_ = np.indices(cs.shape); er = np.minimum.reduce([rr_, cc_, cs.shape[0] - 1 - rr_, cs.shape[1] - 1 - cc_])
 cs += np.where(er < 40, (40 - er) * 0.5, 0)                        # keep trails off the map edges
-nodes = hubs + springs + licks
+esc = json.load(open(f'{MAP}/terrain/chattooga_escarpment.json'))
+ups = []
+for rt in esc['routes']:
+    for k in ('top_xyz', 'bottom_xyz'):
+        x, _, z = rt[k]; ups.append((int(z / S), int(x / S)))
+nodes = hubs + springs + licks + ups
 trails, trail_mask = [], np.zeros(cs.shape, bool)
 mcp_cache = {}
 def path(a, b):
@@ -166,13 +176,46 @@ species = [
 ]
 for s in species: s['zones'] = {Z[k]: v for k, v in s['zones'].items()}
 
+inside = np.load(f'{WORK}/inside.npy') if os.path.exists(f'{WORK}/inside.npy') else np.ones((GH, GW), bool)
+features = [f for f in features if inside[int(np.clip(f['pos_xyz'][2] / S, 0, GH - 1)), int(np.clip(f['pos_xyz'][0] / S, 0, GW - 1))]]
+# ridgeline paths: walkable crests people used as highways. Ridges run N-S, so find ridge-top points per row
+# (local max across a +-120 m window with >= 25 m prominence) and chain them row to row.
+ridgelines = []
+Hs3 = ndimage.gaussian_filter(H, 3)
+mx = ndimage.maximum_filter1d(Hs3, size=int(240 / S), axis=1)
+mn = ndimage.minimum_filter1d(Hs3, size=int(600 / S), axis=1)
+K_ = float(H.max()) / 218.77
+top = (Hs3 >= mx - 0.01) & (Hs3 - mn > 25 * K_) & inside & (slope < 30)
+chains = []                                                    # each chain: list of (r, c)
+active = []
+step = 10
+for r in range(0, GH, step):
+    cs_ = np.nonzero(top[r])[0]
+    used = set(); new_active = []
+    for ch in active:
+        lr, lc = ch[-1]
+        if len(cs_):
+            j = int(np.argmin(np.abs(cs_ - lc)))
+            if abs(cs_[j] - lc) * S < 40 and j not in used:
+                ch.append((r, int(cs_[j]))); used.add(j); new_active.append(ch); continue
+        chains.append(ch)
+    for j, c in enumerate(cs_):
+        if j not in used: new_active.append([(r, int(c))])
+    active = new_active
+chains += active
+for ch in chains:
+    if (ch[-1][0] - ch[0][0]) * S < 400: continue                   # keep ridges at least 400 m long
+    pts = [pos(r, c) for r, c in ch]
+    ridgelines.append({'length_m': int((ch[-1][0] - ch[0][0]) * S), 'points_xyz': pts})
 os.makedirs(OUT, exist_ok=True)
 json.dump({'coord_note': 'Godot units: X east, Z south, Y up (terrain height); origin at map top-left; meters',
            'zone_ids': {v: k for k, v in Z.items()},
            'species': species,
            'features': features,
-           'trails': trails}, open(f'{OUT}/chattooga_fauna.json', 'w'), indent=1, allow_nan=False)
+           'trails': trails,
+           'ridgelines': ridgelines,
+           'ridgeline_note': 'Crest paths: people travelled, hunted and camped along ridges; ground predators patrol the valleys more. Suggest lower predator spawn weight on crests.'}, open(f'{OUT}/chattooga_fauna.json', 'w'), indent=1, allow_nan=False)
 Image.fromarray(trail_full.astype('uint8') * 255).save(f'{OUT}/chattooga_trails_mask.png')
 import collections
-print(collections.Counter(f['type'] for f in features), 'trails', len(trails))
+print(collections.Counter(f['type'] for f in features), 'trails', len(trails), 'ridgelines', len(ridgelines))
 np.save(f'{WORK}/trails.npy', trail_full)

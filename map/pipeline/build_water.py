@@ -115,7 +115,8 @@ gy, gx = np.gradient(Hs, M.SPACING); slope = np.degrees(np.arctan(np.hypot(gx, g
 big = cl >= 4                                              # order >=3 streams
 dbig, (br, bc) = ndimage.distance_transform_edt(~big, return_indices=True)
 hand = H - Hs[br, bc]                                      # height above nearest larger stream
-wet = (hand < 1.2) & (slope < 2.5) & (dbig * M.SPACING < 260) & ~water
+K = float(H.max()) / 218.77
+wet = (hand < 1.2 * K) & (slope < 2.5 * 2.0) & (dbig * M.SPACING < 260) & ~water   # valley floors are ~2x steeper after the X squeeze
 wet = ndimage.binary_opening(wet, iterations=2)
 wet = ndimage.binary_closing(wet, iterations=3)
 lab, n = ndimage.label(wet); sizes = ndimage.sum(wet, lab, range(1, n + 1))

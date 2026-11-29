@@ -15,6 +15,8 @@ T = WORK
 H = np.load(f'{T}/carved.npy').astype('float64'); rock = np.load(f'{T}/rock.npy')
 water = np.load(f'{T}/water.npy'); swamp = np.load(f'{T}/swamp.npy')
 S = M.SPACING; GH, GW = H.shape
+K = float(np.load(f'{T}/game_h.npy').max()) / 218.77          # height scale vs v1 (thresholds were tuned on v1)
+
 rng = np.random.default_rng(7)
 
 def fbm(scale_px, octaves=4):
@@ -48,17 +50,17 @@ ZONES = {
     8: ('Water', (50, 100, 180)),
 }
 z = np.full((GH, GW), 2, 'uint8')                                   # default: open parkland
-valley = (H < 45) & (slope < 7)
+valley = (H < 45 * K) & (slope < 10)
 z[valley & (n1 + 0.5 * n2 > -0.1)] = 1                              # grassy openings on the valley floor
-z[(H < 70) & (slope < 4) & (n1 + 0.5 * n2 > 0.9)] = 1               # a few openings on higher benches
-plateau = (rock == 1) & (H > 90)
+z[(H < 70 * K) & (slope < 6) & (n1 + 0.5 * n2 > 0.9)] = 1               # a few openings on higher benches
+plateau = (rock == 1) & (H > 90 * K)
 z[plateau & (n1 > -0.6)] = 3                                        # plateau: closed spruce-pine
-z[(northness > 0.35) & (slope > 9)] = 3                             # cold north-facing slopes
-z[plateau & (slope < 3) & (n2 > 1.2)] = 2                           # glades in the plateau forest
-grove = (hollow < -1.5) & (northness < 0.1) & (H < 80) & (slope > 4) & (slope < 25) & (n2 > 0.0)
+z[(northness > 0.35) & (slope > 12)] = 3                             # cold north-facing slopes
+z[plateau & (slope < 5) & (n2 > 1.2)] = 2                           # glades in the plateau forest
+grove = (hollow < -1.5 * K) & (northness < 0.1) & (H < 80 * K) & (slope > 5) & (slope < 32) & (n2 > 0.0)
 z[grove] = 4                                                        # sheltered hollows: hardwood refuges
-z[(slope > 30) | ((slope > 22) & (hollow > 4))] = 7                 # bluffs, escarpment faces, bare crests
-z[(dwater < 45) & (H - ndimage.minimum_filter(Hs, 31) < 3) & (slope < 10)] = 5   # streamside thickets
+z[(slope > 38) | ((slope > 28) & (hollow > 4 * K))] = 7                 # bluffs, escarpment faces, bare crests
+z[(dwater < 45) & (H - ndimage.minimum_filter(Hs, 31) < 3 * K) & (slope < 14)] = 5   # streamside thickets
 z[swamp] = 6
 z[water] = 8
 
