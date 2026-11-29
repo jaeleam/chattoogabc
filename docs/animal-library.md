@@ -39,3 +39,12 @@ Joe's plan (Nov 29): build a library of animal spec sheets in one consistent sty
 ## Vibe guide
 `art/vibe/chattooga_valley_from_lookout.png`: the view from the Lookout Mountain bluff east across the wide valley to the lower Taylor's Ridge line.
 - **Realism rules:** the plateau side is much higher, the east ridges are rounded with no cliffs, the valley is several miles wide, and animals are at true scale. Mastodons, not mammoths.
+
+## Player character: the survivor (the Seventh Sage)
+Customizable player base, male first (female to follow). Deliberately ethnically ambiguous, since the Sage has no ethnicity. Bald, clean-shaven, plain hide shorts, barefoot, A-pose for rigging. The image filter blocks a loincloth-only version, so the shorts are the base; a loincloth can be a separate clothing piece.
+| Body | File | OpenArt resource |
+|---|---|---|
+| Lineup, all three at the same scale | `art/characters/survivor/survivor_male_lineup.png` | ISJIqjxOx1tngfHAzDMi |
+| Small and trim, about 5'6" | `art/characters/survivor/survivor_male_small_sheet.png` | dJEnbEv47Bx7I2cNke1K |
+| Average, about 5'10" | `art/characters/survivor/survivor_male_average_sheet.png` | BviFLQHnx5pR8SQReVVI |
+| Large and muscled, about 6'2" | `art/characters/survivor/survivor_male_large_sheet.png` | ST3FXmDjtisxOXf8TCXm |
