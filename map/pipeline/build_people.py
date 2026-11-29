@@ -1,4 +1,4 @@
-"""Camps for a fall snapshot ~15,000 years ago: a few big settled camps, smaller nomadic camps, hostile spawn camps.
+"""Camps for a fall snapshot ~12,500 years ago: a few big settled camps, smaller nomadic camps, hostile spawn camps.
 Placement rules from Southeastern Paleoindian settlement research:
  - sites cluster where major rivers, physiographic boundaries (here: the Lookout escarpment foot) and stone sources meet
  - shoals/fords and creek mouths (confluences) draw sites
@@ -15,7 +15,7 @@ from paths import WORK
 
 OUT = sys.argv[1]; MAP = os.path.dirname(os.path.abspath(OUT.rstrip('/')))
 S = M.SPACING
-rng = np.random.default_rng(15000)
+rng = np.random.default_rng(15000)   # seed kept so camp positions stay put
 H = np.load(f'{WORK}/carved.npy').astype('float64'); GH, GW = H.shape
 water = np.load(f'{WORK}/water.npy'); swamp = np.load(f'{WORK}/swamp.npy'); rock = np.load(f'{WORK}/rock.npy')
 veg = np.load(f'{WORK}/veg.npy'); inside = np.load(f'{WORK}/inside.npy'); gbrow = np.load(f'{WORK}/gbrow.npy')
@@ -72,7 +72,10 @@ d_conf = dist_to(pts_mask(conf)) if conf else np.full((GH, GW), 1e9)
 _, (wr, wc) = ndimage.distance_transform_edt(~water, return_indices=True)
 above_water = H - H[wr, wc]
 cols = np.arange(GW)[None, :]
-d_escfoot = np.abs(cols * S - (gbrow[:, None] * S + 450))            # the escarpment foot (physiographic boundary)
+gfoot = np.load(f'{WORK}/gfoot.npy')
+d_escfoot = np.abs(cols * S - gfoot[:, None] * S)                   # the escarpment foot (physiographic boundary)
+ginner = np.load(f'{WORK}/ginner.npy')
+inner_valley = (cols >= gfoot[:, None] - 25) & (cols <= ginner[:, None])   # floor between Lookout and the first ridge
 flat_ok = (slope < 7) & ~water & ~swamp & inside & (veg != 7)
 # a camp needs ~1 ha of flat ground around it
 flat_area = ndimage.uniform_filter(flat_ok.astype('float32'), size=int(100 / S))
@@ -112,11 +115,11 @@ big_mask = d_creek < 400
 place('settled_camp', big_score, 3, lambda q: 2200, big_mask, fmt_near,
       lambda r, c: {'size': 'large', 'people': '25-60 (several families)', 'structures': 'hide-and-pole lodges, drying racks, hearths, a work floor'})
 
-# the escarpment foot is the strongest physiographic boundary: make sure one gathering camp sits there
-if not any(q['type'] == 'settled_camp' and d_escfoot[q['_rc']] < 900 for q in camps):
-    foot = (1.5 * near(d_spring, 400) + 1.5 * near(d_creek, 300) + 1.5 * near(d_chert, 800) + 1.0 * near(d_up, 900)
+# the escarpment foot is the strongest physiographic boundary: make sure one gathering camp sits in the inner valley below it
+if not any(q['type'] == 'settled_camp' and inner_valley[q['_rc']] for q in camps):
+    foot = (1.5 * near(d_spring, 400) + 1.5 * near(np.minimum(d_creek, d_water), 300) + 1.5 * near(d_chert, 800) + 1.0 * near(d_up, 900)
             + 0.8 * near(d_cave, 800) + 0.6 * np.clip(-northness, 0, 1) + 0.5 * near(d_graze, 900))
-    place('settled_camp', foot, 1, lambda q: 2000, (d_escfoot < 700) & ((d_creek < 400) | (d_spring < 400)), fmt_near,
+    place('settled_camp', foot, 1, lambda q: 2000, inner_valley & ((d_creek < 400) | (d_spring < 400) | (d_water < 200)), fmt_near,
           lambda r, c: {'size': 'large', 'people': '25-60 (several families)', 'structures': 'hide-and-pole lodges, drying racks, hearths, a work floor; a bluff shelter nearby'})
 
 # ---------- small nomadic camps (task camps) ----------
@@ -130,7 +133,7 @@ roles = [
     ('plateau hunting camp', 1.5 * near(d_water, 300) + 1.0 * (veg == 2) + 0.8 * near(d_trail, 300),
      (rock == 1) & (cols < gbrow[:, None] - 50), '3-6 hunters up top; brush lean-tos at a glade edge'),
     ('nut and hide camp', 2.0 * (veg == 4) + 1.0 * near(d_water, 300) + 0.6 * np.clip(-northness, 0, 1),
-     ndimage.binary_dilation(veg == 4, iterations=15), '4-8 people; gathering acorns in a sheltered oak hollow, scraping hides'),
+     ndimage.binary_dilation(veg == 4, iterations=15), '4-8 people; gathering beechnuts and acorns in a sheltered cove, scraping hides'),
 ]
 for name, sc, msk, crew in roles:
     place('nomadic_camp', sc, 1 if name != 'hunting camp' else 2, lambda q: 1100 if q['type'] != 'settled_camp' else 1300, msk, fmt_near,
@@ -182,7 +185,7 @@ for item in outc:
     item['real_world'] = {'lat': la, 'lon': lo, 'near': desc}
 os.makedirs(OUT, exist_ok=True)
 json.dump({'coord_note': 'Godot X east, Z south, Y up; origin at map top-left; meters',
-           'snapshot': 'Fall, ~15,000 years ago',
+           'snapshot': 'Fall, ~12,500 years ago',
            'camps': outc,
            'confluences_xyz': [[round(x, 1), round(float(H[int(z / S), int(x / S)]), 2), round(z, 1)] for x, _, z in conf]},
           open(f'{OUT}/chattooga_camps.json', 'w'), indent=1, allow_nan=False)

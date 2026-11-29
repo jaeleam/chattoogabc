@@ -144,7 +144,9 @@ for cv, sp in zip(caves, den_species):
     features.append({'type': 'den', 'species': sp, 'pos_xyz': cv['pos_xyz'], 'note': f"uses the {cv['tier']} cave here"})
 
 # ---------- species spawn rules ----------
-Z = {1: 'grass_openings', 2: 'parkland', 3: 'closed_forest', 4: 'hardwood_groves', 5: 'bottomland_thicket', 6: 'marsh', 7: 'rocky_barrens'}
+# zone keys kept stable for the build; parkland = beech-hophornbeam forest, closed_forest = plateau mixed forest,
+# hardwood_groves = cove forest (names changed for the ~12,500-yr snapshot, geometry did not)
+Z = {1: 'grass_openings', 2: 'parkland', 3: 'closed_forest', 4: 'hardwood_groves', 5: 'bottomland_thicket', 6: 'marsh', 7: 'rocky_barrens', 9: 'talus_woodland'}
 species = [
  # name, zones (weights), group, activity, season, threat, evidence, notes
  dict(id='white_tailed_deer', name='White-tailed deer', zones={2: 3, 4: 3, 5: 2, 1: 1, 3: 1}, group=[1, 6], active='dawn/dusk', season='all year', threat='prey',
@@ -154,7 +156,7 @@ species = [
  dict(id='caribou', name='Caribou', zones={1: 3, 2: 2, 3: 1}, group=[10, 40], active='day', season='winter migrants, through the ridge gaps',
       threat='prey', evidence='local: remains in NW Georgia caves and at Ladds; Alabama has the southernmost record', notes='Seasonal event: herds pour through the trails in cold months.'),
  dict(id='mastodon', name='American mastodon', zones={2: 3, 3: 2, 4: 2, 5: 2}, group=[3, 8], active='day', season='all year', threat='high if provoked; bulls solitary',
-      evidence='regional: browsed spruce and jack pine; found in spring deposits in open spruce-pine parkland', notes='Family groups of cows and calves; bulls alone. Gather at springs and licks.'),
+      evidence='regional: browsers found in spring deposits across the Southeast; dying out around 12,600 yr ago (kept common for gameplay)', notes='Family groups of cows and calves; bulls alone. Gather at springs and licks.'),
  dict(id='flat_headed_peccary', name='Flat-headed peccary', zones={2: 2, 4: 2, 7: 2, 3: 1}, group=[8, 20], active='dusk/night', season='all year', threat='medium (herd charges)',
       evidence='regional: used caves heavily in Tennessee', notes='Shelter in caves and rocky barrens; noisy herds.'),
  dict(id='tapir', name='Vero tapir', zones={5: 3, 6: 3, 4: 1}, group=[1, 2], active='night', season='all year', threat='low',
@@ -214,6 +216,7 @@ json.dump({'coord_note': 'Godot units: X east, Z south, Y up (terrain height); o
            'features': features,
            'trails': trails,
            'ridgelines': ridgelines,
+           'gameplay_note': 'Snapshot ~12,500 years ago, when the real megafauna were in their last centuries. Joe\'s call: keep megafauna more common than they really were, for fun. Spawn weights here are game numbers, not population estimates.',
            'ridgeline_note': 'Crest paths: people travelled, hunted and camped along ridges; ground predators patrol the valleys more. Suggest lower predator spawn weight on crests.'}, open(f'{OUT}/chattooga_fauna.json', 'w'), indent=1, allow_nan=False)
 Image.fromarray(trail_full.astype('uint8') * 255).save(f'{OUT}/chattooga_trails_mask.png')
 import collections

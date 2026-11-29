@@ -1,7 +1,7 @@
 # Chattooga Valley map data (v2)
 
 Real-world source data for the Seven Sages Region 1 north map: Chattooga County, Georgia, as it may have
-looked about 15,000 years ago. This folder is maintained by the **map-data chat** (data sourcing).
+looked about 12,500 years ago (fall; game snapshot moved from 15,000 on Nov 29). This folder is maintained by the **map-data chat** (data sourcing).
 **Build chats: treat it as the source of truth for terrain, water, geology, resources, vegetation and fauna.
 Don't edit these files by hand; ask for a change and the pipeline gets re-run.**
 
@@ -14,7 +14,9 @@ Don't edit these files by hand; ask for a change and the pipeline gets re-run.**
 - **East:** Taylor's Ridge is the border. The crest is walkable with a view east; the wall sits 150 m down the far side.
   The far side is future (DLC) ground.
 - **Middle:** ridge-and-valley with the Chattooga River on the east side, named creeks, swamps and grassy openings.
-- Lookout's brow to Taylor's crest is about **6.9 km**, about 23 minutes at a 5 m/s walk in a straight line.
+- Lookout's brow to Taylor's crest is about **7.7 km**, about 26 minutes at a 5 m/s walk in a straight line.
+- **Inner valley (Nov 29):** the strip from Lookout's foot ~1.6 km east gets near-real width, so there's an open valley
+  floor (~0.6–1.3 km) under the mountain and the first small ridge stands on its own instead of crowding the slope.
 - **Ridges are real obstacles and real destinations:** near-real heights, steep sides, a continuous walkable crest on
   every ridge (people used ridges as highways), and about a third of crest segments with flatter-than-real tops for
   building (sanctuaries with a view).
@@ -22,12 +24,12 @@ Don't edit these files by hand; ask for a change and the pipeline gets re-run.**
 ## Coordinates and scale (applies to every file)
 | | |
 |---|---|
-| Grid | **5233 × 2948** samples, **2 m** vertex spacing |
-| World size | 10,466 m (X) × 5,896 m (Z) |
+| Grid | **5759 × 2948** samples, **2 m** vertex spacing |
+| World size | 11,516 m (X) × 5,896 m (Z) |
 | Godot axes | **X = east** (image columns), **Z = south** (image rows), Y = up. Origin = top-left corner of every image. Pixel (row r, col c) → X = 2c, Z = 2r. |
 | Heights | Meters, 0 to 377. 0 = lowest valley floor (real elevation 180.5 m). |
 | Vertical | Near real: real heights ÷ 1.15 on the Lookout side, ÷ 1.25 for the valley and Taylor's Ridge. |
-| Horizontal | Z (north–south): real ÷ 2.9. X (west–east): **uneven**. Flat ground (valley floors, plateau top) is squeezed about 3–4×, rugged ground (ridges, escarpment) about 1.3–1.6×, average 2.32×. That keeps ridges wide and the crossing short. |
+| Horizontal | Z (north–south): real ÷ 2.9. X (west–east): **uneven**. Flat ground (valley floors, plateau top) is squeezed about 3–4×, rugged ground (ridges, escarpment) about 1.3–1.6×, average 2.11×. Exception: the inner valley at Lookout's foot (~1.6 km real) is squeezed only about 1.1–1.5×. |
 | Rotation | Rotated 32° so the ridges run straight north–south. **Real north points up-left.** |
 
 Real lon/lat → game: `pipeline/mapxform.py` → `lonlat_to_game_px(lon, lat)` returns (row, col); multiply by 2 for meters.
@@ -37,7 +39,7 @@ It reads the X warp table in `terrain/chattooga_transform.npz`. Use it for any r
 `playable_polygon_xz` is the edge line. The mask is white inside (shrunk 6 m so walls can sit on the line).
 | Edge | Where | Natural feature |
 |---|---|---|
-| West | X = 650 m | Middle Fork and East Fork Little River canyon rims; dense cold spruce where there's no canyon |
+| West | X = 650 m | Middle Fork and East Fork Little River canyon rims; dense hemlock–white pine forest where there's no canyon |
 | East | 150 m down Taylor's far slope | Walk the crest and look out, but not down the far side |
 | South | Z = 4,800 m on the plateau, stepping to Z = 5,100 m in the valley | Laurel Creek gorge on the plateau; the south end of Taylor's Ridge |
 | North | Z = 500 m | No strong natural line; let the backdrop carry the view |
@@ -75,7 +77,8 @@ ridges and open ground, which is what makes the ridgetops overlooks.
 |---|---|
 | `chattooga_water_surface_meters.exr` | Water surface height where there's water or swamp; **-10** elsewhere. |
 | `chattooga_water_masks.png` | **R** = flowing water, **G** = swamp/wet ground, B unused. |
-| `chattooga_streams.json` | 113 stream centerlines: `name`, `order` (7 = Chattooga River), `width_m`, `depth_m`, `points_xyz`. |
+| `chattooga_streams.json` | 113 stream centerlines: `name`, `order` (7 = Chattooga River), `width_m`, `depth_m`, `points_xyz`. Y = water surface on the final terrain (bed + 0.85 × depth, never below ground; fast drops are bluff waterfalls). |
+| `chattooga_swamps.json` | 29 swamp patches (62 ha) as outline polygons in X/Z with a `water_y` for a flat water plane. |
 
 River 14 m wide, ~3 m deep (swim it); creeks 2.4–12 m. Modern ponds, reservoirs and ditches removed.
 
@@ -96,18 +99,21 @@ River 14 m wide, ~3 m deep (swim it); creeks 2.4–12 m. Modern ponds, reservoir
 nodule spots; 3 coal seams + 8 coal float spots on the plateau. Real geology picks the major sites; the scatter is spread for gameplay.
 
 ### vegetation/
-`chattooga_vegetation_index.png`, one byte per pixel, about 15,000 years ago:
+`chattooga_vegetation_index.png`, one byte per pixel, about 12,500 years ago. **Nov 29 relabel:** the zone pixels did
+not change, only what grows in them (cool, moist beech forest instead of jack pine–spruce). Plant models per zone:
+project doc `claude/seven-sages-plant-list.md`.
 
 | Value | Zone | Share |
 |---|---|---|
-| 1 | Grass & sedge openings (prairie-like) | 13% |
-| 2 | Jack pine–spruce parkland (open) | 44% |
-| 3 | Spruce–jack pine forest (closed): plateau top, cold north-facing slopes | 30% |
-| 4 | Hardwood refuge groves (oak, hophornbeam): sheltered low hollows | 5% |
-| 5 | Bottomland thicket (alder, willow, birch, sedge) | 1% |
-| 6 | Marsh & fen | 1% |
-| 7 | Rocky barrens & bluffs | 6% |
+| 1 | Grass, sedge & burn openings (fire- and grazing-kept; includes the open inner-valley floor) | 19% |
+| 2 | Beech–hophornbeam forest (the default; coppery beech leaves held into winter) | 41% |
+| 3 | Plateau mixed forest: hemlock, white pine, beech, rare spruce relics; plateau top and cold north-facing slopes | 25% |
+| 4 | Cove forest (beech, hemlock, magnolia): sheltered low hollows | 4% |
+| 5 | Bottomland thicket (alder, willow, birch, elm, ash, sedge) | 1% |
+| 6 | Marsh & fen (sedge, arrowhead; Atlantic white cedar at springs) | 1% |
+| 7 | Rocky barrens & bluffs (stunted pine, oak scrub) | 5% |
 | 8 | Water | |
+| 9 | Open talus woodland: scattered oak and beech among boulders on Lookout's lower slope | 4% |
 
 ### fauna/
 `chattooga_fauna.json`:
@@ -117,25 +123,31 @@ nodule spots; 3 coal seams + 8 coal float spots on the plateau. Real geology pic
 - **`ridgelines`** (new): 15 crest paths ≥ 400 m long, about 9.4 km in all. People travelled, hunted and camped along ridges;
   ground predators patrol the valleys more, so give predators a lower spawn weight on crests.
 
+Zone keys in the JSON are unchanged so nothing breaks: `parkland` = beech forest, `closed_forest` = plateau mixed forest,
+`hardwood_groves` = cove forest.
+
+**Megafauna are deliberately common.** By 12,500 years ago the real ones were in their last centuries (gone by ~12,600–11,700).
+Joe's call: it's a game, so keep more of them around. Spawn weights are game numbers, not population estimates.
+
 `chattooga_trails_mask.png` is the game trails as a mask. Species evidence: see `SOURCES.md`.
 
 | Animal | Where | Group | Threat |
 |---|---|---|---|
 | White-tailed deer | edges everywhere | 1–6 | prey |
-| Elk | grassy openings, parkland | 6–25 | low |
-| Caribou | openings and parkland; **winter migrants** | 10–40 | prey |
-| American mastodon | parkland, forest, groves, bottomland; springs and licks | 3–8 (bulls alone) | high if provoked |
-| Flat-headed peccary | parkland, groves, rocky barrens; caves | 8–20 | medium |
+| Elk | grassy openings, beech forest | 6–25 | low |
+| Caribou | openings and beech forest; **winter migrants** | 10–40 | prey |
+| American mastodon | beech and plateau forest, coves, bottomland; springs and licks | 3–8 (bulls alone) | high if provoked |
+| Flat-headed peccary | beech forest, coves, rocky barrens; caves | 8–20 | medium |
 | Vero tapir | bottomland, marsh | 1–2 | low |
-| Jefferson's ground sloth | hardwood groves, forest (rare) | 1 | medium |
+| Jefferson's ground sloth | cove forest, plateau forest (rare) | 1 | medium |
 | Giant beaver | marsh, slow river bends | 1–3 | low |
-| Wolf (smaller pack) | openings, parkland | 2–4 | medium |
-| Dire wolf | openings, parkland; cave dens | 4–8 | high |
-| Pleistocene jaguar | groves, forest, water edges; cave dens | 1 | high |
+| Wolf (smaller pack) | openings, beech forest | 2–4 | medium |
+| Dire wolf | openings, beech forest; cave dens | 4–8 | high |
+| Pleistocene jaguar | coves, forest, water edges; cave dens | 1 | high |
 | Giant short-faced bear | roams; drawn to carcasses | 1 | apex |
-| Black bear | forest, groves; winter cave dens | 1–3 | medium |
+| Black bear | forest, coves; winter cave dens | 1–3 | medium |
 
-### people/ — camps for a fall snapshot ~15,000 years ago
+### people/ — camps for a fall snapshot ~12,500 years ago
 `chattooga_camps.json` → `camps[]`: `type`, `pos_xyz`, `size`, `people`, `near` (what's close and how far), `fall_activities`,
 `real_world` (lat/lon and nearest town, for comparing with known sites), plus `structures` / `role` / `tactic` by type.
 | Type | Count | Where and why |

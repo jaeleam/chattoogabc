@@ -1,23 +1,25 @@
 {
- "era": "~15,000 years ago (late glacial)",
+ "era": "~12,500 years ago (late glacial, Younger Dryas onset)",
  "zones": {
-  "1": "Grass & sedge openings (prairie-like)",
-  "2": "Jack pine - spruce parkland (open)",
-  "3": "Spruce - jack pine forest (closed)",
-  "4": "Hardwood refuge groves (oak, hophornbeam)",
-  "5": "Bottomland thicket (alder, willow, birch, sedge)",
-  "6": "Marsh & fen",
-  "7": "Rocky barrens & bluffs",
-  "8": "Water"
+  "1": "Grass, sedge & burn openings",
+  "2": "Beech - hophornbeam forest",
+  "3": "Plateau mixed forest (hemlock, white pine, beech; rare spruce relics)",
+  "4": "Cove forest (beech, hemlock, magnolia)",
+  "5": "Bottomland thicket (alder, willow, birch, elm, ash, sedge)",
+  "6": "Marsh & fen (sedge, arrowhead; Atlantic white cedar at springs)",
+  "7": "Rocky barrens & bluffs (stunted pine, oak scrub)",
+  "8": "Water",
+  "9": "Open talus woodland (scattered oak, beech, boulders): Lookout lower slope"
  },
  "share_pct": {
-  "Grass & sedge openings (prairie-like)": 13.3,
-  "Jack pine - spruce parkland (open)": 43.9,
-  "Spruce - jack pine forest (closed)": 29.5,
-  "Hardwood refuge groves (oak, hophornbeam)": 4.9,
-  "Bottomland thicket (alder, willow, birch, sedge)": 1.2,
-  "Marsh & fen": 1.0,
-  "Rocky barrens & bluffs": 5.9,
-  "Water": 0.3
+  "Grass, sedge & burn openings": 19.3,
+  "Beech - hophornbeam forest": 40.9,
+  "Plateau mixed forest (hemlock, white pine, beech; rare spruce relics)": 24.8,
+  "Cove forest (beech, hemlock, magnolia)": 3.9,
+  "Bottomland thicket (alder, willow, birch, elm, ash, sedge)": 1.1,
+  "Marsh & fen (sedge, arrowhead; Atlantic white cedar at springs)": 0.9,
+  "Rocky barrens & bluffs (stunted pine, oak scrub)": 5.4,
+  "Water": 0.2,
+  "Open talus woodland (scattered oak, beech, boulders): Lookout lower slope": 3.5
  }
 }

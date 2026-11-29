@@ -14,17 +14,22 @@
 - Extra swamp ground: low (< 1.2 m above the nearest bigger stream), flat (< 2.5°) land within 260 m of it, in patches of at least ~0.6 ha.
 - The National Wetlands Inventory was skipped; it maps modern wetlands after drainage and farm ponds.
 
-## Vegetation basis (~15,000 years ago)
+## Vegetation basis (~12,500 years ago; revised Nov 29 with the research chat)
+- Delcourt, Delcourt & Spiker (1983). A 12,000-year record of forest history from Cahaba Pond, St. Clair County, Alabama. *Ecology* 64:874–887. Ridge and Valley, ~105 miles SW. Fagus–Ostrya zone 12,000–10,200 radiocarbon BP (~13,900–11,900 calendar years, approximate): mesic broadleaf deciduous forest dominated by beech; Atlantic white cedar inland. White pine and hemlock reached central Alabama ~10,000 BP. Abstract: https://www.osti.gov/biblio/5777243
+- Watts, W. A. (1975). Vegetation record for the last 20,000 years from a small marsh on Lookout Mountain, NW Georgia. *GSA Bulletin* 86:287. Pigeon Marsh: oak-rich even in the full glacial, later beech. Exact 12,500 levels poorly dated; Ballard (2015, Univ. of Tennessee) found high ridgetop fire activity 16,500–14,500 cal BP below a major hiatus.
+- Zone geometry was built on the full-glacial rules below and kept; only zone names and plant lists changed. The openings share (13%) is a game guess that grazing and fire kept some ground open.
+- Older full-glacial records, now used only for the optional flashback biome:
 - Watts, W. A. (1970). The full-glacial vegetation of northwestern Georgia. *Ecology* 51. Bob Black Pond and a second pond in Bartow County, sinkholes in Knox Dolomite: pine-dominated pollen with jack pine and spruce needles, small amounts of oak and hophornbeam, herbs; northern-type aquatic flora.
 - Watts, W. A. (1973). The vegetation record of a mid-Wisconsin interstadial in northwest Georgia. *Quaternary Research* 3. Green Pond, Bartow County.
 - Regional syntheses (e.g. Delcourt & Delcourt 1984; the ORNL QEN North America atlas) describe the southern Appalachian foothills as a mosaic of open pine forest with some spruce and prairie grassland. In Georgia, conifer forest began giving way to deciduous forest late in the glacial period, which supports a few oak groves in the warmest sheltered spots.
 
 ## Fauna basis
-- Ladds Quarry, Bartow County, GA: late Pleistocene cave-fill fauna with caribou, a large extinct chipmunk, jaguar (also from Kingston Saltpeter Cave nearby), alligator and giant tortoise. The cold- and warm-climate animals probably lived there at different times; the warm ones are left out for ~15,000 years ago. (georgiasfossils.com, section 20P; Ray 1965)
+- Ladds Quarry, Bartow County, GA: late Pleistocene cave-fill fauna with caribou, a large extinct chipmunk, jaguar (also from Kingston Saltpeter Cave nearby), alligator and giant tortoise. The cold- and warm-climate animals probably lived there at different times; the warm ones are left out of the map. (georgiasfossils.com, section 20P; Ray 1965)
 - Caribou in NW Georgia caves (Yarbrough Cave) and the southernmost record at Bell Cave, Colbert County, Alabama (Canadian Journal of Zoology, 1989).
 - Vero tapir from Walker County, GA, next to this map; a cold-tolerant species.
 - Southern Appalachian cave faunas in Tennessee (Guy Wilson, Baker Bluff, Wolf River caves): dire wolf denning and gnawing deer bones, short-faced bear, jaguar, flat-headed peccary heavily using caves, mastodon.
-- Mastodons browsed conifers including spruce and jack pine and turn up in spring deposits in open spruce–pine parkland (e.g. Boney Spring, Missouri); feeding at springs fits that.
+- Mastodons turn up in spring deposits (e.g. Boney Spring, Missouri); feeding at springs fits that.
+- Southeastern megafauna died out around 12,600 years ago, right at the snapshot. Keeping them common is a deliberate game choice (Joe, Nov 29).
 - Group sizes and activity times lean on living relatives and are gameplay estimates, not fossil evidence.
 
 ## v2 proportions (Nov 29)
@@ -53,6 +58,6 @@
 - Site density is higher at shoals and tributary confluences (O'Steen, Oconee drainage). Fords and creek mouths score high.
 - Band–macroband model: a few aggregation camps where bands met (Anderson). Hence 3 big camps, more small ones.
 - Limestone bluff shelters above tributaries were used seasonally (Dust Cave, Alabama).
-- Earliest firm evidence of people in the Southeast: Page-Ladson, Florida, ~14,550 years ago, with mastodon butchery. A ~15,000-year snapshot sits right at that frontier, so the settlement level is a game choice.
+- Earliest firm evidence of people in the Southeast: Page-Ladson, Florida, ~14,550 years ago, with mastodon butchery. By the ~12,500-year snapshot (Clovis era) people are well established across the Southeast, so settled camps are well supported.
 - Heat-treating chert in a fire makes it easier to flake; Fort Payne chert gets more lustrous when heated.
 - Camp sizes, structures and activities are gameplay estimates.

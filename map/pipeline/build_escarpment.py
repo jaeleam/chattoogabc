@@ -245,7 +245,7 @@ json.dump(out, open(f'{MAP}/terrain/chattooga_escarpment.json', 'w'), indent=1, 
 poly = B.polygon(H0, np.load(f'{WORK}/gbrow.npy'), np.load(f'{WORK}/gcrest.npy'), S)
 json.dump({'coord_note': 'Godot X east, Z south, meters, origin at map top-left',
            'playable_polygon_xz': [[round(x, 1), round(z, 1)] for x, z in poly],
-           'edges': {'west': f'x = {B.WEST_X:.0f} m: plateau canyon rims (Middle and East Fork Little River); dense cold spruce where there is no canyon',
+           'edges': {'west': f'x = {B.WEST_X:.0f} m: plateau canyon rims (Middle and East Fork Little River); dense hemlock-white pine forest where there is no canyon',
                      'east': f'{B.EAST_PAST_CREST:.0f} m down the far (east) side of Taylor\'s crest: walk the crest and look out, but not down the far side',
                      'south': f'z = {B.SOUTH_Z_PLATEAU:.0f} m on the plateau (Laurel Creek gorge), stepping to z = {B.SOUTH_Z_VALLEY:.0f} m in the valley where Taylor\'s Ridge ends',
                      'north': f'z = {B.NORTH_Z:.0f} m: no strong natural line; let the backdrop carry the view (frame as thick cold forest / bottomland)'},

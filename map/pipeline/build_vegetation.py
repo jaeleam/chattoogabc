@@ -1,7 +1,9 @@
-"""Ice Age (~15,000 yr BP) vegetation zones for the Chattooga map.
-Rules from NW Georgia full/late-glacial pollen records: jack pine + spruce dominant, open
-parkland with prairie-like openings, minor oak/hophornbeam in sheltered spots, northern-type
-wetland flora. Terrain, water, swamps and rock type decide where each zone goes."""
+"""Late-glacial (~12,500 yr ago) vegetation zones for the Chattooga map.
+Basis: Cahaba Pond, AL (Fagus-Ostrya zone, 12,000-10,200 14C BP) and Pigeon Marsh, GA: cool, moist,
+beech-dominated broadleaf forest; hemlock and white pine on the cold high ground with rare spruce relics;
+fire- and grazing-kept openings; Atlantic white cedar in spring-fed swamps. Terrain, water, swamps and
+rock type decide where each zone goes. Zone geometry is unchanged from the 15,000-year version;
+only the names (what grows there) changed. See claude/seven-sages-plant-list.md."""
 import sys, json
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from paths import WORK
@@ -40,25 +42,34 @@ dwater = ndimage.distance_transform_edt(~water) * S
 n1, n2 = fbm(300), fbm(120)
 
 ZONES = {
-    1: ('Grass & sedge openings (prairie-like)', (214, 200, 120)),
-    2: ('Jack pine - spruce parkland (open)', (150, 170, 90)),
-    3: ('Spruce - jack pine forest (closed)', (60, 105, 70)),
-    4: ('Hardwood refuge groves (oak, hophornbeam)', (196, 128, 56)),
-    5: ('Bottomland thicket (alder, willow, birch, sedge)', (110, 160, 140)),
-    6: ('Marsh & fen', (80, 140, 160)),
-    7: ('Rocky barrens & bluffs', (150, 140, 130)),
+    1: ('Grass, sedge & burn openings', (214, 200, 120)),
+    2: ('Beech - hophornbeam forest', (176, 120, 70)),
+    3: ('Plateau mixed forest (hemlock, white pine, beech; rare spruce relics)', (60, 105, 70)),
+    4: ('Cove forest (beech, hemlock, magnolia)', (120, 150, 80)),
+    5: ('Bottomland thicket (alder, willow, birch, elm, ash, sedge)', (110, 160, 140)),
+    6: ('Marsh & fen (sedge, arrowhead; Atlantic white cedar at springs)', (80, 140, 160)),
+    7: ('Rocky barrens & bluffs (stunted pine, oak scrub)', (150, 140, 130)),
     8: ('Water', (50, 100, 180)),
+    9: ('Open talus woodland (scattered oak, beech, boulders): Lookout lower slope', (140, 120, 90)),
 }
-z = np.full((GH, GW), 2, 'uint8')                                   # default: open parkland
+z = np.full((GH, GW), 2, 'uint8')                                   # default: beech-hophornbeam forest
 valley = (H < 45 * K) & (slope < 10)
 z[valley & (n1 + 0.5 * n2 > -0.1)] = 1                              # grassy openings on the valley floor
 z[(H < 70 * K) & (slope < 6) & (n1 + 0.5 * n2 > 0.9)] = 1               # a few openings on higher benches
 plateau = (rock == 1) & (H > 90 * K)
-z[plateau & (n1 > -0.6)] = 3                                        # plateau: closed spruce-pine
+z[plateau & (n1 > -0.6)] = 3                                        # plateau: hemlock / white pine / beech
 z[(northness > 0.35) & (slope > 12)] = 3                             # cold north-facing slopes
-z[plateau & (slope < 5) & (n2 > 1.2)] = 2                           # glades in the plateau forest
+z[plateau & (slope < 5) & (n2 > 1.2)] = 2                           # beech stands in plateau glades
 grove = (hollow < -1.5 * K) & (northness < 0.1) & (H < 80 * K) & (slope > 5) & (slope < 32) & (n2 > 0.0)
-z[grove] = 4                                                        # sheltered hollows: hardwood refuges
+z[grove] = 4                                                        # sheltered hollows: cove forest
+# inner valley at the Lookout foot (Joe, Nov 29): keep its floor open so the valley and the first small ridge read,
+# and thin the trees on Lookout's lower slope so the bluff shows from the valley
+gfoot = np.load(f'{T}/gfoot.npy')[:, None]; ginner = np.load(f'{T}/ginner.npy')[:, None]
+gbrow = np.load(f'{T}/gbrow.npy')[:, None]; cc = np.arange(GW)[None, :]
+inner = (cc >= gfoot - 20) & (cc <= ginner)
+low_floor = (Hs - ndimage.minimum_filter(Hs, size=(31, 301)) < 8 * K) & (slope < 7)
+z[inner & low_floor & (n1 + 0.5 * n2 > -0.9)] = 1                     # open floor, a few beech islands left
+z[(cc > gbrow + 30) & (cc < gfoot + 15) & (slope > 12)] = 9             # talus woodland on the lower escarpment slope
 z[(slope > 38) | ((slope > 28) & (hollow > 4 * K))] = 7                 # bluffs, escarpment faces, bare crests
 z[(dwater < 45) & (H - ndimage.minimum_filter(Hs, 31) < 3 * K) & (slope < 14)] = 5   # streamside thickets
 z[swamp] = 6
@@ -82,7 +93,7 @@ pal = np.zeros((256, 3), 'uint8')
 for k, v in ZONES.items(): pal[k] = v[1]
 Image.fromarray(pal[z]).save(f'{OUT}/chattooga_vegetation_colors.png')
 share = {ZONES[k][0]: round(float((z == k).mean() * 100), 1) for k in ZONES}
-json.dump({'era': '~15,000 years ago (late glacial)', 'zones': {k: v[0] for k, v in ZONES.items()}, 'share_pct': share},
+json.dump({'era': '~12,500 years ago (late glacial, Younger Dryas onset)', 'zones': {k: v[0] for k, v in ZONES.items()}, 'share_pct': share},
           open(f'{OUT}/chattooga_vegetation_zones.json', 'w'), indent=1)
 print(share)
 np.save(f'{T}/veg.npy', z)
