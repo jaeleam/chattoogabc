@@ -2,16 +2,25 @@
 
 Joe's plan (Nov 29): build a library of animal spec sheets in one consistent style first, and send them to Tripo for 3D later. Each image is also kept in OpenArt, Personal Project, folder **Ice Age**.
 
-## The house style (every sheet)
-- A turnaround sheet, 16:9, made with GPT Image 2.6 Sunburst.
-- **Three full-body views in one row, always in this order:** LEFT SIDE profile (facing the left edge), FRONT head-on, BACK from straight behind. Same scale and height in every view, not overlapping.
-- **Plain flat light grey background** with a faint ground line. No scenery, text or labels.
-- **Realistic natural-history illustration**, anatomically accurate, to match the valley vibe guide (`art/vibe/chattooga_valley_from_lookout.png`).
+## The house style (standard from Nov 29, Joe's call)
+- **Sheet layout, 16:9, GPT Image 2.6 Sunburst:**
+  - **Top row:** one large LEFT SIDE profile (facing the left edge), spanning the full width of the sheet.
+  - **Bottom row:** FRONT and BACK views side by side.
+  - Why: three views in one row squeezed long-bodied animals into short, mushed-spine bodies.
+- **The side view must be a STRICT orthographic profile:** camera level and exactly 90° to the body, no perspective, no three-quarter turn. Head in pure profile, the far legs hidden behind the near legs. An angled side view gives Tripo lumpy shoulders and twisted heads.
+- **Front and back views** are dead-on, also with no perspective.
+- **Proportions as ratios, not adjectives:** for example, "the front-to-back leg gap equals the shoulder height" or "belly at half the shoulder height". Words like "long" and "stocky" get overshot. Check against real reconstructions.
+- **Plain flat light grey background**, faint ground lines, no scenery, text or labels.
+- **Realistic natural-history illustration**, to match the valley vibe guide (`art/vibe/chattooga_valley_from_lookout.png`).
 - **Neutral pose for rigging:** legs straight and vertical, head level, tail relaxed.
-- **Flat, even lighting** with no cast shadows, so Tripo doesn't bake shadows in.
-- **Late-autumn/winter coats**, to match the vibe guide's season.
-- **Consistency:** make each new animal by image-to-image from the doe sheet, the style master.
-- **For Tripo later:** the side view is Tripo's "left"; mirror it for "right". Four-legged animals rig in Tripo Studio with the "Other" type.
+- **Flat, even lighting** with no cast shadows.
+- **Late-autumn/winter coats.**
+- **Fixing:** make small, targeted image-to-image edits to the closest good version.
+- **For Tripo later:**
+  - Cut the views and scale each to the same height, since the bottom-row views are drawn smaller.
+  - The side view is Tripo's "left"; mirror it for "right".
+  - Four-legged animals rig in Tripo Studio with the "Other" type.
+- **Older sheets** (deer, elk, mastodons, dire wolf) used the old three-in-a-row layout. Check each side view before building, and redo it in the new layout if it's squeezed or angled.
 
 ## Approved sheets
 | Animal | File | Notes |
