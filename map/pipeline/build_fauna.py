@@ -87,12 +87,19 @@ cost = 1 + (slope / 12.0) ** 2
 cost[slope > 32] = 200                                             # bluffs: nearly impassable
 cost += np.where(veg == 3, 0.6, 0) + np.where(veg == 6, 2.5, 0) + np.where(veg == 5, 0.8, 0)
 cost += np.where(water, 30, 0)                                     # rivers are crossed only where worthwhile
+barrier = np.load(f'{WORK}/escarpment_barrier.npy')
+cost[ndimage.binary_dilation(barrier, iterations=2)] = 1e4          # the bluff: trails must use the ways up
 cs = cost[::D, ::D].copy()
 wig = ndimage.zoom(rng.random((cs.shape[0] // 25 + 2, cs.shape[1] // 25 + 2)), 25, order=3)[:cs.shape[0], :cs.shape[1]]
 cs *= 0.7 + 0.8 * wig                                              # gentle wander so trails aren't ruler-straight
 rr_, cc_ = np.indices(cs.shape); er = np.minimum.reduce([rr_, cc_, cs.shape[0] - 1 - rr_, cs.shape[1] - 1 - cc_])
 cs += np.where(er < 40, (40 - er) * 0.5, 0)                        # keep trails off the map edges
-nodes = hubs + springs + licks
+esc = json.load(open(f'{MAP}/terrain/chattooga_escarpment.json'))
+ups = []
+for rt in esc['routes']:
+    for k in ('top_xyz', 'bottom_xyz'):
+        x, _, z = rt[k]; ups.append((int(z / S), int(x / S)))
+nodes = hubs + springs + licks + ups
 trails, trail_mask = [], np.zeros(cs.shape, bool)
 mcp_cache = {}
 def path(a, b):

@@ -26,6 +26,11 @@
 - Mastodons browsed conifers including spruce and jack pine and turn up in spring deposits in open spruce–pine parkland (e.g. Boney Spring, Missouri); feeding at springs fits that.
 - Group sizes and activity times lean on living relatives and are gameplay estimates, not fossil evidence.
 
+## Escarpment (gamified from real terrain)
+- Ways up: least-cost climbs (cost rises steeply with slope) from the valley floor to the plateau rim; the 4 cheapest, at least 900 m apart, are kept and graded to ≤ 28°.
+- Bluff: wherever the ground falls hard beyond the plateau rim, terrain more than 1.5 m below the local brow is lowered by 16 m, easing back to the real slope over the next ~70 m of drop. That puts a continuous cliff on the real brow line. Corridors are left out, with a 20 m eased edge.
+- Check: with a 45° walkable limit, the plateau connects to the valley only through the corridors.
+
 ## Springs, licks, trails
 - Springs: USGS NHD SpringSeep points, plus inferred karst springs at stream heads on limestone/dolomite (spaced ≥ 700 m).
 - Mineral licks and trails are gamified: licks on clay ground near springs; trails are least-cost paths (slope, dense forest, marsh and water add cost) linking each spring, lick and grazing ground to its two cheapest neighbours plus a spanning tree.

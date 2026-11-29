@@ -32,7 +32,15 @@ Real lon/lat → game coordinates: `pipeline/mapxform.py` → `lonlat_to_game_px
 | `chattooga_height_carved_16bit.png` | Same heights as 16-bit greyscale, 0–65535 = 0–218.77 m. Godot may cut 16-bit PNGs to 8 bits on import, so prefer the EXR. |
 | `chattooga_height_lite_1025.png` | 1025 × 674 low-res version (8.75 m per pixel) of the uncarved terrain, for quick tests. Same 0–218.77 m scale. |
 | `meta.json` | The numbers above. |
+| `chattooga_escarpment.json` | **The ways up Lookout Mountain.** 4 routes, each with `top_xyz`, `bottom_xyz`, `points_xyz` (the path), `length_m`, `max_grade_deg`. Also `waterfalls_xyz`, where creeks fall off a bluff. |
+| `chattooga_escarpment_barrier.png` | White = the caprock bluff, a 16 m near-vertical drop along the plateau rim and the canyon rims. |
 | `chattooga_terrain_preview.png` | Shaded view with a 1 km grid. |
+
+**The escarpment is a wall with four ways up.** The plateau rim is a 16 m caprock bluff everywhere except four natural
+ramps up spurs and ravines (about 10 m wide, graded to 28° or less, roughly 1.2 km apart). The pipeline checks
+that with a 45° walkable limit, the plateau can only be reached from the valley through those four routes. Keep the
+character controller's max floor angle at or under 45° (Godot's default) and don't add jump-climbing on cliffs,
+or players will get around it. The creek canyons on the plateau have rim bluffs too, with waterfalls where creeks drop.
 
 **Terrain3D:** Vertex Spacing 2.0, Region Size 1024, import the EXR with Import Scale 1.0 and Height Offset 0.
 The EXR is already in meters, so don't use the 300–500 scale trick from the Terrain3D docs.
@@ -122,11 +130,11 @@ Appalachians or Georgia), and `notes`. Mammoths are left out on purpose; this va
 | `spring` | 14 | 2 mapped by USGS (incl. Berry Spring) + 12 karst springs where creeks start on limestone/dolomite. Water for the player and an animal gathering spot. |
 | `mineral_lick` | 3 | Gamified (none are mapped): clay seeps near springs. Herbivores gather here. |
 | `grazing_ground` | 12 | Centers of the biggest grassy openings, plus 2 plateau glades (`area_ha`). Herd spawn anchors. |
-| `ford` | 8 | Where trails meet the river or big creeks. Make these shallow so the crossing is wadeable. |
+| `ford` | 4 | Where trails meet the river or big creeks. Make these shallow so the crossing is wadeable. |
 | `den` | 9 | One per cave, with a `species` (dire wolf, jaguar, short-faced bear, peccary, black bear). |
 
-**`trails`**: 45 game trails (`points_xyz` polylines) linking springs, licks and grazing grounds by the easiest ground.
-There's one main climb up the Lookout escarpment. `chattooga_trails_mask.png` has the same trails as a mask
+**`trails`**: 53 game trails (`points_xyz` polylines) linking springs, licks and grazing grounds by the easiest ground.
+Trails reach the plateau only through the four ways up. `chattooga_trails_mask.png` has the same trails as a mask
 (white = trail, about 6 m wide) for a worn-dirt texture or as AI travel paths.
 
 ## Rebuilding (map-data chat)
