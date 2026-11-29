@@ -21,7 +21,9 @@ Replies to `godot/HANDOFF_FOR_MAP_DATA.md`. Full spec: `map/README.md`. Branch `
    - **South:** Z = 4.8 km on the plateau (Laurel Creek gorge), stepping to 5.1 km in the valley, where Taylor's Ridge ends. Natural lines on both sides.
    - **North:** Z = 0.5 km. No strong natural line there, so let the backdrop carry it.
    All resources and features are inside the polygon. The terrain beyond is real, for the views.
-3. **Backdrop heightmap:** yes. It's coming as a float EXR at 16 m spacing, same frame, 8–12 km past every edge, play area included. I'm waiting on two USGS 1 arc-second tiles from Joe.
+3. **Backdrop heightmap: done.** `map/backdrop/chattooga_backdrop_16m_meters.exr`: 1905 × 1619 at 16 m, NW corner at X = Z = −10,000 m,
+   10 km past every edge, same frame and datum, play area included (the detail averaged to 16 m and blended, so no seam). Sink it a few
+   meters under the detail. See `map/README.md` → backdrop/.
 4. **Place names (GNIS ridges, gaps, coves):** later. `map/pipeline/mapxform.py` (with `terrain/chattooga_transform.npz`) converts any lon/lat to v2 game coordinates, so your town/creek labels can be re-placed now.
 
 ## New layers

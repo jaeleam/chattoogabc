@@ -135,6 +135,29 @@ nodule spots; 3 coal seams + 8 coal float spots on the plateau. Real geology pic
 | Giant short-faced bear | roams; drawn to carcasses | 1 | apex |
 | Black bear | forest, groves; winter cave dens | 1–3 | medium |
 
+### people/ — camps for a fall snapshot ~15,000 years ago
+`chattooga_camps.json` → `camps[]`: `type`, `pos_xyz`, `size`, `people`, `near` (what's close and how far), `fall_activities`,
+`real_world` (lat/lon and nearest town, for comparing with known sites), plus `structures` / `role` / `tactic` by type.
+| Type | Count | Where and why |
+|---|---|---|
+| `settled_camp` | 3 | Gathering camps of several families (25–60 people): two on Chattooga River terraces at fords and creek mouths, one at the foot of Lookout by a spring and a chert quarry. Early sites cluster where rivers, physiographic boundaries and stone sources meet. |
+| `nomadic_camp` | 6 | Small task camps: 2 hunting camps at grazing grounds, a stone-working camp at a chert quarry (heat-treating pit), a ridge overlook camp, a plateau hunting camp, and a nut-and-hide camp in an oak hollow. |
+| `hostile_camp` | 5 | Raider spawn points that pop up and move: they watch the ways up Lookout, fords and trails from cover, and stay 1.5 km or more from the big camps. |
+`confluences_xyz` lists creek mouths. `chattooga_camps_preview.png` maps it all.
+
+### backdrop/
+| File | What it is |
+|---|---|
+| `chattooga_backdrop_16m_meters.exr` | Low-detail scenery heightmap, **1905 × 1619 at 16 m**, float meters, RGB. Covers **X −10,000 to 20,464 m, Z −10,000 to 15,888 m**: 10 km past every map edge. |
+| `chattooga_backdrop_meta.json` | NW corner (−10,000, −10,000), spacing, extents, notes. Pixel (r, c) → X = −10,000 + 16c, Z = −10,000 + 16r. |
+| `chattooga_backdrop_preview.png` | Shaded view; the white box is the play map. |
+
+Same frame and datum as the map: rotation, Z ÷ 2.9, heights ÷ 1.15 (Lookout side) / ÷ 1.25. Past the edges, X uses the map's mean squeeze.
+Inside the play-map rectangle it holds the detailed heightmap averaged to 16 m and blended over 400 m, so it meets the detail without a
+seam. Sink it a few meters under the detailed terrain and render it as a separate low-detail mesh (not walkable). Heights can go
+slightly negative (lower ground beyond the map). It shows Lookout running on north and south, the next valley and plateau to the west,
+and the Armuchee ridges and folded ridges past Taylor's to the east. Source: USGS 3DEP 1 arc-second tiles n35w086 + n35w085.
+
 ## Rebuilding (map-data chat)
 ```
 pip install -r map/pipeline/requirements.txt
@@ -146,5 +169,4 @@ rebuild is identical. The main knobs sit at the top of `build_heightmap.py` (cro
 sanctuary share), `build_escarpment.py` (bluff height, number of ways up) and `bounds.py` (edges).
 
 ## Still to come
-- **Backdrop heightmap** (16 m, 8–12 km past every edge) for the views beyond the walls. Waiting on two coarser USGS tiles.
 - Place names (ridges, gaps, coves) as game-coordinate points/lines.

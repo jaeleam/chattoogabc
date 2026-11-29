@@ -4,6 +4,7 @@
 |---|---|---|---|
 | Elevation | USGS 3D Elevation Program, 1/3 arc-second (~10 m) DEM, tile n35w086 (2026-06-09), clipped to -85.62, -85.15, 34.36, 34.62 (NAD83) | Public domain (USGS) | `chattooga_dem_clip.tif` |
 | Rivers, creeks, marshes | USGS National Hydrography Dataset, high resolution, subbasins 03150105 (Upper Coosa, holds the Chattooga River) and 03150103 (Oostanaula) | Public domain (USGS) | `NHD_H_03150105_HU8_GPKG.gpkg`, `NHD_H_03150103_HU8_GPKG.gpkg` |
+| Backdrop elevation | USGS 3D Elevation Program, 1 arc-second (~30 m) DEM tiles n35w086 and n35w085 | Public domain (USGS) | `USGS_1_n35w086.tif`, `USGS_1_n35w085.tif` |
 | Geology | Macrostrat geologic map tiles, zoom 12 (`pipeline/fetch_macrostrat.py`) | CC-BY 4.0 — credit Macrostrat | `macrostrat_raw.geojson` |
 | Vegetation | Rules from published pollen and plant-fossil records (below) | — | — |
 
@@ -46,3 +47,12 @@
 ## Springs, licks, trails
 - Springs: USGS NHD SpringSeep points, plus inferred karst springs at stream heads on limestone/dolomite (spaced ≥ 700 m).
 - Mineral licks and trails are gamified: licks on clay ground near springs; trails are least-cost paths (slope, dense forest, marsh and water add cost) linking each spring, lick and grazing ground to its two cheapest neighbours plus a spanning tree.
+
+## People (camp placement)
+- Southeastern Clovis-era finds cluster near stone sources, especially where major rivers, physiographic boundaries and stone sources meet (Miller, PIDBA analysis, American Antiquity). Here: the Chattooga River, the Lookout escarpment foot, and the Fort Payne / Armuchee chert.
+- Site density is higher at shoals and tributary confluences (O'Steen, Oconee drainage). Fords and creek mouths score high.
+- Band–macroband model: a few aggregation camps where bands met (Anderson). Hence 3 big camps, more small ones.
+- Limestone bluff shelters above tributaries were used seasonally (Dust Cave, Alabama).
+- Earliest firm evidence of people in the Southeast: Page-Ladson, Florida, ~14,550 years ago, with mastodon butchery. A ~15,000-year snapshot sits right at that frontier, so the settlement level is a game choice.
+- Heat-treating chert in a fire makes it easier to flake; Fort Payne chert gets more lustrous when heated.
+- Camp sizes, structures and activities are gameplay estimates.
