@@ -1,0 +1,11 @@
+numpy
+scipy
+rasterio
+pyproj
+geopandas
+pyogrio
+shapely
+pillow
+openexr
+mapbox-vector-tile
+mercantile

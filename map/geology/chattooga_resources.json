@@ -1,0 +1,1880 @@
+{
+ "coord_note": "Godot units: X east, Z south, Y up (terrain height); origin at map top-left; meters",
+ "rock_classes": {
+  "1": "Plateau sandstone & coal measures",
+  "2": "Chert (Fort Payne / Armuchee)",
+  "3": "Limestone (cave-forming)",
+  "4": "Knox dolomite (cherty, karst)",
+  "5": "Red Mountain Fm (iron ore)",
+  "6": "Shale & mixed"
+ },
+ "units_by_class": {
+  "Plateau sandstone & coal measures": [
+   "Gizzard Formation",
+   "Pennsylvanian, undifferentiated",
+   "Pottsville Formation",
+   "Sewanee Sandstone"
+  ],
+  "Chert (Fort Payne / Armuchee)": [
+   "Armuchee Chert",
+   "Fort Payne Chert",
+   "Tuscumbia Limestone and Fort Payne Chert, undifferentiated",
+   "Tuscumbia Limestone and Fort Payne Chert, undivided"
+  ],
+  "Limestone (cave-forming)": [
+   "Bangor Limestone",
+   "Bangor and Monteagle Limestones, undivided",
+   "Chickamauga Limestone",
+   "Limestone and shale unit",
+   "Limestone unit",
+   "Maynardville Limestone",
+   "Moccasin Limestone and Bays Formation",
+   "Newala Limestone",
+   "Unnamed limestone member"
+  ],
+  "Knox dolomite (cherty, karst)": [
+   "Knox Group, undifferentiated",
+   "Knox Group, undifferentiated in part",
+   "Shady Dolomite"
+  ],
+  "Red Mountain Fm (iron ore)": [
+   "Red Mountain Formation"
+  ],
+  "Shale & mixed": [
+   "Chickamauga Group, undivided",
+   "Conasauga Formation",
+   "Devonian-Mississippian undivided",
+   "Floyd Shale",
+   "Hartselle Sandstone and Pride Mountain Formation, undivided",
+   "Hartselle Sandstone member",
+   "Lavender Shale Member",
+   "Mississippian, undifferentiated",
+   "Rome Formation",
+   "Sequatchie Formation",
+   "Shale unit",
+   "Upper and Middle Ordovician rocks"
+  ]
+ },
+ "sites": [
+  {
+   "type": "cave_entrance",
+   "tier": "major",
+   "pos_xyz": [
+    7976.0,
+    101.16,
+    3192.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Bluff cave in limestone/dolomite below harder rock",
+   "facing_dir_xz": [
+    -0.97,
+    -0.244
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "major",
+   "pos_xyz": [
+    4896.0,
+    28.57,
+    4304.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Bluff cave in limestone/dolomite below harder rock",
+   "facing_dir_xz": [
+    0.037,
+    -0.999
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "major",
+   "pos_xyz": [
+    4176.0,
+    37.51,
+    5024.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Bluff cave in limestone/dolomite below harder rock",
+   "facing_dir_xz": [
+    0.54,
+    0.842
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "major",
+   "pos_xyz": [
+    2496.0,
+    33.09,
+    5368.0
+   ],
+   "rock": "Limestone (cave-forming)",
+   "note": "Bluff cave in limestone/dolomite below harder rock",
+   "facing_dir_xz": [
+    -0.821,
+    -0.571
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "major",
+   "pos_xyz": [
+    6112.0,
+    27.01,
+    1080.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Bluff cave in limestone/dolomite below harder rock",
+   "facing_dir_xz": [
+    0.428,
+    0.904
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "sinkhole",
+   "pos_xyz": [
+    3392.0,
+    18.36,
+    5744.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Sinkhole / small cave in valley karst",
+   "facing_dir_xz": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "sinkhole",
+   "pos_xyz": [
+    4872.0,
+    22.65,
+    1344.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Sinkhole / small cave in valley karst",
+   "facing_dir_xz": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "sinkhole",
+   "pos_xyz": [
+    5040.0,
+    15.28,
+    5736.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Sinkhole / small cave in valley karst",
+   "facing_dir_xz": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "cave_entrance",
+   "tier": "sinkhole",
+   "pos_xyz": [
+    7672.0,
+    17.12,
+    2344.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Sinkhole / small cave in valley karst",
+   "facing_dir_xz": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "chert_quarry",
+   "tier": "major",
+   "pos_xyz": [
+    2608.0,
+    55.72,
+    5096.0
+   ],
+   "rock": "Chert (Fort Payne / Armuchee)",
+   "note": "Major chert outcrop / quarry pit (Fort Payne or Armuchee Chert)"
+  },
+  {
+   "type": "chert_quarry",
+   "tier": "major",
+   "pos_xyz": [
+    3016.0,
+    37.34,
+    472.0
+   ],
+   "rock": "Chert (Fort Payne / Armuchee)",
+   "note": "Major chert outcrop / quarry pit (Fort Payne or Armuchee Chert)"
+  },
+  {
+   "type": "chert_quarry",
+   "tier": "major",
+   "pos_xyz": [
+    8560.0,
+    53.4,
+    2200.0
+   ],
+   "rock": "Chert (Fort Payne / Armuchee)",
+   "note": "Major chert outcrop / quarry pit (Fort Payne or Armuchee Chert)"
+  },
+  {
+   "type": "chert_quarry",
+   "tier": "major",
+   "pos_xyz": [
+    8656.0,
+    47.97,
+    4312.0
+   ],
+   "rock": "Chert (Fort Payne / Armuchee)",
+   "note": "Major chert outcrop / quarry pit (Fort Payne or Armuchee Chert)"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3352.0,
+    19.28,
+    5140.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3338.0,
+    19.15,
+    5182.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3342.0,
+    19.36,
+    5070.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3354.0,
+    19.31,
+    5102.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    2980.0,
+    19.15,
+    5644.0
+   ],
+   "rock": "Limestone (cave-forming)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Mills Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3002.0,
+    18.9,
+    5644.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Mills Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3036.0,
+    18.95,
+    5712.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Mills Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3036.0,
+    18.7,
+    5764.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Mills Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3168.0,
+    18.15,
+    5880.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Mills Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3486.0,
+    19.61,
+    4762.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3508.0,
+    21.84,
+    4422.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3550.0,
+    21.58,
+    4474.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5088.0,
+    10.88,
+    2652.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    4996.0,
+    12.47,
+    2724.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5030.0,
+    9.39,
+    2864.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5024.0,
+    10.43,
+    2856.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5016.0,
+    10.08,
+    2876.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5020.0,
+    9.98,
+    2884.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5040.0,
+    8.93,
+    2986.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    528.0,
+    129.56,
+    3184.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Middle Fork Little River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    552.0,
+    123.83,
+    2912.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Middle Fork Little River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    1772.0,
+    155.08,
+    994.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Gilreath Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    1778.0,
+    153.07,
+    1006.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Gilreath Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    1782.0,
+    155.82,
+    858.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Gilreath Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    88.0,
+    114.58,
+    4936.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Laurel Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3730.0,
+    22.99,
+    2470.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chelsea Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3780.0,
+    22.66,
+    2066.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chelsea Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3828.0,
+    20.84,
+    1800.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chelsea Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3828.0,
+    20.8,
+    1796.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chelsea Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3812.0,
+    19.97,
+    1758.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chelsea Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3808.0,
+    20.46,
+    1732.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chelsea Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3804.0,
+    19.87,
+    1510.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chelsea Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    4132.0,
+    18.25,
+    1028.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Teloga Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    4186.0,
+    16.36,
+    148.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Teloga Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5194.0,
+    8.09,
+    3352.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5162.0,
+    7.22,
+    3458.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5014.0,
+    10.43,
+    2792.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5028.0,
+    9.49,
+    2834.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    462.0,
+    109.82,
+    5024.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Laurel Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3324.0,
+    19.3,
+    5216.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3324.0,
+    19.11,
+    5230.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3292.0,
+    18.92,
+    5334.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3260.0,
+    17.98,
+    5428.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3260.0,
+    18.6,
+    5442.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3318.0,
+    18.29,
+    5578.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3342.0,
+    17.82,
+    5718.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3356.0,
+    17.71,
+    5790.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    3356.0,
+    17.76,
+    5786.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Alpine Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    602.0,
+    102.1,
+    5522.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "East Fork Little River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    600.0,
+    101.77,
+    5520.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "East Fork Little River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    512.0,
+    103.96,
+    5570.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "East Fork Little River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    494.0,
+    105.23,
+    5560.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": "East Fork Little River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    828.0,
+    115.32,
+    4550.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": null
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    792.0,
+    114.3,
+    4822.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": null
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    514.0,
+    109.89,
+    4944.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": null
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6570.0,
+    1.97,
+    4066.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    860.0,
+    117.75,
+    3860.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": null
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    1036.0,
+    115.77,
+    4016.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Chert nodules in creek gravel",
+   "stream": null
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6254.0,
+    4.44,
+    3916.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6424.0,
+    2.39,
+    3954.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6470.0,
+    3.86,
+    3984.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6462.0,
+    2.88,
+    3988.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6498.0,
+    3.4,
+    3996.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6508.0,
+    4.05,
+    4000.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6538.0,
+    3.43,
+    4028.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5864.0,
+    4.94,
+    3752.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    5874.0,
+    5.38,
+    3742.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6640.0,
+    2.85,
+    4066.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6654.0,
+    1.95,
+    4076.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6678.0,
+    2.97,
+    4064.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6052.0,
+    4.65,
+    3726.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6060.0,
+    6.88,
+    3750.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Raccoon Creek"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6820.0,
+    0.0,
+    5048.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6980.0,
+    0.0,
+    3396.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6998.0,
+    0.0,
+    3492.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    7022.0,
+    0.0,
+    3534.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6922.0,
+    0.0,
+    3534.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6782.0,
+    0.44,
+    3634.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6900.0,
+    0.0,
+    4282.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    7064.0,
+    4.42,
+    2312.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    7052.0,
+    0.87,
+    2386.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    7046.0,
+    0.0,
+    4658.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    7012.0,
+    1.99,
+    1652.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6856.0,
+    2.47,
+    990.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6906.0,
+    2.19,
+    1072.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6992.0,
+    0.53,
+    2668.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6972.0,
+    4.67,
+    202.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6634.0,
+    0.0,
+    5782.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6670.0,
+    0.0,
+    5766.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "creek",
+   "pos_xyz": [
+    6972.0,
+    5.37,
+    716.0
+   ],
+   "rock": "Shale & mixed",
+   "note": "Chert nodules in creek gravel",
+   "stream": "Chattooga River"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4516.0,
+    22.44,
+    5006.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7762.0,
+    20.75,
+    5046.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7564.0,
+    17.44,
+    4734.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7746.0,
+    32.87,
+    3628.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7654.0,
+    30.02,
+    540.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7872.0,
+    54.96,
+    2734.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4956.0,
+    19.17,
+    1246.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    3388.0,
+    26.45,
+    2680.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    3446.0,
+    20.88,
+    5724.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    3954.0,
+    41.62,
+    4884.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4582.0,
+    27.17,
+    5310.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4764.0,
+    21.79,
+    5134.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4694.0,
+    36.39,
+    1030.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    3258.0,
+    26.66,
+    4786.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4520.0,
+    36.55,
+    4190.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7744.0,
+    19.54,
+    1338.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4822.0,
+    22.29,
+    2592.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4372.0,
+    33.78,
+    2662.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    6176.0,
+    33.72,
+    1336.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4208.0,
+    30.5,
+    5104.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    3464.0,
+    22.13,
+    4250.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    5072.0,
+    16.81,
+    5148.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    5980.0,
+    21.87,
+    1874.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7636.0,
+    17.93,
+    1634.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "chert_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    6042.0,
+    17.24,
+    4670.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Chert nodules weathered out of Knox dolomite"
+  },
+  {
+   "type": "iron_outcrop",
+   "tier": "major",
+   "pos_xyz": [
+    3072.0,
+    49.21,
+    3128.0
+   ],
+   "rock": "Red Mountain Fm (iron ore)",
+   "note": "Red hematite ore bed (Red Mountain Formation)"
+  },
+  {
+   "type": "iron_outcrop",
+   "tier": "major",
+   "pos_xyz": [
+    8168.0,
+    79.84,
+    2856.0
+   ],
+   "rock": "Red Mountain Fm (iron ore)",
+   "note": "Red hematite ore bed (Red Mountain Formation)"
+  },
+  {
+   "type": "iron_outcrop",
+   "tier": "major",
+   "pos_xyz": [
+    8288.0,
+    73.21,
+    4424.0
+   ],
+   "rock": "Red Mountain Fm (iron ore)",
+   "note": "Red hematite ore bed (Red Mountain Formation)"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    5860.0,
+    39.91,
+    862.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    6460.0,
+    11.2,
+    3550.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7638.0,
+    24.71,
+    5344.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4188.0,
+    25.68,
+    5322.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4874.0,
+    25.5,
+    722.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4388.0,
+    51.13,
+    2144.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    3390.0,
+    27.42,
+    3904.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    3536.0,
+    24.22,
+    5046.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    6038.0,
+    17.04,
+    2654.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    4960.0,
+    9.43,
+    3376.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7774.0,
+    29.22,
+    3104.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "iron_nodule",
+   "tier": "field",
+   "pos_xyz": [
+    7250.0,
+    26.95,
+    550.0
+   ],
+   "rock": "Knox dolomite (cherty, karst)",
+   "note": "Brown iron ore nodules in red clay residuum"
+  },
+  {
+   "type": "coal_seam",
+   "tier": "major",
+   "pos_xyz": [
+    2296.0,
+    121.57,
+    1120.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Coal seam exposed in a bluff or creek gorge (Pennsylvanian coal measures)"
+  },
+  {
+   "type": "coal_seam",
+   "tier": "major",
+   "pos_xyz": [
+    2096.0,
+    116.86,
+    3400.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Coal seam exposed in a bluff or creek gorge (Pennsylvanian coal measures)"
+  },
+  {
+   "type": "coal_seam",
+   "tier": "major",
+   "pos_xyz": [
+    296.0,
+    134.42,
+    2696.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Coal seam exposed in a bluff or creek gorge (Pennsylvanian coal measures)"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    1580.0,
+    163.16,
+    2212.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    1452.0,
+    181.0,
+    250.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    1320.0,
+    141.25,
+    5708.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    1418.0,
+    158.14,
+    4278.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    2026.0,
+    176.03,
+    322.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    1438.0,
+    152.23,
+    3714.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    1594.0,
+    131.09,
+    3020.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  },
+  {
+   "type": "coal_float",
+   "tier": "field",
+   "pos_xyz": [
+    128.0,
+    158.19,
+    2282.0
+   ],
+   "rock": "Plateau sandstone & coal measures",
+   "note": "Loose coal float washed out of a thin seam"
+  }
+ ]
+}
