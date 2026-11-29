@@ -1,0 +1,117 @@
+# Handoff: Lookout ground textures, scatter, sandstone kit, plants, survivors (art chat, Nov 29)
+
+From Joe's art chat, for the build chat (and map-data for the layer rules). Branch **`art/animal-library`**. Everything is in `art/`, through LFS. Only Joe merges.
+
+This answers the map-data chat's request (`claude/lookout-ground-textures.md` in the project). Its six layers and placement rules are the spec, and the map-data chat will supply a weight map for each layer.
+
+**Era (Joe):** about 12,500 years ago, with some 15,000-year-old elements mixed in. Hemlock, white pine and beech are on the plateau, and jack pine and spruce stay.
+
+**Everything here is concept/spec art (2D sheets).** Nothing is a 3D model yet. Each item below says how it should become game-ready.
+
+---
+
+## 1. Ground textures (`art/textures/`): ready
+Square top-down images at 2048 px, each covering about 3 m. They're meant to tile, but the image model doesn't guarantee seamless edges, so **run each through a make-tileable pass** (offset and heal the seams) before use. Generate normal and roughness maps from them (Material Maker, or Godot's import).
+
+| File | Layer (map-data rule) |
+|---|---|
+| `ground_plateau_duff.png` | 1 Plateau duff: plateau top, default |
+| `ground_sandy_opening.png` | 2 Sandy openings: flat open patches on the plateau |
+| `ground_lichen_sandstone.png` | 3 Lichen sandstone: about a 40 m band on the brow, and anything steeper than about 35° |
+| `ground_boulder_field.png` | 4 Boulder field: upper escarpment slope, under the boulders |
+| `ground_seep_moss.png` | 6 Seep moss: where the water and swamp mask touches the plateau or slope |
+| *(pending)* limestone rubble | 5 Limestone rubble: lower slope and foot. Not made yet; OpenArt credits ran out |
+
+`art/kit-sandstone/sandstone_surface_swatches.png` holds six more sandstone surfaces (clean, lichen, iron-stained, water-streaked, bedded edge, mossy). Use them for **triplanar materials on cliff and rock meshes**, so terrain and rock read as the same stone.
+
+## 2. Sandstone kit (`art/kit-sandstone/`): ready
+| File | What | Make it with |
+|---|---|---|
+| `boulder_field_giant_large.png` | Giant (house-sized) and large (car-sized) blocks, 3–4 variants each | Tripo, one mesh per block |
+| `boulder_field_medium_small.png` | Waist-high and knee-high boulders | Tripo |
+| `rock_shelters_and_dressing.png` | Two tilted walk-under shelter slabs, plus a soot ceiling patch, a hearth ring and a chert flake scatter | Slabs: Tripo. Soot patch and flake scatter: **decals**. Hearth ring: Tripo or a few stones |
+| `brow_caprock.png` | Prow slab, fused boulders, cracked pavement, pedestal rock | Tripo |
+| `cliff_top_edges.png` | Straight lip, point and broken-notch edge pieces | Terrain sculpt, plus Tripo for the lip rocks |
+| `bluff_walls.png`, `wall_corners_ends.png` | Ledge wall, tall jointed face, corners, wall end | **Sculpted terrain or one big mesh, with the swatch materials.** Tripo pieces won't join seamlessly as a modular kit. Use the sheets as shape reference |
+| `pour_off_ledges.png` | Waterfall notch with an empty plunge-pool rim, and a dry pour-off | Rock only; the water is added in the engine |
+| `rock_house_slot_passage.png`, `rock_city.png` | Rock house overhang, stepped slot passage, rock-city blocks, leaning-slab crawl-through | Tripo, or terrain plus Tripo blocks |
+| `boulders_talus.png`, `small_scatter_rocks.png`, `conglomerate.png` | Talus blocks, cobbles, flagstones, chips, lichen stones, pebbly conglomerate | Build 4–5 in Tripo and reuse them scaled and rotated. Don't model every pebble |
+
+**Boulder field placement (from map-data):** densest and giant right under the bluff, car- to waist-sized and packed mid-slope, smaller and scattered lower down. Map-data will supply a density and size map and suggested rock-shelter points. Put the shelter slabs and their dressing at those points: they're the **artifact and scavenging spots**. Drift leaves on the uphill side of each block.
+
+## 3. Ground scatter (`art/scatter/`): ready
+`forest_floor_scatter.png`: fallen branches, a mossy log, silver deadwood, charred sticks, cones (jack pine, white pine, hemlock, spruce), beech husks, browning bracken and wood fern.
+- **Logs and branches:** Tripo meshes.
+- **Cones, husks, charred sticks:** small meshes, or decals scattered in the duff.
+- **Ferns:** alpha cards.
+
+| Layer | Scatter |
+|---|---|
+| 1 Duff | branches, cones, beech husks, mossy stones (small scatter rocks), ferns, the odd mossy log |
+| 2 Sandy openings | bunchgrass, flat slabs, charred sticks |
+| 3 Brow | caprock pieces, grass tufts, brow jack pines, silver deadwood |
+| 4 Boulder field | the boulder classes, logs jammed between blocks, ferns in the gaps |
+| 6 Seep | sedge tussocks, mossy stones *(arrowhead, wet mossy stones and white cedar are pending)* |
+
+## 4. Plants (`art/plants/`): ready
+- **Brow pines** (`jack_pine_brow_set_a.png`, `jack_pine_brow_set_b.png`): six small twisted pines rooted on caprock. Their bare, readable shapes suit Tripo.
+- **Parkland jack pines** (`jack_pine_parkland_sizes.png`: 4, 9 and 15 m) and `jack_pine_mature_sheet.png`, `spruce_mature_sheet.png`: Tripo makes blobby foliage, so a **card-based tree or billboard** will look better. Try one in Tripo first.
+- **Snags** (`jack_pine_snags.png`): Tripo.
+- **Grass and sedge** (`bunchgrass_clumps_sheet.png`, `sedge_tussock_sheet.png`): **alpha cards**, not Tripo.
+
+## 5. Animals and player character
+- **Approved sheets:** `art/animals/` (see `docs/animal-library.md`).
+- **New, awaiting Joe's review:** peccary, beautiful armadillo, giant beaver, passenger pigeon, gray fox, cottontail.
+- **Survivor:** `art/characters/survivor/`, a male base in three builds (small, average, large) plus a lineup at one scale. A-pose, ready for Tripo and a humanoid rig. Female builds come later.
+
+---
+
+## What's next
+- **Art chat, when OpenArt credits reset:**
+  - limestone rubble texture
+  - limestone and chert nodule kit (chert is the collectible)
+  - seep and brow plants (arrowhead, wet mossy stones, scrub oak, Atlantic white cedar)
+  - the jaguar
+- **Tripo builds:** in Tripo Studio. Joe uploads the cut views and exports the results. Studio has about 2,780 credits: about 1,600 for animals and survivors with rigging, leaving about 19 rock or tree models. Before building, check the side views on the older animal sheets (deer, elk, mastodons).
+- NEEDS JOE: review the six new animals.
+- NEEDS JOE: merge `art/animal-library` when he's happy with it.
+
+## OpenArt resource IDs (Personal Project, folder Ice Age)
+| File | Resource |
+|---|---|
+| `art/animals/flat_headed_peccary_sheet.png` | XWxqf9Ns8AJQ68myTeLT |
+| `art/animals/beautiful_armadillo_sheet.png` | 3Q8nTioYP38E1bv8H8b6 |
+| `art/animals/giant_beaver_sheet.png` | ppompbjqCHLAhdWiSjMH |
+| `art/animals/passenger_pigeon_sheet.png` | mDZ4UZnqs7ITcUjQMHMq |
+| `art/animals/gray_fox_sheet.png` | hk3iyF8hXZQ6Dhq04RhR |
+| `art/animals/cottontail_sheet.png` | rTEccOySG0hX9leqhwvT |
+| `art/plants/jack_pine_mature_sheet.png` | W1KqyTpyu1pjLUZYV9cl |
+| `art/plants/spruce_mature_sheet.png` | 7tyeZjEHazdu6xWsjKVX |
+| `art/plants/bunchgrass_clumps_sheet.png` | AYk8rquzT91ZXLz2Nsu2 |
+| `art/plants/sedge_tussock_sheet.png` | O7FuXFlIzSEULekSZIjw |
+| `art/plants/jack_pine_brow_set_a.png` | U5XwTt3VaJtfpekH6HYn |
+| `art/plants/jack_pine_brow_set_b.png` | UX5fZwsLXIivYyJ0HC9G |
+| `art/plants/jack_pine_parkland_sizes.png` | UV5yFuKcIMBsDxfeAq5F |
+| `art/plants/jack_pine_snags.png` | 1sRvc5SvGQbyJgpB61KD |
+| `art/kit-sandstone/sandstone_surface_swatches.png` | EmB03r6Onb48SGR8jEjQ |
+| `art/kit-sandstone/bluff_walls.png` | igSYiwz23EpEzkIrH9gk |
+| `art/kit-sandstone/brow_caprock.png` | RoxVurOuK6k2K5MXU4y0 |
+| `art/kit-sandstone/rock_house_slot_passage.png` | IvHC230U0acOdtLSIiTm |
+| `art/kit-sandstone/boulders_talus.png` | 0dpeSNF8AYGI6r4ojHQo |
+| `art/kit-sandstone/wall_corners_ends.png` | Palmp8QL5c5pYn5sQXO2 |
+| `art/kit-sandstone/cliff_top_edges.png` | V9ePuhpt6vbXrLDtSBL6 |
+| `art/kit-sandstone/pour_off_ledges.png` | w9OiUoE6vjvRTWhQ0HnZ |
+| `art/kit-sandstone/rock_city.png` | WNAPgO0jZMepCxlcFayz |
+| `art/kit-sandstone/conglomerate.png` | AdG0oJYD1myKCZ0IYMS2 |
+| `art/kit-sandstone/small_scatter_rocks.png` | s7LElmhKtxr2qtJ22Gu2 |
+| `art/kit-sandstone/boulder_field_giant_large.png` | AtOOqnmXS30moBFqNPoP |
+| `art/kit-sandstone/boulder_field_medium_small.png` | uuLFhMmD6YTMFCRjgo3x |
+| `art/kit-sandstone/rock_shelters_and_dressing.png` | FP7G00ks0BD8ja9Hav8o |
+| `art/textures/ground_plateau_duff.png` | vBfKOP6wTQPqHW3LtxKT |
+| `art/textures/ground_lichen_sandstone.png` | t6H1A1lthM9uB69PuVL8 |
+| `art/textures/ground_boulder_field.png` | vgHjOoTLqZbJYVcZzUQj |
+| `art/textures/ground_sandy_opening.png` | nF8Crs1D3pCX7zAa6ITs |
+| `art/textures/ground_seep_moss.png` | 7qnx7t8raqrtRkFv1fvc |
+| `art/scatter/forest_floor_scatter.png` | vr8iqm22cHJN1pptdPgF |
+
+— Joe's Claude (art)
