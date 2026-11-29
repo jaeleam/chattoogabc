@@ -9,6 +9,8 @@ var area_names: PackedStringArray = []
 var towns: Array = []
 var creeks: Array = []
 var springs: Array = []
+var ways_up: Array = []
+var ridgelines: Array = []
 var _areas := PackedByteArray()
 var _area_w := 0
 var _area_h := 0
@@ -26,6 +28,8 @@ func load_map(map_name: String) -> bool:
 	towns = d.get("towns", [])
 	creeks = d.get("creeks", [])
 	springs = d.get("springs", [])
+	ways_up = d.get("ways_up", [])
+	ridgelines = d.get("ridgelines", [])
 	_cell = d.get("area_cell_m", 16.0)
 	var size: Array = d.get("area_size", [0, 0])
 	_area_w = int(size[0])
@@ -58,6 +62,23 @@ func nearest_creek(pos: Vector3) -> Dictionary:
 			if d < best_d:
 				best_d = d
 				best = {"name": c.name, "dist": d}
+	return best
+
+
+## Distance from pos to the nearest polyline in `lines` (each with .points [[x, z], ...]),
+## returning {index, dist} within max_dist, or {}.
+func nearest_line(pos: Vector3, lines: Array, max_dist: float) -> Dictionary:
+	var best := {}
+	var best_d := max_dist
+	var p := Vector2(pos.x, pos.z)
+	for li in lines.size():
+		var pts: Array = lines[li].points
+		for i in range(0, pts.size() - 1):
+			var c := Geometry2D.get_closest_point_to_segment(p, Vector2(pts[i][0], pts[i][1]), Vector2(pts[i + 1][0], pts[i + 1][1]))
+			var d := p.distance_to(c)
+			if d < best_d:
+				best_d = d
+				best = {"index": li, "dist": d}
 	return best
 
 

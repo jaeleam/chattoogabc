@@ -30,32 +30,32 @@ fog_depth_curve = 1.6
 fog_depth_begin = 2000.0
 fog_depth_end = 24000.0
 
-[node name="Main" type="Node3D" unique_id=978481764]
+[node name="Main" type="Node3D" unique_id=199978771]
 script = ExtResource("1_o6xl0")
-switch_scene = "res://scenes/main_wide.tscn"
+switch_scene = "res://scenes/main_v1.tscn"
 
-[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1343866955]
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=2028156340]
 region_size = 1024
-data_directory = "res://terrain/v1/data"
+data_directory = "res://terrain/v2/data"
 material = ExtResource("2_tipki")
 assets = ExtResource("3_85g3d")
 vertex_spacing = 2.0
 displacement_sharpness = 0.5
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2062126996]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=33184669]
 environment = SubResource("Environment_jbj1t")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1735262332]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=367502196]
 transform = Transform3D(0.49999997, 0.4967318, -0.70940655, 0, 0.81915206, 0.57357645, 0.86602545, -0.2867882, 0.409576, 0, 0, 0)
 light_color = Color(1, 0.93, 0.82, 1)
 light_energy = 1.1
 shadow_enabled = true
 directional_shadow_max_distance = 600.0
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1661146692 instance=ExtResource("4_choun")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1727531217 instance=ExtResource("4_choun")]
 floor_max_angle = 0.872665
 floor_snap_length = 0.5
 script = ExtResource("5_ya4ey")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=828478360 instance=ExtResource("6_eb6dy")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=796971362 instance=ExtResource("6_eb6dy")]
 script = ExtResource("7_trceg")

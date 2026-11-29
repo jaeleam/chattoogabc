@@ -1,6 +1,6 @@
 extends Node3D
-## Wires a map together at runtime: terrain bounds, edge walls, survey points,
-## place names, and F2 to switch to the comparison map.
+## Wires a map together at runtime: playable edge and walls, survey points,
+## place names, map layers (water, markers), and F2 to switch to the comparison map.
 
 @export var map_name := MapConfig.DEFAULT_MAP  ## folder under res://terrain/
 @export_file("*.tscn") var switch_scene := ""  ## map F2 switches to (same survey point)
@@ -8,6 +8,7 @@ extends Node3D
 
 var info: Dictionary
 var places := Places.new()
+var bounds_polygon := PackedVector2Array()  ## playable edge from map-data (empty = whole map)
 var survey_points: Array[Dictionary] = []
 var _survey_index := 0
 
@@ -22,18 +23,29 @@ func _ready() -> void:
 	var origin := MapConfig.world_origin(info)
 	var size := MapConfig.world_size(info)
 
+	bounds_polygon = _load_bounds()
 	terrain.collision_target = player  # build collision around the player (Jolt)
 	player.terrain = terrain
 	player.bounds = Rect2(origin.x + edge_margin, origin.z + edge_margin,
 		size.x - edge_margin * 2.0, size.y - edge_margin * 2.0)
+	player.bounds_polygon = bounds_polygon
 	hud.player = player
 	hud.info = info
 	hud.places = places
 	hud.can_switch = switch_scene != ""
-	_add_edge_walls(origin, size)
+	if bounds_polygon.is_empty():
+		_add_edge_walls(origin, size)
+	else:
+		_add_polygon_walls(bounds_polygon)
 	_find_survey_points(origin, size)
+	var layers := MapLayers.new()
+	layers.name = "MapLayers"
+	layers.terrain = terrain
+	add_child(layers)
+	hud.layers = layers
 
 	await get_tree().process_frame  # let Terrain3D load its regions
+	layers.build(MapConfig.map_dir(map_name) + "/layers", places)
 	_go_to_survey(clampi(MapConfig.survey_index, 0, survey_points.size() - 1))
 	_maybe_screenshots()
 
@@ -57,6 +69,27 @@ func _maybe_screenshots() -> void:
 		img.save_png(file)
 		print("screenshot ", file, "  pos=", p, "  ground=", player.ground_height(p), "  area=", places.area_at(p),
 			"  creek=", places.nearest_creek(p), "  town=", places.nearest_town(p))
+	# Two aerial views over the valley: water and markers.
+	for shot in [[Vector3(6800, 0, 3400), 120.0, -30.0, 90.0], [Vector3(3600, 0, 1300), 220.0, -25.0, 90.0]]:
+		player.hovering = true
+		player.place_at(Vector2(shot[0].x, shot[0].z), shot[3])
+		player.global_position.y += shot[1]
+		player.head.rotation_degrees.x = shot[2]
+		player.set_physics_process(false)
+		for f in 30:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s/%s_aerial_%d.png" % [dir, map_name, int(shot[0].x)])
+	# Edge test: walk north into the boundary for 8 s and report where the walker stops.
+	if not bounds_polygon.is_empty():
+		player.set_physics_process(true)
+		player.hovering = false
+		player.head.rotation_degrees.x = 0.0
+		player.place_at(Vector2(6000.0, 530.0), 0.0)  # facing north (-Z)
+		Input.action_press("move_forward")
+		for f in 480:
+			await get_tree().physics_frame
+		Input.action_release("move_forward")
+		print("edge test: walked north from z=530, stopped at z=%.1f (edge at z=500)" % player.global_position.z)
 	get_tree().quit()
 
 
@@ -74,6 +107,39 @@ func _go_to_survey(i: int) -> void:
 	var sp: Dictionary = survey_points[i]
 	player.place_at(sp.xz, sp.facing)
 	print("Survey point: ", sp.name)
+
+
+func _load_bounds() -> PackedVector2Array:
+	var path := MapConfig.map_dir(map_name) + "/layers/chattooga_bounds.json"
+	var poly := PackedVector2Array()
+	if FileAccess.file_exists(path):
+		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		for pt in d.get("playable_polygon_xz", []):
+			poly.append(Vector2(pt[0], pt[1]))
+	return poly
+
+
+## Invisible walls standing on the playable edge, one box per polygon segment.
+func _add_polygon_walls(poly: PackedVector2Array) -> void:
+	var body := StaticBody3D.new()
+	body.name = "EdgeWalls"
+	add_child(body)
+	var bottom: float = info.min_height - 50.0
+	var top: float = info.max_height + 600.0
+	for i in poly.size():
+		var a := poly[i]
+		var b := poly[(i + 1) % poly.size()]
+		var seg := b - a
+		if seg.length() < 0.01:
+			continue
+		var cs := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(seg.length() + 2.0, top - bottom, 1.0)
+		cs.shape = box
+		var mid := (a + b) * 0.5
+		cs.position = Vector3(mid.x, (top + bottom) * 0.5, mid.y)
+		cs.rotation.y = -atan2(seg.y, seg.x)
+		body.add_child(cs)
 
 
 ## Walls a little inside each edge so you can't walk off the world.
@@ -100,8 +166,9 @@ func _add_edge_walls(origin: Vector3, size: Vector2) -> void:
 		body.add_child(cs)
 
 
-## Finds the big landmarks along the middle of the map from the heights alone:
-## the plateau top, the foot of the escarpment, the valley floor, Taylor's crest.
+## Survey points (F1): landmarks along the middle row found from the heights
+## (plateau top, escarpment foot, valley floor, Taylor's crest), then the four ways
+## up Lookout and a ridge path, from the map-data layers.
 func _find_survey_points(origin: Vector3, size: Vector2) -> void:
 	var z := origin.z + size.y * 0.5
 	var step := 20.0
@@ -109,39 +176,70 @@ func _find_survey_points(origin: Vector3, size: Vector2) -> void:
 	var hs: Array[float] = []
 	var x := origin.x + 50.0
 	while x < origin.x + size.x - 50.0:
-		xs.append(x)
-		hs.append(player.ground_height(Vector3(x, 0, z)))
+		if _inside(Vector2(x, z), 60.0):
+			xs.append(x)
+			hs.append(player.ground_height(Vector3(x, 0, z)))
 		x += step
-	if xs.is_empty():
-		survey_points = [{"name": "Center", "xz": Vector2(0, 0), "facing": 90.0}]
-		return
+	survey_points = []
+	if xs.size() > 10:
+		var n := xs.size()
+		var west_end := int(n * 0.35)
+		var east_start := int(n * 0.55)
+		var top_i := _argmax(hs, 0, west_end)
+		var valley_i := _argmin(hs, west_end, east_start + int(n * 0.2))
+		# Plateau: halfway between the west edge and the escarpment brink (last point near the top).
+		var relief := hs[top_i] - hs[valley_i]
+		var brink_i := top_i
+		while brink_i < valley_i and hs[brink_i + 1] > hs[top_i] - 0.1 * relief:
+			brink_i += 1
+		var plateau_i := brink_i / 2
+		# Escarpment foot: first point east of the brink that has dropped 80% of the way to the valley.
+		var foot_level := hs[top_i] - 0.8 * relief
+		var foot_i := brink_i
+		while foot_i < valley_i and hs[foot_i] > foot_level:
+			foot_i += 1
+		var crest_i := _argmax(hs, east_start, n)
+		# Facing: rotation_degrees.y = -90 looks toward +X (east), 90 toward -X (west).
+		survey_points.append({"name": "Lookout plateau top", "xz": Vector2(xs[plateau_i], z), "facing": -90.0})
+		survey_points.append({"name": "Escarpment foot", "xz": Vector2(xs[foot_i], z), "facing": -90.0})
+		survey_points.append({"name": "Valley floor", "xz": Vector2(xs[valley_i], z), "facing": 90.0})  # looking back at Lookout
+		survey_points.append({"name": "Taylor's Ridge crest", "xz": Vector2(xs[crest_i], z), "facing": 90.0})
+	for w in places.ways_up:
+		var bottom := Vector2(w.bottom_xz[0], w.bottom_xz[1])
+		var top := Vector2(w.top_xz[0], w.top_xz[1])
+		survey_points.append({"name": "%s (bottom)" % w.name, "xz": bottom, "facing": _facing(top - bottom)})
+	var best: Dictionary = {}
+	for r in places.ridgelines:
+		var mid: Array = r.points[r.points.size() / 2]
+		if mid[0] > size.x * 0.35 and mid[0] < size.x * 0.8 and (best.is_empty() or r.length_m > best.length_m):
+			best = r
+	if not best.is_empty():
+		var pts: Array = best.points
+		var i := pts.size() / 2
+		var a := Vector2(pts[i][0], pts[i][1])
+		var b := Vector2(pts[mini(i + 1, pts.size() - 1)][0], pts[mini(i + 1, pts.size() - 1)][1])
+		survey_points.append({"name": "Ridge path (%d m)" % best.length_m, "xz": a, "facing": _facing(b - a)})
+	if survey_points.is_empty():
+		survey_points = [{"name": "Center", "xz": Vector2(origin.x + size.x * 0.5, z), "facing": 90.0}]
 
-	var n := xs.size()
-	var west_end := int(n * 0.35)
-	var east_start := int(n * 0.55)
-	# Plateau: highest point in the west third. Escarpment foot: steepest drop east of it.
-	var top_i := _argmax(hs, 0, west_end)
-	var valley_i := _argmin(hs, west_end, east_start + int(n * 0.2))
-	# Plateau: halfway between the west edge and the escarpment brink (last point near the top).
-	var relief := hs[top_i] - hs[valley_i]
-	var brink_i := top_i
-	while brink_i < valley_i and hs[brink_i + 1] > hs[top_i] - 0.1 * relief:
-		brink_i += 1
-	var plateau_i := brink_i / 2
-	# Escarpment foot: first point east of the plateau that has dropped 80% of the way to the valley.
-	var foot_level := hs[top_i] - 0.8 * relief
-	var foot_i := brink_i
-	while foot_i < valley_i and hs[foot_i] > foot_level:
-		foot_i += 1
-	var crest_i := _argmax(hs, east_start, n)
 
-	# Facing: rotation_degrees.y = -90 looks toward +X (east), 90 toward -X (west).
-	survey_points = [
-		{"name": "Lookout plateau top", "xz": Vector2(xs[plateau_i], z), "facing": -90.0},
-		{"name": "Escarpment foot", "xz": Vector2(xs[foot_i], z), "facing": -90.0},
-		{"name": "Valley floor", "xz": Vector2(xs[valley_i], z), "facing": 90.0},  # looking back at Lookout
-		{"name": "Taylor's Ridge crest", "xz": Vector2(xs[crest_i], z), "facing": 90.0},
-	]
+## rotation_degrees.y that makes the walker look along a map-space direction.
+func _facing(dir: Vector2) -> float:
+	return rad_to_deg(atan2(-dir.x, -dir.y))
+
+
+func _inside(p: Vector2, margin: float = 0.0) -> bool:
+	if bounds_polygon.is_empty():
+		return true
+	if not Geometry2D.is_point_in_polygon(p, bounds_polygon):
+		return false
+	if margin <= 0.0:
+		return true
+	for i in bounds_polygon.size():
+		var c := Geometry2D.get_closest_point_to_segment(p, bounds_polygon[i], bounds_polygon[(i + 1) % bounds_polygon.size()])
+		if p.distance_to(c) < margin:
+			return false
+	return true
 
 
 func _argmax(a: Array[float], from: int, to: int) -> int:

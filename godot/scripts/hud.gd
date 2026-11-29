@@ -4,6 +4,7 @@ extends CanvasLayer
 var player: TestWalker
 var info: Dictionary
 var places: Places
+var layers: MapLayers
 var can_switch := false
 
 var _timing := false
@@ -47,15 +48,17 @@ func _process(delta: float) -> void:
 	var lines := PackedStringArray()
 	lines.append("MAP: %s%s" % [info.get("label", "?"), "   (F2 to compare)" if can_switch else ""])
 	lines.append(_where)
+	var west := _where.begins_with("Lookout")
 	lines.append("%s   %.1f m/s   ground %.0f m (≈%.0f ft real)" % [
-		"HOVER" if player.hovering else "WALK", hspeed, ground, MapConfig.real_elevation_m(ground) * 3.28084])
+		"HOVER" if player.hovering else "WALK", hspeed, ground, MapConfig.real_elevation_m(ground, info, west) * 3.28084])
 	lines.append("x %.2f / %.2f km (west→east)   z %.2f / %.2f km (north→south)" % [
 		p.x / 1000.0, size.x / 1000.0, p.z / 1000.0, size.y / 1000.0])
 	if _timing or _elapsed > 0.0:
 		var straight := Vector2(p.x - _start.x, p.z - _start.z).length()
 		lines.append("%s %02d:%02d   straight %.2f km · walked %.2f km" % [
 			"⏱" if _timing else "■", int(_elapsed) / 60, int(_elapsed) % 60, straight / 1000.0, _path / 1000.0])
-	lines.append("WASD · Shift · Space · F hover · T timer · F1 survey points · F2 map · Esc mouse")
+	lines.append("WASD · Shift · Space · F hover · T timer · F1 survey points · F2 map · M markers %s · Esc mouse" % [
+		"on" if layers and layers.markers_visible() else "off"])
 	label.text = "\n".join(lines)
 
 
@@ -66,6 +69,11 @@ func _describe(p: Vector3) -> String:
 	var area := places.area_at(p)
 	if area != "":
 		parts.append(area)
+	var way := places.nearest_line(p, places.ways_up, 25.0)
+	if not way.is_empty():
+		parts.append("on %s to the plateau" % places.ways_up[way.index].name)
+	elif not places.nearest_line(p, places.ridgelines, 20.0).is_empty():
+		parts.append("on a ridge path")
 	var creek := places.nearest_creek(p)
 	if not creek.is_empty():
 		parts.append(("on " if creek.dist < 15.0 else "by ") + String(creek.name))

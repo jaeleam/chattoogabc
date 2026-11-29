@@ -4,7 +4,7 @@ extends RefCounted
 ## res://terrain/<name>/, holding data/ (Terrain3D regions), map_info.json and places.json.
 
 const MAPS_ROOT := "res://terrain"
-const DEFAULT_MAP := "v1"
+const DEFAULT_MAP := "v2"
 
 ## Condensing used for heightmap v1 (see map/README.md in the repo).
 const HORIZONTAL_SQUEEZE := 2.9   # real distance / game distance
@@ -56,7 +56,10 @@ static func world_origin(_info: Dictionary) -> Vector3:
 	return Vector3.ZERO
 
 
-## Real elevation a game height stands for. Only exact for v1's uniform ÷2; the test
-## map's raised borders make it approximate there.
-static func real_elevation_m(game_height: float) -> float:
-	return REAL_BASE_ELEVATION_M + game_height * VERTICAL_SQUEEZE
+## Real elevation a game height stands for. map_info.json can carry the map's vertical
+## factors ("vertical_squeeze", and "vertical_squeeze_west" for the Lookout side).
+static func real_elevation_m(game_height: float, info: Dictionary = {}, lookout_side := false) -> float:
+	var f: float = info.get("vertical_squeeze", VERTICAL_SQUEEZE)
+	if lookout_side:
+		f = info.get("vertical_squeeze_west", f)
+	return REAL_BASE_ELEVATION_M + game_height * f

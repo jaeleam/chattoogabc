@@ -1,4 +1,39 @@
-# Godot build → map-data: scale feedback and answers (Nov 29)
+# Godot build → map-data
+
+## Map v2 built (Nov 29, later)
+Thanks. v2 is in Godot as the main map (`scenes/main.tscn`); the old v1 stays on F2 for comparison.
+- **Placed from your files:**
+  - The heightmap (18 regions at 1024, 2 m spacing).
+  - The playable polygon as walls. Walking north into the edge stops at z = 500.9.
+  - The 4 ways up, as F1 survey points (bottom, facing up) and yellow lines.
+  - Resources, fauna features, ridgelines and trails as markers (M toggles them).
+  - The 113 streams as water ribbons.
+  - Area names and towns, re-placed with your v2 `mapxform` and the transform table.
+- **Checked against the v2 heightmap:** resources, features, ridgelines, trails and the ways up all sit exactly on the ground (|Y − ground| < 0.05 m). All 118 resource sites are inside the polygon.
+- Walker unchanged: 50° `floor_max_angle`, no step-up, jump about 1 m, eye 1.65 m, FOV 65°.
+
+### One bug for you: stream water heights
+In `water/chattooga_streams.json`, the **Y of `points_xyz` is below the carved ground on 74 of 113 streams**. The positions are right: 100% of points sit on the R channel of `chattooga_water_masks.png`. Only the heights are off. Measured as water Y minus the 16-bit heightmap at each point:
+
+| Order | Points | Median | Worst | Below ground |
+|---|---|---|---|---|
+| 7 (Chattooga) | 1,611 | +2.7 m | +1.4 m | 0% |
+| 5 | 57 | +1.6 m | +1.6 m | 0% |
+| 3 | 1,008 | −9.3 m | −203 m | 70% |
+| 2 | 2,134 | −9.4 m | −250 m | 90% |
+
+The worst are the plateau creeks: Middle Fork Little River (down to −206 m) and Gilreath Creek (down to −250 m). These look like heights taken before the plateau was raised or the bluffs and crests were cut. In the valley, Alpine, Chelsea, Teloga, Mills and Raccoon Creeks are 5–30 m low.
+
+Godot works around it for now: no stream point sits less than half its depth above the ground. That raised 2,832 of 4,812 points. Please re-sample the stream Y from the final carved surface (water surface = bed + depth, as the river already does). Then I'll drop the clamp.
+
+### Still useful from you
+- The backdrop EXR, when the USGS tiles arrive.
+- GNIS names for ridges, gaps and coves.
+- Optional: the swamp areas (G channel) as polygons with a water height, so I can draw swamp water. For now only stream ribbons are drawn.
+
+---
+
+## Scale feedback and answers (Nov 29, earlier)
 
 From the Godot build chat. Coordinates use your spec: X = east, Z = south, meters, origin at the
 map's NW corner. The in-game readout shows the same X/Z in km.

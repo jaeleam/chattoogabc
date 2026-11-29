@@ -14,6 +14,7 @@ extends SceneTree
 ##   --name=v1          Map folder under res://terrain/ (v1 is the main map; others are tests).
 ##   --label=TEXT       Name shown in the readout.
 ##   --switch-to=NAME   Map that F2 switches to from this one.
+##   --vsq=2.0          Real height / game height (readout only); --vsq-west for the Lookout side.
 ##   --rebuild-scene    Overwrite this map's scene (otherwise kept if it exists).
 ##   --rebuild-assets   Regenerate the placeholder material and textures.
 ##
@@ -77,6 +78,8 @@ func _run() -> void:
 		"min_height": mm.x * h_scale + h_offset, "max_height": mm.y * h_scale + h_offset,
 		"source": height_path, "built": Time.get_datetime_string_from_system(true),
 		"label": args.get("label", map_name),
+		"vertical_squeeze": float(args.get("vsq", "2.0")),
+		"vertical_squeeze_west": float(args.get("vsq-west", args.get("vsq", "2.0"))),
 	}
 
 	var fresh := args.has("rebuild-assets")

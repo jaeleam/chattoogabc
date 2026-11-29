@@ -14,6 +14,8 @@ signal teleported
 var hovering := false
 var terrain: Terrain3D
 var bounds := Rect2()  # world XZ rect the player is kept inside
+var bounds_polygon := PackedVector2Array()  # playable edge; the walker can't leave it
+var _last_inside := Vector3.ZERO
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -75,6 +77,7 @@ func place_at(xz: Vector2, facing_deg: float = 90.0) -> void:
 	var pos := Vector3(xz.x, 0, xz.y)
 	pos.y = ground_height(pos) + 1.5
 	global_position = pos
+	_last_inside = pos
 	rotation_degrees.y = facing_deg
 	velocity = Vector3.ZERO
 	reset_physics_interpolation()
@@ -87,6 +90,12 @@ func _keep_in_bounds() -> void:
 	var p := global_position
 	p.x = clampf(p.x, bounds.position.x, bounds.end.x)
 	p.z = clampf(p.z, bounds.position.y, bounds.end.y)
+	if not bounds_polygon.is_empty():
+		if Geometry2D.is_point_in_polygon(Vector2(p.x, p.z), bounds_polygon):
+			_last_inside = p
+		elif _last_inside != Vector3.ZERO:
+			p.x = _last_inside.x
+			p.z = _last_inside.z
 	if p.y < ground_height(p) - 5.0:  # fell through somewhere: pop back up
 		p.y = ground_height(p) + 1.5
 		velocity = Vector3.ZERO

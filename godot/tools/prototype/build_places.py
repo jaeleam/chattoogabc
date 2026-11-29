@@ -115,15 +115,34 @@ def main():
     except FileNotFoundError:
         pass
 
+    ways_up = []
+    try:
+        esc = json.load(open(f"{a.map_dir}/terrain/chattooga_escarpment.json"))
+        for r in esc["routes"]:
+            pts = r["points_xyz"]
+            ways_up.append({"name": f"Way up {r['id']}", "bottom_xz": to_xz(r["bottom_xyz"][0], r["bottom_xyz"][2]),
+                            "top_xz": to_xz(r["top_xyz"][0], r["top_xyz"][2]),
+                            "points": [to_xz(p[0], p[2]) for p in pts[::max(1, len(pts) // 100)]]})
+    except FileNotFoundError:
+        pass
+    ridgelines = []
+    try:
+        for r in fauna.get("ridgelines", []):
+            pts = r["points_xyz"]
+            ridgelines.append({"length_m": r["length_m"], "points": [to_xz(p[0], p[2]) for p in pts[::max(1, len(pts) // 200)]]})
+    except NameError:
+        pass
+
     out = {"area_cell_m": CELL * SP, "area_size": [int(grid.shape[1]), int(grid.shape[0])],
-           "area_names": AREA_NAMES, "towns": towns,
+           "area_names": AREA_NAMES, "ways_up": ways_up, "ridgelines": ridgelines, "towns": towns,
            "creeks": creeks, "springs": springs,
            "note": "Towns are modern, for orientation only. Directions are map directions: "
                    "map north is up (-Z); real north is 32 degrees to the left of map north."}
     json.dump(out, open(f"{a.out}/places.json", "w"))
     counts = np.bincount(grid.ravel(), minlength=len(AREA_NAMES))
     print("areas:", {AREA_NAMES[i]: f"{100*counts[i]/grid.size:.0f}%" for i in range(1, len(AREA_NAMES))})
-    print("towns:", [(t["name"], t["xz"]) for t in towns], " creeks:", len(creeks), " springs:", springs)
+    print("towns:", [(t["name"], t["xz"]) for t in towns], " creeks:", len(creeks), " springs:", springs,
+          " ways up:", len(ways_up), " ridgelines:", len(ridgelines))
 
 
 if __name__ == "__main__":
