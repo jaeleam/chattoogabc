@@ -13,18 +13,21 @@ from paths import WORK
 
 MAP = sys.argv[1]
 S = M.SPACING
-N_ROUTES, MIN_SEP_M = 5, 900          # how many ways up, and how far apart along the mountain
-DROP = 16.0                           # caprock bluff height (game m)
+N_ROUTES, MIN_SEP_M = 5, 700          # how many ways up, and how far apart along the mountain
+DROP = 20.0                           # caprock bluff height (game m)
 CORE, FADE = 5, 14                    # corridor half-width / blend distance (px, 2 m each)
 MAX_GRADE = np.tan(np.radians(28))    # corridor grade cap
+WALK_DEG = 50                         # Godot walker floor_max_angle (build chat)
 H0 = np.load(f'{WORK}/carved.npy').astype('float64')
 water = np.load(f'{WORK}/water.npy')
 GH, GW = H0.shape
+K = float(np.load(f'{WORK}/game_h.npy').max()) / 218.77          # height scale vs v1 (thresholds were tuned on v1)
+
 Hs = ndimage.gaussian_filter(H0, 2)
 gy, gx = np.gradient(Hs, S); slope = np.degrees(np.arctan(np.hypot(gx, gy)))
 
 # ---------- plateau top and the main brow line ----------
-flat = (slope < 12) & (H0 > 90)
+flat = (slope < 12) & (H0 > 90 * K)
 flat = ndimage.binary_closing(flat, iterations=4)
 lab, n = ndimage.label(flat)
 plateau = lab == (1 + np.argmax(ndimage.sum(flat, lab, range(1, n + 1))))
@@ -44,10 +47,11 @@ src = np.argwhere(edge_src[::D, ::D])
 mcp = MCP_Geometric(cs)
 cum, _ = mcp.find_costs([tuple(p) for p in src])
 cands = []
-for r in range(60, GH - 60, 10):
-    c = int(brow_col[r] + 260)                               # start ~0.5 km out on the valley floor
-    if c >= GW - 60 or H0[r, c] > 70: continue
-    cands.append((cum[r // D, c // D], r, c))
+for r in range(int(700 / S), int(4900 / S), 10):                 # inside the playable north/south edges
+    for off in (220, 300, 400):                                # start 0.45-0.8 km out on the valley floor
+        c = int(brow_col[r] + off)
+        if c >= GW - 60 or H0[r, c] > 70 * K: continue
+        cands.append((cum[r // D, c // D] / off, r, c))
 cands.sort()
 routes, used_rows = [], []
 def grade_stats(path_px):
@@ -62,6 +66,28 @@ for cval, r, c in cands:
     if any(abs(top_r - u) * S < MIN_SEP_M for u in used_rows): continue
     mg, L = grade_stats(p)
     routes.append({'path': p, 'max_grade_deg_before': round(mg, 1), 'length_m': round(L, 0)}); used_rows.append(top_r)
+routes.sort(key=lambda x: x['path'][0, 0])
+# fill long gaps: restrict the climb search to the gap's stretch of rim
+GAP_M = 1800
+tops = [700 / S] + [int(x['path'][0, 0]) for x in routes] + [4900 / S]
+for a, b in zip(tops[:-1], tops[1:]):
+    if (b - a) * S <= GAP_M: continue
+    lo, hi = int(a + 600 / S), int(b - 600 / S)
+    srcm = edge_src.copy(); srcm[:lo] = False; srcm[hi:] = False
+    sp = np.argwhere(srcm[::D, ::D])
+    if not len(sp): continue
+    m3 = MCP_Geometric(cs); cum3, _ = m3.find_costs([tuple(p) for p in sp])
+    best = None
+    for r in range(lo, hi, 10):
+        for off in (220, 300, 400):
+            c = int(brow_col[r] + off)
+            if c >= GW - 60 or H0[r, c] > 70 * K: continue
+            v = cum3[r // D, c // D] / off
+            if best is None or v < best[0]: best = (v, r, c)
+    if best:
+        p = np.array(m3.traceback((best[1] // D, best[2] // D))) * D
+        mg, L = grade_stats(p)
+        routes.append({'path': p, 'max_grade_deg_before': round(mg, 1), 'length_m': round(L, 0), 'gap_fill': True})
 routes.sort(key=lambda x: x['path'][0, 0])
 print('routes', [(int(x['path'][0, 0] * S), x['max_grade_deg_before'], x['length_m']) for x in routes])
 
@@ -100,8 +126,8 @@ dp, (pr_, pc_) = ndimage.distance_transform_edt(~plateau, return_indices=True)
 hb = ndimage.gaussian_filter(H0[pr_, pc_], 8)                  # local brow height (nearest plateau, smoothed)
 u = hb - H0                                                     # depth below the brow
 rimdrop = hb - ndimage.minimum_filter(H0, size=41)              # does the ground fall hard beyond here?
-face = (~plateau) & (dp * S < 220) & (ndimage.maximum_filter(rimdrop * (dp * S < 20), size=61) > 15)
-U0, HOLD, TAPER = 1.5, 25.0, 70.0                               # cliff starts 1.5 m below the brow
+face = (~plateau) & (dp * S < 220) & (ndimage.maximum_filter(rimdrop * (dp * S < 20), size=61) > 15 * K)
+U0, HOLD, TAPER = 1.5, 25.0 * K, 70.0 * K                               # cliff starts 1.5 m below the brow
 taper = np.clip(1 - (u - U0 - HOLD) / TAPER, 0, 1) * (u > U0)
 dc = ndimage.distance_transform_edt(~corr) * S
 keep_corr = np.clip(dc / 20.0, 0, 1)                            # no cliff inside corridors, eased over 20 m
@@ -111,17 +137,71 @@ band = face & (shift > 0.5)
 barrier = band & (shift > DROP * 0.5)
 H = newH
 
-# ---------- check: valley and plateau connect only through the corridors ----------
-gy2, gx2 = np.gradient(H, S); walk = np.degrees(np.arctan(np.hypot(gx2, gy2))) <= 45
-valley_seed = (H < 30) & (cols > brow_col[:, None] + 300)
+# ---------- check + plug: valley and plateau must connect only through the corridors ----------
+cols_ = cols
+import bounds as B
+inside = B.mask(H0, np.load(f'{WORK}/gbrow.npy'), np.load(f'{WORK}/gcrest.npy'), S)
+inside = ndimage.binary_erosion(inside, iterations=3)          # the edge walls sit just inside the line
+valley_seed = (H < 30 * K) & (cols_ > brow_col[:, None] + 300) & inside
+def walkable(Z):
+    gy2, gx2 = np.gradient(Z, S); return np.degrees(np.arctan(np.hypot(gx2, gy2))) <= WALK_DEG
 def connected(w):
     lab, _ = ndimage.label(w)
     pv = set(np.unique(lab[plateau & w])) - {0}; vv = set(np.unique(lab[valley_seed & w])) - {0}
     return bool(pv & vv)
-ok_with = connected(walk)
-ok_without = connected(walk & ~ndimage.binary_dilation(corr, iterations=12))   # corridor + its 24 m eased edges
+from skimage.graph import MCP_Geometric as _MCP
+corr_wide = ndimage.binary_dilation(corr, iterations=12)
+plugs = np.zeros((GH, GW), bool)
+seen_exits = {}
+natural = []
+for it in range(20):
+    wk = walkable(H) & ~corr_wide & inside
+    if not connected(wk): break
+    m2 = _MCP(np.where(wk, 1.0, -1), fully_connected=False)
+    c2, _ = m2.find_costs([tuple(p) for p in np.argwhere(plateau & wk)[::300]])
+    tg = np.argwhere(valley_seed & wk & np.isfinite(c2))
+    if not len(tg): break
+    exits = []
+    for t in tg[:: max(1, len(tg) // 60)]:
+        pth = np.array(m2.traceback(tuple(t))); inpl = plateau[pth[:, 0], pth[:, 1]]
+        q = pth[len(inpl) - 1 - np.argmax(inpl[::-1])]
+        if all(np.hypot(*(q - e)) > 30 for e in exits): exits.append(q)
+    # a leak that survives plugging twice is a natural gentle spur: keep it as a way up
+    keep, ledges = [], []
+    for q in exits:
+        key = (int(q[0]) // 25, int(q[1]) // 25)
+        seen_exits[key] = seen_exits.get(key, 0) + 1
+        t0 = tg[np.argmin(np.hypot(*(tg - q).T))]
+        pth = np.array(m2.traceback(tuple(t0)))                 # valley -> plateau
+        if seen_exits[key] >= 5:                                 # truly uncuttable: keep as a natural way up
+            natural.append(pth)
+            m = np.zeros((GH, GW), bool); m[pth[:, 0], pth[:, 1]] = True
+            corr_wide |= ndimage.binary_dilation(m, iterations=CORE + FADE + 6)
+        elif seen_exits[key] >= 2:                               # creeping up a hollow: cut a ledge at its steepest point
+            hp = H[pth[:, 0], pth[:, 1]]; off = (~plateau[pth[:, 0], pth[:, 1]]) & ~corr_wide[pth[:, 0], pth[:, 1]]
+            dh = np.r_[hp[10:] - hp[:-10], np.zeros(10)] * off
+            k = int(np.argmax(dh)); ledges.append((tuple(pth[k]), float(hp[min(k + 10, len(hp) - 1)])))
+        else: keep.append(q)
+    exits = keep
+    for (lr, lc), lh in ledges:
+        rr0, rr1 = max(0, lr - 40), min(GH, lr + 41); cc0, cc1 = max(0, lc - 40), min(GW, lc + 41)
+        yy, xx = np.ogrid[rr0:rr1, cc0:cc1]
+        disk = ((yy - lr) ** 2 + (xx - lc) ** 2) <= 40 ** 2
+        sub = H[rr0:rr1, cc0:cc1]
+        low = disk & (sub < lh - 0.5) & ~corr_wide[rr0:rr1, cc0:cc1]
+        sub[low] = np.minimum(sub[low], H0[rr0:rr1, cc0:cc1][low] - DROP)
+        barrier[rr0:rr1, cc0:cc1] |= low
+    em = np.zeros((GH, GW), bool)
+    for q in exits: em[q[0], q[1]] = True
+    plugs |= ndimage.distance_transform_edt(~em) * S < 70
+    plug_zone = plugs & ~plateau & ~corr_wide & (u > U0)
+    extra = DROP * np.clip(1 - (u - U0 - HOLD) / TAPER, 0, 1) * plug_zone
+    H = np.minimum(H, H0 - extra)
+    barrier |= plug_zone & (extra > DROP * 0.5)
+    print('plug pass', it + 1, 'leaks plugged', len(exits), [(int(e[1] * S), int(e[0] * S)) for e in exits][:6])
+ok_with = connected(walkable(H) & inside)
+ok_without = connected(walkable(H) & ~corr_wide & inside)
 print('plateau<->valley walkable with corridors:', ok_with, '| without corridors:', ok_without)
-
 # ---------- water: drop the surface where creeks fall off the bluff (waterfalls) ----------
 surf_path = f'{MAP}/water/chattooga_water_surface_meters.exr'
 import OpenEXR
@@ -146,12 +226,31 @@ s32 = surf.astype('float32')
 with OpenEXR.File(hdr, {"RGB": np.ascontiguousarray(np.stack([s32] * 3, -1))}) as f: f.write(surf_path)
 Image.fromarray(barrier.astype('uint8') * 255).save(f'{MAP}/terrain/chattooga_escarpment_barrier.png')
 def P(r, c): r, c = int(np.clip(r, 0, GH - 1)), int(np.clip(c, 0, GW - 1)); return [round(c * S, 1), round(float(H[r, c]), 2), round(r * S, 1)]
+for pth in natural:
+    # keep the longest single traced path of the hollow as the route line, top first
+    pp = pth
+    pp = pp[::-1] if H[tuple(pp[0])] < H[tuple(pp[-1])] else pp
+    mg, L = grade_stats(pp)
+    routes.append({'path': pp, 'pts': pp[::10], 'length_m': round(L, 0), 'max_grade_deg': round(mg, 1), 'max_grade_deg_before': round(mg, 1), 'natural': True})
+routes.sort(key=lambda x: x['path'][0, 0])
 out = {'coord_note': 'Godot units: X east, Z south, Y up; origin at map top-left; meters',
        'bluff_height_m': DROP, 'corridor_width_m': 2 * CORE * S, 'corridor_max_grade_deg': round(float(np.degrees(np.arctan(MAX_GRADE))), 1),
        'check': {'plateau_reachable_via_corridors': ok_with, 'plateau_reachable_without_corridors': ok_without},
        'routes': [{'id': i + 1, 'top_xyz': P(*rt['path'][0]), 'bottom_xyz': P(*rt['path'][-1]), 'length_m': rt['length_m'],
                    'max_grade_deg': rt['max_grade_deg'], 'max_grade_deg_before_grading': rt['max_grade_deg_before'],
+                   'kind': 'natural spur (ungraded)' if rt.get('natural') else 'graded ramp',
                    'points_xyz': [P(r, c) for r, c in rt['pts']] + [P(*rt['path'][-1])]} for i, rt in enumerate(routes)],
        'waterfalls_xyz': falls}
 json.dump(out, open(f'{MAP}/terrain/chattooga_escarpment.json', 'w'), indent=1, allow_nan=False)
-print('routes', len(routes), 'waterfalls', len(falls), 'barrier km of face px', int(barrier.sum()))
+poly = B.polygon(H0, np.load(f'{WORK}/gbrow.npy'), np.load(f'{WORK}/gcrest.npy'), S)
+json.dump({'coord_note': 'Godot X east, Z south, meters, origin at map top-left',
+           'playable_polygon_xz': [[round(x, 1), round(z, 1)] for x, z in poly],
+           'edges': {'west': f'x = {B.WEST_X:.0f} m: plateau canyon rims (Middle and East Fork Little River); dense cold spruce where there is no canyon',
+                     'east': f'{B.EAST_PAST_CREST:.0f} m down the far (east) side of Taylor\'s crest: walk the crest and look out, but not down the far side',
+                     'south': f'z = {B.SOUTH_Z_PLATEAU:.0f} m on the plateau (Laurel Creek gorge), stepping to z = {B.SOUTH_Z_VALLEY:.0f} m in the valley where Taylor\'s Ridge ends',
+                     'north': f'z = {B.NORTH_Z:.0f} m: no strong natural line; let the backdrop carry the view (frame as thick cold forest / bottomland)'},
+           'dlc_gap_note': 'A sealed future pass through Taylor\'s Ridge can be placed at any low point on its crest line (see chattooga_bounds_mask.png east edge).'},
+          open(f'{MAP}/terrain/chattooga_bounds.json', 'w'), indent=1)
+Image.fromarray(inside.astype('uint8') * 255).save(f'{MAP}/terrain/chattooga_bounds_mask.png')
+np.save(f'{WORK}/inside.npy', inside)
+print('routes', [(int(r['path'][0,0]*S), r.get('natural', False)) for r in routes], 'waterfalls', len(falls), 'barrier km of face px', int(barrier.sum()))

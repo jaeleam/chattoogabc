@@ -1,6 +1,6 @@
 """Geology (Macrostrat) -> game grid rock map, then caves / chert / iron / coal placement.
 Real geology picks the major sites; a sparser gamified scatter spreads each resource across the map."""
-import sys, json, warnings
+import sys, os, json, warnings
 warnings.filterwarnings('ignore')
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from paths import WORK, SRC
@@ -61,6 +61,7 @@ Hs = ndimage.gaussian_filter(H, 2)
 gy, gx = np.gradient(Hs, S); slope = np.degrees(np.arctan(np.hypot(gx, gy)))
 edge = 60  # px margin from map edge
 inner = np.zeros_like(water); inner[edge:-edge, edge:-edge] = True
+if os.path.exists(f'{WORK}/inside.npy'): inner &= np.load(f'{WORK}/inside.npy')
 streams = json.load(open(sys.argv[2] if len(sys.argv) > 2 else f'{OUT}/../water/chattooga_streams.json'))['streams']
 
 def pos(r, c):
@@ -115,6 +116,12 @@ west = np.zeros_like(water); west[:, :GW // 2] = True
 for side in (west, ~west):
   for r, c in pick_sites(np.clip(slope / 25, 0, 1) + rng.random(H.shape) * 0.2, 2, 1200, chert & (slope > 6) & ~water & side):
     add('chert_quarry', 'major', r, c, 'Major chert outcrop / quarry pit (Fort Payne or Armuchee Chert)')
+_have = [(int(x['pos_xyz'][2] / S), int(x['pos_xyz'][0] / S)) for x in sites if x['type'] == 'chert_quarry']
+if len(_have) < 4:                                                  # top up to 4 anywhere chert crops out in the playable area
+    for r, c in pick_sites(np.clip(slope / 25, 0, 1) + rng.random(H.shape) * 0.2, 12, 900, chert & (slope > 4) & ~water):
+        if len(_have) >= 4: break
+        if all((r - a) ** 2 + (c - b) ** 2 >= (900 / S) ** 2 for a, b in _have):
+            _have.append((r, c)); add('chert_quarry', 'major', r, c, 'Major chert outcrop / quarry pit (Fort Payne or Armuchee Chert)')
 # creek nodules: points along streams, denser where the stream runs through chert or Knox
 for s in streams:
     pts = np.array(s['points_xyz'])
@@ -142,8 +149,10 @@ for r, c in pick_sites(np.clip((slope - 10) / 25, 0, 1) + rng.random(H.shape) * 
     add('coal_seam', 'major', r, c, 'Coal seam exposed in a bluff or creek gorge (Pennsylvanian coal measures)')
 for r, c in scatter(coal_rock & (slope < 12), 8, 500): add('coal_float', 'field', r, c, 'Loose coal float washed out of a thin seam')
 
+inside = np.load(f'{WORK}/inside.npy') if os.path.exists(f'{WORK}/inside.npy') else np.ones((GH, GW), bool)
+sites = [s for s in sites if inside[int(np.clip(s['pos_xyz'][2] / S, 0, GH - 1)), int(np.clip(s['pos_xyz'][0] / S, 0, GW - 1))]]
 # ---------- outputs ----------
-import os, collections
+import collections
 os.makedirs(OUT, exist_ok=True)
 Image.fromarray(rock).save(f'{OUT}/chattooga_rock_index.png')
 pal = np.zeros((256, 3), 'uint8')

@@ -26,6 +26,18 @@
 - Mastodons browsed conifers including spruce and jack pine and turn up in spring deposits in open spruce–pine parkland (e.g. Boney Spring, Missouri); feeding at springs fits that.
 - Group sizes and activity times lean on living relatives and are gameplay estimates, not fossil evidence.
 
+## v2 proportions (Nov 29)
+- Rotate 32° and crop the rotated 10 m grid to rows 1690–3400, cols 1150–3580 (just west of the plateau canyons to ~1.5 km past Taylor's crest).
+- Heights: (real − 180.5 m) ÷ 1.15 on the Lookout side, ÷ 1.25 elsewhere, blended over ~1.5 km at the escarpment foot.
+- X warp: per-cell weight 1 + 2.4·r, where r = ruggedness (real slope smoothed 1 km north–south and 50 m west–east; 0 at ≤ 4°, 1 at ≥ 14°).
+  Each row is resampled so cumulative weight maps to game X; one global scale sets the median Lookout-brow→Taylor's-crest distance to 6.9 km.
+  The warp is smoothed over 400 m north–south so ridges stay straight. Z is a uniform ÷ 2.9.
+- Crests: a grey opening ("top cut") along X and Z shaves every crest narrower than 20 m to a 20 m walkable top (ridge highways);
+  a third of the larger crest segments (random, seeded) are cut to ~70 m tops (sanctuaries). Side slopes are untouched by this method.
+- Taylor's Ridge east of the crest and the plateau west of the canyons are kept for views but are outside the playable polygon.
+- Escarpment plugging: leaks found by a walkability search are closed with extra bluff at the leak, or with a ledge across a creek hollow at
+  its steepest point; the check runs inside the playable area at 50°. Long gaps (> 1.8 km) between ways up get the least-steep climb in the gap.
+
 ## Escarpment (gamified from real terrain)
 - Ways up: least-cost climbs (cost rises steeply with slope) from the valley floor to the plateau rim; the 4 cheapest, at least 900 m apart, are kept and graded to ≤ 28°.
 - Bluff: wherever the ground falls hard beyond the plateau rim, terrain more than 1.5 m below the local brow is lowered by 16 m, easing back to the real slope over the next ~70 m of drop. That puts a continuous cliff on the real brow line. Corridors are left out, with a 20 m eased edge.
