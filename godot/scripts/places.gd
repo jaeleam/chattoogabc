@@ -1,0 +1,83 @@
+class_name Places
+extends RefCounted
+## "Where am I?" lookups for one map, from res://terrain/<map>/places.json and areas.bin
+## (built by tools/prototype/build_places.py from the map-data layers).
+
+const CREEK_RANGE_M := 150.0
+
+var area_names: PackedStringArray = []
+var towns: Array = []
+var creeks: Array = []
+var springs: Array = []
+var _areas := PackedByteArray()
+var _area_w := 0
+var _area_h := 0
+var _cell := 16.0
+
+
+func load_map(map_name: String) -> bool:
+	var dir := MapConfig.map_dir(map_name)
+	var path := dir + "/places.json"
+	if not FileAccess.file_exists(path):
+		push_warning("Places: %s missing" % path)
+		return false
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	area_names = PackedStringArray(d.get("area_names", []))
+	towns = d.get("towns", [])
+	creeks = d.get("creeks", [])
+	springs = d.get("springs", [])
+	_cell = d.get("area_cell_m", 16.0)
+	var size: Array = d.get("area_size", [0, 0])
+	_area_w = int(size[0])
+	_area_h = int(size[1])
+	if FileAccess.file_exists(dir + "/areas.bin"):
+		_areas = FileAccess.get_file_as_bytes(dir + "/areas.bin")
+	return true
+
+
+func area_at(pos: Vector3) -> String:
+	if _areas.is_empty():
+		return ""
+	var cx := clampi(int(pos.x / _cell), 0, _area_w - 1)
+	var cz := clampi(int(pos.z / _cell), 0, _area_h - 1)
+	var i := _areas[cz * _area_w + cx]
+	return area_names[i] if i < area_names.size() else ""
+
+
+## Nearest named creek within range: {name, dist} or {}.
+func nearest_creek(pos: Vector3) -> Dictionary:
+	var best := {}
+	var best_d := CREEK_RANGE_M
+	var p := Vector2(pos.x, pos.z)
+	for c in creeks:
+		var pts: Array = c.points
+		for i in range(0, pts.size() - 1):
+			var a := Vector2(pts[i][0], pts[i][1])
+			var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+			var d := p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b))
+			if d < best_d:
+				best_d = d
+				best = {"name": c.name, "dist": d}
+	return best
+
+
+## Nearest modern town: {name, dist, dir} with dir as a map compass point (map north = up).
+func nearest_town(pos: Vector3) -> Dictionary:
+	var best := {}
+	var best_d := INF
+	var p := Vector2(pos.x, pos.z)
+	for t in towns:
+		var tp := Vector2(t.xz[0], t.xz[1])
+		var d := p.distance_to(tp)
+		if d < best_d:
+			best_d = d
+			best = {"name": t.name, "dist": d, "dir": compass(tp - p)}
+	return best
+
+
+## 8-point compass for a vector in map space (+X east, +Z south).
+static func compass(v: Vector2) -> String:
+	if v.length() < 1.0:
+		return ""
+	var ang := fposmod(rad_to_deg(atan2(v.x, -v.y)), 360.0)  # 0 = north, clockwise
+	return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][int(round(ang / 45.0)) % 8]

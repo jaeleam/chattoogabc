@@ -11,11 +11,16 @@ extends SceneTree
 ##   --offset=0.0       Add to heights on import.
 ##   --control=PATH     Optional Terrain3D control map EXR (texture splat), later.
 ##   --color=PATH       Optional color map PNG, later.
-##   --rebuild-scene    Overwrite scenes/main.tscn (otherwise kept if it exists).
+##   --name=v1          Map folder under res://terrain/ (v1 is the main map; others are tests).
+##   --label=TEXT       Name shown in the readout.
+##   --switch-to=NAME   Map that F2 switches to from this one.
+##   --rebuild-scene    Overwrite this map's scene (otherwise kept if it exists).
 ##   --rebuild-assets   Regenerate the placeholder material and textures.
 ##
-## Writes: terrain/data/*.res, terrain/map_info.json, terrain/material.tres,
-## terrain/assets.tres, terrain/textures/*.png, and scenes/main.tscn if missing.
+## Writes: terrain/<name>/data/*.res, terrain/<name>/map_info.json, the shared
+## terrain/material.tres, terrain/assets.tres, terrain/textures/, and the map's scene
+## (scenes/main.tscn for v1, scenes/main_<name>.tscn otherwise) if missing.
+## places.json/areas.bin come from tools/prototype/build_places.py.
 
 const MapConfigScript := preload("res://scripts/map_config.gd")
 
@@ -44,6 +49,8 @@ func _run() -> void:
 	var h_scale := float(args.get("scale", "1.0"))
 	var h_offset := float(args.get("offset", "0.0"))
 	var height_path: String = args.height
+	var map_name: String = args.get("name", MapConfigScript.DEFAULT_MAP)
+	var data_dir := MapConfigScript.data_dir(map_name)
 
 	print("build_map: loading ", height_path)
 	var r16_range := Vector2(0, 1)
@@ -69,6 +76,7 @@ func _run() -> void:
 		"vertex_spacing": spacing,
 		"min_height": mm.x * h_scale + h_offset, "max_height": mm.y * h_scale + h_offset,
 		"source": height_path, "built": Time.get_datetime_string_from_system(true),
+		"label": args.get("label", map_name),
 	}
 
 	var fresh := args.has("rebuild-assets")
@@ -97,21 +105,22 @@ func _run() -> void:
 	terrain.data.import_images(images, origin, h_offset, h_scale)
 	print("build_map: imported %d regions" % terrain.data.get_region_count())
 
-	_clear_dir(MapConfigScript.DATA_DIR)
-	terrain.data.save_directory(MapConfigScript.DATA_DIR)
-	print("build_map: saved terrain data to ", MapConfigScript.DATA_DIR)
+	_clear_dir(data_dir)
+	terrain.data.save_directory(data_dir)
+	print("build_map: saved terrain data to ", data_dir)
 
-	var f := FileAccess.open(MapConfigScript.INFO_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(MapConfigScript.map_dir(map_name) + "/map_info.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(info, "  "))
 	f.close()
 
 	terrain.queue_free()
 	await process_frame
 
-	if args.has("rebuild-scene") or not FileAccess.file_exists("res://scenes/main.tscn"):
-		_build_scene(material, assets, spacing)
+	var scene_path := scene_for(map_name)
+	if args.has("rebuild-scene") or not FileAccess.file_exists(scene_path):
+		_build_scene(material, assets, spacing, map_name, args.get("switch-to", ""))
 	else:
-		print("build_map: kept existing scenes/main.tscn (use --rebuild-scene to regenerate)")
+		print("build_map: kept existing %s (use --rebuild-scene to regenerate)" % scene_path)
 
 	print("build_map: done. Map is %.2f x %.2f km." % [MapConfigScript.world_size(info).x / 1000.0, MapConfigScript.world_size(info).y / 1000.0])
 	quit(0)
@@ -216,16 +225,24 @@ func _save_png(img: Image, base: String) -> Texture2D:
 
 # --- Scene -------------------------------------------------------------------
 
-func _build_scene(material: Terrain3DMaterial, assets: Terrain3DAssets, spacing: float) -> void:
+static func scene_for(map_name: String) -> String:
+	return "res://scenes/main.tscn" if map_name == MapConfigScript.DEFAULT_MAP else "res://scenes/main_%s.tscn" % map_name
+
+
+func _build_scene(material: Terrain3DMaterial, assets: Terrain3DAssets, spacing: float, map_name: String, switch_to: String) -> void:
+	var data_dir := MapConfigScript.data_dir(map_name)
+	var scene_path := scene_for(map_name)
 	var main := Node3D.new()
 	main.name = "Main"
 	main.set_script(load("res://scripts/main.gd"))
+	main.set("map_name", map_name)
+	main.set("switch_scene", scene_for(switch_to) if switch_to != "" else "")
 
 	var terrain := Terrain3D.new()
 	terrain.name = "Terrain3D"
 	terrain.vertex_spacing = spacing
 	terrain.region_size = Terrain3D.SIZE_1024
-	terrain.data_directory = MapConfigScript.DATA_DIR
+	terrain.data_directory = data_dir
 	terrain.material = material
 	terrain.assets = assets
 	main.add_child(terrain)
@@ -259,17 +276,17 @@ func _build_scene(material: Terrain3DMaterial, assets: Terrain3DAssets, spacing:
 
 	var packed := PackedScene.new()
 	packed.pack(main)
-	ResourceSaver.save(packed, "res://scenes/main.tscn")
+	ResourceSaver.save(packed, scene_path)
 	main.free()
 	# Terrain3D drops region_size when it isn't in the tree, so write it into the scene text.
-	var text := FileAccess.get_file_as_string("res://scenes/main.tscn")
 	# It must come before data_directory, or Terrain3D resizes loaded data and crashes.
-	text = text.replace('data_directory = "%s"' % MapConfigScript.DATA_DIR,
-		'region_size = 1024\ndata_directory = "%s"' % MapConfigScript.DATA_DIR)
-	var f := FileAccess.open("res://scenes/main.tscn", FileAccess.WRITE)
+	var text := FileAccess.get_file_as_string(scene_path)
+	text = text.replace('data_directory = "%s"' % data_dir,
+		'region_size = 1024\ndata_directory = "%s"' % data_dir)
+	var f := FileAccess.open(scene_path, FileAccess.WRITE)
 	f.store_string(text)
 	f.close()
-	print("build_map: wrote scenes/main.tscn")
+	print("build_map: wrote ", scene_path)
 
 
 func _make_environment() -> Environment:
@@ -288,8 +305,9 @@ func _make_environment() -> Environment:
 	e.fog_enabled = true
 	e.fog_mode = Environment.FOG_MODE_DEPTH
 	e.fog_light_color = Color(0.70, 0.74, 0.78)
-	e.fog_depth_begin = 800.0
-	e.fog_depth_end = 14000.0
+	# Kept light so Lookout's wall still reads from across the valley.
+	e.fog_depth_begin = 2000.0
+	e.fog_depth_end = 24000.0
 	e.fog_depth_curve = 1.6
-	e.fog_aerial_perspective = 0.6
+	e.fog_aerial_perspective = 0.25
 	return e

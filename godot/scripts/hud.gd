@@ -1,14 +1,18 @@
 extends CanvasLayer
-## Survey readout: position, elevation (game and real), speed, crossing timer.
+## Survey readout: which map, where you are, position, elevation, speed, crossing timer.
 
 var player: TestWalker
 var info: Dictionary
+var places: Places
+var can_switch := false
 
 var _timing := false
 var _elapsed := 0.0
 var _start := Vector3.ZERO
 var _path := 0.0
 var _last := Vector3.ZERO
+var _where := ""
+var _where_timer := 0.0
 
 @onready var label: Label = $Panel/Label
 
@@ -32,18 +36,51 @@ func _process(delta: float) -> void:
 		_path += Vector2(p.x - _last.x, p.z - _last.z).length()
 	_last = p
 
-	var origin := MapConfig.world_origin(info)
+	_where_timer -= delta
+	if _where_timer <= 0.0:
+		_where_timer = 0.5
+		_where = _describe(p)
+
 	var size := MapConfig.world_size(info)
 	var ground := player.ground_height(p)
 	var hspeed := Vector2(player.velocity.x, player.velocity.z).length()
 	var lines := PackedStringArray()
-	lines.append("%s   %.1f m/s" % ["HOVER" if player.hovering else "WALK", hspeed])
-	lines.append("x %.2f / %.2f km  (west→east)" % [(p.x - origin.x) / 1000.0, size.x / 1000.0])
-	lines.append("z %.2f / %.2f km  (north→south)" % [(p.z - origin.z) / 1000.0, size.y / 1000.0])
-	lines.append("ground %.0f m game · %.0f m real (%.0f ft)" % [ground, MapConfig.real_elevation_m(ground), MapConfig.real_elevation_m(ground) * 3.28084])
+	lines.append("MAP: %s%s" % [info.get("label", "?"), "   (F2 to compare)" if can_switch else ""])
+	lines.append(_where)
+	lines.append("%s   %.1f m/s   ground %.0f m (≈%.0f ft real)" % [
+		"HOVER" if player.hovering else "WALK", hspeed, ground, MapConfig.real_elevation_m(ground) * 3.28084])
+	lines.append("x %.2f / %.2f km (west→east)   z %.2f / %.2f km (north→south)" % [
+		p.x / 1000.0, size.x / 1000.0, p.z / 1000.0, size.y / 1000.0])
 	if _timing or _elapsed > 0.0:
 		var straight := Vector2(p.x - _start.x, p.z - _start.z).length()
 		lines.append("%s %02d:%02d   straight %.2f km · walked %.2f km" % [
 			"⏱" if _timing else "■", int(_elapsed) / 60, int(_elapsed) % 60, straight / 1000.0, _path / 1000.0])
-	lines.append("WASD · Shift · Space · F hover · T timer · F1 survey points · Esc mouse")
+	lines.append("WASD · Shift · Space · F hover · T timer · F1 survey points · F2 map · Esc mouse")
 	label.text = "\n".join(lines)
+
+
+func _describe(p: Vector3) -> String:
+	if not places:
+		return ""
+	var parts := PackedStringArray()
+	var area := places.area_at(p)
+	if area != "":
+		parts.append(area)
+	var creek := places.nearest_creek(p)
+	if not creek.is_empty():
+		parts.append(("on " if creek.dist < 15.0 else "by ") + String(creek.name))
+	var town := places.nearest_town(p)
+	if not town.is_empty():
+		if town.dist < 600.0:
+			parts.append("where modern %s stands" % town.name)
+		else:
+			parts.append("%.1f km %s of modern %s" % [town.dist / 1000.0, Places.compass(-_dir_vec(p, town)), town.name])
+	return " · ".join(parts)
+
+
+## Vector from the town to the player (so "3 km SW of Summerville" reads right).
+func _dir_vec(p: Vector3, town: Dictionary) -> Vector2:
+	for t in places.towns:
+		if t.name == town.name:
+			return Vector2(t.xz[0] - p.x, t.xz[1] - p.z)
+	return Vector2.ZERO

@@ -1,9 +1,13 @@
 extends Node3D
-## Wires the map together at runtime: terrain bounds, edge walls, survey points.
+## Wires a map together at runtime: terrain bounds, edge walls, survey points,
+## place names, and F2 to switch to the comparison map.
 
+@export var map_name := MapConfig.DEFAULT_MAP  ## folder under res://terrain/
+@export_file("*.tscn") var switch_scene := ""  ## map F2 switches to (same survey point)
 @export var edge_margin := 4.0  ## meters kept clear of the terrain edge
 
 var info: Dictionary
+var places := Places.new()
 var survey_points: Array[Dictionary] = []
 var _survey_index := 0
 
@@ -13,7 +17,8 @@ var _survey_index := 0
 
 
 func _ready() -> void:
-	info = MapConfig.load_info()
+	info = MapConfig.load_info(map_name)
+	places.load_map(map_name)
 	var origin := MapConfig.world_origin(info)
 	var size := MapConfig.world_size(info)
 
@@ -23,11 +28,13 @@ func _ready() -> void:
 		size.x - edge_margin * 2.0, size.y - edge_margin * 2.0)
 	hud.player = player
 	hud.info = info
+	hud.places = places
+	hud.can_switch = switch_scene != ""
 	_add_edge_walls(origin, size)
 	_find_survey_points(origin, size)
 
 	await get_tree().process_frame  # let Terrain3D load its regions
-	_go_to_survey(0)
+	_go_to_survey(clampi(MapConfig.survey_index, 0, survey_points.size() - 1))
 	_maybe_screenshots()
 
 
@@ -46,19 +53,24 @@ func _maybe_screenshots() -> void:
 			await get_tree().process_frame
 		var img := get_viewport().get_texture().get_image()
 		var p: Vector3 = player.global_position
-		var file := "%s/%d_%s.png" % [dir, i, String(survey_points[i].name).to_snake_case().replace("'", "")]
+		var file := "%s/%s_%d_%s.png" % [dir, map_name, i, String(survey_points[i].name).to_snake_case().replace("'", "")]
 		img.save_png(file)
-		print("screenshot ", file, "  pos=", p, "  ground=", player.ground_height(p))
+		print("screenshot ", file, "  pos=", p, "  ground=", player.ground_height(p), "  area=", places.area_at(p),
+			"  creek=", places.nearest_creek(p), "  town=", places.nearest_town(p))
 	get_tree().quit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("fast_travel") and not survey_points.is_empty():
 		_go_to_survey((_survey_index + 1) % survey_points.size())
+	elif event.is_action_pressed("switch_map") and switch_scene != "":
+		MapConfig.survey_index = _survey_index
+		get_tree().change_scene_to_file(switch_scene)
 
 
 func _go_to_survey(i: int) -> void:
 	_survey_index = i
+	MapConfig.survey_index = i
 	var sp: Dictionary = survey_points[i]
 	player.place_at(sp.xz, sp.facing)
 	print("Survey point: ", sp.name)
@@ -127,7 +139,7 @@ func _find_survey_points(origin: Vector3, size: Vector2) -> void:
 	survey_points = [
 		{"name": "Lookout plateau top", "xz": Vector2(xs[plateau_i], z), "facing": -90.0},
 		{"name": "Escarpment foot", "xz": Vector2(xs[foot_i], z), "facing": -90.0},
-		{"name": "Valley floor", "xz": Vector2(xs[valley_i], z), "facing": -90.0},
+		{"name": "Valley floor", "xz": Vector2(xs[valley_i], z), "facing": 90.0},  # looking back at Lookout
 		{"name": "Taylor's Ridge crest", "xz": Vector2(xs[crest_i], z), "facing": 90.0},
 	]
 
