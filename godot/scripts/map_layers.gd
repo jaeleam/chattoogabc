@@ -188,8 +188,8 @@ func _build_backdrop(map_dir: String) -> void:
 	var verts := PackedVector3Array(); verts.resize(w * h)
 	var normals := PackedVector3Array(); normals.resize(w * h)
 	var colors := PackedColorArray(); colors.resize(w * h)
-	var low := Color(0.55, 0.57, 0.52)   # valley parkland, seen through haze
-	var high := Color(0.62, 0.62, 0.57)  # plateau and ridge tops
+	var low := Color(0.30, 0.31, 0.26)   # valley woods, seen through haze (dark, so it doesn't read as snow)
+	var high := Color(0.36, 0.35, 0.29)  # plateau and ridge tops
 	for r in h:
 		for c in w:
 			var i := r * w + c

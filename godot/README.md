@@ -46,6 +46,8 @@ Stream heights: fixed in map-data (Nov 29). Every point is at or above the carve
 | Shift | sprint (8 m/s; walking is 5 m/s) |
 | Space | jump (4.5 m/s, about 1 m) |
 | F | hover mode: constant speed 3 m above the ground, for straight-line timing |
+| V | fly mode: free flight where you look; **1 / 2 / 3 = 10 / 20 / 50 m/s**; Space climbs, C descends. It passes the edge walls but stays over the map; V again drops you back inside the playable edge |
+| Tab | full map (a small map is always in the top-right corner, with your position and heading) |
 | T | start or stop the crossing timer (elapsed time, straight-line and walked distance) |
 | F1 | next survey point: plateau top → escarpment foot → valley floor → Taylor's crest → under Lookout at z = 1.2 and 2.95 km (looking west, then east) → Way up 1–4 (bottom, facing up) → a valley ridge path |
 | F2 | switch between the current map and the previous v2 (same survey point) |
@@ -99,4 +101,7 @@ tools/prototype/     build_places.py (area names), widen_ridges.py (the scale te
 - In the map scenes, Terrain3D's `region_size` must come before `data_directory`, or it crashes on load. The build tool writes them in that order.
 - Terrain3D crashes under Godot's `--headless` *game* mode. The build tool is fine headless, but the game needs a display.
 - Placeholder ground: 64 px pixel textures, slope-blended (grass/rock). Ground textures from the vegetation and rock maps come next.
+- Map image per map: `terrain/<map>/minimap.png`, from `tools/prototype/build_minimap.py` (hillshade, water, swamps, edge, ways up, ridge paths, towns).
+- Terrain material has `projection_enabled` on (side projection for steep faces). The bluff faces still streak, because map-data's caprock bluff is a 20 m drop inside one 2 m pixel. See HANDOFF_FOR_MAP_DATA.md.
+- Test hook: `-- --views=DIR;x,height,z,yaw,pitch;...` saves pictures from given spots.
 - Test hook: `-- --screenshots=DIR` saves a picture at every survey point plus two aerial views, runs the edge walk test, then quits.

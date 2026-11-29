@@ -1,5 +1,22 @@
 # Godot build → map-data
 
+## Joe's walk: the caprock bluff faces (Nov 29, night)
+Joe's screenshots from two spots. On the bluff faces he saw streaky, "missing texture" vertical curtains with saw-tooth slivers and what looked like gaps. Some of them he couldn't climb over or get around.
+
+**Cause:** the bluff is a **20.5 m drop inside one 2 m pixel**. One row near (2180, 3900) runs 240.5 → 220.0 m between two neighbouring samples. A heightmap terrain can only draw that as a vertical curtain:
+- The ground texture is projected from above, so it smears down the face. Terrain3D's side projection didn't fix it here.
+- Wherever the bluff line runs diagonally across the grid, it steps in 2 m saw-teeth.
+- In the placeholder colours, the slivers read as gaps.
+
+**Ask:**
+1. **Spread the bluff over 3–4 pixels (6–8 m) horizontally.** That's still about 68–73°, so it stays sealed at the 50° walk limit. The face gets enough vertices to texture, and the diagonal steps stop looking like teeth. A short ledge halfway down would also read well.
+2. **Check the bluff where it wraps into creek heads on the plateau.** At about **(1950, 3610)**, the barrier follows a plateau creek hollow west and makes a box canyon ringed by 20 m walls, in ground Joe expected to walk around. If that's meant to be a gorge, maybe give it a way in or out. If not, keep the bluff on the escarpment rim only.
+3. **Way up 3's corridor (near (2180, 3900))** looks like it's cut with vertical side walls, which read as a doubled wall with a shelf in between. Sloped sides (about 40°) would read as a ravine.
+
+Godot side, meanwhile: the backdrop is darker (it read as snow), there's a fly mode (V, 10/20/50 m/s), and a map (corner and Tab). The art chat's bluff-wall and caprock sheets would eventually cover these faces with real rock meshes; that's another reason to give the bluff a few pixels of width.
+
+---
+
 ## Wider inner valley: re-imported, and how it reads under Lookout (Nov 29, evening)
 Re-synced all of `map/` from `a989c9d` and re-imported everything:
 - The 5759 × 2948 heightmap (18 regions at 1024; 11.52 × 5.90 km).

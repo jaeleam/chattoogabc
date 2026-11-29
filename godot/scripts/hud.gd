@@ -49,15 +49,22 @@ func _process(delta: float) -> void:
 	lines.append("MAP: %s%s" % [info.get("label", "?"), "   (F2 to compare)" if can_switch else ""])
 	lines.append(_where)
 	var west := _where.begins_with("Lookout")
-	lines.append("%s   %.1f m/s   ground %.0f m (≈%.0f ft real)" % [
-		"HOVER" if player.hovering else "WALK", hspeed, ground, MapConfig.real_elevation_m(ground, info, west) * 3.28084])
+	var mode := "WALK"
+	if player.flying:
+		mode = "FLY %.0f m/s (1/2/3)" % player.fly_speed
+		hspeed = player.velocity.length()
+	elif player.hovering:
+		mode = "HOVER"
+	lines.append("%s   %.1f m/s   ground %.0f m (≈%.0f ft real)%s" % [
+		mode, hspeed, ground, MapConfig.real_elevation_m(ground, info, west) * 3.28084,
+		"   %.0f m above ground" % (p.y - ground) if player.flying else ""])
 	lines.append("x %.2f / %.2f km (west→east)   z %.2f / %.2f km (north→south)" % [
 		p.x / 1000.0, size.x / 1000.0, p.z / 1000.0, size.y / 1000.0])
 	if _timing or _elapsed > 0.0:
 		var straight := Vector2(p.x - _start.x, p.z - _start.z).length()
 		lines.append("%s %02d:%02d   straight %.2f km · walked %.2f km" % [
 			"⏱" if _timing else "■", int(_elapsed) / 60, int(_elapsed) % 60, straight / 1000.0, _path / 1000.0])
-	lines.append("WASD · Shift · Space · F hover · T timer · F1 survey points · F2 map · M markers %s · Esc mouse" % [
+	lines.append("WASD · Shift · Space · F hover · V fly · T timer · Tab map · F1 survey · F2 compare · M markers %s · Esc" % [
 		"on" if layers and layers.markers_visible() else "off"])
 	label.text = "\n".join(lines)
 

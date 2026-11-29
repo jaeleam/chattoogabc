@@ -4,3 +4,4 @@
 world_background = 0
 texture_filtering = 3
 auto_shader_enabled = true
+projection_enabled = true

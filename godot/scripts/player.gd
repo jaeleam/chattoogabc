@@ -2,6 +2,7 @@ class_name TestWalker
 extends CharacterBody3D
 ## First-person test walker for checking scale and crossing times.
 ##   WASD move · Shift sprint · Space jump · F hover (fixed height, ignores slopes)
+##   V fly (free flight; 1/2/3 = 10/20/50 m/s; Space up, C down; goes past the edge walls)
 ##   T start/stop crossing timer · F1 jump to the next survey point · Esc frees the mouse
 
 signal teleported
@@ -12,6 +13,9 @@ signal teleported
 @export var mouse_sensitivity := 0.0025
 
 var hovering := false
+var flying := false
+var fly_speed := 20.0
+const FLY_SPEEDS := [10.0, 20.0, 50.0]
 var terrain: Terrain3D
 var bounds := Rect2()  # world XZ rect the player is kept inside
 var bounds_polygon := PackedVector2Array()  # playable edge; the walker can't leave it
@@ -38,7 +42,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event.is_action_pressed("toggle_hover"):
 		hovering = not hovering
+		flying = false
 		velocity = Vector3.ZERO
+	elif event.is_action_pressed("toggle_fly"):
+		flying = not flying
+		hovering = false
+		velocity = Vector3.ZERO
+		$CollisionShape3D.disabled = flying
+		if not flying:
+			_land()
+	elif event.is_action_pressed("speed_1"):
+		fly_speed = FLY_SPEEDS[0]
+	elif event.is_action_pressed("speed_2"):
+		fly_speed = FLY_SPEEDS[1]
+	elif event.is_action_pressed("speed_3"):
+		fly_speed = FLY_SPEEDS[2]
 
 
 func _physics_process(delta: float) -> void:
@@ -48,6 +66,24 @@ func _physics_process(delta: float) -> void:
 	dir = dir.normalized()
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 
+	if flying:
+		# Free flight along the view direction; Space climbs, C descends.
+		var look := -camera.global_transform.basis.z
+		var right := camera.global_transform.basis.x
+		var v := (look * -input.y + right * input.x)
+		if Input.is_action_pressed("jump"):
+			v.y += 1.0
+		if Input.is_action_pressed("fly_down"):
+			v.y -= 1.0
+		velocity = v.normalized() * fly_speed if v.length() > 0.01 else Vector3.ZERO
+		global_position += velocity * delta
+		global_position.y = maxf(global_position.y, ground_height(global_position) + 1.5)
+		var p := global_position
+		if bounds.size != Vector2.ZERO:
+			p.x = clampf(p.x, bounds.position.x, bounds.end.x)
+			p.z = clampf(p.z, bounds.position.y, bounds.end.y)
+		global_position = p
+		return
 	if hovering:
 		# Straight-line test: constant ground speed, glued a few meters above the surface.
 		global_position += dir * speed * delta
@@ -65,6 +101,16 @@ func _physics_process(delta: float) -> void:
 	_keep_in_bounds()
 
 
+## Drop out of flight: back inside the playable edge if needed, then onto the ground.
+func _land() -> void:
+	var p := global_position
+	if not bounds_polygon.is_empty() and not Geometry2D.is_point_in_polygon(Vector2(p.x, p.z), bounds_polygon):
+		p = _last_inside
+	p.y = ground_height(p) + 1.5
+	global_position = p
+	reset_physics_interpolation()
+
+
 func ground_height(pos: Vector3) -> float:
 	if terrain and terrain.data:
 		var h: float = terrain.data.get_height(pos)
@@ -78,6 +124,8 @@ func place_at(xz: Vector2, facing_deg: float = 90.0) -> void:
 	pos.y = ground_height(pos) + 1.5
 	global_position = pos
 	_last_inside = pos
+	flying = false
+	$CollisionShape3D.disabled = false
 	rotation_degrees.y = facing_deg
 	velocity = Vector3.ZERO
 	reset_physics_interpolation()

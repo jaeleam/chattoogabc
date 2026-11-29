@@ -43,6 +43,10 @@ func _ready() -> void:
 	layers.terrain = terrain
 	add_child(layers)
 	hud.layers = layers
+	var minimap := Minimap.new()
+	minimap.name = "Minimap"
+	hud.add_child(minimap)
+	minimap.setup(map_name, player)
 
 	await get_tree().process_frame  # let Terrain3D load its regions
 	layers.build(MapConfig.map_dir(map_name) + "/layers", places)
@@ -50,12 +54,17 @@ func _ready() -> void:
 	_maybe_screenshots()
 
 
-## Test hook: `-- --screenshots=DIR` saves a picture from every survey point, then quits.
+## Test hooks:
+##   -- --screenshots=DIR   a picture at every survey point + aerials + edge test, then quit
+##   -- --views=DIR;x,height,z,yaw,pitch;...   pictures from given spots (height above ground), then quit
 func _maybe_screenshots() -> void:
 	var dir := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--screenshots="):
 			dir = a.get_slice("=", 1)
+		elif a.begins_with("--views="):
+			await _views(a.trim_prefix("--views="))
+			return
 	if dir.is_empty():
 		return
 	DirAccess.make_dir_recursive_absolute(dir)
@@ -90,6 +99,22 @@ func _maybe_screenshots() -> void:
 			await get_tree().physics_frame
 		Input.action_release("move_forward")
 		print("edge test: walked north from z=530, stopped at z=%.1f (edge at z=500)" % player.global_position.z)
+	get_tree().quit()
+
+
+func _views(spec: String) -> void:
+	var parts := spec.split(";")
+	var dir := parts[0]
+	DirAccess.make_dir_recursive_absolute(dir)
+	player.set_physics_process(false)
+	for i in range(1, parts.size()):
+		var v := parts[i].split(",")
+		player.place_at(Vector2(float(v[0]), float(v[2])), float(v[3]))
+		player.global_position.y = player.ground_height(player.global_position) + float(v[1])
+		player.head.rotation_degrees.x = float(v[4])
+		for f in 40:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s/%s_view_%d.png" % [dir, map_name, i])
 	get_tree().quit()
 
 
