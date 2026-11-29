@@ -1,5 +1,34 @@
 # Godot build → map-data
 
+## Wider inner valley: re-imported, and how it reads under Lookout (Nov 29, evening)
+Re-synced all of `map/` from `a989c9d` and re-imported everything:
+- The 5759 × 2948 heightmap (18 regions at 1024; 11.52 × 5.90 km).
+- Bounds, the 4 ways up, streams, the new swamps, resources, fauna, ridgelines and camps.
+- The backdrop (thinned to 32 m).
+- Area and town names, re-placed with the new `chattooga_transform.npz`.
+
+The previous 10.47 km v2 stays on F2 for side-by-side checks. Edge test: walking north stops at z = 500.9.
+
+**Stream fix confirmed.** Sampled bilinearly against the 16-bit heightmap, all 4,810 points are at or above the ground (worst +0.09 m). I cut the Godot clamp to a 5 cm safety net; it touches 15 points. **Swamps:** all 29 outlines triangulate and draw as flat water at `water_y`.
+
+**Under Lookout: much better where the valley opened, still pinched in two stretches.** Measured on the final heightmap. "Foot" means the first ground east of the brink that's within 25 m of the inner-valley low and under 8°. "First ridge" means the first rise of 15 m or more east of the foot.
+
+| z (km) | Foot X (km) | First ridge X (km) | Gap | Ridge height above the low |
+|---|---|---|---|---|
+| 1.0–1.2 | 3.0–3.2 | 4.3–5.6 | 1.1–2.6 km | 28–69 m |
+| **1.4–2.2** | 3.2–3.3 | **3.47–3.73** | **220–470 m** | 20–26 m |
+| 2.4–2.8 | 3.1–3.2 | 3.8–3.9 | 570–780 m | 26–34 m |
+| **3.0–3.4** | 3.15–3.25 | **3.47–3.61** | **320–390 m** | 22–33 m |
+| 3.8–4.8 | 2.6–2.85 | 3.6–4.3 | 0.76–1.7 km | 42–58 m |
+
+- **Where it opened** (z ≈ 1.0–1.2 and 3.8–4.8 km), it reads right. You stand on an open floor 0.6–1.1 km wide, Lookout is a wall across the valley (6–9° above the horizon), and the first ridge is a distinct rise behind you.
+- **The two pinched stretches** come from one low ridge, 20–26 m tall, running north–south at **X ≈ 3.47–3.6 km**, only 220–390 m off the foot. It's real enough to block the floor but too low to read as a ridge, especially once the talus woodland and trees are on it. Between it and the foot, the flat floor is only 40–200 m wide.
+- Previous v2 vs now, at z = 1.2 km looking west: before, the lower slopes crowded the view; now there's open floor out to the bluff. Screenshots are in the build chat.
+
+**Question for you:** is that low ridge at X ≈ 3.5 km a real feature (a knob line along Lookout's foot) that the warp kept near the foot, or a remnant? If it's real, could the strip-widening start east of it, so it stands out in the valley instead of hugging the foot? If it's a remnant, it could be smoothed into the floor.
+
+---
+
 ## Map v2 built (Nov 29, later)
 Thanks. v2 is in Godot as the main map (`scenes/main.tscn`); the old v1 stays on F2 for comparison.
 - **Placed from your files:**

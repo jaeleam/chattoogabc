@@ -54,6 +54,9 @@ func build(layers_dir: String, _places: Places) -> void:
 	var streams = _load(layers_dir + "/chattooga_streams.json")
 	if streams:
 		_build_water(streams.streams)
+	var swamps = _load(layers_dir + "/chattooga_swamps.json")
+	if swamps:
+		_build_swamps(swamps.swamps)
 	var res = _load(layers_dir + "/chattooga_resources.json")
 	if res:
 		_build_sites(res.sites)
@@ -103,13 +106,12 @@ func _build_water(streams: Array) -> void:
 		if pts.size() < 2:
 			continue
 		var half: float = float(s.width_m) * 0.5
-		var min_depth: float = clampf(float(s.get("depth_m", 1.0)) * 0.5, 0.3, 1.0)
+		var min_depth := 0.05  # safety net only; map-data fixed stream heights (Nov 29)
 		var prev_l := Vector3.ZERO
 		var prev_r := Vector3.ZERO
 		for i in pts.size():
 			var p := Vector3(pts[i][0], pts[i][1], pts[i][2])
-			# map-data v2 bug: many small creeks carry water heights below their channel bed.
-			# Keep the surface at least a shallow depth above the ground until that's fixed.
+			# Never let the surface dip under the ground (map-data samples the final carved terrain).
 			water_points += 1
 			if terrain and terrain.data:
 				var g: float = terrain.data.get_height(p)
@@ -139,6 +141,35 @@ func _build_water(streams: Array) -> void:
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+
+
+## Swamp water: a flat plane at water_y inside each outline (ground there is carved 0.25 m low).
+func _build_swamps(swamps: Array) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_normal(Vector3.UP)
+	var n := 0
+	for sw in swamps:
+		var poly := PackedVector2Array()
+		for pt in sw.outline_xz:
+			poly.append(Vector2(pt[0], pt[1]))
+		var tris := Geometry2D.triangulate_polygon(poly)
+		var y: float = sw.water_y
+		for i in tris:
+			st.add_vertex(Vector3(poly[i].x, y, poly[i].y))
+		if not tris.is_empty():
+			n += 1
+	var mi := MeshInstance3D.new()
+	mi.name = "Swamps"
+	mi.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = WATER_COLOR.darkened(0.15).lerp(Color(0.35, 0.38, 0.25), 0.3)
+	mat.roughness = 0.2
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	print("MapLayers: %d of %d swamp patches drawn" % [n, swamps.size()])
 
 
 # --- Backdrop ----------------------------------------------------------------

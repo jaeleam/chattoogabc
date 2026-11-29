@@ -1,12 +1,12 @@
 {
-  "built": "2026-11-29T20:57:25",
+  "built": "2026-11-29T22:42:04",
   "height_px": 2948,
-  "label": "Map v2",
-  "max_height": 377.099975585938,
+  "label": "Map v2 (wider inner valley)",
+  "max_height": 377.099945068359,
   "min_height": 0.0,
   "source": "res://data/terrain/chattooga_height_carved_meters.exr",
   "vertex_spacing": 2.0,
   "vertical_squeeze": 1.25,
   "vertical_squeeze_west": 1.15,
-  "width_px": 5233
+  "width_px": 5759
 }

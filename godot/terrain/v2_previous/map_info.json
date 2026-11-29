@@ -1,0 +1,12 @@
+{
+  "built": "2026-11-29T22:42:06",
+  "height_px": 2948,
+  "label": "Previous v2 (narrow inner valley)",
+  "max_height": 377.099975585938,
+  "min_height": 0.0,
+  "source": "res://data_prev/v2/terrain/chattooga_height_carved_meters.exr",
+  "vertex_spacing": 2.0,
+  "vertical_squeeze": 1.25,
+  "vertical_squeeze_west": 1.15,
+  "width_px": 5233
+}

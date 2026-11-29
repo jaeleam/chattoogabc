@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_onk8u"]
+[ext_resource type="Terrain3DMaterial" path="res://terrain/material.tres" id="2_r7dbg"]
+[ext_resource type="Terrain3DAssets" path="res://terrain/assets.tres" id="3_iisnc"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_ntn5f"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="5_luo1b"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_bwd2v"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="7_apnyq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1xx2"]
+sky_top_color = Color(0.42, 0.55, 0.7, 1)
+sky_horizon_color = Color(0.74, 0.76, 0.76, 1)
+ground_horizon_color = Color(0.62, 0.62, 0.58, 1)
+
+[sub_resource type="Sky" id="Sky_w2nfv"]
+sky_material = SubResource("ProceduralSkyMaterial_s1xx2")
+
+[sub_resource type="Environment" id="Environment_oaint"]
+background_mode = 2
+sky = SubResource("Sky_w2nfv")
+ambient_light_source = 3
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7, 0.74, 0.78, 1)
+fog_density = 1.0
+fog_aerial_perspective = 0.25
+fog_depth_curve = 1.6
+fog_depth_begin = 2000.0
+fog_depth_end = 24000.0
+
+[node name="Main" type="Node3D" unique_id=1056422034]
+script = ExtResource("1_onk8u")
+map_name = "v2_previous"
+switch_scene = "res://scenes/main.tscn"
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1499948026]
+region_size = 1024
+data_directory = "res://terrain/v2_previous/data"
+material = ExtResource("2_r7dbg")
+assets = ExtResource("3_iisnc")
+vertex_spacing = 2.0
+displacement_sharpness = 0.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=770806327]
+environment = SubResource("Environment_oaint")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1298633191]
+transform = Transform3D(0.49999997, 0.4967318, -0.70940655, 0, 0.81915206, 0.57357645, 0.86602545, -0.2867882, 0.409576, 0, 0, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 600.0
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1264773996 instance=ExtResource("4_ntn5f")]
+floor_max_angle = 0.872665
+floor_snap_length = 0.5
+script = ExtResource("5_luo1b")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1332964612 instance=ExtResource("6_bwd2v")]
+script = ExtResource("7_apnyq")

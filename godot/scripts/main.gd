@@ -204,6 +204,11 @@ func _find_survey_points(origin: Vector3, size: Vector2) -> void:
 		survey_points.append({"name": "Escarpment foot", "xz": Vector2(xs[foot_i], z), "facing": -90.0})
 		survey_points.append({"name": "Valley floor", "xz": Vector2(xs[valley_i], z), "facing": 90.0})  # looking back at Lookout
 		survey_points.append({"name": "Taylor's Ridge crest", "xz": Vector2(xs[crest_i], z), "facing": 90.0})
+	for zk in [1.2, 2.95]:
+		var u := _under_lookout(origin, size, zk * 1000.0)
+		if not u.is_empty():
+			survey_points.append({"name": "Under Lookout z=%.1f km (west)" % zk, "xz": u.xz, "facing": 90.0})
+			survey_points.append({"name": "Under Lookout z=%.1f km (east)" % zk, "xz": u.xz, "facing": -90.0})
 	for w in places.ways_up:
 		var bottom := Vector2(w.bottom_xz[0], w.bottom_xz[1])
 		var top := Vector2(w.top_xz[0], w.top_xz[1])
@@ -221,6 +226,40 @@ func _find_survey_points(origin: Vector3, size: Vector2) -> void:
 		survey_points.append({"name": "Ridge path (%d m)" % best.length_m, "xz": a, "facing": _facing(b - a)})
 	if survey_points.is_empty():
 		survey_points = [{"name": "Center", "xz": Vector2(origin.x + size.x * 0.5, z), "facing": 90.0}]
+
+
+## The low point of the inner valley between Lookout's foot and the first ridge, on row z.
+func _under_lookout(origin: Vector3, size: Vector2, z: float) -> Dictionary:
+	var step := 10.0
+	var xs: Array[float] = []
+	var hs: Array[float] = []
+	var x := origin.x + 20.0
+	while x < origin.x + size.x * 0.6:
+		xs.append(x)
+		hs.append(player.ground_height(Vector3(x, 0, z)))
+		x += step
+	if xs.size() < 20:
+		return {}
+	var top := _argmax(hs, 0, int(xs.size() * 0.5))
+	var low := hs[top]
+	for i in range(top, mini(top + 300, xs.size())):
+		low = minf(low, hs[i])
+	var foot := top
+	while foot < xs.size() - 2 and hs[foot] > low + 25.0:
+		foot += 1
+	# First ridge: ground rises 15 m above the lowest point seen since the foot.
+	var run_min := hs[foot]
+	var min_i := foot
+	for i in range(foot, xs.size()):
+		if hs[i] < run_min:
+			run_min = hs[i]
+			min_i = i
+		elif hs[i] > run_min + 15.0:
+			break
+	var p := Vector2(xs[min_i], z)
+	if not _inside(p, 30.0):
+		return {}
+	return {"xz": p}
 
 
 ## rotation_degrees.y that makes the walker look along a map-space direction.
