@@ -1,4 +1,4 @@
-"""Camps for a fall snapshot ~15,000 years ago: a few big settled camps, smaller nomadic camps, hostile spawn camps.
+"""Camps for a fall snapshot ~12,500 years ago: a few big settled camps, smaller nomadic camps, hostile spawn camps.
 Placement rules from Southeastern Paleoindian settlement research:
  - sites cluster where major rivers, physiographic boundaries (here: the Lookout escarpment foot) and stone sources meet
  - shoals/fords and creek mouths (confluences) draw sites
@@ -15,7 +15,7 @@ from paths import WORK
 
 OUT = sys.argv[1]; MAP = os.path.dirname(os.path.abspath(OUT.rstrip('/')))
 S = M.SPACING
-rng = np.random.default_rng(15000)
+rng = np.random.default_rng(15000)   # seed kept so camp positions stay put
 H = np.load(f'{WORK}/carved.npy').astype('float64'); GH, GW = H.shape
 water = np.load(f'{WORK}/water.npy'); swamp = np.load(f'{WORK}/swamp.npy'); rock = np.load(f'{WORK}/rock.npy')
 veg = np.load(f'{WORK}/veg.npy'); inside = np.load(f'{WORK}/inside.npy'); gbrow = np.load(f'{WORK}/gbrow.npy')
@@ -130,7 +130,7 @@ roles = [
     ('plateau hunting camp', 1.5 * near(d_water, 300) + 1.0 * (veg == 2) + 0.8 * near(d_trail, 300),
      (rock == 1) & (cols < gbrow[:, None] - 50), '3-6 hunters up top; brush lean-tos at a glade edge'),
     ('nut and hide camp', 2.0 * (veg == 4) + 1.0 * near(d_water, 300) + 0.6 * np.clip(-northness, 0, 1),
-     ndimage.binary_dilation(veg == 4, iterations=15), '4-8 people; gathering acorns in a sheltered oak hollow, scraping hides'),
+     ndimage.binary_dilation(veg == 4, iterations=15), '4-8 people; gathering beechnuts and acorns in a sheltered cove, scraping hides'),
 ]
 for name, sc, msk, crew in roles:
     place('nomadic_camp', sc, 1 if name != 'hunting camp' else 2, lambda q: 1100 if q['type'] != 'settled_camp' else 1300, msk, fmt_near,
@@ -182,7 +182,7 @@ for item in outc:
     item['real_world'] = {'lat': la, 'lon': lo, 'near': desc}
 os.makedirs(OUT, exist_ok=True)
 json.dump({'coord_note': 'Godot X east, Z south, Y up; origin at map top-left; meters',
-           'snapshot': 'Fall, ~15,000 years ago',
+           'snapshot': 'Fall, ~12,500 years ago',
            'camps': outc,
            'confluences_xyz': [[round(x, 1), round(float(H[int(z / S), int(x / S)]), 2), round(z, 1)] for x, _, z in conf]},
           open(f'{OUT}/chattooga_camps.json', 'w'), indent=1, allow_nan=False)

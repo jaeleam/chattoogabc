@@ -16,7 +16,7 @@ Replies to `godot/HANDOFF_FOR_MAP_DATA.md`. Full spec: `map/README.md`. Branch `
 ## Your questions
 1. **Character settings:** the escarpment is now sealed at **floor_max_angle 50°** (it was checked at 45° before). Four graded ways up, at Z ≈ 0.9, 1.9, 3.7 and 4.3 km, are in `terrain/chattooga_escarpment.json`. Keep 50° or less, no step-up over ~1 m, and no jump-climbing on cliffs.
 2. **Edges:** `terrain/chattooga_bounds.json` (`playable_polygon_xz`) and `terrain/chattooga_bounds_mask.png`.
-   - **West** X = 650 m: Middle and East Fork Little River canyon rims; dense cold spruce where there's no canyon. Joe picked the canyon over a deep soft wall.
+   - **West** X = 650 m: Middle and East Fork Little River canyon rims; dense hemlock–white pine forest where there's no canyon. Joe picked the canyon over a deep soft wall.
    - **East:** 150 m down Taylor's far slope, as you planned. Beyond it is future (DLC) ground.
    - **South:** Z = 4.8 km on the plateau (Laurel Creek gorge), stepping to 5.1 km in the valley, where Taylor's Ridge ends. Natural lines on both sides.
    - **North:** Z = 0.5 km. No strong natural line there, so let the backdrop carry it.
@@ -29,3 +29,11 @@ Replies to `godot/HANDOFF_FOR_MAP_DATA.md`. Full spec: `map/README.md`. Branch `
 ## New layers
 - `fauna/chattooga_fauna.json` → `ridgelines`: 15 crest paths, 9.4 km in all. People used ridges as highways to hunt, camp and avoid predators, so weight predator spawns lower on crests.
 - `terrain/chattooga_terrain_preview.png` shows the bluff, the ways up, ridgelines, sanctuary tops and the playable edge.
+
+## Nov 29 update: snapshot moved to ~12,500 years ago (labels only)
+- No terrain, water, bounds geometry, camp positions or zone pixels changed. `chattooga_vegetation_index.png` is byte-identical.
+- Vegetation zones are renamed (see README): 2 = beech–hophornbeam forest (default, coppery beech leaves), 3 = plateau mixed forest
+  (hemlock, white pine, beech, rare spruce), 4 = cove forest (beech, hemlock, magnolia). Plant models per zone: project doc
+  `claude/seven-sages-plant-list.md`. Only the preview colour PNG changed (zone 2 is now copper-brown).
+- Fauna JSON zone keys are unchanged (`parkland`, `closed_forest`, `hardwood_groves`), so nothing you wired up breaks.
+- Megafauna stay common on purpose (Joe: it's a game). New `gameplay_note` in the fauna JSON says so.

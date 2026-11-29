@@ -1,5 +1,5 @@
 """Playable area of the Chattooga map (game coordinates, meters).
-West: plateau canyon rims (Middle/East Fork Little River) ~0.65 km in; dense spruce where there's no canyon.
+West: plateau canyon rims (Middle/East Fork Little River) ~0.65 km in; dense hemlock-white pine forest where there's no canyon.
 East: a wall ~150 m down Taylor's Ridge's far (east) slope, so the crest is walkable with a view out.
 South: Laurel Creek gorge on the plateau (~4.8 km) and the south end of Taylor's Ridge in the valley (~5.1 km).
 North: ~0.5 km in; no strong natural line there, the backdrop carries the view."""

@@ -82,7 +82,7 @@
    "active": "day",
    "season": "all year",
    "threat": "high if provoked; bulls solitary",
-   "evidence": "regional: browsed spruce and jack pine; found in spring deposits in open spruce-pine parkland",
+   "evidence": "regional: browsers found in spring deposits across the Southeast; dying out around 12,600 yr ago (kept common for gameplay)",
    "notes": "Family groups of cows and calves; bulls alone. Gather at springs and licks."
   },
   {
@@ -13845,5 +13845,6 @@
    ]
   }
  ],
+ "gameplay_note": "Snapshot ~12,500 years ago, when the real megafauna were in their last centuries. Joe's call: keep megafauna more common than they really were, for fun. Spawn weights here are game numbers, not population estimates.",
  "ridgeline_note": "Crest paths: people travelled, hunted and camped along ridges; ground predators patrol the valleys more. Suggest lower predator spawn weight on crests."
 }
