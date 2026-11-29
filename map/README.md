@@ -135,6 +135,16 @@ nodule spots; 3 coal seams + 8 coal float spots on the plateau. Real geology pic
 | Giant short-faced bear | roams; drawn to carcasses | 1 | apex |
 | Black bear | forest, groves; winter cave dens | 1–3 | medium |
 
+### people/ — camps for a fall snapshot ~15,000 years ago
+`chattooga_camps.json` → `camps[]`: `type`, `pos_xyz`, `size`, `people`, `near` (what's close and how far), `fall_activities`,
+`real_world` (lat/lon and nearest town, for comparing with known sites), plus `structures` / `role` / `tactic` by type.
+| Type | Count | Where and why |
+|---|---|---|
+| `settled_camp` | 3 | Gathering camps of several families (25–60 people): two on Chattooga River terraces at fords and creek mouths, one at the foot of Lookout by a spring and a chert quarry. Early sites cluster where rivers, physiographic boundaries and stone sources meet. |
+| `nomadic_camp` | 6 | Small task camps: 2 hunting camps at grazing grounds, a stone-working camp at a chert quarry (heat-treating pit), a ridge overlook camp, a plateau hunting camp, and a nut-and-hide camp in an oak hollow. |
+| `hostile_camp` | 5 | Raider spawn points that pop up and move: they watch the ways up Lookout, fords and trails from cover, and stay 1.5 km or more from the big camps. |
+`confluences_xyz` lists creek mouths. `chattooga_camps_preview.png` maps it all.
+
 ### backdrop/
 | File | What it is |
 |---|---|
