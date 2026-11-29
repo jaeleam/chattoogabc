@@ -1,0 +1,31 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Texture2D" path="res://terrain/textures/grass_albedo_height.res" id="1_8xyig"]
+[ext_resource type="Texture2D" path="res://terrain/textures/grass_normal_rough.res" id="2_qibj5"]
+[ext_resource type="Texture2D" path="res://terrain/textures/rock_albedo_height.res" id="3_c8ieb"]
+[ext_resource type="Texture2D" path="res://terrain/textures/rock_normal_rough.res" id="4_jlkbp"]
+[ext_resource type="Texture2D" path="res://terrain/textures/dirt_albedo_height.res" id="5_jiesh"]
+[ext_resource type="Texture2D" path="res://terrain/textures/dirt_normal_rough.res" id="6_tc68g"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_56c0w"]
+name = "Grass"
+albedo_texture = ExtResource("1_8xyig")
+normal_texture = ExtResource("2_qibj5")
+uv_scale = 0.15
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_wsh2u"]
+name = "Rock"
+id = 1
+albedo_texture = ExtResource("3_c8ieb")
+normal_texture = ExtResource("4_jlkbp")
+uv_scale = 0.12
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_agc40"]
+name = "Dirt"
+id = 2
+albedo_texture = ExtResource("5_jiesh")
+normal_texture = ExtResource("6_tc68g")
+uv_scale = 0.15
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_56c0w"), SubResource("Terrain3DTextureAsset_wsh2u"), SubResource("Terrain3DTextureAsset_agc40")])

@@ -1,0 +1,93 @@
+class_name TestWalker
+extends CharacterBody3D
+## First-person test walker for checking scale and crossing times.
+##   WASD move · Shift sprint · Space jump · F hover (fixed height, ignores slopes)
+##   T start/stop crossing timer · F1 jump to the next survey point · Esc frees the mouse
+
+signal teleported
+
+@export var walk_speed := MapConfig.WALK_SPEED
+@export var sprint_speed := MapConfig.SPRINT_SPEED
+@export var jump_velocity := 4.5
+@export var mouse_sensitivity := 0.0025
+
+var hovering := false
+var terrain: Terrain3D
+var bounds := Rect2()  # world XZ rect the player is kept inside
+
+@onready var head: Node3D = $Head
+@onready var camera: Camera3D = $Head/Camera3D
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		head.rotate_x(-event.relative.y * mouse_sensitivity)
+		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	elif event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event.is_action_pressed("toggle_hover"):
+		hovering = not hovering
+		velocity = Vector3.ZERO
+
+
+func _physics_process(delta: float) -> void:
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var dir := (transform.basis * Vector3(input.x, 0, input.y))
+	dir.y = 0
+	dir = dir.normalized()
+	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+
+	if hovering:
+		# Straight-line test: constant ground speed, glued a few meters above the surface.
+		global_position += dir * speed * delta
+		global_position.y = ground_height(global_position) + MapConfig.HOVER_HEIGHT
+		velocity = dir * speed
+	else:
+		if not is_on_floor():
+			velocity.y -= _gravity * delta
+		if Input.is_action_just_pressed("jump") and is_on_floor():
+			velocity.y = jump_velocity
+		velocity.x = dir.x * speed
+		velocity.z = dir.z * speed
+		move_and_slide()
+
+	_keep_in_bounds()
+
+
+func ground_height(pos: Vector3) -> float:
+	if terrain and terrain.data:
+		var h: float = terrain.data.get_height(pos)
+		if not is_nan(h):
+			return h
+	return 0.0
+
+
+func place_at(xz: Vector2, facing_deg: float = 90.0) -> void:
+	var pos := Vector3(xz.x, 0, xz.y)
+	pos.y = ground_height(pos) + 1.5
+	global_position = pos
+	rotation_degrees.y = facing_deg
+	velocity = Vector3.ZERO
+	reset_physics_interpolation()
+	teleported.emit()
+
+
+func _keep_in_bounds() -> void:
+	if bounds.size == Vector2.ZERO:
+		return
+	var p := global_position
+	p.x = clampf(p.x, bounds.position.x, bounds.end.x)
+	p.z = clampf(p.z, bounds.position.y, bounds.end.y)
+	if p.y < ground_height(p) - 5.0:  # fell through somewhere: pop back up
+		p.y = ground_height(p) + 1.5
+		velocity = Vector3.ZERO
+	global_position = p

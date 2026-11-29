@@ -1,0 +1,5 @@
+.godot/
+export/
+*.zip
+# Copied from ../map by tools/sync_map_data.sh; the map-data branch is the source of truth.
+data/

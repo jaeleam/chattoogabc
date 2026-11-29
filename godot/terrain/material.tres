@@ -1,0 +1,6 @@
+[gd_resource type="Terrain3DMaterial" format=3]
+
+[resource]
+world_background = 0
+texture_filtering = 3
+auto_shader_enabled = true
