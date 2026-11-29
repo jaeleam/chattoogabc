@@ -3,7 +3,8 @@ extends Node3D
 ## Places the map-data JSON layers in the world, straight from their game coordinates:
 ##   - water: a flat ribbon along every stream centerline at its water height (always on)
 ##   - markers (M toggles): resource sites, caves, fauna features, the four ways up,
-##     ridge paths, game trails and waterfalls, with labels on the important ones.
+##     ridge paths, game trails, waterfalls and people's camps, with labels.
+##   - backdrop: low-detail scenery 10 km past every edge (terrain/<map>/backdrop.bin)
 ## Reads res://terrain/<map>/layers/*.json (copies of map-data's files).
 
 const WATER_COLOR := Color(0.24, 0.36, 0.42)
@@ -24,6 +25,11 @@ const FEATURE_STYLE := {
 	"grazing_ground": [Color(0.55, 0.85, 0.35), 8.0, true],
 	"ford": [Color(0.25, 0.45, 1.00), 8.0, true],
 	"den": [Color(0.85, 0.20, 0.20), 10.0, true],
+}
+const CAMP_COLOR := {
+	"settled_camp": Color(0.95, 0.75, 0.35),
+	"nomadic_camp": Color(0.85, 0.85, 0.55),
+	"hostile_camp": Color(0.95, 0.30, 0.25),
 }
 
 var _markers: Node3D
@@ -58,6 +64,15 @@ func build(layers_dir: String, _places: Places) -> void:
 			_line(r.points_xyz, Color(1.0, 0.55, 0.1), 0.6)
 		for t in fauna.get("trails", []):
 			_line(t.points_xyz, Color(0.55, 0.35, 0.2), 0.4)
+	var camps = _load(layers_dir + "/chattooga_camps.json")
+	if camps:
+		for c in camps.camps:
+			var p := Vector3(c.pos_xyz[0], c.pos_xyz[1], c.pos_xyz[2])
+			var col: Color = CAMP_COLOR.get(c.type, Color.WHITE)
+			_pillar(p, 16.0, col)
+			var title := "%s (%s)" % [String(c.type).replace("_", " ").capitalize(), c.get("size", "")]
+			_label(title + "\n" + String(c.get("people", "")), p + Vector3(0, 21.0, 0), col, 3000.0, 1.3)
+	_build_backdrop(layers_dir.get_base_dir())
 	var esc = _load(layers_dir + "/chattooga_escarpment.json")
 	if esc:
 		for r in esc.routes:
@@ -124,6 +139,63 @@ func _build_water(streams: Array) -> void:
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+
+
+# --- Backdrop ----------------------------------------------------------------
+
+func _build_backdrop(map_dir: String) -> void:
+	var meta = _load(map_dir + "/backdrop.json")
+	if not meta:
+		return
+	var w := int(meta.width)
+	var h := int(meta.height)
+	var sp: float = meta.spacing_m
+	var heights := FileAccess.get_file_as_bytes(map_dir + "/backdrop.bin").to_float32_array()
+	if heights.size() != w * h:
+		push_warning("MapLayers: backdrop size mismatch")
+		return
+	var verts := PackedVector3Array(); verts.resize(w * h)
+	var normals := PackedVector3Array(); normals.resize(w * h)
+	var colors := PackedColorArray(); colors.resize(w * h)
+	var low := Color(0.55, 0.57, 0.52)   # valley parkland, seen through haze
+	var high := Color(0.62, 0.62, 0.57)  # plateau and ridge tops
+	for r in h:
+		for c in w:
+			var i := r * w + c
+			var y := heights[i]
+			verts[i] = Vector3(meta.nw_x + c * sp, y, meta.nw_z + r * sp)
+			var hl := heights[r * w + maxi(c - 1, 0)]
+			var hr := heights[r * w + mini(c + 1, w - 1)]
+			var hu := heights[maxi(r - 1, 0) * w + c]
+			var hd := heights[mini(r + 1, h - 1) * w + c]
+			normals[i] = Vector3(hl - hr, 2.0 * sp, hu - hd).normalized()
+			colors[i] = low.lerp(high, clampf(y / 350.0, 0.0, 1.0))
+	var idx := PackedInt32Array(); idx.resize((w - 1) * (h - 1) * 6)
+	var k := 0
+	for r in h - 1:
+		for c in w - 1:
+			var a := r * w + c
+			idx[k] = a; idx[k + 1] = a + 1; idx[k + 2] = a + w
+			idx[k + 3] = a + 1; idx[k + 4] = a + w + 1; idx[k + 5] = a + w
+			k += 6
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 1.0
+	var mi := MeshInstance3D.new()
+	mi.name = "Backdrop"
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	print("MapLayers: backdrop %d x %d at %.0f m" % [w, h, sp])
 
 
 # --- Markers -----------------------------------------------------------------

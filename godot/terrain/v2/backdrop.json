@@ -1,0 +1,8 @@
+{
+ "height": 810,
+ "note": "float32 row-major heights (m); play area sunk 40 m under the Terrain3D map",
+ "nw_x": -10000.0,
+ "nw_z": -10000.0,
+ "spacing_m": 32.0,
+ "width": 953
+}

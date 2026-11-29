@@ -14,7 +14,7 @@ if head -c 40 "$src/terrain/chattooga_height_carved_meters.exr" | grep -q "git-l
   echo "map/ files are still LFS pointers: run 'git lfs pull' first"; exit 1
 fi
 mkdir -p "$dst"
-for layer in terrain water geology vegetation fauna; do  # all map-data layers
+for layer in terrain water geology vegetation fauna backdrop people; do  # all map-data layers
   [ -d "$src/$layer" ] && cp -r "$src/$layer" "$dst/"
 done
 cp "$src/README.md" "$dst/MAP_DATA_README.md"

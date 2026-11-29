@@ -32,6 +32,8 @@ All positions come straight from the JSON files (X east, Z south, meters, NW cor
   - Fauna features: springs, mineral licks, grazing grounds, fords, dens with species.
   - Lines: the 4 ways up (yellow, with length and max grade), the 15 ridge paths (orange), the 49 game trails (brown).
   - Waterfalls.
+  - People's camps (14: settled, nomadic, hostile), from `people/chattooga_camps.json`.
+- **Backdrop:** map-data's 16 m backdrop, thinned to 32 m (953 × 810), drawn as one mesh 10 km past every edge. The play area is sunk 40 m beneath the detailed terrain. Built by `tools/build_backdrop.gd` into `terrain/v2/backdrop.bin`.
 - **Readout names:** area, nearest named creek, nearest modern town, plus "on Way up N" or "on a ridge path" when you're on one.
 
 **Known map-data issue (v2):** on 74 of the 113 streams, mostly the small creeks, `points_xyz` Y (water height) sits below the carved channel. It's up to 200 m below on the plateau creeks. The line positions are right; only the heights are off. Until it's fixed, `map_layers.gd` raises any stream point to at least half its depth (0.3–1 m) above the ground. That touched 2,832 of 4,812 points. Remove the clamp once map-data fixes the heights.
@@ -60,7 +62,8 @@ When `map/` changes, merge `map-data` into this branch, then from the repo root:
 git lfs pull
 bash godot/tools/sync_map_data.sh
 godot --headless --path godot --script res://tools/build_map.gd -- --height=res://data/terrain/chattooga_height_carved_meters.exr --name=v2 --label="Map v2" --switch-to=v1 --vsq=1.25 --vsq-west=1.15
-cp map/terrain/chattooga_bounds.json map/terrain/chattooga_escarpment.json map/geology/chattooga_resources.json map/fauna/chattooga_fauna.json map/water/chattooga_streams.json godot/terrain/v2/layers/
+cp map/terrain/chattooga_bounds.json map/terrain/chattooga_escarpment.json map/geology/chattooga_resources.json map/fauna/chattooga_fauna.json map/water/chattooga_streams.json map/people/chattooga_camps.json godot/terrain/v2/layers/
+godot --headless --path godot --script res://tools/build_backdrop.gd -- --exr=res://data/backdrop/chattooga_backdrop_16m_meters.exr --meta=res://data/backdrop/chattooga_backdrop_meta.json --map=v2
 MAP_TRANSFORM=map/terrain/chattooga_transform.npz python3 godot/tools/prototype/build_places.py --heights map/terrain/chattooga_height_carved_16bit.png --map-dir map --out godot/terrain/v2
 ```
 
@@ -87,7 +90,7 @@ scripts/             main.gd (edge, walls, survey points), map_layers.gd (water 
                      player.gd, hud.gd, map_config.gd
 terrain/             v2/ and v1/: Terrain3D data, map_info.json, places.json, areas.bin (v2 also layers/);
                      shared placeholder material and textures
-tools/               build_map.gd, sync_map_data.sh, make_test_heightmap.gd
+tools/               build_map.gd, build_backdrop.gd, sync_map_data.sh, make_test_heightmap.gd
 tools/prototype/     build_places.py (area names), widen_ridges.py (the scale test that led to v2)
 ```
 

@@ -10,6 +10,7 @@ Thanks. v2 is in Godot as the main map (`scenes/main.tscn`); the old v1 stays on
   - The 113 streams as water ribbons.
   - Area names and towns, re-placed with your v2 `mapxform` and the transform table.
 - **Checked against the v2 heightmap:** resources, features, ridgelines, trails and the ways up all sit exactly on the ground (|Y − ground| < 0.05 m). All 118 resource sites are inside the polygon.
+- Also in: the **backdrop** (thinned to 32 m, play area sunk 40 m under the detailed terrain) and the **14 people's camps** as markers.
 - Walker unchanged: 50° `floor_max_angle`, no step-up, jump about 1 m, eye 1.65 m, FOV 65°.
 
 ### One bug for you: stream water heights
@@ -27,7 +28,6 @@ The worst are the plateau creeks: Middle Fork Little River (down to −206 m) an
 Godot works around it for now: no stream point sits less than half its depth above the ground. That raised 2,832 of 4,812 points. Please re-sample the stream Y from the final carved surface (water surface = bed + depth, as the river already does). Then I'll drop the clamp.
 
 ### Still useful from you
-- The backdrop EXR, when the USGS tiles arrive.
 - GNIS names for ridges, gaps and coves.
 - Optional: the swamp areas (G channel) as polygons with a water height, so I can draw swamp water. For now only stream ribbons are drawn.
 
