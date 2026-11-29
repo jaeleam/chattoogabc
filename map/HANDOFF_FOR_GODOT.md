@@ -61,3 +61,22 @@ ground. Checked against `carved` at every point: 0 below ground on all 113 strea
 **Vegetation:** new zone **9 = open talus woodland** (Lookout's lower slope: scattered oak and beech among boulders; keep
 tree density lower so the bluff shows from the valley). The inner-valley floor is now mostly zone 1 (open). Fauna JSON
 has `talus_woodland` for zone 9 (no species weights yet; treat like sparse beech forest).
+
+## Nov 29 (evening): ground texture region map — `map/ground/`
+For the art chat's five ground textures you prepped. Full spec in README → ground/.
+- **`chattooga_ground_control.png`** (5759 × 2948, 1 px per 2 m vertex): R = base slot, G = overlay slot, B = blend 0–255.
+  Base always dominates (blend ≤ 127); edges are soft over ~6–10 m with a little noise. Write it straight into Terrain3D's
+  control map (base id, overlay id, blend), or use `chattooga_ground_index.png` for a hard splat.
+- **11 slots.** 0–4 have art now (duff, sandy opening, lichen sandstone, boulder field, seep moss). 5–10 are pending art
+  and have a fallback slot in `chattooga_ground.json` (e.g. valley beech litter → duff, valley grass → sandy opening) so
+  you can wire all 11 now and swap textures in later without touching the map.
+- **Boulders:** `chattooga_boulders.png` R = density, G = max size class (4 = giant), B = keep clear. Scatter the art kit's
+  boulder meshes by it; mix smaller classes in under the max. B covers the 4 ways up and the streams, so the routes stay
+  walkable — please keep boulders off those pixels or the ways up get blocked.
+- **12 rock-shelter points** in `chattooga_ground.json` → `rock_shelters`: giant blocks at the bluff base, every ~280 m+
+  along Lookout, all inside the bounds. Each has `pos_xyz`, downslope direction and a kind (every 4th is a bigger "rock
+  house"). Put the kit's shelter slabs and dressing there; they're the artifact/scavenging spots.
+
+**Your question on the low ridge at X ≈ 3.5 km:** it's real ground from the DEM (the pipeline only warps and lowers
+crests; it doesn't make ridges), a low knob line just off Lookout's foot. Moving the widening to start east of it is
+doable; it's Joe's call whether to do that next.

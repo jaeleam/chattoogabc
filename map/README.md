@@ -147,6 +147,29 @@ Joe's call: it's a game, so keep more of them around. Spawn weights are game num
 | Giant short-faced bear | roams; drawn to carcasses | 1 | apex |
 | Black bear | forest, coves; winter cave dens | 1–3 | medium |
 
+### ground/ — texture region map (Nov 29)
+Ground textures for Terrain3D, same 2 m grid as the heightmap. Rules from the project doc `claude/lookout-ground-textures.md`;
+textures from the art chat (`art/textures/ground_*.png`, branch `art/animal-library`).
+- `chattooga_ground_control.png`: RGB. **R = base slot, G = overlay slot, B = blend** (0 = base only; base always dominates).
+- `chattooga_ground_index.png`: the dominant slot only. `chattooga_ground_preview.png`: coloured preview.
+- `chattooga_boulders.png`: **R = boulder density**, **G = max size class** (1 small, 2 medium, 3 large, 4 giant), **B = 255 keep clear**
+  (the 4 ways up and streams). The Lookout boulder field: giant blocks right under the bluff, thinning downslope.
+- `chattooga_ground.json`: slot table, fallbacks, rules, and **12 rock-shelter points** (artifact/scavenging spots at the bluff base).
+
+| Slot | Texture | Where | Share |
+|---|---|---|---|
+| 0 | plateau_duff | plateau top; also cold north slopes in the valley | 28% |
+| 1 | sandy_opening | plateau openings | 0.5% |
+| 2 | lichen_sandstone | ~40 m band on the real rim, the bluff face, Lookout ground > 35° | 3.5% |
+| 3 | boulder_field | upper escarpment slope (sandstone) | 2.2% |
+| 4 | seep_moss | within 10 m of water or swamp on the plateau and slope | 0.2% |
+| 5 | limestone_rubble *(pending art → use 3)* | lower escarpment slope and foot | 2.2% |
+| 6 | beech_litter *(pending → use 0)* | valley default: beech and cove forest | 38% |
+| 7 | grass_opening *(pending → use 1)* | valley openings incl. the inner-valley floor | 19% |
+| 8 | bottomland_mud_sedge *(pending → use 4)* | bottomland and marsh | 1.8% |
+| 9 | stream_bank_gravel *(pending → use 5 → 3)* | channels and a 5 m bank strip | 0.4% |
+| 10 | ridge_rock *(pending → use 2)* | valley barrens, valley ground > 35° | 4.7% |
+
 ### people/ — camps for a fall snapshot ~12,500 years ago
 `chattooga_camps.json` → `camps[]`: `type`, `pos_xyz`, `size`, `people`, `near` (what's close and how far), `fall_activities`,
 `real_world` (lat/lon and nearest town, for comparing with known sites), plus `structures` / `role` / `tactic` by type.

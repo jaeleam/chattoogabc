@@ -1,0 +1,282 @@
+{
+ "coord_note": "Godot X east, Z south, meters, origin at the map NW corner; every PNG is 1 px per 2 m vertex, same grid as the heightmap",
+ "control_png": "R = base slot, G = overlay slot, B = blend 0-255 (0 = base only). Base always dominates (blend <= 127).",
+ "slots": [
+  {
+   "id": 0,
+   "name": "plateau_duff",
+   "texture": "art/textures/ground_plateau_duff.png",
+   "fallback_slot_until_made": null
+  },
+  {
+   "id": 1,
+   "name": "sandy_opening",
+   "texture": "art/textures/ground_sandy_opening.png",
+   "fallback_slot_until_made": null
+  },
+  {
+   "id": 2,
+   "name": "lichen_sandstone",
+   "texture": "art/textures/ground_lichen_sandstone.png",
+   "fallback_slot_until_made": null
+  },
+  {
+   "id": 3,
+   "name": "boulder_field",
+   "texture": "art/textures/ground_boulder_field.png",
+   "fallback_slot_until_made": null
+  },
+  {
+   "id": 4,
+   "name": "seep_moss",
+   "texture": "art/textures/ground_seep_moss.png",
+   "fallback_slot_until_made": null
+  },
+  {
+   "id": 5,
+   "name": "limestone_rubble",
+   "texture": null,
+   "fallback_slot_until_made": 3
+  },
+  {
+   "id": 6,
+   "name": "beech_litter",
+   "texture": null,
+   "fallback_slot_until_made": 0
+  },
+  {
+   "id": 7,
+   "name": "grass_opening",
+   "texture": null,
+   "fallback_slot_until_made": 1
+  },
+  {
+   "id": 8,
+   "name": "bottomland_mud_sedge",
+   "texture": null,
+   "fallback_slot_until_made": 4
+  },
+  {
+   "id": 9,
+   "name": "stream_bank_gravel",
+   "texture": null,
+   "fallback_slot_until_made": 5
+  },
+  {
+   "id": 10,
+   "name": "ridge_rock",
+   "texture": null,
+   "fallback_slot_until_made": 2
+  }
+ ],
+ "share_pct": {
+  "plateau_duff": 28.1,
+  "sandy_opening": 0.5,
+  "lichen_sandstone": 3.5,
+  "boulder_field": 2.2,
+  "seep_moss": 0.2,
+  "limestone_rubble": 2.2,
+  "beech_litter": 37.5,
+  "grass_opening": 19.1,
+  "bottomland_mud_sedge": 1.8,
+  "stream_bank_gravel": 0.4,
+  "ridge_rock": 4.7
+ },
+ "rules": {
+  "plateau_duff": "plateau top, default (west of the brow)",
+  "sandy_opening": "plateau openings and flat glades",
+  "lichen_sandstone": "~40 m band along the brow, the bluff face, and Lookout ground steeper than 35 deg",
+  "boulder_field": "upper half of the escarpment slope (sandstone)",
+  "seep_moss": "within 10 m of water or swamp on the plateau and the slope",
+  "limestone_rubble": "lower half of the escarpment slope and the foot (PENDING art; fallback boulder_field)",
+  "beech_litter": "valley default: beech forest and cove forest (PENDING; fallback plateau_duff)",
+  "grass_opening": "valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)",
+  "bottomland_mud_sedge": "bottomland thicket and marsh (PENDING; fallback seep_moss)",
+  "stream_bank_gravel": "channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble -> boulder_field)",
+  "ridge_rock": "valley barrens and anything steeper than 35 deg off Lookout (PENDING; fallback lichen_sandstone)"
+ },
+ "boulders_png": "R = density (scale instances by it), G = max size class 1 small / 2 medium / 3 large / 4 giant (mix in smaller classes too), B = 255 keep clear (the 4 ways up and streams)",
+ "rock_shelters": [
+  {
+   "id": 1,
+   "pos_xyz": [
+    2556.0,
+    184.14,
+    606.0
+   ],
+   "downslope_dir_xz": [
+    0.427,
+    -0.398
+   ],
+   "kind": "rock house (big overhang, small group + fire)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 2,
+   "pos_xyz": [
+    2502.0,
+    177.65,
+    1140.0
+   ],
+   "downslope_dir_xz": [
+    0.734,
+    -0.183
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 3,
+   "pos_xyz": [
+    2790.0,
+    187.6,
+    1386.0
+   ],
+   "downslope_dir_xz": [
+    0.306,
+    0.017
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 4,
+   "pos_xyz": [
+    2706.0,
+    191.91,
+    1656.0
+   ],
+   "downslope_dir_xz": [
+    0.519,
+    0.218
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 5,
+   "pos_xyz": [
+    2766.0,
+    178.68,
+    1956.0
+   ],
+   "downslope_dir_xz": [
+    0.193,
+    0.241
+   ],
+   "kind": "rock house (big overhang, small group + fire)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 6,
+   "pos_xyz": [
+    2862.0,
+    156.87,
+    2232.0
+   ],
+   "downslope_dir_xz": [
+    0.343,
+    -0.001
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 7,
+   "pos_xyz": [
+    2646.0,
+    175.76,
+    2562.0
+   ],
+   "downslope_dir_xz": [
+    0.385,
+    -0.546
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 8,
+   "pos_xyz": [
+    2778.0,
+    191.13,
+    2940.0
+   ],
+   "downslope_dir_xz": [
+    0.343,
+    -0.194
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 9,
+   "pos_xyz": [
+    2646.0,
+    185.93,
+    3426.0
+   ],
+   "downslope_dir_xz": [
+    0.224,
+    0.093
+   ],
+   "kind": "rock house (big overhang, small group + fire)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 10,
+   "pos_xyz": [
+    2304.0,
+    185.15,
+    3678.0
+   ],
+   "downslope_dir_xz": [
+    0.336,
+    -0.502
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 11,
+   "pos_xyz": [
+    2286.0,
+    184.57,
+    4014.0
+   ],
+   "downslope_dir_xz": [
+    0.479,
+    -0.45
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  },
+  {
+   "id": 12,
+   "pos_xyz": [
+    2106.0,
+    197.46,
+    4644.0
+   ],
+   "downslope_dir_xz": [
+    0.572,
+    0.517
+   ],
+   "kind": "shelter slab (tilted giant block)",
+   "artifact_spot": true,
+   "dressing": "soot ceiling decal, hearth ring, chert flake scatter decal; 1-3 lootable artifacts"
+  }
+ ],
+ "rock_shelter_note": "Giant tilted blocks at the bluff base: place the art kit shelter slabs (rock_shelters_and_dressing.png) here. These are the artifact and scavenging spots (Joe finds artifacts in this kind of boulder field in real life)."
+}
