@@ -1,0 +1,178 @@
+"""Springs, mineral licks, game trails, river fords, animal dens/hotspots, and species spawn rules.
+Usage: python build_fauna.py <out_dir>   (run after build_water / build_resources / build_vegetation)"""
+import sys, os, json, warnings
+warnings.filterwarnings('ignore')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np, geopandas as gpd, pandas as pd
+from scipy import ndimage
+from skimage.graph import MCP_Geometric
+from PIL import Image
+import mapxform as M
+from paths import WORK, SRC
+
+OUT = sys.argv[1]
+MAP = os.path.dirname(os.path.abspath(OUT.rstrip('/'))) if len(sys.argv) < 3 else sys.argv[2]
+rng = np.random.default_rng(42)
+H = np.load(f'{WORK}/carved.npy').astype('float64'); rock = np.load(f'{WORK}/rock.npy'); veg = np.load(f'{WORK}/veg.npy')
+water = np.load(f'{WORK}/water.npy'); swamp = np.load(f'{WORK}/swamp.npy')
+S = M.SPACING; GH, GW = H.shape
+gy, gx = np.gradient(ndimage.gaussian_filter(H, 2), S); slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+res = json.load(open(f'{MAP}/geology/chattooga_resources.json'))
+streams = json.load(open(f'{MAP}/water/chattooga_streams.json'))['streams']
+edge = 50
+def inside(r, c): return edge <= r < GH - edge and edge <= c < GW - edge
+def pos(r, c): r, c = int(np.clip(r, 0, GH - 1)), int(np.clip(c, 0, GW - 1)); return [round(c * S, 1), round(float(H[r, c]), 2), round(r * S, 1)]
+def far_enough(r, c, pts, m): return all((r - a) ** 2 + (c - b) ** 2 >= (m / S) ** 2 for a, b in pts)
+
+features = []
+def add(kind, r, c, **kw): features.append({'type': kind, 'pos_xyz': pos(r, c), **kw})
+
+# ---------- springs ----------
+springs = []
+for f in [f'{SRC}/NHD_H_03150105_HU8_GPKG.gpkg', f'{SRC}/NHD_H_03150103_HU8_GPKG.gpkg']:
+    p = gpd.read_file(f, layer='NHDPoint', bbox=(-85.65, 34.33, -85.12, 34.65))
+    for _, s in p[p.ftype == 458].to_crs('EPSG:4326').iterrows():
+        r, c = M.lonlat_to_game_px(s.geometry.x, s.geometry.y); r, c = int(r), int(c)
+        if inside(r, c) and far_enough(r, c, springs, 150):
+            springs.append((r, c)); add('spring', r, c, source='mapped (USGS NHD)', name=s.gnis_name if isinstance(s.gnis_name, str) else None)
+# karst springs: where creeks begin on Knox dolomite or limestone (stream heads)
+heads = []
+for f in [f'{SRC}/NHD_H_03150105_HU8_GPKG.gpkg', f'{SRC}/NHD_H_03150103_HU8_GPKG.gpkg']:
+    fl = gpd.read_file(f, layer='NHDFlowline', bbox=(-85.65, 34.33, -85.12, 34.65)).to_crs('EPSG:4326')
+    fl = fl[fl.ftype == 460].geometry.force_2d()
+    starts, ends = [], set()
+    for g in fl:
+        for ln in (g.geoms if g.geom_type == 'MultiLineString' else [g]):
+            cs = list(ln.coords); starts.append(cs[0]); ends.add((round(cs[-1][0], 5), round(cs[-1][1], 5)))
+    for x, y in starts:
+        if (round(x, 5), round(y, 5)) in ends: continue          # not a head: something flows into it
+        r, c = M.lonlat_to_game_px(x, y); r, c = int(r), int(c)
+        if inside(r, c) and rock[r, c] in (3, 4) and slope[r, c] < 15: heads.append((r, c))
+heads = [heads[i] for i in rng.permutation(len(heads))]
+for r, c in heads:
+    if far_enough(r, c, springs, 700): springs.append((r, c)); add('spring', r, c, source='karst spring at a creek head (inferred)', name=None)
+    if len(springs) >= 14: break
+
+# ---------- mineral licks (gamified; none are mapped) ----------
+licks = []
+cand = np.argwhere((rock == 6) & (slope < 6) & ~water & ~swamp)
+for i in rng.permutation(len(cand)):
+    r, c = cand[i]
+    if not inside(r, c): continue
+    if min(((r - a) ** 2 + (c - b) ** 2) ** 0.5 * S for a, b in springs) < 500 and far_enough(r, c, licks, 1500):
+        licks.append((r, c)); add('mineral_lick', r, c, source='gamified: clay seep on shale near a spring')
+    if len(licks) >= 3: break
+
+# ---------- grassland hubs (herd grazing centers) ----------
+lab, n = ndimage.label(veg == 1)
+sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+hubs = []
+for k in np.argsort(sizes)[::-1][:10]:
+    r, c = map(int, ndimage.center_of_mass(lab == k + 1))
+    if lab[r, c] != k + 1:                                     # centroid outside the patch: snap to patch
+        rr, cc = np.nonzero(lab == k + 1); j = len(rr) // 2; r, c = rr[j], cc[j]
+    if inside(r, c) and far_enough(r, c, hubs, 800):
+        hubs.append((r, c)); add('grazing_ground', r, c, area_ha=round(float(sizes[k]) * S * S / 1e4, 1))
+
+# plateau glades as hubs up top
+pl = (veg == 2) & (rock == 1) & (H > 90)
+lab2, n2 = ndimage.label(pl); s2 = ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))
+for k in np.argsort(s2)[::-1][:3]:
+    rr, cc = np.nonzero(lab2 == k + 1); j = len(rr) // 2; r, c = rr[j], cc[j]
+    if inside(r, c) and far_enough(r, c, hubs, 800): hubs.append((r, c)); add('grazing_ground', r, c, area_ha=round(float(s2[k]) * S * S / 1e4, 1), note='plateau glade')
+
+# ---------- game trails: least-cost paths between hubs, springs, licks ----------
+D = 4                                                              # work on an 8 m grid
+cost = 1 + (slope / 12.0) ** 2
+cost[slope > 32] = 200                                             # bluffs: nearly impassable
+cost += np.where(veg == 3, 0.6, 0) + np.where(veg == 6, 2.5, 0) + np.where(veg == 5, 0.8, 0)
+cost += np.where(water, 30, 0)                                     # rivers are crossed only where worthwhile
+cs = cost[::D, ::D].copy()
+wig = ndimage.zoom(rng.random((cs.shape[0] // 25 + 2, cs.shape[1] // 25 + 2)), 25, order=3)[:cs.shape[0], :cs.shape[1]]
+cs *= 0.7 + 0.8 * wig                                              # gentle wander so trails aren't ruler-straight
+rr_, cc_ = np.indices(cs.shape); er = np.minimum.reduce([rr_, cc_, cs.shape[0] - 1 - rr_, cs.shape[1] - 1 - cc_])
+cs += np.where(er < 40, (40 - er) * 0.5, 0)                        # keep trails off the map edges
+nodes = hubs + springs + licks
+trails, trail_mask = [], np.zeros(cs.shape, bool)
+mcp_cache = {}
+def path(a, b):
+    if a not in mcp_cache:
+        m = MCP_Geometric(cs); cum, _ = m.find_costs([(a[0] // D, a[1] // D)]); mcp_cache[a] = (m, cum)
+    m, cum = mcp_cache[a]
+    return m.traceback((b[0] // D, b[1] // D)), cum[b[0] // D, b[1] // D]
+pairs = set(); N = len(nodes); C = np.zeros((N, N))
+for i, a in enumerate(nodes):                                       # link each node to its 2 cheapest neighbours
+    m = MCP_Geometric(cs); cum, _ = m.find_costs([(a[0] // D, a[1] // D)]); mcp_cache[a] = (m, cum)
+    C[i] = [cum[b[0] // D, b[1] // D] for b in nodes]
+    costs = sorted((C[i, j], j) for j in range(N) if j != i)
+    for _, j in costs[:2]: pairs.add(tuple(sorted((i, j))))
+from scipy.sparse.csgraph import minimum_spanning_tree             # plus a spanning tree so everything connects
+mst = minimum_spanning_tree(np.triu(C + C.T) / 2).tocoo()
+for i, j in zip(mst.row, mst.col): pairs.add(tuple(sorted((int(i), int(j)))))
+for i, j in sorted(pairs):
+    p, _ = path(nodes[i], nodes[j])
+    p = np.array(p)
+    trail_mask[p[:, 0], p[:, 1]] = True
+    pts = p[::3] if len(p) > 6 else p
+    trails.append({'from': i, 'to': j, 'points_xyz': [pos(r * D, c * D) for r, c in pts] + [pos(p[-1][0] * D, p[-1][1] * D)]})
+trail_full = np.repeat(np.repeat(trail_mask, D, 0), D, 1)[:GH, :GW]
+trail_full = ndimage.binary_dilation(trail_full, iterations=1)
+
+# fords: where trails meet the river or a big creek
+river_big = ndimage.binary_dilation(water, iterations=2)
+hit = trail_full & river_big
+lab3, n3 = ndimage.label(hit)
+fords = []
+for k in range(1, n3 + 1):
+    r, c = map(int, ndimage.center_of_mass(lab3 == k))
+    if far_enough(r, c, fords, 250): fords.append((r, c)); add('ford', r, c, note='shallow crossing where trails meet the water')
+
+# ---------- dens and hotspots ----------
+caves = [s for s in res['sites'] if s['type'] == 'cave_entrance']
+den_species = ['dire_wolf', 'jaguar', 'short_faced_bear', 'flat_headed_peccary', 'dire_wolf', 'black_bear', 'flat_headed_peccary', 'jaguar', 'dire_wolf']
+for cv, sp in zip(caves, den_species):
+    features.append({'type': 'den', 'species': sp, 'pos_xyz': cv['pos_xyz'], 'note': f"uses the {cv['tier']} cave here"})
+
+# ---------- species spawn rules ----------
+Z = {1: 'grass_openings', 2: 'parkland', 3: 'closed_forest', 4: 'hardwood_groves', 5: 'bottomland_thicket', 6: 'marsh', 7: 'rocky_barrens'}
+species = [
+ # name, zones (weights), group, activity, season, threat, evidence, notes
+ dict(id='white_tailed_deer', name='White-tailed deer', zones={2: 3, 4: 3, 5: 2, 1: 1, 3: 1}, group=[1, 6], active='dawn/dusk', season='all year', threat='prey',
+      evidence='local: the one large mammal from these cave faunas still alive today', notes='Common everywhere along edges; early-game food and hide.'),
+ dict(id='elk', name='Elk (wapiti)', zones={1: 3, 2: 3, 4: 1}, group=[6, 25], active='dawn/dusk', season='all year; bulls bugle in autumn rut', threat='low (bulls defend in rut)',
+      evidence='regional: Georgia and Alabama Pleistocene finds', notes='Herds on the grassy openings; drink at springs.'),
+ dict(id='caribou', name='Caribou', zones={1: 3, 2: 2, 3: 1}, group=[10, 40], active='day', season='winter migrants, through the ridge gaps',
+      threat='prey', evidence='local: remains in NW Georgia caves and at Ladds; Alabama has the southernmost record', notes='Seasonal event: herds pour through the trails in cold months.'),
+ dict(id='mastodon', name='American mastodon', zones={2: 3, 3: 2, 4: 2, 5: 2}, group=[3, 8], active='day', season='all year', threat='high if provoked; bulls solitary',
+      evidence='regional: browsed spruce and jack pine; found in spring deposits in open spruce-pine parkland', notes='Family groups of cows and calves; bulls alone. Gather at springs and licks.'),
+ dict(id='flat_headed_peccary', name='Flat-headed peccary', zones={2: 2, 4: 2, 7: 2, 3: 1}, group=[8, 20], active='dusk/night', season='all year', threat='medium (herd charges)',
+      evidence='regional: used caves heavily in Tennessee', notes='Shelter in caves and rocky barrens; noisy herds.'),
+ dict(id='tapir', name='Vero tapir', zones={5: 3, 6: 3, 4: 1}, group=[1, 2], active='night', season='all year', threat='low',
+      evidence='local: Walker County (next door) record; cold-tolerant species', notes='Shy; bottomland thickets and marsh edges by the river.'),
+ dict(id='ground_sloth', name="Jefferson's ground sloth", zones={4: 3, 3: 2, 5: 1}, group=[1, 1], active='day', season='all year', threat='medium (claws)',
+      evidence='regional: southern Appalachian Pleistocene', notes='Rare, slow browser in the hardwood groves.'),
+ dict(id='giant_beaver', name='Giant beaver', zones={6: 3, 5: 2}, group=[1, 3], active='dusk/night', season='all year', threat='low',
+      evidence='regional: Georgia finds', notes='In marshes and slow river bends; lodges are landmarks.'),
+ dict(id='wolf', name='Wolf (smaller pack)', zones={2: 2, 1: 2, 3: 1}, group=[2, 4], active='dusk/night', season='all year', threat='medium',
+      evidence='regional: red wolf with megafauna in a Tennessee cave', notes='Low-threat early predator, per the design notes.'),
+ dict(id='dire_wolf', name='Dire wolf', zones={1: 2, 2: 2, 3: 1}, group=[4, 8], active='dusk/night', season='all year', threat='high',
+      evidence='regional: denned in Tennessee caves and gnawed deer bones there', notes='Packs hunt the grassy openings; den in caves (see dens).'),
+ dict(id='jaguar', name='Pleistocene jaguar', zones={4: 2, 3: 2, 5: 2, 7: 1}, group=[1, 1], active='night', season='all year', threat='high (ambush)',
+      evidence='local: Ladds Quarry and Kingston Saltpeter Cave, Bartow County', notes='Ambushes near water and in the groves; dens in caves.'),
+ dict(id='short_faced_bear', name='Giant short-faced bear', zones={2: 2, 3: 2, 1: 1}, group=[1, 1], active='any', season='all year', threat='apex',
+      evidence='regional: Tennessee cave finds', notes='Rare roaming apex predator and scavenger; drawn to carcasses.'),
+ dict(id='black_bear', name='Black bear', zones={3: 3, 4: 2}, group=[1, 3], active='any', season='dens in winter', threat='medium',
+      evidence='regional: Georgia Pleistocene finds', notes='Forest; dens in caves over winter.'),
+]
+for s in species: s['zones'] = {Z[k]: v for k, v in s['zones'].items()}
+
+os.makedirs(OUT, exist_ok=True)
+json.dump({'coord_note': 'Godot units: X east, Z south, Y up (terrain height); origin at map top-left; meters',
+           'zone_ids': {v: k for k, v in Z.items()},
+           'species': species,
+           'features': features,
+           'trails': trails}, open(f'{OUT}/chattooga_fauna.json', 'w'), indent=1, allow_nan=False)
+Image.fromarray(trail_full.astype('uint8') * 255).save(f'{OUT}/chattooga_trails_mask.png')
+import collections
+print(collections.Counter(f['type'] for f in features), 'trails', len(trails))
+np.save(f'{WORK}/trails.npy', trail_full)

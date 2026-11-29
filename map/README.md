@@ -92,10 +92,47 @@ Real geology picks the major sites; the creek/field scatter is spread out on pur
 
 Zones only; plant models aren't chosen yet. Use the index for ground textures and scatter rules (tree type, density, grass, reeds).
 
+### fauna/
+`chattooga_fauna.json` has three parts:
+
+**`species`**: spawn rules for 13 animals. Each has `zones` (vegetation zone name → weight 1–3), `group` [min, max],
+`active` (time of day), `season`, `threat`, `evidence` (local = a find in or next to this area; regional = the southern
+Appalachians or Georgia), and `notes`. Mammoths are left out on purpose; this valley gets mastodons.
+
+| Animal | Where | Group | Threat |
+|---|---|---|---|
+| White-tailed deer | edges everywhere | 1–6 | prey |
+| Elk | grassy openings, parkland | 6–25 | low |
+| Caribou | openings and parkland; **winter migrants** through the ridge gaps | 10–40 | prey |
+| American mastodon | parkland, forest, groves, bottomland; gathers at springs and licks | 3–8 (bulls alone) | high if provoked |
+| Flat-headed peccary | parkland, groves, rocky barrens; shelters in caves | 8–20 | medium |
+| Vero tapir | bottomland thickets, marsh | 1–2 | low |
+| Jefferson's ground sloth | hardwood groves, forest (rare) | 1 | medium |
+| Giant beaver | marsh, slow river bends | 1–3 | low |
+| Wolf (smaller pack) | openings, parkland | 2–4 | medium (early-game predator) |
+| Dire wolf | openings, parkland; dens in caves | 4–8 | high |
+| Pleistocene jaguar | groves, forest, water edges; dens in caves | 1 | high (ambush) |
+| Giant short-faced bear | roams parkland and forest; drawn to carcasses | 1 | apex |
+| Black bear | forest, groves; dens in caves in winter | 1–3 | medium |
+
+**`features`**: placed points (`type`, `pos_xyz`, extra fields):
+
+| type | count | what |
+|---|---|---|
+| `spring` | 14 | 2 mapped by USGS (incl. Berry Spring) + 12 karst springs where creeks start on limestone/dolomite. Water for the player and an animal gathering spot. |
+| `mineral_lick` | 3 | Gamified (none are mapped): clay seeps near springs. Herbivores gather here. |
+| `grazing_ground` | 12 | Centers of the biggest grassy openings, plus 2 plateau glades (`area_ha`). Herd spawn anchors. |
+| `ford` | 8 | Where trails meet the river or big creeks. Make these shallow so the crossing is wadeable. |
+| `den` | 9 | One per cave, with a `species` (dire wolf, jaguar, short-faced bear, peccary, black bear). |
+
+**`trails`**: 45 game trails (`points_xyz` polylines) linking springs, licks and grazing grounds by the easiest ground.
+There's one main climb up the Lookout escarpment. `chattooga_trails_mask.png` has the same trails as a mask
+(white = trail, about 6 m wide) for a worn-dirt texture or as AI travel paths.
+
 ## Rebuilding (map-data chat)
 ```
 pip install -r map/pipeline/requirements.txt
-bash map/pipeline/run_all.sh        # about 1 minute; rebuilds terrain/, water/, geology/, vegetation/
+bash map/pipeline/run_all.sh        # about 1 minute; rebuilds terrain/, water/, geology/, vegetation/, fauna/
 ```
 Raw inputs live in `source/` (see `SOURCES.md`). Intermediate arrays go to `map/work/` (git-ignored).
 The scatter is seeded, so a rebuild is identical; change the seed in `build_resources.py` to re-roll the scatter spots.

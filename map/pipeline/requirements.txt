@@ -9,3 +9,4 @@ pillow
 openexr
 mapbox-vector-tile
 mercantile
+scikit-image
