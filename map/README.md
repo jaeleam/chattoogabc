@@ -147,6 +147,26 @@ Joe's call: it's a game, so keep more of them around. Spawn weights are game num
 | Giant short-faced bear | roams; drawn to carcasses | 1 | apex |
 | Black bear | forest, coves; winter cave dens | 1–3 | medium |
 
+### poi/ — gameplay regions, landmarks, points of interest (Nov 29)
+Gamification on top of the real map (Joe: "based off of true but more game appropriate"). Real geology and vegetation decide
+**what** can go where; the spacing is for pacing.
+- `chattooga_regions.png`: 8-bit region id per 2 m pixel (0 = outside the bounds). `chattooga_poi.json` → `regions` has the
+  name, gameplay notes and a danger rating (1–5):
+  1 Lookout Plateau (4) · 2 Lookout Bluffs & Boulder Field (4) · 3 Inner Valley (2) · 4 Ridge & Valley (2) ·
+  **5 Summerville Bottoms (3)** · 6 Taylor's Ridge (2).
+- **10 landmarks** (`landmarks`): one-of-a-kind silhouettes to steer by, each with what it is, its real basis and a
+  silhouette height: Split Rock (hints at a way up), Pour-off Falls (on the main bluff), Rock City, Lightning Pine
+  (Taylor's crest beacon), Stepping Stones Ford, Mastodon Lick, Great Beech, Sentinel Knob, The Sink, Cedar Spring.
+- **~470 points of interest** (`pois`), 12 types: sinkhole, canebrake, slough, beaver dam, burned glade, deadfall tangle,
+  giant beech, ledge overlook, rock-ledge shelter, bone scatter, plateau bog, caprock pavement. Together with camps,
+  shelters, springs, fords, licks, caves, quarries and ways up, **every walkable spot is within ~250 m of something**.
+- `chattooga_poi_preview.png`: the regions, landmarks and POIs.
+
+**Summerville Bottoms** (Joe): the river floodplain around Summerville is the swampiest ground in the county. Inside it the
+wet-ground test is looser (`build_water.py`), so marsh and sloughs spread wider (swamp 1.0% → 1.5% of the map) and the
+low ground around them is bottomland thicket. Gameplay: slow going, fog at dawn, ambush predators, tapir and giant beaver,
+rich in cane, cattail, fish and furs.
+
 ### ground/ — texture region map (Nov 29)
 Ground textures for Terrain3D, same 2 m grid as the heightmap. Rules from the project doc `claude/lookout-ground-textures.md`;
 textures from the art chat (`art/textures/ground_*.png`, branch `art/animal-library`).

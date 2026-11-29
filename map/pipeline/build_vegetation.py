@@ -72,6 +72,9 @@ z[inner & low_floor & (n1 + 0.5 * n2 > -0.9)] = 1                     # open flo
 z[(cc > gbrow + 30) & (cc < gfoot + 15) & (slope > 12)] = 9             # talus woodland on the lower escarpment slope
 z[(slope > 38) | ((slope > 28) & (hollow > 4 * K))] = 7                 # bluffs, escarpment faces, bare crests
 z[(dwater < 45) & (H - ndimage.minimum_filter(Hs, 31) < 3 * K) & (slope < 14)] = 5   # streamside thickets
+# Summerville Bottoms: the low floodplain around the swamps is bottomland thicket (alder, willow, cane, cedar)
+summ = np.load(f'{T}/summ_region.npy'); hand = np.load(f'{T}/hand.npy')
+z[summ & (hand < 4.0 * K) & (slope < 9) & (n2 > -0.7)] = 5
 z[swamp] = 6
 z[water] = 8
 

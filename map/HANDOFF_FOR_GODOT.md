@@ -80,3 +80,17 @@ For the art chat's five ground textures you prepped. Full spec in README → gro
 **Your question on the low ridge at X ≈ 3.5 km:** it's real ground from the DEM (the pipeline only warps and lowers
 crests; it doesn't make ridges), a low knob line just off Lookout's foot. Moving the widening to start east of it is
 doable; it's Joe's call whether to do that next.
+
+## Nov 29 (night): gameplay layer — regions, landmarks, POIs; Summerville Bottoms — `map/poi/`
+Joe asked to gamify the map while keeping it true. Re-sync all of `map/` (water, vegetation, ground and fauna shifted a
+little with the new swamp region; terrain grid unchanged at 5759 × 2948).
+- **`poi/chattooga_regions.png`**: region id per pixel (1–6, 0 outside). Use it for the area readout, ambient sound/fog,
+  and spawn tables. Names, notes and danger ratings are in `poi/chattooga_poi.json` → `regions`.
+- **10 landmarks** → `landmarks`: build these as hero meshes (big, readable silhouettes). `silhouette_height_m` is the
+  suggested height above the ground. Split Rock sits ~140 m off the foot of a way up on purpose (a hint).
+- **~470 POIs** → `pois`: 12 types, each with `pos_xyz`, region, what it is and its gameplay use. Placed so nothing walkable
+  is more than ~250 m from a point of interest (camps, shelters, springs, fords, licks, caves, quarries and ways up count).
+- **Summerville Bottoms (region 5)**: more marsh and sloughs along the river around Summerville (swamp polygons 62 → 104 ha;
+  `water/chattooga_swamps.json` updated), bottomland around them. Suggested rules: slower movement and noisy footing in
+  marsh, morning fog, jaguar/tapir/giant beaver weighted up, waterfowl and fish, cane and cattail to harvest.
+- Side effect: with more of the floor now swamp, the fords list dropped from 6 to 4 and grazing grounds from 11 to 9.
