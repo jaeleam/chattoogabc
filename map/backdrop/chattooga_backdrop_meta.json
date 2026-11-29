@@ -1,0 +1,33 @@
+{
+ "coord_note": "Same game frame as the map: X east, Z south, meters. Pixel (row r, col c) -> X = nw_x + 16c, Z = nw_z + 16r.",
+ "width": 1905,
+ "height": 1619,
+ "spacing_m": 16.0,
+ "nw_corner_x": -10000.0,
+ "nw_corner_z": -10000.0,
+ "covers_x_m": [
+  -10000.0,
+  20464.0
+ ],
+ "covers_z_m": [
+  -10000.0,
+  15888.0
+ ],
+ "height_min_m": -8.0,
+ "height_max_m": 458.2,
+ "play_map_rect_x_m": [
+  0,
+  10464.0
+ ],
+ "play_map_rect_z_m": [
+  0,
+  5894.0
+ ],
+ "notes": [
+  "Heights share the map datum (0 = real 180.5 m); beyond the map some ground is lower, so values can be negative.",
+  "Inside the play map rectangle it holds the detailed heightmap averaged to 16 m; sink it a few metres under the detailed terrain.",
+  "Beyond the map: same rotation, Z /2.9, heights /1.15 (Lookout side) or /1.25; X continues at the edge squeeze.",
+  "Source: USGS 3DEP 1 arc-second (n35w086, n35w085)."
+ ],
+ "outside_source_share": 0.0
+}
