@@ -20,7 +20,7 @@ Joe's plan (Nov 29): build a library of animal spec sheets in one consistent sty
   - Cut the views and scale each to the same height, since the bottom-row views are drawn smaller.
   - The side view is Tripo's "left"; mirror it for "right".
   - Four-legged animals rig in Tripo Studio with the "Other" type.
-- **Older sheets** (deer, elk, mastodons, dire wolf) used the old three-in-a-row layout. Check each side view before building, and redo it in the new layout if it's squeezed or angled.
+- **Older sheets** (deer, elk, mastodons) used the old three-in-a-row layout. Check each side view before building, and redo it in the new layout if it's squeezed or angled.
 
 ## Approved sheets
 | Animal | File | Notes |
@@ -31,8 +31,10 @@ Joe's plan (Nov 29): build a library of animal spec sheets in one consistent sty
 | Elk, bull | `art/animals/elk_bull_sheet.png` | Lean but powerful, shaggy dark rut mane, 6×6 rack sweeping back. |
 | Mastodon, bull | `art/animals/mastodon_bull_sheet.png` | True mastodon (not mammoth): long, low body, flat back, short thick legs, long upturned tusks, shaggy reddish-brown coat. |
 | Mastodon, cow | `art/animals/mastodon_cow_sheet.png` | About four-fifths of the bull's height, lighter build, slimmer head, short thin tusks. |
-| Dire wolf | `art/animals/dire_wolf_sheet.png` | Lean, long-bodied big wolf, a little lower-legged with thicker bones, wider skull and fuller snout, broader shoulders. Not stocky. Took four tries: the image model swings between pudgy and stilt-legged, so make small targeted edits to the closest version. |
+| Dire wolf | `art/animals/dire_wolf_sheet.png` | Redone in the new standard layout (Nov 29). Lean, long-bodied big wolf: front-to-back leg gap about equal to shoulder height, nose to rump about 1.6× shoulder height, wider skull, fuller snout, broader shoulders. Not stocky. The image model swings between pudgy and stilt-legged, so make small targeted edits to the closest version. |
 | Giant short-faced bear | `art/animals/short_faced_bear_sheet.png` | First sheet in the new standard layout, with a strict side profile. Tall, long-legged running bear: front-to-back leg gap equals the shoulder height, belly at half the shoulder height, high shoulders sloping to the hips, big bear head with a short blunt muzzle, brown coat. Range check pending (giant vs lesser short-faced bear in the east). |
+| Wild turkey, gobbler | `art/animals/wild_turkey_gobbler_sheet.png` | Standing relaxed, not strutting, tail folded. Blue-and-red head, wattle and snood, chest beard, bronze-green feathers, barred wings, spurs. |
+| Jefferson's ground sloth | `art/animals/jeffersons_ground_sloth_sheet.png` | *Megalonyx jeffersonii*. Bear-sized, barrel body, small blunt head, three huge front claws, stands on the outer edges of its feet with claws curled in, thick tail. Hips slightly higher than shoulders. |
 
 ## Vibe guide
 `art/vibe/chattooga_valley_from_lookout.png`: the view from the Lookout Mountain bluff east across the wide valley to the lower Taylor's Ridge line.
