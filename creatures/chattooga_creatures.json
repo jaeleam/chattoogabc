@@ -504,7 +504,7 @@
      1,
      1
     ],
-    "antler": "buck: 1 set (2 pieces)"
+    "antler": "2 (bucks)"
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
@@ -599,8 +599,8 @@
      1,
      1
     ],
-    "teeth_claws": "2 ivory canines ('elk ivories', prized)",
-    "antler": "bull: 1 set (4 pieces)"
+    "teeth_claws": "2 canine 'ivories'",
+    "antler": "4 (bulls)"
    },
    "harvest": {
     "tool": "chert butchering knife; hide scraper later at camp",
@@ -864,7 +864,7 @@
      2,
      2
     ],
-    "teeth_claws": "tusks: 2"
+    "teeth_claws": "2 tusks"
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
@@ -1205,7 +1205,7 @@
      2,
      2
     ],
-    "teeth_claws": "fangs: 4"
+    "teeth_claws": "4 fangs"
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
@@ -1287,7 +1287,7 @@
      3,
      3
     ],
-    "teeth_claws": "fangs: 4"
+    "teeth_claws": "4 fangs"
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",

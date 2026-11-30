@@ -17,7 +17,7 @@ What each animal gives when butchered, what tool it takes, and how that feeds ti
 
 | Size | Animals | Tool | Butcher time | Scent draws scavengers from |
 |---|---|---|---|---|
-| small | Cottontail, Passenger pigeon, Wild turkey, Gray fox, Beautiful armadillo | by hand (pluck or skin small game), hammerstone to crack bones | 6 s | — m |
+| small | Cottontail, Passenger pigeon, Wild turkey, Gray fox, Beautiful armadillo | by hand (pluck or skin small game), hammerstone to crack bones | 6 s | — |
 | medium | White-tailed deer, Flat-headed peccary, Giant beaver, Gray wolf, Dire wolf, Jaguar | a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide | 20 s | 250 m |
 | large | Elk, Caribou, Vero tapir, Black bear | chert butchering knife; hide scraper later at camp | 35 s | 400 m |
 | huge | Mastodon, Jefferson's ground sloth, Short-faced bear | chert knife and axe; butcher in place in stages, take what you can carry | 60 s | 600 m |
@@ -28,24 +28,24 @@ What each animal gives when butchered, what tool it takes, and how that feeds ti
 
 | Animal | Meat | Hide / fur | Sinew | Bone | Other |
 |---|---|---|---|---|---|
-| White-tailed deer | 8–12 | hide medium 1 | 2 | 3–4 + 2 long | fat 1; bladder 1; antler buck: 1 set (2 pieces) |
-| Elk | 20–28 | hide large 1 | 3–4 | 5–6 + 2 long | fat 2–3; bladder 1; teeth claws 2 ivory canines ('elk ivories', prized); antler bull: 1 set (4 pieces) |
+| White-tailed deer | 8–12 | hide medium 1 | 2 | 3–4 + 2 long | fat 1; bladder 1; antler 2 (bucks) |
+| Elk | 20–28 | hide large 1 | 3–4 | 5–6 + 2 long | fat 2–3; bladder 1; trophies: 2 canine 'ivories'; antler 4 (bulls) |
 | Caribou | 14–18 | fur caribou 1 | 3 | 4 + 2 long | fat 2; antler 2 |
 | Mastodon | 80–120 | hide huge 2–3 | 6–8 | 10–12 + 4 long | fat 10–15; tusk ivory 2 |
-| Flat-headed peccary | 5–7 | hide medium 1 | 1 | 2 | fat 1; teeth claws tusks: 2 |
+| Flat-headed peccary | 5–7 | hide medium 1 | 1 | 2 | fat 1; trophies: 2 tusks |
 | Vero tapir | 14–18 | hide medium 1–2 | 2 | 4 + 2 long | fat 2 |
-| Jefferson's ground sloth | 40–60 | hide huge 1 | 4 | 8 + 4 long | fat 4–6; teeth claws 3 great claws |
-| Giant beaver | 6–8 | fur beaver 1 | — | 2 | fat 2–3; beaver incisor 2 |
-| Gray wolf | 4–5 | fur wolf 1 | 1 | 2 | teeth claws fangs: 4 |
-| Dire wolf | 5–7 | fur wolf 1 | 2 | 3 | teeth claws fangs: 4 |
-| Jaguar | 6–8 | fur jaguar 1 | 2 | 3 | teeth claws fangs 4, claws 8 |
-| Short-faced bear | 40–50 | fur bear 1; hide large 1 | 4 | 8 + 4 long | fat 8–10; teeth claws fangs 4, claws 10 (a trophy) |
-| Black bear | 16–22 | fur bear 1 | 2–3 | 4 + 2 long | fat 6–8; teeth claws claws 10 |
+| Jefferson's ground sloth | 40–60 | hide huge 1 | 4 | 8 + 4 long | fat 4–6; trophies: 3 great claws |
+| Giant beaver | 6–8 | fur beaver 1 | — | 2 | fat 2–3; incisors 2 |
+| Gray wolf | 4–5 | fur wolf 1 | 1 | 2 | trophies: 4 fangs |
+| Dire wolf | 5–7 | fur wolf 1 | 2 | 3 | trophies: 4 fangs |
+| Jaguar | 6–8 | fur jaguar 1 | 2 | 3 | trophies: fangs 4, claws 8 |
+| Short-faced bear | 40–50 | fur bear 1; hide large 1 | 4 | 8 + 4 long | fat 8–10; trophies: fangs 4, claws 10 (a trophy) |
+| Black bear | 16–22 | fur bear 1 | 2–3 | 4 + 2 long | fat 6–8; trophies: claws 10 |
 | Wild turkey | 3–4 | — | — | 1–2 | feathers 8–12 |
 | Passenger pigeon | 1 | — | — | — | feathers 1–2 |
 | Gray fox | 1–2 | fur fox 1 | — | 1 | — |
 | Cottontail | 1–2 | fur rabbit 1 | — | 1 | — |
-| Beautiful armadillo | 3–4 | — | — | 1 | fat 1; shell plates 1 |
+| Beautiful armadillo | 3–4 | — | — | 1 | fat 1; shell 1 |
 
 Meat is in portions of about 0.5 kg. Megafauna yields are game numbers (a real mastodon is tons of meat).
 

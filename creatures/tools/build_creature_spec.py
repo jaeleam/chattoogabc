@@ -491,16 +491,16 @@ ITEMS = {
 }
 
 DROPS = {
-    "white_tailed_deer": {"meat": [8, 12], "fat": [1, 1], "hide_medium": [1, 1], "sinew": [2, 2], "bone": [3, 4], "long_bone": [2, 2], "bladder": [1, 1], "antler": "buck: 1 set (2 pieces)"},
-    "elk": {"meat": [20, 28], "fat": [2, 3], "hide_large": [1, 1], "sinew": [3, 4], "bone": [5, 6], "long_bone": [2, 2], "bladder": [1, 1], "teeth_claws": "2 ivory canines ('elk ivories', prized)", "antler": "bull: 1 set (4 pieces)"},
+    "white_tailed_deer": {"meat": [8, 12], "fat": [1, 1], "hide_medium": [1, 1], "sinew": [2, 2], "bone": [3, 4], "long_bone": [2, 2], "bladder": [1, 1], "antler": "2 (bucks)"},
+    "elk": {"meat": [20, 28], "fat": [2, 3], "hide_large": [1, 1], "sinew": [3, 4], "bone": [5, 6], "long_bone": [2, 2], "bladder": [1, 1], "teeth_claws": "2 canine 'ivories'", "antler": "4 (bulls)"},
     "caribou": {"meat": [14, 18], "fat": [2, 2], "fur_caribou": [1, 1], "sinew": [3, 3], "bone": [4, 4], "long_bone": [2, 2], "antler": [2, 2]},
     "mastodon": {"meat": [80, 120], "fat": [10, 15], "hide_huge": [2, 3], "sinew": [6, 8], "bone": [10, 12], "long_bone": [4, 4], "tusk_ivory": [2, 2]},
-    "flat_headed_peccary": {"meat": [5, 7], "fat": [1, 1], "hide_medium": [1, 1], "sinew": [1, 1], "bone": [2, 2], "teeth_claws": "tusks: 2"},
+    "flat_headed_peccary": {"meat": [5, 7], "fat": [1, 1], "hide_medium": [1, 1], "sinew": [1, 1], "bone": [2, 2], "teeth_claws": "2 tusks"},
     "tapir": {"meat": [14, 18], "fat": [2, 2], "hide_medium": [1, 2], "sinew": [2, 2], "bone": [4, 4], "long_bone": [2, 2]},
     "ground_sloth": {"meat": [40, 60], "fat": [4, 6], "hide_huge": [1, 1], "sinew": [4, 4], "bone": [8, 8], "long_bone": [4, 4], "teeth_claws": "3 great claws"},
     "giant_beaver": {"meat": [6, 8], "fat": [2, 3], "fur_beaver": [1, 1], "bone": [2, 2], "beaver_incisor": [2, 2]},
-    "wolf": {"meat": [4, 5], "fur_wolf": [1, 1], "sinew": [1, 1], "bone": [2, 2], "teeth_claws": "fangs: 4"},
-    "dire_wolf": {"meat": [5, 7], "fur_wolf": [1, 1], "sinew": [2, 2], "bone": [3, 3], "teeth_claws": "fangs: 4"},
+    "wolf": {"meat": [4, 5], "fur_wolf": [1, 1], "sinew": [1, 1], "bone": [2, 2], "teeth_claws": "4 fangs"},
+    "dire_wolf": {"meat": [5, 7], "fur_wolf": [1, 1], "sinew": [2, 2], "bone": [3, 3], "teeth_claws": "4 fangs"},
     "jaguar": {"meat": [6, 8], "fur_jaguar": [1, 1], "sinew": [2, 2], "bone": [3, 3], "teeth_claws": "fangs 4, claws 8"},
     "short_faced_bear": {"meat": [40, 50], "fat": [8, 10], "fur_bear": [1, 1], "hide_large": [1, 1], "sinew": [4, 4], "bone": [8, 8], "long_bone": [4, 4], "teeth_claws": "fangs 4, claws 10 (a trophy)"},
     "black_bear": {"meat": [16, 22], "fat": [6, 8], "fur_bear": [1, 1], "sinew": [2, 3], "bone": [4, 4], "long_bone": [2, 2], "teeth_claws": "claws 10"},
@@ -688,7 +688,7 @@ def write_docs(out):
     for c, ss in SIZE_CLASS.items():
         h = HARVEST[c]
         tool = h.get("tool_tier1") or h.get("tool")
-        L.append(f"| {c} | {', '.join(NAMES[s] for s in ss)} | {tool} | {h['time_s']} s | {h['scent_m'] or '—'} m |\n")
+        L.append(f"| {c} | {', '.join(NAMES[s] for s in ss)} | {tool} | {h['time_s']} s | {str(h['scent_m']) + ' m' if h['scent_m'] else '—'} |\n")
     L.append("\n**Tier 1 → tier 2 bridge:** with tier 1 tools only you get small game whole and meat and bone from bigger kills, but no usable hides. A sharp chert flake (struck with the hammerstone) is what opens up skinning. Whether that flake is its own item or the tier 2 butchering knife is systems design's call.\n\n")
     L.append("## Drops per animal\n\n| Animal | Meat | Hide / fur | Sinew | Bone | Other |\n|---|---|---|---|---|---|\n")
 
@@ -697,7 +697,8 @@ def write_docs(out):
     for sid, r in sp.items():
         d = r["drops"]
         hide = "; ".join(f"{k.replace('_', ' ')} {q(v)}" for k, v in d.items() if k.startswith(("hide", "fur")))
-        other = "; ".join(f"{k.replace('_', ' ')} {q(v)}" for k, v in d.items() if not k.startswith(("hide", "fur", "meat", "sinew", "bone")) and k != "long_bone")
+        lab = {"teeth_claws": "trophies:", "antler": "antler", "tusk_ivory": "tusk ivory", "beaver_incisor": "incisors", "shell_plates": "shell"}
+        other = "; ".join(f"{lab.get(k, k.replace('_', ' '))} {q(v)}" for k, v in d.items() if not k.startswith(("hide", "fur", "meat", "sinew", "bone")) and k != "long_bone")
         bone = q(d["bone"]) if "bone" in d else "—"
         if "long_bone" in d:
             bone += f" + {q(d['long_bone'])} long"
