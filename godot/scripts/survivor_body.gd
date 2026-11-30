@@ -4,7 +4,7 @@ extends Node3D
 ## way, wearing whatever is in the clothing slots. Each garment glb is skinned to the same skeleton, so
 ## its mesh is moved under the body's Skeleton3D. Used by the inventory doll and the third-person view.
 
-const BODY := "res://assets/models/characters/survivor_male_average_rigged.glb"
+const BODY := "res://assets/models/characters/survivor_male_average_anim.glb"   # art (Nov 30): idle, walk, run, jump, slash
 const HEIGHT := 1.78
 
 var skeleton: Skeleton3D
@@ -12,6 +12,8 @@ var model: Node3D
 var _worn := {}            # slot -> MeshInstance3D
 var _held: Node3D
 var _held_id := ""
+var anim: AnimationPlayer
+var _cur := ""
 
 
 ## facing_yaw: radians to turn the art (which faces +X). -PI/2 faces +Z (the doll camera);
@@ -30,8 +32,40 @@ func setup(facing_yaw: float) -> void:
 	var s := HEIGHT / maxf(aabb.size.y, 0.01)
 	model.scale = Vector3.ONE * s
 	model.position.y = -aabb.position.y * s
+	var aps := model.find_children("*", "AnimationPlayer", true, false)
+	if not aps.is_empty():
+		anim = aps[0]
+		_in_place()
+		play("idle")
 	GS.changed.connect(refresh)
 	refresh()
+
+
+## The walk and run clips carry root motion (art note): pin the hips over the feet, keeping the bob.
+func _in_place() -> void:
+	for nm in anim.get_animation_list():
+		var a := anim.get_animation(nm)
+		a.loop_mode = Animation.LOOP_LINEAR if nm in ["idle", "walk", "run"] else Animation.LOOP_NONE
+		for t in a.get_track_count():
+			if a.track_get_type(t) != Animation.TYPE_POSITION_3D or not String(a.track_get_path(t)).ends_with("Hips"):
+				continue
+			if a.track_get_key_count(t) == 0:
+				continue
+			var p0: Vector3 = a.track_get_key_value(t, 0)
+			for k in a.track_get_key_count(t):
+				var p: Vector3 = a.track_get_key_value(t, k)
+				a.track_set_key_value(t, k, Vector3(p0.x, p.y, p0.z))
+
+
+## Plays a clip (idle, walk, run, jump, slash), blending from the last; speed scales the clip.
+func play(nm: String, speed := 1.0) -> void:
+	if not anim or not anim.has_animation(nm):
+		return
+	anim.speed_scale = speed
+	if nm == _cur and anim.is_playing():
+		return
+	_cur = nm
+	anim.play(nm, 0.25)
 
 
 func refresh() -> void:
@@ -61,11 +95,11 @@ func hold(id: String) -> void:
 	var it := Items.get_item(id)
 	if it.is_empty() or it.get("type") == "wear":
 		return
-	var bi := skeleton.find_bone("mixamorig:RightHand")
-	if bi < 0:
+	var bone := "mixamorig_RightHand" if skeleton.find_bone("mixamorig_RightHand") >= 0 else "mixamorig:RightHand"
+	if skeleton.find_bone(bone) < 0:
 		return
 	var att := BoneAttachment3D.new()
-	att.bone_name = "mixamorig:RightHand"
+	att.bone_name = bone
 	skeleton.add_child(att)
 	_held = att
 	var inst: Node3D = (load(String(it.model)) as PackedScene).instantiate()

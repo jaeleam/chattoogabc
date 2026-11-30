@@ -123,19 +123,23 @@ func _build_water(streams: Array) -> void:
 		var pts: Array = s.points_xyz
 		if pts.size() < 2:
 			continue
-		var half: float = float(s.width_m) * 0.5
+		var widths: Array = s.get("widths_m", [])     # map-data (Nov 30): width per point, riffles and pools
 		var min_depth := 0.05  # safety net only; map-data fixed stream heights (Nov 29)
 		var prev_l := Vector3.ZERO
 		var prev_r := Vector3.ZERO
+		var prev_v := 0.0
+		var v := 0.0
 		for i in pts.size():
 			var p := Vector3(pts[i][0], pts[i][1], pts[i][2])
-			# Never let the surface dip under the ground (map-data samples the final carved terrain).
 			water_points += 1
 			if terrain and terrain.data:
 				var g: float = terrain.data.get_height(p)
 				if not is_nan(g) and p.y < g + min_depth:
 					p.y = g + min_depth
 					water_fixed += 1
+			if i > 0:
+				v += Vector2(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]).length()
+			var half: float = (float(widths[i]) if i < widths.size() else float(s.width_m)) * 0.5
 			var a := Vector3(pts[maxi(i - 1, 0)][0], 0, pts[maxi(i - 1, 0)][2])
 			var b := Vector3(pts[mini(i + 1, pts.size() - 1)][0], 0, pts[mini(i + 1, pts.size() - 1)][2])
 			var dir := (b - a).normalized()
@@ -143,20 +147,21 @@ func _build_water(streams: Array) -> void:
 			var l := p - side
 			var r := p + side
 			if i > 0:
-				st.add_vertex(prev_l); st.add_vertex(prev_r); st.add_vertex(r)
-				st.add_vertex(prev_l); st.add_vertex(r); st.add_vertex(l)
+				st.set_uv(Vector2(0, prev_v)); st.add_vertex(prev_l)
+				st.set_uv(Vector2(1, prev_v)); st.add_vertex(prev_r)
+				st.set_uv(Vector2(1, v)); st.add_vertex(r)
+				st.set_uv(Vector2(0, prev_v)); st.add_vertex(prev_l)
+				st.set_uv(Vector2(1, v)); st.add_vertex(r)
+				st.set_uv(Vector2(0, v)); st.add_vertex(l)
 			prev_l = l
 			prev_r = r
+			prev_v = v
 	print("MapLayers: water %d points, %d raised to sit above the ground" % [water_points, water_fixed])
 	var mi := MeshInstance3D.new()
 	mi.name = "Water"
 	mi.mesh = st.commit()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(WATER_COLOR, 0.45)   # see-through, so stream-bed cobbles show
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.roughness = 0.08
-	mat.metallic_specular = 0.8
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/stream_water.gdshader")
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)

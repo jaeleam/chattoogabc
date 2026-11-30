@@ -105,6 +105,7 @@ func _setup_play() -> void:
 	actions.name = "PlayerActions"
 	add_child(actions)
 	actions.setup(player, places, pk, bounds_polygon)
+	actions.grass = gr
 	var an := Animals.new()
 	an.name = "Animals"
 	add_child(an)
@@ -230,9 +231,23 @@ func _views(spec: String) -> void:
 		player.global_position.y = player.ground_height(player.global_position) + float(v[1])
 		player.head.rotation_degrees.x = float(v[4])
 		if v.size() > 5:   # optional 6th value: an item to hold, to check the hand
-			GS.slots[0] = {"id": v[5], "n": 1}
+			if v[5] == "none":
+				GS.slots[0] = {}
+			else:
+				GS.slots[0] = {"id": v[5], "n": 1}
 			GS.set_active(0)
 			GS.changed.emit()
+			Engine.time_scale = 1.0
+		if v.size() > 6:   # optional 7th value: freeze mid-move, this many seconds in (or "block")
+			await get_tree().process_frame
+			if v[6] == "block":
+				actions.vm.blocking = true
+				actions.vm.tick(1.0)
+			else:
+				actions.vm.press()
+				actions.vm.release()
+				Engine.time_scale = 0.0
+				actions.vm.tick(float(v[6]))
 		if OS.get_environment("TP_TEST") != "" and i == 2:
 			for si in GS.NSLOTS:
 				if not GS.slots[si].is_empty() and Items.get_item(GS.slots[si].id).get("type") == "wear":
@@ -245,6 +260,12 @@ func _views(spec: String) -> void:
 			inventory.toggle()
 		for f in int(OS.get_environment("VIEW_FRAMES")) if OS.get_environment("VIEW_FRAMES") != "" else 40:
 			await get_tree().process_frame
+		if OS.get_environment("ANIMAL_TEST") != "" and i == 1:
+			var an := get_node("Animals") as Animals
+			var fwd := -player.global_transform.basis.z
+			an.spawn_test(OS.get_environment("ANIMAL_TEST"), Vector2(player.global_position.x + fwd.x * 9.0, player.global_position.z + fwd.z * 9.0))
+			for f in 3:
+				await get_tree().process_frame
 		if OS.get_environment("PICKUP_TEST") != "":
 			var pk := get_node("Pickups")
 			var near := 0

@@ -162,6 +162,15 @@ func toggle_third_person() -> void:
 func _process(_delta: float) -> void:
 	if third_person and _tp_body:
 		_tp_body.hold(GS.active_id())
+		var hs := Vector2(velocity.x, velocity.z).length()
+		if not is_on_floor() and not hovering and not flying:
+			_tp_body.play("jump")
+		elif hs > 2.2:   # jog and sprint use the run clip, slowed for the jog
+			_tp_body.play("run", clampf(hs / 4.5, 0.65, 1.4))
+		elif hs > 0.3:
+			_tp_body.play("walk", clampf(hs / 1.4, 0.6, 1.5))
+		else:
+			_tp_body.play("idle")
 
 
 func _fall_check() -> void:

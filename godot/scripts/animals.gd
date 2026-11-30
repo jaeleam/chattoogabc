@@ -138,7 +138,15 @@ func _spawn_group(s: Dictionary, at: Vector2) -> void:
 		body.position = Vector3(at.x + off.x, 0, at.y + off.y)
 		body.rotation.y = _rng.randf() * TAU
 		add_child(body)
-		members.append({"node": body, "id": s.id, "prey": _is_prey(s),
+		var gait: QuadGait = null
+		if s.id == "white_tailed_deer":
+			# Route B pilot: the deer's legs step to the ground in code (quad_gait.gd).
+			gait = QuadGait.new()
+			if gait.setup(body, body.get_child(0), _ground):
+				body.add_child(gait)
+			else:
+				gait = null
+		members.append({"node": body, "id": s.id, "gait": gait != null, "prey": _is_prey(s),
 			"goal": Vector3.INF, "wait": _rng.randf_range(0, 6), "flee": 0.0})
 	_groups.append({"node": g, "members": members})
 
@@ -152,16 +160,78 @@ func _make(id: String, path: String) -> Node3D:
 	holder.add_child(inst)
 	# Fit: the art faces +X; turn it to face Godot's forward (-Z), scale to true size, feet on y = 0.
 	inst.rotation.y = PI * 0.5
-	var aabb := _aabb(holder)
+	# The skinned body is drawn where its skeleton puts it, not where the unskinned mesh's bounds say:
+	# on the deer that's half its height lower, which sank it into the ground (Joe). Measure it skinned.
+	if not _skinned.has(path):
+		_skinned[path] = _skinned_aabb(inst)
+	var aabb: AABB = _skinned[path]
+	aabb = Transform3D(inst.basis, Vector3.ZERO) * aabb
 	var spec: Array = SIZE_SCALE[id]
 	var cur := aabb.size.y if spec[0] == "h" else maxf(aabb.size.x, aabb.size.z)
 	var s: float = float(spec[1]) / maxf(cur, 0.01)
 	inst.scale = Vector3.ONE * s
-	aabb = _aabb(holder)
-	inst.position.y -= aabb.position.y
+	inst.position.y = -aabb.position.y * s
 	for mi in inst.find_children("*", "MeshInstance3D", true, false):
 		(mi as GeometryInstance3D).visibility_range_end = DESPAWN
 	return holder
+
+
+var _skinned := {}
+
+
+## Bounds of the model as drawn in its rest pose: every vertex run through its skin (CPU skinning of a
+## sample of the vertices), in the model root's own space.
+func _skinned_aabb(model: Node3D) -> AABB:
+	var out := AABB()
+	var first := true
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		var sk := m.get_node_or_null(m.skeleton) as Skeleton3D
+		var skin := m.skin
+		var mesh_xf := _local(model, m)
+		for si in m.mesh.get_surface_count():
+			var arr := m.mesh.surface_get_arrays(si)
+			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var bones = arr[Mesh.ARRAY_BONES]
+			var weights = arr[Mesh.ARRAY_WEIGHTS]
+			var per := 4 if bones != null and verts.size() > 0 and bones.size() == verts.size() * 4 else (8 if bones != null and verts.size() > 0 and bones.size() == verts.size() * 8 else 0)
+			for vi in range(0, verts.size(), 9):
+				var v := verts[vi]
+				var p := mesh_xf * v
+				if sk and skin and per > 0:
+					var acc := Vector3.ZERO
+					var wsum := 0.0
+					for k in per:
+						var w: float = weights[vi * per + k]
+						if w <= 0.0:
+							continue
+						var bind := int(bones[vi * per + k])
+						var bi := skin.get_bind_bone(bind)
+						if bi < 0:
+							bi = sk.find_bone(skin.get_bind_name(bind))
+						if bi < 0:
+							continue
+						var bx := _local(model, sk) * sk.get_bone_global_pose(bi) * skin.get_bind_pose(bind)
+						acc += (bx * v) * w
+						wsum += w
+					if wsum > 0.0:
+						p = acc / wsum
+				if first:
+					out = AABB(p, Vector3.ZERO)
+					first = false
+				else:
+					out = out.expand(p)
+	return out
+
+
+func _local(root: Node, n: Node) -> Transform3D:
+	var xf := Transform3D.IDENTITY
+	var cur: Node = n
+	while cur and cur != root:
+		if cur is Node3D:
+			xf = (cur as Node3D).transform * xf
+		cur = cur.get_parent()
+	return xf
 
 
 func _aabb(n: Node3D) -> AABB:
@@ -179,6 +249,14 @@ func _aabb(n: Node3D) -> AABB:
 		out = a if first else out.merge(a)
 		first = false
 	return out
+
+
+## Spawn one group right here (test hook: --views with ANIMAL_TEST).
+func spawn_test(species_id: String, at: Vector2) -> void:
+	for s in _species:
+		if s.id == species_id:
+			_spawn_group(s, at)
+			return
 
 
 func _ground(x: float, z: float) -> float:
@@ -204,7 +282,8 @@ func _step(a: Dictionary, pp: Vector3, delta: float) -> void:
 		if a.wait <= 0.0:
 			a.goal = Vector3(p.x + _rng.randf_range(-25, 25), 0, p.z + _rng.randf_range(-25, 25))
 			a.wait = _rng.randf_range(4, 14)
-		n.position.y = _ground(p.x, p.z)
+		if not a.gait:
+			n.position.y = _ground(p.x, p.z)
 		return
 	var dir := Vector2(goal.x - p.x, goal.z - p.z)
 	if dir.length() < 0.5:
@@ -215,5 +294,5 @@ func _step(a: Dictionary, pp: Vector3, delta: float) -> void:
 	if not bounds.is_empty() and not Geometry2D.is_point_in_polygon(np, bounds):
 		a.goal = Vector3.INF
 		return
-	n.position = Vector3(np.x, _ground(np.x, np.y), np.y)
+	n.position = Vector3(np.x, n.position.y if a.gait else _ground(np.x, np.y), np.y)
 	n.rotation.y = lerp_angle(n.rotation.y, atan2(-dir.x, -dir.y), clampf(delta * 4.0, 0, 1))

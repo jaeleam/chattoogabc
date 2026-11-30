@@ -23,6 +23,8 @@ var _held_id := ""
 var _ghost: Node3D
 var _ghost_id := ""
 var _ghost_ok := false
+var _ghost_why := ""
+var grass: Grass
 var _ghost_xf := Transform3D.IDENTITY
 var _yaw := 0.0
 var _torch: OmniLight3D
@@ -66,8 +68,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			_pack_up()
 		elif k == KEY_F9:
 			GS.give_all()
+	elif event is InputEventMouseButton and not event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT and vm:
+			vm.release()
+		elif event.button_index == MOUSE_BUTTON_RIGHT and vm:
+			vm.blocking = false
 	elif event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if event.button_index == MOUSE_BUTTON_RIGHT and vm and vm.can_block() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			vm.blocking = true
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			GS.set_active(GS.active - 1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			GS.set_active(GS.active + 1)
@@ -80,396 +89,30 @@ func _process(delta: float) -> void:
 		return
 	_update_ghost()
 	_update_prompt()
-	if _vm:
-		_tick_swing(delta)
-		_vm.visible = not GS.ui_open and not player.flying and not player.third_person
-	var it := GS.active_item()
-	_torch.visible = it.get("type") == "light"
-	_torch.light_energy = 1.5 + 0.15 * sin(Time.get_ticks_msec() * 0.013) + 0.1 * sin(Time.get_ticks_msec() * 0.031)
+	if vm:
+		vm.tick(delta)
+	# The torch's light comes from its flames now (fire.gd); this one only lights the way in third person.
+	_torch.visible = GS.active_item().get("type") == "light" and player.third_person
 
 
-# --- Held item ---------------------------------------------------------------------
-# The art chat's first-person right hand (fp_hand_right.glb: wrist at the origin, fingers +Y, palm +X,
-# thumb toward -Z) holds the item on its "hand" bone. Hafted things use the grip_haft pose, held like
-# Skyrim (haft near upright at the right, head high); stones and small things use grip_stone.
-# Drawn at true size: Joe found the first pass (30% over) too big on screen.
+# --- Held item: the hands, arms and swings live in viewmodel.gd ---------------------
 
-const HAND_SCALE := 1.25     # Joe (Nov 30): the hand bigger; the tools keep their size (they're scaled back below)
-const HAFT_ITEMS := ["wooden_spear", "hafted_hammerstone", "digging_stick", "torch", "stick", "sapling"]
-const GRIP_AT := {"wooden_spear": 0.18, "hafted_hammerstone": 0.22, "digging_stick": 0.3, "torch": 0.25}
-const FIST := Vector3(0.035, 0.085, 0.0)       # centre of the closed fist, in the hand model's space
-const SPEAR_LEFT := 0.62                       # metres up the shaft from the right hand to the left
-# The hand in the viewmodel pivot's space: fingers ahead (-Z), palm left, thumb up (+Y), so a haft held
-# in the fist runs along the pivot's +Y, from the fist (the pivot's origin) to the head.
-const HAND_BASIS := Basis(Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(0, -1, 0))
-const MIRROR := Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
-
-var _vm: Node3D                 # the viewmodel pivot: the fist, with the held item's length along +Y
-var _hand: Node3D
-var _hand_anim: AnimationPlayer
-var _grip: Node3D
-var _left: Node3D               # the left hand, only for two-handed things (the spear)
-var _left_anim: AnimationPlayer
-var _vm_rest := Transform3D.IDENTITY
-
-
-func _hand_xf() -> Transform3D:
-	var b := HAND_BASIS.scaled(Vector3.ONE * HAND_SCALE)
-	return Transform3D(b, -(b * FIST))
-
-
-func _load_hand(path: String) -> Node3D:
-	var scene := load(path) as PackedScene
-	if not scene:
-		return null
-	var h: Node3D = scene.instantiate()
-	for mi in h.find_children("*", "MeshInstance3D", true, false):
-		var m := mi as MeshInstance3D
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for si in m.mesh.get_surface_count():
-			var mat := m.mesh.surface_get_material(si)
-			if mat is StandardMaterial3D:
-				var t := (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
-				# Art note: the skin reads flat and yellow; pull it toward the body's olive-tan.
-				t.albedo_color = t.albedo_color * Color(0.86, 0.76, 0.66)
-				t.roughness = maxf(t.roughness, 0.72)
-				# Joe: "looks like it's missing a chunk": draw both sides, so gaps in the scan don't show through.
-				t.cull_mode = BaseMaterial3D.CULL_DISABLED
-				m.set_surface_override_material(si, t)
-		_forearm(m, h)
-	return h
-
-
-## The art's hand is cut 17 cm below the wrist; carry the forearm on off the bottom of the screen so the
-## cut end never shows.
-func _forearm(m: MeshInstance3D, root: Node3D) -> void:
-	var sks := root.find_children("*", "Skeleton3D", true, false)
-	if sks.is_empty():
-		return
-	var sk := sks[0] as Skeleton3D
-	var att := BoneAttachment3D.new()
-	att.bone_name = "forearm"
-	sk.add_child(att)
-	var bi := sk.find_bone("forearm")
-	var holder := Node3D.new()
-	if bi >= 0:
-		holder.transform = sk.get_bone_global_rest(bi).affine_inverse()
-	att.add_child(holder)
-	var arm := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = 0.031
-	cm.bottom_radius = 0.042
-	cm.height = 0.42
-	cm.radial_segments = 12
-	arm.mesh = cm
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.58, 0.42, 0.31)
-	mat.roughness = 0.8
-	arm.material_override = mat
-	arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	arm.position = Vector3(0.005, -0.08 - 0.21, -0.004)    # from just above the cut, back toward the elbow
-	holder.add_child(arm)
-
-
-func _make_hand() -> void:
-	_vm = Node3D.new()
-	player.camera.add_child(_vm)
-	_hand = _load_hand("res://assets/models/viewmodel/fp_hand_right.glb")
-	if not _hand:
-		return
-	_hand.transform = _hand_xf()
-	_vm.add_child(_hand)
-	var aps := _hand.find_children("*", "AnimationPlayer", true, false)
-	if not aps.is_empty():
-		_hand_anim = aps[0]
-	var sks := _hand.find_children("*", "Skeleton3D", true, false)
-	if not sks.is_empty():
-		var sk := sks[0] as Skeleton3D
-		var att := BoneAttachment3D.new()
-		att.bone_name = "hand"
-		sk.add_child(att)
-		# Items are placed in the hand model's own space (fingers +Y, palm +X), so undo the bone's rest
-		# orientation under the attachment.
-		_grip = Node3D.new()
-		var bi := sk.find_bone("hand")
-		if bi >= 0:
-			_grip.transform = sk.get_bone_global_rest(bi).affine_inverse()
-		att.add_child(_grip)
-	_left = _load_hand("res://assets/models/viewmodel/fp_hand_left.glb")
-	if _left:
-		# The left hand is the right one mirrored, so mirror its placement too: thumb up the shaft, on the left.
-		var r := _hand_xf()
-		_left.transform = Transform3D(MIRROR * r.basis * MIRROR, MIRROR * r.origin + Vector3(0, SPEAR_LEFT, 0))
-		_left.visible = false
-		_vm.add_child(_left)
-		var la := _left.find_children("*", "AnimationPlayer", true, false)
-		if not la.is_empty():
-			_left_anim = la[0]
-
-
-func _pose(anim: String, ap: AnimationPlayer = null) -> void:
-	if ap == null:
-		ap = _hand_anim
-	if ap and ap.has_animation(anim):
-		ap.play(anim)
-		ap.seek(ap.get_animation(anim).length, true)
-		ap.pause()
-
-
-## Where the viewmodel rests for what you hold (camera space).
-func _rest_for(id: String) -> Transform3D:
-	if id == "wooden_spear":
-		# Two hands, low and ahead: right hand at the rear by your hip, left hand up the shaft, point forward.
-		return Transform3D(Basis.from_euler(Vector3(deg_to_rad(-82), deg_to_rad(4), deg_to_rad(8))), Vector3(0.21, -0.25, -0.42))
-	if id in HAFT_ITEMS:
-		# Held like Skyrim: haft near upright at the right, head high, leaning a little ahead and inward.
-		return Transform3D(Basis.from_euler(Vector3(deg_to_rad(-18), 0, deg_to_rad(10))), Vector3(0.24, -0.25, -0.5))
-	return Transform3D(Basis.from_euler(Vector3(deg_to_rad(-10), 0, deg_to_rad(6))), Vector3(0.22, -0.2, -0.45))
+var vm: Viewmodel
 
 
 func _refresh_held() -> void:
+	if not vm:
+		vm = Viewmodel.new()
+		vm.name = "Viewmodel"
+		add_child(vm)
+		vm.setup(player.camera, player)
 	var id := GS.active_id()
-	if id == _held_id and (_held or id == ""):
-		return
-	_held_id = id
-	if _held:
-		_held.queue_free()
-		_held = null
-	if not _hand:
-		_make_hand()
-	_vm_rest = _rest_for(id)
-	sw_t = -1.0
-	_vm.transform = _vm_rest
-	# The spear is held underhand from below (forearms down, fingers over the shaft): roll both hands
-	# half a turn around the shaft.
-	var roll := Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) if id == "wooden_spear" else Transform3D.IDENTITY
-	if _hand:
-		_hand.transform = roll * _hand_xf()
-	if _left:
-		_left.visible = id == "wooden_spear"
-		var r := _hand_xf()
-		_left.transform = Transform3D(Basis(Vector3.UP, PI), Vector3(-0.045, SPEAR_LEFT, 0.0)) * Transform3D(MIRROR * r.basis * MIRROR, MIRROR * r.origin)
-		_pose("grip_haft", _left_anim)
-	var it := Items.get_item(id)
-	if it.is_empty() or it.get("type") == "wear":
-		_pose("open")
-		return
-	_held = Node3D.new()
-	# The hand is drawn at HAND_SCALE; scale the item back so it shows at its own size.
-	var model := fitted(String(it.model), float(it.hold) / HAND_SCALE)
-	_held.add_child(model)
-	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	if id in HAFT_ITEMS:
-		_pose("grip_haft")
-		_held.transform = _haft_transform(model, float(GRIP_AT.get(id, 0.3)))
-	else:
-		_pose("grip_stone")
-		_held.position = Vector3(0.05, 0.075, 0.0)
-	if _grip:
-		_grip.add_child(_held)
-	else:
-		_held.position = Vector3(0.32, -0.34, -0.7)
-		player.camera.add_child(_held)
-
-
-# --- Swings (Driftwright's moveset system, v027) --------------------------------------
-# Every swing is keyframed in parts: a WIND-UP you can read, a fast STRIKE (eases in hard), a FOLLOW-THROUGH
-# past the target, and a RECOVERY back to rest. A key: [seconds, HAND position, HEAD position, part], in view
-# space (x right, y up, -z ahead). The weapon is aimed from hand to head each frame; the head bows out ahead
-# of you, so every blow sweeps across the view. The camera leans into the blow.
-# Seven Sages: hammer moves for the hammerstones (big overhead blows), axe moves for the digging stick, sword
-# moves for torches, sticks and saplings. The spear thrusts instead (two hands, straight ahead).
-const W_ := "wind"
-const S_ := "strike"
-const F_ := "follow"
-const MOVES := {
-	"sword": [
-		[[0.09, Vector3(0.32, -0.12, -0.62), Vector3(0.55, 0.42, -1.07), W_], [0.07, Vector3(0.05, -0.3, -0.6), Vector3(-0.42, 0.0, -0.9), S_], [0.07, Vector3(-0.15, -0.4, -0.55), Vector3(-0.75, -0.35, -0.75), F_]],
-		[[0.09, Vector3(-0.12, -0.1, -0.62), Vector3(-0.5, 0.42, -1.07), W_], [0.07, Vector3(0.12, -0.3, -0.6), Vector3(0.55, 0.0, -0.9), S_], [0.07, Vector3(0.32, -0.4, -0.55), Vector3(0.85, -0.3, -0.75), F_]],
-		[[0.1, Vector3(0.3, -0.3, -0.62), Vector3(0.2, -0.2, -1.34), W_], [0.06, Vector3(0.12, -0.22, -0.72), Vector3(-0.02, -0.1, -1.5), S_], [0.05, Vector3(0.12, -0.22, -0.78), Vector3(-0.02, -0.1, -1.55), F_]],
-	],
-	"axe": [
-		[[0.13, Vector3(0.32, -0.08, -0.62), Vector3(0.55, 0.5, -1.07), W_], [0.08, Vector3(0.05, -0.3, -0.6), Vector3(-0.45, -0.05, -0.9), S_], [0.08, Vector3(-0.15, -0.42, -0.55), Vector3(-0.75, -0.45, -0.75), F_]],
-		[[0.13, Vector3(-0.12, -0.06, -0.62), Vector3(-0.5, 0.5, -1.07), W_], [0.08, Vector3(0.12, -0.3, -0.6), Vector3(0.58, -0.05, -0.9), S_], [0.08, Vector3(0.32, -0.42, -0.55), Vector3(0.85, -0.4, -0.75), F_]],
-		[[0.15, Vector3(0.2, 0.08, -0.62), Vector3(0.22, 0.85, -0.92), W_], [0.08, Vector3(0.08, -0.1, -0.55), Vector3(-0.02, -0.3, -1.25), S_], [0.08, Vector3(0.05, -0.32, -0.55), Vector3(-0.05, -0.7, -1.05), F_]],
-	],
-	"hammer": [
-		[[0.22, Vector3(0.2, 0.05, -0.62), Vector3(0.22, 0.95, -0.87), W_], [0.11, Vector3(0.08, -0.12, -0.55), Vector3(-0.02, -0.42, -1.35), S_], [0.1, Vector3(0.05, -0.34, -0.55), Vector3(-0.05, -0.85, -1.1), F_]],
-		[[0.2, Vector3(0.35, -0.2, -0.62), Vector3(0.95, 0.1, -0.97), W_], [0.12, Vector3(0.05, -0.3, -0.6), Vector3(-0.6, -0.05, -1.0), S_], [0.1, Vector3(-0.2, -0.38, -0.5), Vector3(-1.0, -0.15, -0.6), F_]],
-		[[0.28, Vector3(0.18, 0.1, -0.62), Vector3(0.18, 1.05, -0.80), W_], [0.1, Vector3(0.08, -0.2, -0.55), Vector3(-0.02, -0.6, -1.3), S_], [0.14, Vector3(0.08, -0.22, -0.55), Vector3(-0.02, -0.64, -1.3), F_]],
-	],
-}
-const MOVESET := {"hammerstone": "hammer", "hafted_hammerstone": "hammer", "digging_stick": "axe"}
-const SHOULDER := Vector3(0.38, -0.65, 0.15)   # your right shoulder in view space: the forearm trails back to it
-const RECOVER := {"sword": 0.16, "axe": 0.2, "hammer": 0.3}
-const STAMINA_COST := {"sword": 6.0, "axe": 8.0, "hammer": 10.0, "spear": 8.0}
-
-var sw_keys: Array = []
-var sw_t := -1.0
-var _combo := 0
-var _swing_cd := 0.0
-var _thrust_t := -1.0
-
-
-func _attack() -> void:
-	var id := GS.active_id()
-	if _swing_cd > 0.0 or sw_t >= 0.0 or _thrust_t >= 0.0:
-		return
-	var kind := "spear" if id == "wooden_spear" else String(MOVESET.get(id, "sword"))
-	if not GS.spend_stamina(float(STAMINA_COST.get(kind, 6.0))):
-		GS.say("Too tired to swing", Color(1, 0.6, 0.4))
-		return
-	if kind == "spear":
-		_thrust_t = 0.0
-		_swing_cd = 0.55
-		return
-	var hit := _swing_kind(kind, _combo)
-	_combo = (_combo + 1) % 3
-	_swing_cd = hit + float(RECOVER.get(kind, 0.2)) + 0.05
-
-
-## Starts a swing; returns the seconds until its blow lands.
-func _swing_kind(kind: String, step: int) -> float:
-	var keys: Array = (MOVES[kind] as Array)[step % 3]
-	var L := 0.8
-	sw_keys = [[0.0, _vm.position, _vm.position + _vm.transform.basis.y.normalized() * L, "rest"]]
-	var acc := 0.0
-	var t_hit := 0.0
-	var side := 0.0
-	for k in keys:
-		acc += float(k[0])
-		sw_keys.append([acc, k[1], k[2], k[3]])
-		if k[3] == S_:
-			t_hit = acc
-			side = signf((k[2] as Vector3).x - (keys[0][2] as Vector3).x)
-	var rec: float = RECOVER.get(kind, 0.2)
-	sw_keys.append([acc + rec, _vm_rest.origin, _vm_rest.origin + _vm_rest.basis.y.normalized() * L, "rec"])
-	sw_t = 0.0
-	var lean := create_tween()
-	lean.tween_interval(maxf(0.0, t_hit - 0.06))
-	lean.tween_property(player.camera, "rotation:z", -side * (0.035 if kind == "sword" else 0.05), 0.08)
-	lean.tween_property(player.camera, "rotation:z", 0.0, 0.22).set_trans(Tween.TRANS_SINE)
-	return t_hit
-
-
-func _tick_swing(delta: float) -> void:
-	_swing_cd = maxf(0.0, _swing_cd - delta)
-	if _thrust_t >= 0.0:
-		_tick_thrust(delta)
-		return
-	if sw_t < 0.0:
-		# At rest: a little walking sway.
-		var sway := Vector3(0, sin(Time.get_ticks_msec() * 0.008) * 0.006, 0) * clampf(Vector2(player.velocity.x, player.velocity.z).length() / 3.0, 0.0, 1.0)
-		_vm.transform = Transform3D(_vm_rest.basis, _vm_rest.origin + sway)
-		return
-	sw_t += delta
-	var last: Array = sw_keys[sw_keys.size() - 1]
-	if sw_t >= float(last[0]):
-		sw_t = -1.0
-		_vm.transform = _vm_rest
-		return
-	var i := 1
-	while i < sw_keys.size() - 1 and sw_t > float(sw_keys[i][0]):
-		i += 1
-	var a: Array = sw_keys[i - 1]
-	var b: Array = sw_keys[i]
-	var u := clampf((sw_t - float(a[0])) / maxf(0.001, float(b[0]) - float(a[0])), 0.0, 1.0)
-	var part: String = b[3]
-	var e := u * u * u if part == S_ else (sin(u * PI * 0.5) if part != "rec" else (1.0 - cos(u * PI)) * 0.5)
-	if part == "rec":
-		_vm.transform = _vm.transform.interpolate_with(_vm_rest, minf(1.0, e + delta * 6.0))
-		return
-	var hand: Vector3 = (a[1] as Vector3).lerp(b[1], e)
-	var bow: Vector3 = ((a[2] as Vector3) + (b[2] as Vector3)) * 0.5 + Vector3(0, 0, -0.3)
-	var h0: Vector3 = (a[2] as Vector3).lerp(bow, e)
-	var h1: Vector3 = bow.lerp(b[2], e)
-	var head: Vector3 = h0.lerp(h1, e)
-	var y := (head - hand).normalized()
-	var arm := SHOULDER - hand
-	var z := arm - y * arm.dot(y)
-	if z.length() < 0.01:
-		z = _vm.transform.basis.z
-	z = z.normalized()
-	var x := y.cross(z).normalized()
-	z = x.cross(y).normalized()
-	_vm.transform = Transform3D(Basis(x, y, z), hand)
-
-
-## The spear: draw back a hand's breadth, drive it straight ahead along the shaft, and recover.
-func _tick_thrust(delta: float) -> void:
-	_thrust_t += delta
-	var t := _thrust_t
-	var d := 0.0
-	if t < 0.12:
-		d = -0.12 * sin(t / 0.12 * PI * 0.5)                         # wind back
-	elif t < 0.22:
-		var u := (t - 0.12) / 0.1
-		d = lerpf(-0.12, 0.62, u * u * u)                            # the thrust, hard
-	elif t < 0.3:
-		d = 0.62                                                     # hold at full reach
-	elif t < 0.55:
-		d = lerpf(0.62, 0.0, (1.0 - cos((t - 0.3) / 0.25 * PI)) * 0.5)   # recover
-	else:
-		_thrust_t = -1.0
-		_vm.transform = _vm_rest
-		return
-	var fwd := _vm_rest.basis.y.normalized()
-	_vm.transform = Transform3D(_vm_rest.basis, _vm_rest.origin + fwd * d + Vector3(0, -0.03 * absf(d), 0))
-
-
-## Lines a long item's length up with the fist (hand-local Z, head toward the thumb), gripped at
-## `at` of its length from the butt. Finds the head as the thicker end of the mesh.
-func _haft_transform(model: Node3D, at: float) -> Transform3D:
-	var aabb := _aabb(model)
-	var axis := 0
-	if aabb.size.y > aabb.size[axis]:
-		axis = 1
-	if aabb.size.z > aabb.size[axis]:
-		axis = 2
-	var head_sign := _thick_end(model, axis, aabb)
-	var long_dir := Vector3.ZERO
-	long_dir[axis] = 1.0
-	# Map the item's head direction onto -Z of the hand (the thumb side, which points up in the grip).
-	var from := long_dir * head_sign
-	var to := Vector3(0, 0, -1)
-	var b := Basis(Quaternion(from, to))
-	var length := aabb.size[axis]
-	var c := aabb.get_center()
-	var grip_pt := c - long_dir * head_sign * length * (0.5 - at)   # 'at' of the way from the butt
-	var fist := Vector3(0.035, 0.085, 0.0)                            # centre of the closed fist
-	return Transform3D(b, fist - b * grip_pt)
-
-
-func _thick_end(model: Node3D, axis: int, aabb: AABB) -> float:
-	var lo := aabb.position[axis]
-	var hi := lo + aabb.size[axis]
-	var spread_lo := 0.0
-	var spread_hi := 0.0
-	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		var m := mi as MeshInstance3D
-		var xf := model.global_transform.affine_inverse() * m.global_transform if m.is_inside_tree() else _local_xf(model, m)
-		for si in m.mesh.get_surface_count():
-			var verts: PackedVector3Array = m.mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]
-			for vi in range(0, verts.size(), 7):
-				var v := xf * verts[vi]
-				var t := (v[axis] - lo) / maxf(hi - lo, 0.001)
-				var r := Vector2(v[(axis + 1) % 3] - aabb.get_center()[(axis + 1) % 3], v[(axis + 2) % 3] - aabb.get_center()[(axis + 2) % 3]).length()
-				if t < 0.2:
-					spread_lo = maxf(spread_lo, r)
-				elif t > 0.8:
-					spread_hi = maxf(spread_hi, r)
-	return 1.0 if spread_hi >= spread_lo else -1.0
-
-
-func _local_xf(root: Node3D, n: Node) -> Transform3D:
-	var xf := Transform3D.IDENTITY
-	var cur: Node = n
-	while cur and cur != root:
-		if cur is Node3D:
-			xf = (cur as Node3D).transform * xf
-		cur = cur.get_parent()
-	return xf
+	if id != _held_id:
+		# Joe: say what's in hand when it changes.
+		if _held_id != "" or id != "":
+			GS.say("In hand: %s" % (Items.item_name(id) if id != "" else "bare fists"), Color(0.85, 0.9, 1.0))
+		_held_id = id
+	vm.set_item(id)
 
 
 ## A model scaled so its longest side is `size` meters, centred, resting on y = 0.
@@ -508,6 +151,8 @@ func _aabb(n: Node3D) -> AABB:
 func _use() -> void:
 	var s := GS.active_slot()
 	if s.is_empty():
+		if vm:
+			vm.press()        # bare fists
 		return
 	var it := Items.get_item(s.id)
 	match String(it.get("type")):
@@ -525,9 +170,9 @@ func _use() -> void:
 			else:
 				GS.say("The gourd is empty. Fill it at water.", Color(1, 0.6, 0.4))
 			GS.changed.emit()
-		"tool", "weapon", "light", "res":
-			if s.id in HAFT_ITEMS or Items.get_item(s.id).get("type") in ["tool", "weapon"]:
-				_attack()
+		"tool", "weapon", "light", "res", "wear":
+			if vm:
+				vm.press()
 		_:
 			pass
 
@@ -654,7 +299,7 @@ func _update_prompt() -> void:
 	if places.water_at(player.global_position) != "":
 		prompt = "[E] Drink"
 	elif _ghost:
-		prompt = "[Click] Place   [R] Turn" if _ghost_ok else "Not here: find level, open ground off the trails"
+		prompt = "[Click] Place   [R] Turn" if _ghost_ok else "Can't place: %s" % _ghost_why
 
 
 # --- Camp pieces -------------------------------------------------------------------
@@ -681,14 +326,37 @@ func _update_ghost() -> void:
 		_ghost_ok = false
 		return
 	var at: Vector3 = hit.position
-	var n: Vector3 = hit.normal
-	_ghost_ok = n.y > 0.82 and at.distance_to(player.global_position) > 1.2 and not pickups.kept_clear(at.x, at.z) \
-		and (bounds.is_empty() or Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), bounds))
+	# Joe (Nov 30): it refused level ground. The old test used map-data's whole keep-clear mask (8–20 m round
+	# every POI and landmark, in 4 m cells) and one surface normal (a tree trunk's collider counted).
+	# Now: the slope of the ground itself across the piece's footprint, and only water, trail treads and
+	# the ways up are off limits (keep-clear G at 2 m). The red ghost says which.
+	_ghost_why = _place_problem(at, float(it.size))
+	_ghost_ok = _ghost_why == ""
+	at.y = player.ground_height(at)
 	_ghost_xf = Transform3D(Basis(Vector3.UP, player.rotation.y + _yaw), at)
 	_ghost.global_transform = _ghost_xf
 	var col := Color(0.4, 1.0, 0.55, 0.4) if _ghost_ok else Color(1.0, 0.3, 0.25, 0.4)
 	for mi in _ghost.find_children("*", "MeshInstance3D", true, false):
 		((mi as MeshInstance3D).material_override as StandardMaterial3D).albedo_color = col
+
+
+func _place_problem(at: Vector3, size: float) -> String:
+	if Vector2(at.x - player.global_position.x, at.z - player.global_position.z).length() < 0.8:
+		return "Too close: step back"
+	if not bounds.is_empty() and not Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), bounds):
+		return "Past the edge of the land"
+	var r := maxf(size * 0.45, 0.5)
+	var hs := []
+	for d in [Vector2(r, 0), Vector2(-r, 0), Vector2(0, r), Vector2(0, -r), Vector2.ZERO]:
+		hs.append(player.ground_height(Vector3(at.x + d.x, 0, at.z + d.y)))
+	var rise: float = maxf(absf(hs[0] - hs[1]), absf(hs[2] - hs[3])) / (2.0 * r)
+	if rise > 0.42:       # about 23°: a tent or bedroll needs fairly level ground
+		return "Too steep here"
+	if places.water_at(at, 0.5) != "":
+		return "In the water"
+	if grass and grass._no_grass(at.x, at.z):
+		return "On a trail or a way up: move off it"
+	return ""
 
 
 func _clear_ghost() -> void:
@@ -700,7 +368,7 @@ func _clear_ghost() -> void:
 
 func _place() -> void:
 	if not _ghost or not _ghost_ok:
-		GS.say("Not there: find level, open ground off the trails and streams.", Color(1, 0.6, 0.4))
+		GS.say("Can't place it: %s" % (_ghost_why if _ghost_why != "" else "look at open ground"), Color(1, 0.6, 0.4))
 		return
 	var id := GS.active_id()
 	GS.remove(id, 1)
@@ -752,12 +420,9 @@ func _spawn_camp(i: int) -> void:
 	cs.position = aabb.get_center()
 	body.add_child(cs)
 	if it.has("light_range"):
-		var l := OmniLight3D.new()
-		l.light_color = Color(1.0, 0.65, 0.35)
-		l.omni_range = float(it.light_range)
-		l.light_energy = 2.0
-		l.position = Vector3(0, 0.6, 0)
-		body.add_child(l)
+		var f := Fire.make(0.7, float(it.light_range) * 1.4)
+		f.position = Vector3(0, 0.12, 0)
+		body.add_child(f)
 	_camp_root.add_child(body)
 
 

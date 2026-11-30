@@ -98,6 +98,15 @@ def main():
     def height(x, z):
         return map_coordinates(H, [np.asarray(z) / 2.0, np.asarray(x) / 2.0], order=1, mode="nearest")
     gy, gx = np.gradient(H, 2.0)
+    def slope(x, z):   # rise per metre at each point
+        r = np.clip((np.asarray(z) / 2).astype(int), 0, H.shape[0] - 1)
+        c = np.clip((np.asarray(x) / 2).astype(int), 0, H.shape[1] - 1)
+        return np.hypot(gx[r, c], gy[r, c])
+    GI0 = cv2.imread(f"{M}/ground/chattooga_ground_index.png", cv2.IMREAD_UNCHANGED)
+    GI0 = GI0[:, :, 0] if GI0.ndim == 3 else GI0
+    def on_brow(x, z):   # ground slot 2 = lichen sandstone: the brow band
+        r = min(int(z / 2), GI0.shape[0] - 1); c = min(int(x / 2), GI0.shape[1] - 1)
+        return int(GI0[r, c]) == 2
     keep = cv2.imread(f"{M}/scatter/chattooga_keep_clear.png", cv2.IMREAD_UNCHANGED)
     keep_r = keep[:, :, 2] if keep.ndim == 3 else keep
     def clear_ok(x, z):
@@ -133,13 +142,20 @@ def main():
             continue
         lo, hi = species_h.get(s, (8, 20))
         h = rng.uniform(lo, hi)
-        if s == 6:
+        if s == 6 and on_brow(x[i], z[i]):
             h = rng.uniform(2.0, 5.0)  # the brow pines are small, twisted, on caprock
-        name = tree_model(s, h, rng)
+            name = tree_model(s, h, rng)
+        elif s == 6:
+            # Savanna jack pine clumps (map-data, Nov 30): young and mid white pines stand in until the
+            # free-standing jack pines are built.
+            h = rng.uniform(5.0, 14.0)
+            name = "white_pine_young" if h < 9.0 else "white_pine_mid"
+        else:
+            name = tree_model(s, h, rng)
         _, base, ext = MODELS[name]
         sc = h / ext
         # Art note: the trees stand on a small leaf-litter disc or ground plate; sink it out of sight.
-        sink = 0.3 if name in BROW else 0.3 + 0.025 * h
+        sink = 0.3 if name in BROW else 0.3 + 0.01 * h   # the ground plates are cut off (clean_tree_bases.gd)
         recs.append((mid[name], x[i], y[i] - sink + base * sc, z[i], rng.uniform(0, 6.283), 0.0, 0.0, sc))
         if name not in BROW:
             cols.append((0, x[i], y[i], z[i], float(np.clip(h / 45.0, 0.15, 0.7)), min(h, 8.0), 0.0))
@@ -152,7 +168,7 @@ def main():
         name = tree_model(int(ht.get("species", 1)), h, rng)
         _, base, ext = MODELS[name]
         sc = h / ext
-        recs.append((mid[name], px, py - 0.3 - 0.025 * h + base * sc, pz, rng.uniform(0, 6.283), 0.0, 0.0, sc))
+        recs.append((mid[name], px, py - 0.3 - 0.01 * h + base * sc, pz, rng.uniform(0, 6.283), 0.0, 0.0, sc))
         cols.append((0, px, py, pz, float(np.clip(h / 35.0, 0.3, 1.2)), min(h, 10.0), 0.0))
     n_hero = len(recs) - n_trees
 
@@ -196,7 +212,8 @@ def main():
         name = flat[k] if flat_here(x[i], z[i]) else tumbled[k][rng.integers(2)]
         _, base, ext = MODELS[name]
         sc = size / ext
-        sink = 0.25 * size * MODELS[name][1] * 2  # bury about a quarter of the block
+        # Bury about a quarter of the block, more on a slope so the downhill edge of its base never shows.
+        sink = 0.25 * size * MODELS[name][1] * 2 + min(0.5 * size * float(slope(x[i], z[i])), 0.6 * size)
         recs.append((mid[name], x[i], y[i] + base * sc - sink, z[i], rng.uniform(0, 6.283),
                      rng.normal(0, 0.12), rng.normal(0, 0.12), sc))
         if k >= 2:
@@ -260,7 +277,12 @@ def main():
     np.array(cols, dtype="<f4").tofile(f"{a.out}/colliders.bin")
     np.array(loose, dtype="<f4").tofile(f"{a.out}/loose_stones.bin")
     per_model = np.bincount(np.array([r[0] for r in recs], dtype=int), minlength=len(names))
-    table = [{"id": i, "name": nm, "glb": "res://assets/models/" + MODELS[nm][0],
+    def scene_for(nm):
+        # Trees with their ground plates cut off (tools/clean_tree_bases.gd) when that's been run.
+        stem = os.path.splitext(os.path.basename(MODELS[nm][0]))[0]
+        clean = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "models", "clean", stem + ".scn")
+        return f"res://assets/models/clean/{stem}.scn" if os.path.exists(clean) else "res://assets/models/" + MODELS[nm][0]
+    table = [{"id": i, "name": nm, "glb": scene_for(nm),
               "range": RANGE.get(nm, TREE_RANGE), "count": int(per_model[i])} for i, nm in enumerate(names)]
     info = {"meshes": table, "tree_density": a.tree_density, "rock_density": a.rock_density,
             "counts": {"trees": n_trees, "hero_trees": n_hero, "boulders": n_boulders, "rock_shelters": n_shelters, **counts},

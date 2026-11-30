@@ -8,6 +8,10 @@ uniform float alpha_cut = 0.45;
 uniform float sway = 0.06;
 uniform float speed = 1.3;
 uniform vec3 tint : source_color = vec3(0.66, 0.64, 0.54);
+// One fall palette for every card (Joe: two clashing colours). Each card's own colour is mostly
+// replaced by its brightness, then coloured straw-brown.
+uniform vec3 palette : source_color = vec3(0.86, 0.72, 0.48);
+uniform float keep_own = 0.25;
 
 void vertex() {
 	float tip = 1.0 - UV.y;
@@ -20,7 +24,9 @@ void vertex() {
 void fragment() {
 	vec4 c = texture(albedo_tex, UV);
 	c.a *= step(UV.y, 0.97);   // art note: drop the faint grey line along the card's bottom edge
-	ALBEDO = c.rgb * tint * mix(0.75, 1.0, 1.0 - UV.y);
+	float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+	vec3 col = mix(vec3(lum) * palette * 1.35, c.rgb, keep_own);
+	ALBEDO = col * tint * mix(0.7, 1.0, 1.0 - UV.y);
 	ALPHA = c.a;
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
 	ROUGHNESS = 0.9;

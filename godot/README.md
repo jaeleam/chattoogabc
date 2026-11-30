@@ -48,7 +48,7 @@ All positions come straight from the JSON files (X east, Z south, meters, NW cor
 Stream heights: fixed in map-data (Nov 29). Every point is at or above the carved ground, checked with bilinear sampling. `map_layers.gd` keeps a 5 cm never-below-ground safety net.
 
 ## What's in this build (combined build, Nov 29)
-- **Map data** from map-data `29be450`: terrain (with the Sky-Iron Crater carved in), ground control, places, minimap, scatter and fauna with model paths, the art mapping, Joe's movement speeds, the starting area and the metals progression.
+- **Map data** from map-data `dfe313c` (carved stream channels with banks and per-point widths, 6 river fords, the Lookout plateau as a jack pine savanna): terrain (with the Sky-Iron Crater carved in), ground control, places, minimap, scatter and fauna with model paths, the art mapping, Joe's movement speeds, the starting area and the metals progression.
 - **Metals** (`geology/chattooga_metals.json`): markers (M) for the sky-iron mass and its 34 fragments, the two copper caves (with their dens), the hematite beds and the clay beds. A dark lump sits on the crater floor as the main mass. The fragments and clay beds are pickups (Sky-Iron Fragment, Clay) to carry for the later tiers; nothing uses them yet. The copper cave interiors aren't built yet. The 9 sage caches are left unmarked and unbuilt.
 - **Starting area** (`map/start/chattooga_start.json`, `scripts/start_area.gd`): a new game begins 25 m east of the Great Beech, facing west toward it and the bluff. Beech Spring and Beech Spring Run are drawn and drinkable. The guaranteed starter pickups are there (6 cobbles in the run, 8 reed clumps, 10 stick spots, 4 straight saplings, 3 bark spots). No predators spawn within 700 m for the first 20 minutes of play. The readout shows the next first goal (spring, camp, quarry, way up, Split Rock) with distance and direction until you've been within 20 m of it. For testing, a new game starts with one of every item (`GS.START_WITH_ALL` in `scripts/game_state.gd`; set it false for the real empty-handed start). Saves from earlier builds are ignored.
 - **Ground:** beech litter (slot 6) is now the art chat's texture, toned down a little for the valley (desaturated 38% in its packed albedo, then the slot tint).
@@ -74,12 +74,14 @@ Then `build_places.py` and `build_minimap.py` as below, and copy the changed `ma
 | Key | |
 |---|---|
 | 1–8, mouse wheel | pick a hotbar slot (while flying, 1–3 still set fly speed) |
-| Left click | use what's in hand: swing a tool (Driftwright's movesets: big overhead hammer blows for the hammerstones, axe swings for the digging stick, quick cuts for torches and sticks, three-swing combos), thrust the spear (held in two hands), place a camp piece, fill the gourd at water or drink from it |
+| Left click | use what's in hand (`scripts/viewmodel.gd`): punch (bare fists, both raised); smash with the hammerstone (lifted high, brought down); swing the hafted hammerstone wide from the side; dig with the digging stick; quick cuts with the torch, sticks and saplings; thrust the spear (two hands; hold the click for a power thrust); place a camp piece; fill the gourd at water or drink from it (brought to your mouth) |
+| Right mouse (hold) | block: bare fists, the torch, the hafted hammerstone |
+| H | swap the torch to the other hand |
 | E | pick up the stick, stone, reeds, bark, sapling or chert you're looking at (aim at it or just next to it; the prompt shows when it's in reach, about 3.5 m); drink with your hands at a stream, spring or swamp; sleep on a placed bedroll or lie down in a placed tent (saves, and you wake there; a bedroll laid inside the tent is the best night's sleep) |
 | R | turn the camp piece you're placing |
 | X | pack up the camp piece you're looking at |
 | I | inventory (Driftwright-style handling): click to pick up / put down / swap, or drag between slots; right-click takes half a stack or drops one; Shift-click moves hotbar ⇄ pack; 1–8 over a slot moves it to that hotbar slot; E over clothing (or drop it on the doll) wears it, right-click a worn piece to take it off; Sort tidies the pack. The doll is your survivor in your clothing, holding what's in hand: drag to turn, wheel to zoom |
-| F5 | third-person view over the shoulder (no walk animation yet; aiming still uses the crosshair) |
+| F5 | third-person view over the shoulder: the survivor idles, walks, runs and jumps with the art chat's clips (root motion stripped); aiming still uses the crosshair |
 | F9 | debug: one of every item |
 | F10 | new game (deletes the save) |
 

@@ -21,6 +21,8 @@ var _map := PackedByteArray()
 var _w := 0
 var _h := 0
 var _veg := PackedByteArray()
+var _nogr := PackedByteArray()   # map-data keep-clear G at 2 m, one bit per cell: no grass (water, trails)
+var _ng_w := 0
 var _vw := 0
 var _meshes := {}
 var _cells := {}                  # Vector2i -> Node3D
@@ -38,6 +40,10 @@ func setup(map_name: String, player: Node3D, t: Terrain3D, pk: Pickups) -> void:
 		_map = FileAccess.get_file_as_bytes(dir + "/grass_4m.bin")
 		_w = int(ceil(world.x / 4.0))   # 2879 px at 4 m
 		_h = _map.size() / maxi(_w, 1)
+	if FileAccess.file_exists(dir + "/no_grass_2m.bits"):
+		_nogr = FileAccess.get_file_as_bytes(dir + "/no_grass_2m.bits")
+		var pm: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "/player_maps.json"))
+		_ng_w = int(pm.get("no_grass_2m", [0, 0])[0])
 	if FileAccess.file_exists(dir + "/vegetation_16m.bin"):
 		_veg = FileAccess.get_file_as_bytes(dir + "/vegetation_16m.bin")
 		_vw = int(round((world.x + 2.0) / 16.0))
@@ -94,6 +100,14 @@ func _process(_delta: float) -> void:
 		_build(_queue.pop_front())
 
 
+func _no_grass(x: float, z: float) -> bool:
+	if _nogr.is_empty():
+		return pickups != null and pickups.kept_clear(x, z)
+	var i := int(z / 2.0) * _ng_w + int(x / 2.0)
+	var byte := i >> 3
+	return byte >= 0 and byte < _nogr.size() and (_nogr[byte] >> (7 - (i & 7))) & 1 == 1
+
+
 func _build(k: Vector2i) -> void:
 	var node := Node3D.new()
 	add_child(node)
@@ -123,7 +137,7 @@ func _build(k: Vector2i) -> void:
 			for i in n:
 				var x := (pc + rng.randf()) * 4.0
 				var z := (pr + rng.randf()) * 4.0
-				if pickups and pickups.kept_clear(x, z):
+				if _no_grass(x, z):
 					continue
 				var y: float = terrain.data.get_height(Vector3(x, 0, z))
 				if is_nan(y):

@@ -3,18 +3,19 @@ extends SceneTree
 ## grass card) for the Reeds pickup, icon and held item, until a reed model exists.
 func _init() -> void:
 	var tex: Texture2D = load("res://assets/cards/grass_tall_seedheads.png")
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = tex
-	mat.albedo_color = Color(0.78, 0.82, 0.62)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	mat.alpha_scissor_threshold = 0.45
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# The grass cards' own shader, so the reeds are lit evenly from every side (Joe saw a clump by a
+	# stream draw as a box with one dark flat face).
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/grass_card.gdshader")
+	mat.set_shader_parameter("albedo_tex", tex)
+	mat.set_shader_parameter("palette", Color(0.62, 0.66, 0.42))
+	mat.set_shader_parameter("keep_own", 0.4)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var w := 0.6
 	var h := 0.9
-	for k in 4:
-		var a := PI / 4.0 * k
+	for k in 3:
+		var a := PI / 3.0 * k
 		var d := Vector3(cos(a), 0, sin(a)) * w * 0.5
 		var p := [-d, d, d + Vector3(0, h, 0), -d + Vector3(0, h, 0)]
 		var uv := [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]
