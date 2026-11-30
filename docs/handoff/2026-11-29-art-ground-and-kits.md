@@ -159,6 +159,24 @@ Joe's order for the map trees: **1. beech** (three sizes plus a snag; about half
 - **Known look issue:** the skin texture is a little flatter and more yellow than the body's. Tint it in the material to match.
 - `tools/art/rig_hand.py` re-rigs any new hand build (it finds the fingers from the palm outline).
 
+## 8g. Map-data requests: beech litter, tumbled boulders, chert (night, Nov 29)
+Answers `claude/map-data-notes-for-art.md` items 1 and 3, plus the chert note.
+- **`art/textures/ground_beech_litter.png`:** pure copper beech-leaf litter with husks and twigs, no stones (1360 px). This is ground slot 6, so it replaces the limestone-rubble stand-in. Run it through a make-tileable pass like the others.
+- **Tumbled boulder-field blocks** (`rocks/sandstone_boulder_*.glb`), blocky and taller than the first set:
+
+  | Class | New models | True size |
+  |---|---|---|
+  | Giant | `giant_upright` (standing on end, taller than wide), `giant_wedge` | 9–10 m |
+  | Large | `large_tumbled` (cube on its corner), `large_split` (deep vertical crack) | 3–3.5 m |
+  | Medium | `medium_cube`, `medium_pillar` (taller than wide) | 1–1.2 m |
+  | Small | `small_wedge`, `small_block` | 0.5 m |
+
+  The first four boulders (flat slabs) stay for brow caprock and pavements. Previews: `previews/tumbled_boulders_chert_*.png`.
+  - **Known flaw:** on a few blocks Tripo guessed the hidden back as a neat brick-like pattern (most visible on `giant_upright` and `medium_pillar`). Turn those faces into the slope or into other blocks.
+- **Chert rebuilt:**
+  - `scatter/chert_nodule.glb`: whole nodule, now blue-grey under the chalky crust. Still a little pale, so tint it bluer in the material if needed.
+  - `scatter/chert_nodule_broken.glb` (new): split open, showing the glassy blue-grey inside. Use it for the collectible pickup or the knapped state.
+
 ## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
 The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
 
