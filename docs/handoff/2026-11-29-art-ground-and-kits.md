@@ -185,6 +185,42 @@ Answers `claude/map-data-notes-for-art.md` items 1 and 3, plus the chert note.
 - The grass cards keep a faint grey line along their bottom edge. It's hidden once sunk into the ground.
 - Preview: `previews/grass_sedge_cards.png`.
 
+## 8i. Tier 2 sheets and the next animals (late night, Nov 29): concept art only, not built in 3D yet
+The full Tier 2 plan is in `claude/seven-sages-player-gear.md`. **Lore (Joe):** the Sage comes from an advanced civilization, so gear ahead of its time (the bow, pottery) is on purpose.
+- **Clothing (Joe's pick):** the "mantle and wraps" style with the wolf-fur hat, `art/gear/tier2_outfit_on_average.png`. Garment-only sheets for fitting (same flow as Tier 1): wolf hat, mantle over vest, kilt with calf wraps, and bracer with foot-wrap. **Balance (Joe):** better protection and warmth than Tier 1, but not a big step up. The other styles and the rejected parka are in `art/gear/explorations/`.
+- **Chert tools:** scraper, butchering knife, spear points and hafted spear, needle kit. Axe, digger and knapping kit.
+- **Gear:** drink pouch, fishing pole, hide backpack, snare.
+- **Camp:** fur tents in three sizes, fur sleeping bag, tanning station, large campfire and spit, clay pit with pottery and a drying rack.
+- **Missing: the atlatl, bow and quiver sheet.** The image model's safety filter refused it twice (as "illicit", then "violence"), even framed as museum artifacts. It still needs another model or another approach.
+- **Animals for the next Tripo top-up** (map-data spawns): caribou, Vero tapir, gray wolf, black bear. Standard layout.
+- **Atlantic white cedar redrawn** (`art/plants/atlantic_white_cedar_sheet.png`): narrow spire with scaly foliage, per the map-data note.
+
+| File | OpenArt resource |
+|---|---|
+| `art/plants/atlantic_white_cedar_sheet.png` | 9VYhJoikdPES4v1VBiiZ |
+| `art/animals/caribou_sheet.png` | hepwBJunWYGBSe8g4NDq |
+| `art/animals/vero_tapir_sheet.png` | YblHTkMQqts89o7sW4VS |
+| `art/animals/gray_wolf_sheet.png` | B8rRU2PxAe8PL56W15PI |
+| `art/animals/black_bear_sheet.png` | KJz4AbyBTGNhNzLgvmqs |
+| `art/gear/tier2_chert_tools.png` | 39y0FyDTHPYzTBMmRYsI |
+| `art/gear/tier2_axe_digger_knapping.png` | roWerm0VpZOMOD6RX5fv |
+| `art/gear/tier2_pouch_fishing_pack_snare.png` | XoPPd0PlVsoPkwYPBZ0v |
+| `art/gear/tier2_fur_tents.png` | TxQDNgsnfuwwGPnMd901 |
+| `art/gear/tier2_fur_sleeping_bag.png` | cnYCYYNIbJSU26ki6OYQ |
+| `art/gear/tier2_tanning_station.png` | pcnWf0CjRF3PSBREF0Rs |
+| `art/gear/tier2_large_campfire_spit.png` | EcgDx0Tnu6YVXmvQwPQV |
+| `art/gear/tier2_clay_pottery_drying_rack.png` | QGYSKAnj46y5osVAeLQv |
+| `art/gear/tier2_outfit_on_average.png` | wFY9BRS1HyOrBEa1GIjd |
+| `art/gear/tier2_wolf_hat_garment.png` | TEe44MLVhIUeF9PuBDfY |
+| `art/gear/tier2_mantle_vest_garment.png` | I4c5YpYj2sjJFTQnBgYP |
+| `art/gear/tier2_kilt_legwraps_garment.png` | vs4fwq8zaVqvI7eYMZqn |
+| `art/gear/tier2_bracer_footwrap_garment.png` | uKRUDriuoYEeuPLy6VGj |
+| `art/gear/explorations/tier2_style_a_rugged_hunter.png` | RVFaAPhtVCEJZeaAgoRJ |
+| `art/gear/explorations/tier2_style_b_mantle_wraps.png` | A7sRA6r3pyGmeE15gXtp |
+| `art/gear/explorations/tier2_style_c_sage_quillwork.png` | xzjaZ2RTFd9QUuiHbRU0 |
+| `art/gear/explorations/tier2_style_d_dark_predator.png` | C72Kvb3Q8bzcaS6gBR2c |
+| `art/gear/explorations/tier2_rejected_buckskin_parka.png` | wYhmBl2KTpTCAAJqgX8Z |
+
 ## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
 The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
 
