@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## First-person test walker for checking scale and crossing times.
 ##   WASD jog (3.25 m/s) · Ctrl walk (1.4) · Shift sprint (6) · Space jump · F hover (fixed height, ignores slopes)
 ##   V fly (free flight; 1/2/3 = 10/20/50 m/s; Space up, C down; goes past the edge walls)
-##   T start/stop crossing timer · F1 jump to the next survey point · Esc frees the mouse
+##   F5 third person · T start/stop crossing timer · F1 jump to the next survey point · Esc frees the mouse
 
 signal teleported
 
@@ -14,6 +14,10 @@ signal teleported
 @export var mouse_sensitivity := 0.0025
 
 var hovering := false
+var third_person := false
+var _tp_arm: SpringArm3D
+var _tp_cam: Camera3D
+var _tp_body: SurvivorBody
 var flying := false
 var fly_speed := 20.0
 const FLY_SPEEDS := [10.0, 20.0, 50.0]
@@ -53,6 +57,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hovering = not hovering
 		flying = false
 		velocity = Vector3.ZERO
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F5:
+		toggle_third_person()
 	elif event.is_action_pressed("toggle_fly"):
 		flying = not flying
 		hovering = false
@@ -116,6 +122,46 @@ func _physics_process(delta: float) -> void:
 		_fall_check()
 
 	_keep_in_bounds()
+
+
+## Over-the-shoulder view of your survivor, wearing your clothing and carrying what's in hand
+## (as in Driftwright). Aiming and interacting still go where the first-person crosshair points.
+## The body has no animations yet (the art has none), so he glides in his rest pose.
+func toggle_third_person() -> void:
+	third_person = not third_person
+	if third_person:
+		if not _tp_arm:
+			_tp_arm = SpringArm3D.new()
+			_tp_arm.spring_length = 2.6
+			_tp_arm.margin = 0.15
+			var sh := SphereShape3D.new()
+			sh.radius = 0.2
+			_tp_arm.shape = sh
+			_tp_arm.collision_mask = 1
+			_tp_arm.add_excluded_object(get_rid())
+			_tp_arm.position = Vector3(0.45, 0.15, 0)
+			head.add_child(_tp_arm)
+			_tp_cam = Camera3D.new()
+			_tp_cam.fov = camera.fov
+			_tp_cam.near = 0.05
+			_tp_cam.far = camera.far
+			_tp_arm.add_child(_tp_cam)
+		if not _tp_body:
+			_tp_body = SurvivorBody.new()
+			add_child(_tp_body)
+			_tp_body.setup(PI * 0.5)        # the art faces +X; turn it to face forward (-Z)
+		_tp_body.visible = true
+		_tp_cam.make_current()
+	else:
+		camera.make_current()
+		if _tp_body:
+			_tp_body.visible = false
+	GS.say("Third-person view (F5 to switch back)" if third_person else "First-person view", Color(0.7, 0.85, 1.0))
+
+
+func _process(_delta: float) -> void:
+	if third_person and _tp_body:
+		_tp_body.hold(GS.active_id())
 
 
 func _fall_check() -> void:

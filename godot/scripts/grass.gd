@@ -138,7 +138,7 @@ func _build(k: Vector2i) -> void:
 					continue
 				var s := rng.randf_range(0.7, 1.3)
 				var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * s)
-				per[id].append(Transform3D(b, Vector3(x, y - 0.04, z)))
+				per[id].append(Transform3D(b, Vector3(x, y - 0.08, z)))
 	for id in per:
 		var xs: Array = per[id]
 		if xs.is_empty():

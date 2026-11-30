@@ -133,7 +133,7 @@ func _process(_delta: float) -> void:
 	if _bars.has("warmth"):
 		_bars.warmth.value = GS.warmth
 	_prompt.text = actions.prompt if actions and not GS.ui_open else ""
-	visible = true
+	visible = not GS.ui_open   # the inventory screen has its own hotbar row
 	for i in _hot.size():
 		(_hot[i].panel as Panel).modulate = Color(1.0, 0.9, 0.55) if i == GS.active else Color(1, 1, 1, 0.8)
 

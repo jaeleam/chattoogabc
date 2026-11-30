@@ -1,26 +1,25 @@
 class_name Doll
 extends SubViewportContainer
-## The character doll on the inventory screen: the art chat's average survivor body wearing what's in
-## the clothing slots. Each garment glb is skinned to the same Mixamo skeleton as the body, so its mesh
-## is moved under the body's Skeleton3D. Drag with the mouse to turn him.
-
-const BODY := "res://assets/models/characters/survivor_male_average_rigged.glb"
-const HEIGHT := 1.78
+## The character doll on the inventory screen: the survivor wearing what's in the clothing slots and
+## holding what's in hand. Drag with the left mouse to turn him; the mouse wheel zooms.
+## Dropping a clothing item from the cursor onto him puts it on (handled by the inventory screen).
 
 var _vp: SubViewport
 var _pivot: Node3D
-var _skeleton: Skeleton3D
-var _worn := {}            # slot -> MeshInstance3D
-var _dragging := false
+var _cam: Camera3D
+var _body: SurvivorBody
+var _turning := false
+var _zoom := 0.0
 
 
 func _ready() -> void:
 	stretch = true
-	custom_minimum_size = Vector2(240, 380)
+	custom_minimum_size = Vector2(340, 560)
 	_vp = SubViewport.new()
 	_vp.own_world_3d = true
 	_vp.transparent_bg = true
-	_vp.size = Vector2i(240, 380)
+	_vp.size = Vector2i(340, 560)
+	_vp.msaa_3d = Viewport.MSAA_4X
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	add_child(_vp)
 	var env := WorldEnvironment.new()
@@ -39,67 +38,36 @@ func _ready() -> void:
 	rim.rotation_degrees = Vector3(-20, 200, 0)
 	rim.light_energy = 0.5
 	_vp.add_child(rim)
-	var cam := Camera3D.new()
-	cam.fov = 30.0
-	cam.position = Vector3(0, HEIGHT * 0.53, 3.9)
-	cam.look_at_from_position(cam.position, Vector3(0, HEIGHT * 0.5, 0), Vector3.UP)
-	_vp.add_child(cam)
+	_cam = Camera3D.new()
+	_cam.fov = 28.0
+	_vp.add_child(_cam)
 	_pivot = Node3D.new()
 	_vp.add_child(_pivot)
-	var scene := load(BODY) as PackedScene
-	if scene:
-		var body: Node3D = scene.instantiate()
-		body.rotation.y = -PI * 0.5          # the art faces +X; turn it to face the camera (+Z)
-		_pivot.add_child(body)
-		var sks := body.find_children("*", "Skeleton3D", true, false)
-		if not sks.is_empty():
-			_skeleton = sks[0]
-		var aabb := PlayerActionsHelper.aabb_of(body)
-		var s := HEIGHT / maxf(aabb.size.y, 0.01)
-		body.scale = Vector3.ONE * s
-		body.position.y = -aabb.position.y * s
-	GS.changed.connect(_refresh)
-	_refresh()
+	_body = SurvivorBody.new()
+	_pivot.add_child(_body)
+	_body.setup(-PI * 0.5)        # face the camera
+	GS.changed.connect(func(): _body.hold(GS.active_id()))
+	_body.hold(GS.active_id())
+	_place_camera()
+
+
+func _place_camera() -> void:
+	var h := SurvivorBody.HEIGHT
+	var dist := lerpf(4.2, 1.6, _zoom)
+	var look_y := lerpf(h * 0.5, h * 0.8, _zoom)
+	_cam.position = Vector3(0, look_y + 0.05, dist)
+	_cam.look_at(Vector3(0, look_y, 0), Vector3.UP)
 
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		_dragging = event.pressed
-	elif event is InputEventMouseMotion and _dragging:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			_turning = event.pressed
+		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_zoom = clampf(_zoom + 0.1, 0.0, 1.0)
+			_place_camera()
+		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_zoom = clampf(_zoom - 0.1, 0.0, 1.0)
+			_place_camera()
+	elif event is InputEventMouseMotion and _turning:
 		_pivot.rotate_y(event.relative.x * 0.01)
-
-
-func _refresh() -> void:
-	if not _skeleton:
-		return
-	for slot in Items.EQUIP_SLOTS:
-		var id: String = GS.equip.get(slot, "")
-		var cur: MeshInstance3D = _worn.get(slot)
-		if cur and (id == "" or cur.get_meta("item") != id):
-			cur.queue_free()
-			_worn.erase(slot)
-			cur = null
-		if id != "" and not cur:
-			var garment := _garment(id)
-			if garment:
-				_worn[slot] = garment
-
-
-## Moves a garment's skinned mesh under the body's skeleton.
-func _garment(id: String) -> MeshInstance3D:
-	var scene := load(String(Items.get_item(id).model)) as PackedScene
-	if not scene:
-		return null
-	var g: Node3D = scene.instantiate()
-	var meshes := g.find_children("*", "MeshInstance3D", true, false)
-	if meshes.is_empty():
-		g.free()
-		return null
-	var mi := meshes[0] as MeshInstance3D
-	mi.get_parent().remove_child(mi)
-	g.free()
-	mi.set_meta("item", id)
-	_skeleton.add_child(mi)
-	mi.transform = Transform3D.IDENTITY
-	mi.skeleton = NodePath("..")
-	return mi

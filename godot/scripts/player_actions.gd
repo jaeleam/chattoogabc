@@ -85,7 +85,7 @@ func _process(delta: float) -> void:
 		var bob := Basis(Vector3.RIGHT, deg_to_rad(-40.0 * sin(_swing * PI)))
 		var sway := Vector3(0, sin(Time.get_ticks_msec() * 0.008) * 0.006, 0) * clampf(Vector2(player.velocity.x, player.velocity.z).length() / 3.0, 0.0, 1.0)
 		_hand.transform = Transform3D(bob * _hand_rest.basis, _hand_rest.origin + sway + Vector3(0, 0, 0.08 * sin(_swing * PI)))
-		_hand.visible = not GS.ui_open and not player.flying
+		_hand.visible = not GS.ui_open and not player.flying and not player.third_person
 	var it := GS.active_item()
 	_torch.visible = it.get("type") == "light"
 	_torch.light_energy = 1.5 + 0.15 * sin(Time.get_ticks_msec() * 0.013) + 0.1 * sin(Time.get_ticks_msec() * 0.031)
@@ -95,9 +95,9 @@ func _process(delta: float) -> void:
 # The art chat's first-person right hand (fp_hand_right.glb: wrist at the origin, fingers +Y, palm +X,
 # thumb toward -Z) holds the item on its "hand" bone. Hafted things use the grip_haft pose, held like
 # Skyrim (haft near upright at the right, head high); stones and small things use grip_stone.
-# The hand is drawn ~30% over true size, the house rule for first-person gear.
+# Drawn at true size: Joe found the first pass (30% over) too big on screen.
 
-const HAND_SCALE := 1.3
+const HAND_SCALE := 1.0      # Joe (Nov 29): tools 25% smaller than the first pass (was 1.3)
 const HAFT_ITEMS := ["wooden_spear", "hafted_hammerstone", "digging_stick", "torch", "stick", "sapling"]
 const GRIP_AT := {"wooden_spear": 0.42, "hafted_hammerstone": 0.22, "digging_stick": 0.3, "torch": 0.25}
 
@@ -117,11 +117,20 @@ func _make_hand() -> void:
 	var x := Vector3(-1.0, 0.0, -0.15).normalized()
 	var z := x.cross(y).normalized()
 	x = y.cross(z).normalized()
-	_hand_rest = Transform3D(Basis(x, y, z).scaled(Vector3.ONE * HAND_SCALE), Vector3(0.28, -0.27, -0.42))
+	_hand_rest = Transform3D(Basis(x, y, z).scaled(Vector3.ONE * HAND_SCALE), Vector3(0.27, -0.29, -0.43))
 	_hand.transform = _hand_rest
 	player.camera.add_child(_hand)
 	for mi in _hand.find_children("*", "MeshInstance3D", true, false):
-		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var m := mi as MeshInstance3D
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Art note: the hand's skin reads flat and yellow; pull it toward the body's olive-tan.
+		for si in m.mesh.get_surface_count():
+			var mat := m.mesh.surface_get_material(si)
+			if mat is StandardMaterial3D:
+				var t := (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+				t.albedo_color = t.albedo_color * Color(0.86, 0.76, 0.66)
+				t.roughness = maxf(t.roughness, 0.72)
+				m.set_surface_override_material(si, t)
 	var aps := _hand.find_children("*", "AnimationPlayer", true, false)
 	if not aps.is_empty():
 		_hand_anim = aps[0]

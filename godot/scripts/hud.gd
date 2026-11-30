@@ -69,7 +69,7 @@ func _process(delta: float) -> void:
 		var straight := Vector2(p.x - _start.x, p.z - _start.z).length()
 		lines.append("%s %02d:%02d   straight %.2f km · walked %.2f km" % [
 			"⏱" if _timing else "■", int(_elapsed) / 60, int(_elapsed) % 60, straight / 1000.0, _path / 1000.0])
-	lines.append("WASD jog · Ctrl walk · Shift sprint · Space · F hover · V fly · T timer · Tab map · F1 survey · M markers %s · I pack · E use · Esc" % [
+	lines.append("WASD jog · Ctrl walk · Shift sprint · Space · F hover · V fly · T timer · Tab map · F1 survey · M markers %s · I pack · E use · F5 3rd person · Esc" % [
 		"on" if layers and layers.markers_visible() else "off"])
 	label.text = "\n".join(lines)
 
