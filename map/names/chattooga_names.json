@@ -1,0 +1,1074 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin",
+ "placeholder_note": "PLACEHOLDERS ONLY (PM, Nov 30): real modern names for orientation while building and testing. They will not be in the final build; lore will name places for ~12,500 years ago.",
+ "gnis_loaded": true,
+ "counts": {
+  "Gap": 4,
+  "Pillar": 1,
+  "Populated Place": 15,
+  "Ridge": 3,
+  "Spring": 7,
+  "Stream": 34,
+  "Summit": 3,
+  "Valley": 4
+ },
+ "names": [
+  {
+   "name": "Dry Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    5119.0,
+    30.41,
+    5613.2
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.49965,
+    34.45408
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Middle Fork Little River",
+   "kind": "Stream",
+   "pos_xyz": [
+    774.9,
+    211.03,
+    3672.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.52107,
+    34.52592
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Allgood Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    3607.7,
+    56.04,
+    949.1
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.41968,
+    34.55647
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Berry Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    411.8,
+    218.65,
+    2562.4
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.51413,
+    34.55675
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Blowing Spring",
+   "kind": "Spring",
+   "pos_xyz": [
+    3188.0,
+    57.53,
+    2277.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45079,
+    34.53175
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Chelsea Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    5246.9,
+    30.11,
+    1441.8
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.40579,
+    34.5337
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Chelsea Gulf",
+   "kind": "Valley",
+   "pos_xyz": [
+    3153.3,
+    63.2,
+    2542.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45644,
+    34.52654
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Cloudland",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    1792.9,
+    258.74,
+    3535.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.49441,
+    34.51592
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Double Hollow",
+   "kind": "Gap",
+   "pos_xyz": [
+    1265.3,
+    254.11,
+    2746.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.49692,
+    34.54183
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Gamble Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    1604.2,
+    265.63,
+    1208.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45607,
+    34.56786
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Gamble Spring",
+   "kind": "Spring",
+   "pos_xyz": [
+    6795.7,
+    20.18,
+    3127.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.40579,
+    34.4812
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Gilreath Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    1604.2,
+    265.63,
+    1208.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45607,
+    34.56786
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Hair Spring",
+   "kind": "Spring",
+   "pos_xyz": [
+    6670.4,
+    24.93,
+    2520.0
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.3969,
+    34.49536
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Hemphill Spring",
+   "kind": "Spring",
+   "pos_xyz": [
+    3064.2,
+    52.17,
+    634.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.41746,
+    34.56508
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "High Rock",
+   "kind": "Pillar",
+   "pos_xyz": [
+    2615.5,
+    288.85,
+    2879.1
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.46968,
+    34.52314
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Knox Spring",
+   "kind": "Spring",
+   "pos_xyz": [
+    5100.3,
+    32.64,
+    1448.1
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.41135,
+    34.53647
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Lawrence Gulf",
+   "kind": "Valley",
+   "pos_xyz": [
+    2784.2,
+    82.2,
+    3651.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.48228,
+    34.50582
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Mosteller Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    9230.4,
+    0.0,
+    5881.0
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.40662,
+    34.39592
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Neal Gap",
+   "kind": "Gap",
+   "pos_xyz": [
+    1976.6,
+    283.93,
+    1318.7
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.4469,
+    34.55953
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Neal Gulf",
+   "kind": "Valley",
+   "pos_xyz": [
+    3089.8,
+    58.26,
+    1037.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.42594,
+    34.55707
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Perennial Springs",
+   "kind": "Spring",
+   "pos_xyz": [
+    6972.9,
+    14.73,
+    4196.6
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.41968,
+    34.45536
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Sandy Hollow",
+   "kind": "Valley",
+   "pos_xyz": [
+    266.0,
+    265.21,
+    39.0
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.47383,
+    34.61375
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Wade Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    522.8,
+    222.55,
+    2501.0
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.51107,
+    34.55703
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Hawk Ridge",
+   "kind": "Ridge",
+   "pos_xyz": [
+    5876.6,
+    148.44,
+    707.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.37656,
+    34.54089
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Henry Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    8585.3,
+    8.16,
+    1437.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.32162,
+    34.4887
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "High Point",
+   "kind": "Summit",
+   "pos_xyz": [
+    10547.2,
+    226.07,
+    5205.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.35634,
+    34.38996
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Jenkins Gap",
+   "kind": "Gap",
+   "pos_xyz": [
+    10311.1,
+    188.13,
+    3847.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.33468,
+    34.42064
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Lowe Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    8841.3,
+    6.18,
+    2652.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.3419,
+    34.46175
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Mack White Gap",
+   "kind": "Gap",
+   "pos_xyz": [
+    10253.4,
+    101.23,
+    1359.0
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.29273,
+    34.47564
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Marble Spring",
+   "kind": "Spring",
+   "pos_xyz": [
+    9572.6,
+    22.4,
+    3319.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.33718,
+    34.43842
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Raccoon Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    8691.3,
+    1.82,
+    4259.0
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.37357,
+    34.4287
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Town Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    8848.4,
+    2.94,
+    2771.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.34468,
+    34.45953
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Alpine",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    5194.9,
+    41.02,
+    5416.1
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.49163,
+    34.45592
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Bald Mountain",
+   "kind": "Summit",
+   "pos_xyz": [
+    6227.4,
+    93.12,
+    1845.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.39351,
+    34.51455
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Cedar Point",
+   "kind": "Summit",
+   "pos_xyz": [
+    2474.2,
+    253.27,
+    3410.7
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.48169,
+    34.51302
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Chelsea",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    4576.7,
+    44.75,
+    2364.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.44024,
+    34.52342
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Lyerly",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    9015.7,
+    9.51,
+    5564.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.40329,
+    34.40398
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Menlo",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    4496.7,
+    49.98,
+    4225.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.47635,
+    34.48481
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Neal Crossing",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    4289.2,
+    36.93,
+    983.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.41496,
+    34.55286
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Pennville",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    8191.3,
+    23.91,
+    675.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.32134,
+    34.51231
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Perennial",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    7071.3,
+    13.44,
+    4183.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.41579,
+    34.4537
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Summerville",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    8305.1,
+    14.25,
+    2146.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.34773,
+    34.48064
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Teloga",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    4103.5,
+    47.85,
+    661.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.40968,
+    34.56008
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "West Summerville",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    8012.6,
+    28.2,
+    2778.0
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.3694,
+    34.47259
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Broomtown (historical)",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    5097.7,
+    33.15,
+    1576.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.41413,
+    34.53397
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Fairview (historical)",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    5439.6,
+    54.67,
+    3497.1
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.43607,
+    34.48592
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Mineral Springs (historical)",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    3581.7,
+    61.36,
+    4249.0
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.48552,
+    34.48897
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Berryton",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    7918.6,
+    14.4,
+    3792.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.38635,
+    34.45009
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Clarks Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    10521.8,
+    11.02,
+    5889.1
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.37551,
+    34.37898
+   ],
+   "source": "USGS GNIS"
+  },
+  {
+   "name": "Storey Mill Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    11115.6,
+    84.18,
+    1875.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.29215,
+    34.45922
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Allgood Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    1996.7,
+    295.47,
+    128.6
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.42766,
+    34.58628
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Alpine Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    5055.2,
+    39.47,
+    3582.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45015,
+    34.4908
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Berry Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    557.2,
+    233.96,
+    2341.2
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.50761,
+    34.56015
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Blalock Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    254.5,
+    223.55,
+    2692.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.5191,
+    34.55534
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Chattooga River",
+   "kind": "Stream",
+   "pos_xyz": [
+    9007.1,
+    0.0,
+    5352.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.39312,
+    34.40512
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Chelsea Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    4507.8,
+    42.03,
+    2466.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.44292,
+    34.52167
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Gamble Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    1125.9,
+    280.15,
+    1038.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.46388,
+    34.57734
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Gilbert Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    280.5,
+    228.46,
+    4518.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.54845,
+    34.5142
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Gilreath Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    1444.0,
+    268.45,
+    775.8
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45,
+    34.57809
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Henry Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    8232.7,
+    13.96,
+    1264.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.3314,
+    34.49935
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Keiselburg Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    159.9,
+    244.5,
+    1901.0
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.50741,
+    34.57374
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Lowe Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    9196.2,
+    16.09,
+    2424.8
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.32862,
+    34.46171
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Mills Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    2528.5,
+    96.69,
+    3592.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.48432,
+    34.50878
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Mosteller Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    8569.1,
+    7.43,
+    5685.3
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.41564,
+    34.40685
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Raccoon Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    8335.4,
+    4.34,
+    3952.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.38159,
+    34.44255
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Spring Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    2260.0,
+    294.0,
+    45.8
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.418,
+    34.5837
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Teloga Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    5377.2,
+    29.1,
+    1095.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.39171,
+    34.53694
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Town Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    7840.5,
+    23.04,
+    1888.7
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.35277,
+    34.49137
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Wade Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    877.6,
+    264.0,
+    2520.6
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.50328,
+    34.55226
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Lookout Mountain",
+   "kind": "Ridge",
+   "pos_xyz": [
+    2404.0,
+    296.79,
+    1768.0
+   ],
+   "inside_playable": true,
+   "source": "anchor (feature spans the map; GNIS point lies off it)"
+  },
+  {
+   "name": "Taylor Ridge",
+   "kind": "Ridge",
+   "pos_xyz": [
+    10252.0,
+    210.63,
+    1768.0
+   ],
+   "inside_playable": true,
+   "source": "anchor (feature spans the map; GNIS point lies off it)"
+  }
+ ]
+}

@@ -83,6 +83,10 @@ def near(d, scale): return np.exp(-d / scale)
 prospect = ndimage.maximum_filter(Hs, size=int(300 / S)) - Hs           # how much higher ground is nearby (shelter)
 
 camps = []
+# counts (PM brief Nov 30: 3 settled was too few; exact numbers get tuned in balancing)
+N_SETTLED, N_NOMADIC_EACH, N_HOSTILE = 5, 2, 10
+SEP_SETTLED, SEP_NOMADIC, SEP_HOSTILE = 1800, 900, 700
+summ = np.load(f'{WORK}/summ_region.npy')
 def place(kind, score, n, sep_m, mask, why, extra=None):
     sc = np.where(mask & flat_ok & (flat_area > 0.6), score, -np.inf)[::4, ::4]
     order = np.argsort(sc, axis=None)[::-1]; got = 0
@@ -111,8 +115,8 @@ terrace = np.clip((above_water - 1.5 * K) / (4 * K), 0, 1) * (above_water < 25 *
 big_score = (2.0 * near(d_creek, 250) + 1.5 * near(d_conf, 500) + 1.2 * near(d_ford, 600) + 1.5 * near(d_chert, 1200)
              + 1.0 * near(d_spring, 500) + 1.2 * near(d_escfoot, 700) + 0.8 * near(d_graze, 800)
              + 0.6 * np.clip(-northness, 0, 1) + 0.5 * np.clip(prospect / (30 * K), 0, 1)) * terrace
-big_mask = d_creek < 400
-place('settled_camp', big_score, 3, lambda q: 2200, big_mask, fmt_near,
+big_mask = (d_creek < 400) | (d_water < 250) | (d_spring < 300)        # river, any perennial creek, or a spring
+place('settled_camp', big_score, N_SETTLED, lambda q: SEP_SETTLED, big_mask, fmt_near,
       lambda r, c: {'size': 'large', 'people': '25-60 (several families)', 'structures': 'hide-and-pole lodges, drying racks, hearths, a work floor'})
 
 # the escarpment foot is the strongest physiographic boundary: make sure one gathering camp sits in the inner valley below it
@@ -130,13 +134,17 @@ roles = [
      d_quarry < 800, '3-6 knappers; a knapping floor, a heat-treating fire pit, chert piles'),
     ('ridge overlook camp', 2.0 * np.clip(prospect * -1 + 40 * K, 0, None) / (40 * K) + 1.5 * near(dist_to(np.load(f'{WORK}/crest_px.npy')), 60) + 0.6 * near(d_graze, 1500),
      dist_to(np.load(f'{WORK}/crest_px.npy')) < 120, '2-5 scouts/hunters; a windbreak and a small fire on a crest with a view over the grazing grounds'),
-    ('plateau hunting camp', 1.5 * near(d_water, 300) + 1.0 * (veg == 2) + 0.8 * near(d_trail, 300),
+    ('plateau hunting camp', 1.5 * near(d_water, 300) + 1.0 * (veg == 10) + 0.8 * near(d_trail, 300),
      (rock == 1) & (cols < gbrow[:, None] - 50), '3-6 hunters up top; brush lean-tos at a glade edge'),
     ('nut and hide camp', 2.0 * (veg == 4) + 1.0 * near(d_water, 300) + 0.6 * np.clip(-northness, 0, 1),
      ndimage.binary_dilation(veg == 4, iterations=15), '4-8 people; gathering beechnuts and acorns in a sheltered cove, scraping hides'),
+    ('fishing camp', 2.0 * near(d_river, 120) + 1.2 * near(d_ford, 400) + 0.6 * near(d_trail, 300),
+     d_river < 300, '3-8 people; fish weirs and drying racks on a river bar'),
+    ('cane and cattail camp', 2.0 * summ + 1.5 * near(d_water, 150) + 0.5 * near(d_trail, 300),
+     summ & (d_water < 400), '4-8 people in the Bottoms; cutting cane, gathering cattail, weaving mats and baskets'),
 ]
 for name, sc, msk, crew in roles:
-    place('nomadic_camp', sc, 1 if name != 'hunting camp' else 2, lambda q: 1100 if q['type'] != 'settled_camp' else 1300, msk, fmt_near,
+    place('nomadic_camp', sc, N_NOMADIC_EACH * (2 if name == 'hunting camp' else 1), lambda q: SEP_NOMADIC if q['type'] != 'settled_camp' else 800, msk, fmt_near,
           (lambda nm, cw: (lambda r, c: {'size': 'small', 'role': nm, 'people': cw}))(name, crew))
 
 # ---------- hostile camps (spawn points that pop up) ----------
@@ -147,8 +155,10 @@ far_from_big = np.ones((GH, GW), bool)
 for q in camps:
     if q['type'] == 'settled_camp':
         rr, cc = np.ogrid[:GH, :GW]
-        far_from_big &= ((rr - q['_rc'][0]) ** 2 + (cc - q['_rc'][1]) ** 2) * S * S > 1500 ** 2
-place('hostile_camp', choke, 5, lambda q: 900, far_from_big & (d_trail < 250), fmt_near,
+        far_from_big &= ((rr - q["_rc"][0]) ** 2 + (cc - q["_rc"][1]) ** 2) * S * S > 1000 ** 2
+_rr, _cc = np.ogrid[:GH, :GW]
+far_from_big &= ((_rr - 3000 / S) ** 2 + (_cc - 3440 / S) ** 2) * S * S > 1200 ** 2   # keep the starting area (Great Beech) calm
+place('hostile_camp', choke, N_HOSTILE, lambda q: SEP_HOSTILE, far_from_big & (d_trail < 250), fmt_near,
       lambda r, c: {'size': 'small', 'people': '3-6 raiders', 'spawn': 'pops up and moves; reuse after cleared',
                     'tactic': 'watches a ' + ('ford' if d_ford[r, c] < 400 else 'way up Lookout' if d_up[r, c] < 400 else 'trail') + ' from cover'})
 

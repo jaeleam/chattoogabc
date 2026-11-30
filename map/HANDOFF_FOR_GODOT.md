@@ -235,3 +235,26 @@ From Joe's walk: the creeks read as flat painted strips with grass in them, and 
   turkey, cottontail, peccary and gray fox.
 - **Fords:** the wider channels left trails crossing the river only twice, so shoal fords are now guaranteed every
   ~1.3 km along the Chattooga: 6 in all.
+
+## Nov 30 evening (PM brief): more camps, placeholder names — re-sync json
+- **Camps: 30** in `people/chattooga_camps.json`. **5 settled** (new: ~1.6 km NW of Chelsea near the quarry, ~1.2 km SE
+  of Menlo, ~4.1 km E of Chelsea); **15 nomadic**, with new fishing and cane-and-cattail camps, and 2 each of the other
+  roles (4 hunting); **10 hostile**, at least 1 km from settled camps and 1.2 km from the start. Counts are constants
+  at the top of `build_people.py`; creature design and systems design will tune them in balancing.
+- The start's nearest settled camp is now ~930 m away (11 min walk). `start/chattooga_start.json` is updated.
+- **`names/chattooga_names.json`:** placeholder real names (streams, waterbodies, towns for now; GNIS ridges, gaps
+  and coves once Joe adds the GNIS file). Use them for the readout or debug labels only; they're not for the final build.
+- **Your older asks** (spread the bluff over 3–4 px; slope way up 3's corridor walls) were done on Nov 29–30 (f623c70,
+  60e4dad): faces capped at ~70° over 7–8 m, ravine-style corridor sides. Tell me if anything still looks wrong on the
+  current build.
+
+## Nov 30: GNIS names loaded — `names/chattooga_names.json` (placeholders)
+71 names on the map, 53 inside the playable bounds. They're placeholders only, for the readout and debug labels:
+- 4 gaps: Neal Gap, Jenkins Gap, Mack White Gap, Double Hollow
+- 3 valleys ("gulfs" under Lookout): Chelsea Gulf, Lawrence Gulf, Neal Gulf
+- 7 springs: Blowing Spring, Hair Spring, Knox Spring and others
+- 2 summits: Bald Mountain, Cedar Point
+- a pillar: High Rock
+- Hawk Ridge, plus anchors for Lookout Mountain and Taylor Ridge
+- streams and modern towns
+Modern lakes and reservoirs are left out (they're not in the terrain).

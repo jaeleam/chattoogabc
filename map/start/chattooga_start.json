@@ -217,13 +217,13 @@
   {
    "name": "Chelsea settled camp",
    "pos_xyz": [
-    4008.0,
-    59.24,
-    2384.0
+    3992.0,
+    53.69,
+    2248.0
    ],
-   "dist_m": 838,
-   "walk_min": 10.0,
-   "jog_min": 4.3,
+   "dist_m": 933,
+   "walk_min": 11.1,
+   "jog_min": 4.8,
    "why": "people, first quest/trade, safety at night"
   },
   {
@@ -291,13 +291,13 @@
   "nearest_hostile_camp": {
    "name": "hostile camp",
    "pos_xyz": [
-    2008.0,
-    272.37,
-    3304.0
+    2512.0,
+    273.4,
+    2200.0
    ],
-   "dist_m": 1464,
-   "walk_min": 17.4,
-   "jog_min": 7.5,
+   "dist_m": 1225,
+   "walk_min": 14.6,
+   "jog_min": 6.3,
    "why": "avoid early"
   },
   "nearest_den": {
