@@ -118,7 +118,7 @@ All checked front, side and back against their sheets, and every rig pose-tested
 
 ## What's next
 - **Build chat:** drop the section 6 models into a test scene, fix their facing and scale, and try a Mixamo walk on a survivor and the rigs on the animals. Report anything that breaks.
-- **Art chat:** starting-gear art next (Joe, Nov 29). The older animal sheets (deer, elk, mastodons) still need their side views checked before 3D.
+- **Art chat:** Tier 1 starting-gear sheets are in progress (plant-fibre clothes, hammerstone, wooden spear, digging stick, hafted hammerstone, torch, fibre tent, sleeping bag, gourd water carrier). Tier 2 is flint and chert tools. Taller free-standing jack pines (not on rock slabs) come later. The older animal sheets (deer, elk, mastodons) still need their side views checked before 3D.
 - NEEDS JOE: review the limestone and seep sheets (the six animals and the jaguar were approved by building them).
 - NEEDS JOE: merge `art/animal-library` when he's happy with it.
 
