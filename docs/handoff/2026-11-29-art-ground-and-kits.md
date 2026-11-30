@@ -139,6 +139,26 @@ Joe's order for the map trees: **1. beech** (three sizes plus a snag; about half
 - The white pine needles read slightly pale and frosted. Tint them in the material if they look too light in game.
 - **True heights:** white pine 5, 15 and 28 m; hemlock 4, 14 and 25 m. For snags, reuse the beech, jack pine and spruce snags.
 
+## 8e. Oak and hophornbeam (night, Nov 29): tree priority #3
+`plants/oak_{mid,mature}.glb` (12 m and 22 m) and `plants/hophornbeam_{young,mature}.glb` (5 m and 10 m), from `art/plants/oak_hophornbeam_sheet.png`. Preview: `previews/oak_hophornbeam_views.png`.
+- **Oak:** thick dark trunk with heavy crooked limbs and sparse brown leaves. Fill the crown with leaf cards later, as for the beech.
+- **Hophornbeam:** fine twiggy branches, mostly bare, with pale leaves. The young one has a few loose leaf bits floating off the branches; delete them.
+- **Joe's tree order is now done:** beech, white pine, hemlock, oak and hophornbeam.
+
+## 8f. First-person hands (night, Nov 29)
+`viewmodel/fp_hand_right.glb` and `viewmodel/fp_hand_left.glb`: the survivor's hand and forearm (cut below the elbow) for the first-person view. The left is a mirror of the right.
+- **True size:** 19 cm from wrist to fingertip, plus about 17 cm of forearm. Scale up for the viewmodel if this game follows the usual first-person rule.
+- **Space:** the wrist is at the origin, fingers point up (+Y in Godot), and the palm faces +X.
+- **Skeleton (17 bones):** `forearm`, `hand`, and three bones each for `thumb`, `index`, `middle`, `ring` and `pinky` (`_01` to `_03`). Weighting is Blender's automatic weighting, evened out across Tripo's UV-seam duplicates so the seams don't crack.
+- **Three poses come as animations:**
+  - `open`
+  - `grip_haft`: a fist around a handle, for the spear, hafted hammerstone, torch and digging stick
+  - `grip_stone`: a cupped palm grip, for the hammerstone
+  - Tools attach to the `hand` bone. Tune the curl angles in Godot if a grip doesn't close on a particular handle.
+- Preview: `previews/fp_hands_poses.png` (top row right hand, bottom row left: open, haft grip, stone grip, each from two angles).
+- **Known look issue:** the skin texture is a little flatter and more yellow than the body's. Tint it in the material to match.
+- `tools/art/rig_hand.py` re-rigs any new hand build (it finds the fingers from the palm outline).
+
 ## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
 The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
 
@@ -171,7 +191,7 @@ The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Ti
 
 ## What's next
 - **Build chat:** drop the section 6 models into a test scene, fix their facing and scale, and try a Mixamo walk on a survivor and the rigs on the animals. Report anything that breaks.
-- **Art chat:** Tier 1 starting-gear sheets are in progress (plant-fibre clothes, hammerstone, wooden spear, digging stick, hafted hammerstone, torch, fibre tent, sleeping bag, gourd water carrier). Tier 2 is flint and chert tools. Free-standing parkland jack pines (4, 9 and 15 m), the mature jack pine and the spruce are cut and ready to build, and a spruce sizes sheet is drawn. They're parked behind Joe's order: oak and hophornbeam are next (white pine and hemlock are done). The older animal sheets (deer, elk, mastodons) still need their side views checked before 3D.
+- **Art chat:** Tier 1 starting-gear sheets are in progress (plant-fibre clothes, hammerstone, wooden spear, digging stick, hafted hammerstone, torch, fibre tent, sleeping bag, gourd water carrier). Tier 2 is flint and chert tools. Free-standing parkland jack pines (4, 9 and 15 m), the mature jack pine and the spruce are cut and ready to build, and a spruce sizes sheet is drawn. They're parked for now, since Joe's tree order is done. The older animal sheets (deer, elk, mastodons) still need their side views checked before 3D.
 - NEEDS JOE: review the limestone and seep sheets (the six animals and the jaguar were approved by building them).
 - NEEDS JOE: merge `art/animal-library` when he's happy with it.
 
