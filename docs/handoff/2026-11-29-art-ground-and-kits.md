@@ -89,12 +89,37 @@ Built from the sheets through the Tripo API (v3.1, PBR textures), then checked o
 
 All four are awaiting Joe's review.
 
+## 8. 3D batch 2 (`art/models/`, evening Nov 29)
+All checked front, side and back against their sheets, and every rig pose-tested (`previews/animals_batch2_*.png`, `previews/pines_log_chert_views.png`).
+
+| File | Notes |
+|---|---|
+| `animals/{jaguar,flat_headed_peccary,beautiful_armadillo,giant_beaver,gray_fox,cottontail}_rigged.glb` | Tripo quadruped rig, ~20k tris |
+| `animals/passenger_pigeon_rigged.glb` | Tripo avian rig |
+| `plants/jack_pine_brow_{corkscrew,dwarf,s_curve,creeping,split_trunk,half_dead}.glb` | Brow pines, each on its own sandstone root slab, ~20k tris. Built from two views 90° apart, so they hold up from every angle |
+| `plants/jack_pine_snag_{standing,broken_top}.glb` | Dead silver snags |
+| `scatter/mossy_log.glb` | ~8k tris |
+| `scatter/chert_nodule.glb` | **Flaw:** it lost the blue-grey colour and reads as plain pale stone. Fine as a shape. Retint the albedo in Godot, or ask the art chat for a rebuild |
+
+- **Facing and scale:** same as section 6 (faces +X, normalized to about 1 m).
+- **True sizes:**
+  - jaguar about 0.8 m at the shoulder
+  - peccary about 0.75 m
+  - beautiful armadillo about 1.2 m long
+  - giant beaver about 2 m long
+  - gray fox about 0.4 m at the shoulder
+  - cottontail about 0.4 m long
+  - pigeon about 0.4 m long
+  - brow pines 1–4 m tall (see the plant sheets)
+  - snags 12 m and 7 m
+  - log about 4 m
+
 ---
 
 ## What's next
 - **Build chat:** drop the section 6 models into a test scene, fix their facing and scale, and try a Mixamo walk on a survivor and the rigs on the animals. Report anything that breaks.
-- **Art chat, next Tripo batch (through the API, no Studio uploads needed):** the remaining animals in the new layout, the brow pines and snags, a mossy log and branches, a chert nodule. The older animal sheets (deer, elk, mastodons) need their side views checked first.
-- NEEDS JOE: review the six new animals, the jaguar, and the limestone and seep sheets.
+- **Art chat:** starting-gear art next (Joe, Nov 29). The older animal sheets (deer, elk, mastodons) still need their side views checked before 3D.
+- NEEDS JOE: review the limestone and seep sheets (the six animals and the jaguar were approved by building them).
 - NEEDS JOE: merge `art/animal-library` when he's happy with it.
 
 ## OpenArt resource IDs (Personal Project, folder Ice Age)
