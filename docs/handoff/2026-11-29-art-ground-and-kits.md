@@ -64,16 +64,36 @@ Square top-down images at 2048 px, each covering about 3 m. They're meant to til
 - **New, awaiting Joe's review:** peccary, beautiful armadillo, giant beaver, passenger pigeon, gray fox, cottontail.
 - **Survivor:** `art/characters/survivor/`, a male base in three builds (small, average, large) plus a lineup at one scale. A-pose, ready for Tripo and a humanoid rig. Female builds come later.
 
+## 6. First 3D models (`art/models/`): ready to test, added later the same day
+Built from the sheets through the Tripo API (v3.1, PBR textures), then checked on screen against their sheets. Previews are in `art/models/previews/`.
+
+| File | Tris | Rig |
+|---|---|---|
+| `characters/survivor_male_{small,average,large}_rigged.glb` | ~29k | Biped, **Mixamo bone names** (23 bones, no fingers), so Mixamo animations retarget directly |
+| `animals/short_faced_bear_rigged.glb`, `dire_wolf_rigged.glb`, `jeffersons_ground_sloth_rigged.glb` | ~24k | Tripo quadruped rig (25–33 bones) |
+| `animals/wild_turkey_gobbler_rigged.glb` | ~24k | Tripo avian rig (47 bones). Tripo's check called the turkey unriggable, but the avian rig went through: test it |
+| `rocks/sandstone_boulder_{giant,large,medium,small}.glb`, `sandstone_shelter_slab.glb` | ~12k | none |
+
+- **Facing:** every model faces **+X**, not glTF's +Z front. Rotate the root **-90° about Y** on import (or in the scene) so they face +Z.
+- **Scale:** Tripo normalizes to about 1 m on the longest side. Scale to true size in the scene: survivors 1.68 / 1.78 / 1.88 m tall, short-faced bear about 1.6 m at the shoulder, dire wolf about 0.8 m, ground sloth about 1.1 m at the hips, turkey about 1 m tall. Boulders: giant 10 m, large 3 m, medium 1 m, small 0.5 m; shelter slab about 11 m long.
+- **Rig check:** a bent-limb pose render deforms cleanly (`previews/rig_pose_test.png`). No animations are baked in.
+- **Known flaws:** a few small moss lumps on top of the giant boulder (delete or keep as moss). The backs of single-image rocks are Tripo's guesses.
+- **Rock reuse:** these five set the look. Scale, rotate and sink them into each other to fill the boulder field before asking for more variants.
+
+## 7. Sheets added after the first push
+- `art/textures/ground_limestone_rubble.png`: layer 5 (1360 px; the others are 2048).
+- `art/kit-limestone/limestone_ledges_chert.png`: limestone ledge and blocks, chip pile, and the **chert nodules** (collectible).
+- `art/plants/seep_brow_plants.png`: Atlantic white cedar, scrub oak, arrowhead, wet mossy stones.
+- `art/animals/jaguar_sheet.png`: Ice Age jaguar.
+
+All four are awaiting Joe's review.
+
 ---
 
 ## What's next
-- **Art chat, when OpenArt credits reset:**
-  - limestone rubble texture
-  - limestone and chert nodule kit (chert is the collectible)
-  - seep and brow plants (arrowhead, wet mossy stones, scrub oak, Atlantic white cedar)
-  - the jaguar
-- **Tripo builds:** in Tripo Studio. Joe uploads the cut views and exports the results. Studio has about 2,780 credits: about 1,600 for animals and survivors with rigging, leaving about 19 rock or tree models. Before building, check the side views on the older animal sheets (deer, elk, mastodons).
-- NEEDS JOE: review the six new animals.
+- **Build chat:** drop the section 6 models into a test scene, fix their facing and scale, and try a Mixamo walk on a survivor and the rigs on the animals. Report anything that breaks.
+- **Art chat, next Tripo batch (through the API, no Studio uploads needed):** the remaining animals in the new layout, the brow pines and snags, a mossy log and branches, a chert nodule. The older animal sheets (deer, elk, mastodons) need their side views checked first.
+- NEEDS JOE: review the six new animals, the jaguar, and the limestone and seep sheets.
 - NEEDS JOE: merge `art/animal-library` when he's happy with it.
 
 ## OpenArt resource IDs (Personal Project, folder Ice Age)
