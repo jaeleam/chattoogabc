@@ -23,16 +23,23 @@ from mathutils import Vector, Quaternion, Matrix
 from mathutils.kdtree import KDTree
 
 src, dst, preset = sys.argv[1], sys.argv[2], sys.argv[3]
+# optional: true shoulder height (m), walk and run speeds (m/s) from creature design, and which extra clips to make
+TRUE_SHOULDER = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
+WALK_V = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
+RUN_V = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
+EXTRA = sys.argv[7].split(',') if len(sys.argv) > 7 and sys.argv[7] else []
 FPS = 30
 
 PRESETS = {
     #           walk: cycle frames, swing deg hind/front, lift; run: frames, swing, hind lift, phases; style flags
-    'deer': dict(walk=(36, 17, 15, 0.75), run=(18, 22, 28, 0.65, {'LH': 0.0, 'RH': 0.1, 'LF': 0.48, 'RF': 0.58}),
+    'deer': dict(walk=(36, 17, 15, 0.75), run=(18, 28, 32, 0.65, {'LH': 0.0, 'RH': 0.1, 'LF': 0.48, 'RF': 0.58}),
                  spine_flex=3.5, tail_lift=7, neck_alert=-22, alert_stamp=True, roll=-82),
     'elk':  dict(walk=(42, 16, 14, 0.7), run=(22, 20, 26, 0.6, {'LH': 0.0, 'RH': 0.1, 'LF': 0.48, 'RF': 0.58}),
                  spine_flex=2.5, tail_lift=5, neck_alert=-18, alert_stamp=True, roll=-82),
     'wolf': dict(walk=(30, 20, 18, 0.8), run=(16, 26, 30, 0.8, {'LH': 0.0, 'RH': 0.08, 'LF': 0.5, 'RF': 0.58}),
                  spine_flex=7, tail_lift=12, neck_alert=-12, alert_stamp=False, roll=-82),
+    'rabbit': dict(walk=(24, 30, 16, 0.6), run=(10, 40, 30, 0.9, {'LH': 0.0, 'RH': 0.03, 'LF': 0.45, 'RF': 0.55}),
+                 spine_flex=10, tail_lift=10, neck_alert=-6, alert_stamp=False, roll=-80, hop=True),
     'bear': dict(walk=(44, 14, 14, 0.6), run=(22, 20, 22, 0.6, {'LH': 0.0, 'RH': 0.12, 'LF': 0.5, 'RF': 0.62}),
                  spine_flex=4, tail_lift=0, neck_alert=-14, alert_stamp=False, roll=-80),
 }
@@ -74,11 +81,11 @@ def path_up(name):
 
 
 # ---- head: the leaf reaching furthest forward ----
-head_leaf = max((n for n in leaves if abs(tail_[n].y) < 0.02), key=lambda n: tail_[n].x)
+head_leaf = max((b.name for b in B if abs(tail_[b.name].y) < 0.02), key=lambda n: tail_[n].x + tail_[n].z)
 main = path_up(head_leaf)
 
 # ---- legs: leaves near the ground ----
-feet = [n for n in leaves if tail_[n].z < ground + 0.2 * (Pm[:, 2].max() - ground)]
+feet = [n for n in leaves if tail_[n].z < ground + 0.2 * (Pm[:, 2].max() - ground) and abs(tail_[n].y) > 0.02]
 LEGS = {}
 for f in feet:
     chain = path_up(f)
@@ -100,8 +107,17 @@ front_x = min(head[LEGS['LF'][0]].x, head[LEGS['RF'][0]].x)
 hind_x = max(head[LEGS['LH'][0]].x, head[LEGS['RH'][0]].x)
 on_main = [n for n in main if n != root]
 fwd = [n for n in on_main if head[n].x >= front_x - 0.02]
-HEADB = fwd[-2:]
-NECK = fwd[-6:-2]
+_ears = [n for n in leaves if par[n] in on_main and abs(tail_[n].y) > 0.02 and head[n].x > front_x
+         and tail_[n].z > head[n].z - 0.01]
+if _ears:
+    # the skull is the bone the ears hang off; everything in front of the shoulders before it is neck
+    skull = par[max(_ears, key=lambda n: tail_[n].z)]
+    i = fwd.index(skull) if skull in fwd else len(fwd) - 2
+    NECK = fwd[max(0, i - 4):i]
+    HEADB = fwd[i:i + 2]
+else:
+    HEADB = fwd[-2:]
+    NECK = fwd[-6:-2]
 BACK = [n for n in on_main if hind_x - 0.05 < head[n].x < front_x - 0.02]
 legset = {n for l in LEGS.values() for n in l}
 # tail: the leaf furthest back that isn't a foot
@@ -120,23 +136,14 @@ def axis_local(name, world_axis):
     return (B[name].matrix_local.to_3x3().inverted() @ (W.to_3x3().inverted() @ Vector(world_axis))).normalized()
 
 
-# fold direction per joint: the sign that shortens the leg (tip toward the hip)
+# fold direction per joint, by anatomy, counted from the foot up (+ = the lower part swings back):
+#   hind:  digits +, hock - (the cannon swings forward), stifle +, anything above +
+#   front: digits +, knee (carpus) +, elbow - (a small forward reach), anything above +
 FOLD = {}
 for k, leg in LEGS.items():
-    pts = [head[n].copy() for n in leg] + [tail_[leg[-1]].copy()]
-    signs = []
-    for j in range(1, len(leg)):
-        best = None
-        for s in (1, -1):
-            R = Matrix.Rotation(math.radians(15 * s), 3, 'Y')
-            piv = pts[j]
-            tip = piv + R @ (pts[-1] - piv)
-            d = (tip - pts[0]).length
-            if best is None or d < best[0]:
-                best = (d, s)
-        signs.append(best[1])
-    signs[-1] = 1   # the hoof or paw always curls back and down when lifted (a +Y turn), never up toward the shin
-    FOLD[k] = signs
+    m = len(leg) - 1
+    pattern = [1, 1, -1] if k.endswith('F') else [1, -1, 1]
+    FOLD[k] = [pattern[m - j] if (m - j) < 3 else 1 for j in range(1, m + 1)]
 
 
 # paws (plantigrade or digitigrade feet whose last bone lies along the ground) vs hooves (last bone points down)
@@ -146,7 +153,7 @@ print('PAW', PAW)
 
 def fold_amounts(n_joints, front):
     """Degrees per joint for a full lift, last joint = hoof or paw. Hind: stifle, hock, fetlock; front: elbow, knee."""
-    base = [30, 60, 34] if front else [30, 50, 34]   # from the foot upward
+    base = [30, 70, 12] if front else [30, 50, 34]   # from the foot upward
     out = [0.0] * n_joints
     for i in range(n_joints):
         from_end = n_joints - 1 - i
@@ -275,33 +282,67 @@ def make_idle():
         leg(pose, 'LH', shift, 0); leg(pose, 'RH', -shift, 0)
         key(pose, f)
     finish(act)
+    CLIPINFO['idle'] = dict(loop=True, frames=n)
+
+
+CLIPINFO = {}
+MODEL_SHOULDER = max(head[LEGS['LF'][0]].z, head[LEGS['RF'][0]].z) - ground
+if TRUE_SHOULDER > 0:
+    SCALE = TRUE_SHOULDER / MODEL_SHOULDER
+elif TRUE_SHOULDER < 0:                       # a negative value means true body length instead
+    SCALE = -TRUE_SHOULDER / length
+else:
+    SCALE = 1.0
+
+
+def cycle_frames(amp, duty, speed, default_n, lo, hi):
+    """Frames per cycle so that a planted foot travels back at the species' speed (feet don't slide)."""
+    travel = 2 * math.sin(math.radians(amp)) * HIND_LEN * SCALE
+    if speed <= 0 or SCALE == 1.0:
+        return default_n, None
+    n = int(round(travel / (duty * speed) * FPS))
+    n = max(lo, min(hi, n))
+    return n, travel / (duty * n / FPS)
 
 
 def make_walk():
-    act = new_action('walk')
-    n, ah, af, lift = PR['walk']
-    phases = {'LH': 0.0, 'LF': 0.25, 'RH': 0.5, 'RF': 0.75}
+    name = 'hop' if PR.get('hop') else 'walk'
+    act = new_action(name)
+    n0, ah, af, lift = PR['walk']
+    duty = 0.5 if PR.get('hop') else 0.62
+    n, v = cycle_frames(ah, duty, WALK_V, n0, 12, 60)
+    if PR.get('hop'):
+        phases = {'LH': 0.0, 'RH': 0.02, 'LF': 0.5, 'RF': 0.6}   # rabbits hop: hind feet together, front feet staggered
+    else:
+        phases = {'LH': 0.0, 'LF': 0.25, 'RH': 0.5, 'RF': 0.75}
     for f in range(0, n + 1):
         t = f / n
         pose = Pose()
         for k, ph in phases.items():
-            stride(pose, k, t + ph, 0.62, ah if k.endswith('H') else af, lift)
-        pose.loc = Vector((0, 0, -0.008 * HIND_LEN * (0.5 + 0.5 * math.cos(4 * math.pi * t))))
-        pose.root_extra = Quaternion(axis_local(root, (1, 0, 0)), math.radians(1.5 * math.sin(2 * math.pi * t)))
+            stride(pose, k, t + ph, duty, ah if k.endswith('H') else af, lift)
+        if PR.get('hop'):
+            pose.loc = Vector((0, 0, 0.04 * HIND_LEN * max(0.0, math.sin(2 * math.pi * (t + 0.1)))))
+            back_flex(pose, 6 * math.sin(2 * math.pi * t))
+        else:
+            pose.loc = Vector((0, 0, -0.008 * HIND_LEN * (0.5 + 0.5 * math.cos(4 * math.pi * t))))
+            pose.root_extra = Quaternion(axis_local(root, (1, 0, 0)), math.radians(1.5 * math.sin(2 * math.pi * t)))
         head_neck(pose, neck_pitch=3 * math.sin(4 * math.pi * t + 0.6))
         tail(pose, 0.3 * PR['tail_lift'], sway=6 * math.sin(2 * math.pi * t))
         key(pose, f)
     finish(act)
+    CLIPINFO[name] = dict(loop=True, frames=n, authored_speed_mps=round(v, 2) if v else None)
 
 
 def make_run():
     act = new_action('run')
-    n, ah, af, hlift, phases = PR['run']
+    n0, ah, af, hlift, phases = PR['run']
+    duty = PR.get('run_duty', 0.27)       # a gallop spends most of the stride with feet in the air
+    n, v = cycle_frames(ah, duty, RUN_V, n0, 10, 30)
     for f in range(0, n + 1):
         t = f / n
         pose = Pose()
         for k, ph in phases.items():
-            stride(pose, k, t + ph, 0.34, ah if k.endswith('H') else af, hlift if k.endswith('H') else 1.0)
+            stride(pose, k, t + ph, duty, ah if k.endswith('H') else af, hlift if k.endswith('H') else 1.0)
         back_flex(pose, PR['spine_flex'] * math.sin(2 * math.pi * (t + 0.05)))
         pose.root_extra = Quaternion(axis_local(root, (0, 1, 0)), math.radians(4 * math.sin(2 * math.pi * (t + 0.3))))
         pose.loc = Vector((0, 0, 0.06 * HIND_LEN * max(0.0, math.sin(2 * math.pi * (t + 0.25)))))
@@ -309,6 +350,126 @@ def make_run():
         tail(pose, PR['tail_lift'])
         key(pose, f)
     finish(act)
+    CLIPINFO['run'] = dict(loop=True, frames=n, authored_speed_mps=round(v, 2) if v else None)
+
+
+_mid = (np.abs(Pm[:, 1]) < 0.03) & (np.abs(Pm[:, 0] - (xmin + xmax) / 2) < 0.15 * length)
+_hgt = Pm[:, 2].max() - ground
+_bz = Pm[_mid, 2] - ground
+_bz = _bz[_bz > 0.12 * _hgt]          # ignore stray geometry near the ground under the body
+BELLY = float(np.percentile(_bz, 3)) if len(_bz) else 0.5 * HIND_LEN
+print('belly height', round(BELLY, 3))
+
+
+def lie_down(pose, amount, head_up=True):
+    """Legs folded under, body on the ground, head up (bedded) or resting."""
+    for k in ('LF', 'RF'):
+        leg(pose, k, -22 * amount, 1.6 * amount)        # forelegs tucked back under the chest
+    for k in ('LH', 'RH'):
+        leg(pose, k, 6 * amount, 1.8 * amount)          # hind legs folded under the belly
+    pose.loc = Vector((0, 0, -(BELLY - 0.02 * HIND_LEN) * amount))   # belly just touching the ground
+    if head_up:
+        head_neck(pose, neck_pitch=-6 * amount, head_pitch=4 * amount)
+
+
+def make_graze():
+    act = new_action('graze')
+    n = 90
+    for f in range(0, n + 1, 2):
+        t = f / n
+        pose = Pose()
+        down = 1.0
+        chew = math.sin(2 * math.pi * t * 6)
+        reach = PR.get('graze_neck', 110)
+        head_neck(pose, neck_pitch=reach * down, head_pitch=18 * down + 3 * chew)
+        leg(pose, 'LF', 8, 0); leg(pose, 'RF', 5, 0)
+        back_flex(pose, 6)
+        pose.root_extra = Quaternion(axis_local(root, (0, 1, 0)), math.radians(4))   # weight onto the forelegs
+        ears(pose, 6 * math.sin(2 * math.pi * t * 2))
+        tail(pose, 0.3 * PR['tail_lift'], sway=6 * math.sin(2 * math.pi * t * 3))
+        pose.loc = Vector((0, 0, -0.01 * HIND_LEN))
+        key(pose, f)
+    finish(act)
+    CLIPINFO['graze'] = dict(loop=True, frames=n)
+
+
+def make_hit():
+    act = new_action('hit')
+    n = 14
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        j = math.sin(math.pi * min(1.0, t / 0.35)) * (1 - ease((t - 0.35) / 0.65))
+        pose.root_extra = Quaternion(axis_local(root, (1, 0, 0)), math.radians(8 * j))
+        pose.loc = Vector((0, 0.04 * HIND_LEN * j, -0.03 * HIND_LEN * j))
+        head_neck(pose, neck_pitch=-10 * j, yaw=-14 * j)
+        ears(pose, -25 * j)
+        for k in ('LH', 'RH'):
+            leg(pose, k, -4 * j, 0.25 * j)
+        tail(pose, PR['tail_lift'] * j)
+        key(pose, f)
+    finish(act)
+    CLIPINFO['hit'] = dict(loop=False, frames=n)
+
+
+def make_bedded():
+    act = new_action('bedded')
+    n = 120
+    for f in range(0, n + 1, 2):
+        t = f / n
+        pose = Pose()
+        lie_down(pose, 1.0)
+        br = math.sin(2 * math.pi * t * 2)
+        back_flex(pose, 0.6 * br)
+        head_neck(pose, yaw=10 * math.sin(2 * math.pi * t))
+        flick = max(0.0, math.sin(2 * math.pi * t * 3)) ** 8
+        ears(pose, 12 * flick)
+        key(pose, f)
+    finish(act)
+    CLIPINFO['bedded'] = dict(loop=True, frames=n)
+
+
+def make_freeze():
+    """Cottontail alert: drops low and goes still, ears up, nose twitching."""
+    act = new_action('freeze')
+    n = 45
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        down = ease(t / 0.15)
+        for k in ('LH', 'RH'):
+            leg(pose, k, -6 * down, 0.35 * down)
+        for k in ('LF', 'RF'):
+            leg(pose, k, 3 * down, 0.2 * down)
+        pose.loc = Vector((0, 0, -0.12 * HIND_LEN * down))
+        head_neck(pose, neck_pitch=6 * down, head_pitch=2 * math.sin(2 * math.pi * t * 8) * down)
+        ears(pose, 18 * down)
+        key(pose, f)
+    finish(act)
+    CLIPINFO['freeze'] = dict(loop=False, frames=n, note='one-shot into a held pose')
+
+
+def make_attack():
+    """Antlered or horned charge: head drops, a driving lunge from the hind legs, a toss, back to stand."""
+    act = new_action('attack')
+    n = 36
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        wind = ease(t / 0.3) * (1 - ease((t - 0.75) / 0.25))
+        lunge = math.sin(math.pi * max(0.0, min(1.0, (t - 0.3) / 0.35)))
+        toss = math.sin(math.pi * max(0.0, min(1.0, (t - 0.55) / 0.25)))
+        head_neck(pose, neck_pitch=35 * wind - 25 * toss, head_pitch=20 * wind - 15 * toss, yaw=10 * toss)
+        for k in ('LH', 'RH'):
+            leg(pose, k, -14 * lunge + 4 * wind, 0.3 * wind * (1 - lunge))
+        for k in ('LF', 'RF'):
+            leg(pose, k, 10 * lunge, 0.2 * lunge)
+        pose.root_extra = Quaternion(axis_local(root, (0, 1, 0)), math.radians(6 * wind - 4 * toss))
+        pose.loc = Vector((0.12 * HIND_LEN * lunge, 0, -0.04 * HIND_LEN * wind))
+        ears(pose, -25 * wind)
+        key(pose, f)
+    finish(act)
+    CLIPINFO['attack'] = dict(loop=False, frames=n, note='root moves forward during the lunge and returns')
 
 
 def make_alert():
@@ -331,6 +492,7 @@ def make_alert():
         pose.loc = Vector((0, 0, -0.012 * HIND_LEN * up))
         key(pose, f)
     finish(act)
+    CLIPINFO['alert'] = dict(loop=False, frames=n, note='one-shot into a held pose (last frame)')
 
 
 def make_death():
@@ -353,6 +515,7 @@ def make_death():
         pose.loc = Vector((0, 0.5 * body_w * roll, -(0.55 * HIND_LEN * drop + 0.08 * HIND_LEN * roll)))
         key(pose, f)
     finish(act)
+    CLIPINFO['death'] = dict(loop=False, frames=n, note='holds the last frame as the carcass (lying on its left side)')
 
 
 # ======================= skin weight clean-up =======================
@@ -461,9 +624,16 @@ def relax_torn_skin(clip, limit=1.7, rings=2, passes=25):
 
 fix_tail_weights(r_tail=0.045 * length / 0.9)
 smooth_rump()
-make_idle(); make_walk(); make_run(); make_alert(); make_death()
-for clip in ('run', 'run', 'walk', 'death'):
+make_idle(); make_walk(); make_run(); make_death()
+for extra in EXTRA:
+    globals()['make_' + extra]()
+torn = ['run', 'run', 'hop' if PR.get('hop') else 'walk', 'death'] + [c for c in ('bedded', 'graze', 'attack') if c in EXTRA]
+for clip in torn:
     relax_torn_skin(clip)
+import json
+info = dict(model=src.split('/')[-1], preset=preset, fps=FPS, in_place=True, true_scale=round(SCALE, 3),
+            clips=CLIPINFO)
+json.dump(info, open(dst.replace('.glb', '.clips.json'), 'w'), indent=1)
 
 for a in bpy.data.actions:
     print('ACTION', a.name, tuple(int(x) for x in a.frame_range))
