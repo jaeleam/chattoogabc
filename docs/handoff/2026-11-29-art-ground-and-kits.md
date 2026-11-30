@@ -77,6 +77,7 @@ Built from the sheets through the Tripo API (v3.1, PBR textures), then checked o
 - **Facing:** every model faces **+X**, not glTF's +Z front. Rotate the root **-90° about Y** on import (or in the scene) so they face +Z.
 - **Scale:** Tripo normalizes to about 1 m on the longest side. Scale to true size in the scene: survivors 1.68 / 1.78 / 1.88 m tall, short-faced bear about 1.6 m at the shoulder, dire wolf about 0.8 m, ground sloth about 1.1 m at the hips, turkey about 1 m tall. Boulders: giant 10 m, large 3 m, medium 1 m, small 0.5 m; shelter slab about 11 m long.
 - **Rig check:** a bent-limb pose render deforms cleanly (`previews/rig_pose_test.png`). No animations are baked in.
+- **Survivors rebuilt (evening, Nov 29):** the first build had front and back crossed (chest on the back, face on the back of the head) because the side views were mislabelled. All three were rebuilt and re-rigged, then checked from the front and back. If you pulled the models before commit "Fix survivors", re-pull.
 - **Known flaws:** a few small moss lumps on top of the giant boulder (delete or keep as moss). The backs of single-image rocks are Tripo's guesses.
 - **Rock reuse:** these five set the look. Scale, rotate and sink them into each other to fill the boulder field before asking for more variants.
 
