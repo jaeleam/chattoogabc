@@ -1,0 +1,482 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin",
+ "progression": {
+  "tier_2": "chert tools, fur clothing, bow, pottery (clay beds below)",
+  "tier_3": "copper: recycled from lost sage caches, then mined deep in two caves (placement is game-y)",
+  "tier_4": "soft iron from the sky-iron crater (cold-hammered)",
+  "tier_5": "hard iron: hematite + charcoal + clay furnace (smelter)"
+ },
+ "soft_iron": {
+  "tier": 4,
+  "name": "soft iron (meteoritic nickel-iron)",
+  "how_worked": "cold-hammered and ground with hammerstones and sandstone; no smelting. Awls, blades, spear and arrow points, fish hooks.",
+  "crater": {
+   "center_xyz": [
+    1804.0,
+    263.11,
+    2102.0
+   ],
+   "rim_radius_m": 16.0,
+   "depth_m": 5.0,
+   "rim_height_m": 1.6,
+   "ejecta_m": 60.0,
+   "max_slope_deg": 41.8
+  },
+  "main_mass": {
+   "pos_xyz": [
+    1804.0,
+    263.11,
+    2102.0
+   ],
+   "size": "about 1.5 m, several hundred kg",
+   "note": "too big to move: chip and hammer pieces off it (slow, loud: draws animals)"
+  },
+  "fragments": [
+   {
+    "pos_xyz": [
+     1826.0,
+     260.42,
+     1824.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1810.0,
+     263.53,
+     1874.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2120.0,
+     287.57,
+     1810.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1752.0,
+     271.63,
+     1940.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1788.0,
+     271.76,
+     1988.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1668.0,
+     278.23,
+     2248.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1856.0,
+     264.1,
+     1768.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2178.0,
+     285.31,
+     1484.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1994.0,
+     286.32,
+     1646.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1988.0,
+     266.52,
+     2152.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1776.0,
+     270.67,
+     2204.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2116.0,
+     273.21,
+     1334.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1870.0,
+     275.4,
+     1592.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2138.0,
+     299.85,
+     1590.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1842.0,
+     267.95,
+     2126.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1766.0,
+     270.88,
+     1814.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1716.0,
+     278.02,
+     2034.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2094.0,
+     276.39,
+     2090.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1826.0,
+     256.88,
+     2260.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1878.0,
+     249.45,
+     2272.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1654.0,
+     271.44,
+     2516.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1960.0,
+     257.95,
+     2014.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1708.0,
+     279.84,
+     2134.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1798.0,
+     267.89,
+     1664.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2026.0,
+     273.54,
+     1284.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1780.0,
+     256.07,
+     1754.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1880.0,
+     265.89,
+     1834.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1768.0,
+     257.87,
+     2536.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2142.0,
+     289.2,
+     1496.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1886.0,
+     277.22,
+     1718.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2188.0,
+     300.11,
+     1622.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1936.0,
+     275.53,
+     1680.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1836.0,
+     262.08,
+     1968.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1882.0,
+     274.22,
+     1650.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   }
+  ],
+  "real_basis": "Holland's Store, a IIAB iron meteorite found in Chattooga County in 1887 (12.2 kg). Real small iron falls rarely leave craters; the crater is exaggerated for gameplay."
+ },
+ "copper_caves": [
+  {
+   "tier": 3,
+   "cave_entrance_xyz": [
+    6248.0,
+    73.18,
+    2936.0
+   ],
+   "facing_dir_xz": [
+    -0.217,
+    0.976
+   ],
+   "den_at_entrance": "short_faced_bear",
+   "vein_depth_m": 260,
+   "passage": "winding limestone passage with a crawl, a pit to climb down and a stream; dark: torch needed",
+   "deposit": "native copper sheets and nuggets in a calcite vein in the last chamber; a few small nuggets in the cave-stream gravel before it",
+   "note": "video-game placement (no real copper in this limestone); the real nearest copper is the Ducktown band ~100 km NE"
+  },
+  {
+   "tier": 3,
+   "cave_entrance_xyz": [
+    10184.0,
+    149.65,
+    3840.0
+   ],
+   "facing_dir_xz": [
+    -0.81,
+    0.586
+   ],
+   "den_at_entrance": "dire_wolf",
+   "vein_depth_m": 340,
+   "passage": "winding limestone passage with a crawl, a pit to climb down and a stream; dark: torch needed",
+   "deposit": "native copper sheets and nuggets in a calcite vein in the last chamber; a few small nuggets in the cave-stream gravel before it",
+   "note": "video-game placement (no real copper in this limestone); the real nearest copper is the Ducktown band ~100 km NE"
+  }
+ ],
+ "hematite_beds": [
+  {
+   "pos_xyz": [
+    4072.0,
+    78.39,
+    3112.0
+   ],
+   "dist_from_start_m": 642
+  },
+  {
+   "pos_xyz": [
+    10320.0,
+    207.68,
+    2000.0
+   ],
+   "dist_from_start_m": 6952
+  },
+  {
+   "pos_xyz": [
+    10256.0,
+    173.97,
+    744.0
+   ],
+   "dist_from_start_m": 7180
+  }
+ ],
+ "smelter": {
+  "tier": 5,
+  "needs": [
+   "hematite ore (Red Mountain beds)",
+   "charcoal (hardwood: oak, hickory, beech)",
+   "clay for the furnace and tuyeres",
+   "a bellows (hide)"
+  ],
+  "note": "a bloomery: out of period for 12,500 years ago, the sage's late secret. The ore bed 0.7 km from the start is visible early but useless until then."
+ },
+ "clay_beds": [
+  {
+   "pos_xyz": [
+    8572.0,
+    11.54,
+    586.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    8130.0,
+    6.06,
+    3900.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    8830.0,
+    2.86,
+    3252.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    8658.0,
+    6.75,
+    4314.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    6874.0,
+    14.73,
+    3060.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    5078.0,
+    32.32,
+    4782.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    5232.0,
+    28.41,
+    618.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    3708.0,
+    47.31,
+    2422.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  }
+ ]
+}

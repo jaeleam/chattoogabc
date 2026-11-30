@@ -11,6 +11,12 @@ var places := Places.new()
 var bounds_polygon := PackedVector2Array()  ## playable edge from map-data (empty = whole map)
 var survey_points: Array[Dictionary] = []
 var _survey_index := 0
+var actions: PlayerActions
+var inventory: InventoryUI
+var _save_t := 0.0
+var _dead := false
+var start := StartArea.new()
+var _pickups: Pickups
 
 @onready var terrain: Terrain3D = $Terrain3D
 @onready var player: TestWalker = $Player
@@ -50,8 +56,102 @@ func _ready() -> void:
 
 	await get_tree().process_frame  # let Terrain3D load its regions
 	layers.build(MapConfig.map_dir(map_name) + "/layers", places)
-	_go_to_survey(clampi(MapConfig.survey_index, 0, survey_points.size() - 1))
+	_setup_play()
+	var save := GS.load_game() if GS.has_save() and not _test_run() else {}
+	if save.has("pos") and save.pos != Vector3.ZERO:
+		player.place_at(Vector2(save.pos.x, save.pos.z), rad_to_deg(float(save.get("yaw", 0.0))))
+		actions.rebuild_camp()
+		GS.say("Welcome back. (F10 starts a new game)")
+	elif start.has_start() and not _test_run():
+		_go_to_start()
+	else:
+		_go_to_survey(clampi(MapConfig.survey_index, 0, survey_points.size() - 1))
 	_maybe_screenshots()
+
+
+func _go_to_start() -> void:
+	player.place_at(Vector2(start.spawn.x, start.spawn.z), start.spawn_facing)
+	GS.say("The Great Beech. Beech Spring is just west, under the bluff.", Color(0.95, 0.85, 0.5))
+
+
+func _test_run() -> bool:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--screenshots") or a.begins_with("--views"):
+			return true
+	return false
+
+
+## The survival layer: collision for trees and boulders, loose sticks and stones, the player's
+## hands, animals, the inventory screen and the survival HUD.
+func _setup_play() -> void:
+	var col := ScatterCollision.new()
+	col.name = "ScatterCollision"
+	add_child(col)
+	col.setup(map_name, player)
+	var pk := Pickups.new()
+	pk.name = "Pickups"
+	add_child(pk)
+	pk.setup(map_name, player, terrain)
+	_pickups = pk
+	start.load_map(map_name)
+	start.spawn_pickups(pk)
+	start.spawn_metals(map_name, pk)
+	hud.start = start
+	var gr := Grass.new()
+	gr.name = "Grass"
+	add_child(gr)
+	gr.setup(map_name, player, terrain, pk)
+	actions = PlayerActions.new()
+	actions.name = "PlayerActions"
+	add_child(actions)
+	actions.setup(player, places, pk, bounds_polygon)
+	var an := Animals.new()
+	an.name = "Animals"
+	add_child(an)
+	an.setup(map_name, player, terrain, bounds_polygon)
+	an.start = start
+	var sh := SurvivalHUD.new()
+	sh.name = "SurvivalHUD"
+	sh.actions = actions
+	hud.add_child(sh)
+	inventory = InventoryUI.new()
+	inventory.name = "Inventory"
+	hud.add_child(inventory)
+	var icons := Icons.new()
+	icons.name = "Icons"
+	add_child(icons)
+	icons.render_all.call_deferred()
+
+
+func _process(delta: float) -> void:
+	if not actions:
+		return
+	var p := player.global_position
+	GS.tick(delta, actions.shelter_warmth(p), player.ground_height(p))
+	_save_t += delta
+	if _save_t > 120.0 and not _test_run():   # autosave every two minutes
+		_save_t = 0.0
+		GS.save_game(p, player.rotation.y)
+	if GS.health <= 0.0 and not _dead:
+		_die()
+
+
+func _die() -> void:
+	_dead = true
+	GS.say("You collapse...", Color(1, 0.4, 0.3))
+	await get_tree().create_timer(2.0).timeout
+	GS.health = 60.0
+	GS.stamina = GS.MAX_STAMINA
+	GS.thirst = maxf(GS.thirst, 50.0)
+	if GS.bed.size() == 3:
+		player.place_at(Vector2(GS.bed[0], GS.bed[2]), rad_to_deg(player.rotation.y))
+		GS.say("You wake at your bedroll.")
+	elif start.has_start():
+		_go_to_start()
+	else:
+		_go_to_survey(0)
+		GS.say("You wake. (Sleep on a bedroll to wake there instead.)")
+	_dead = false
 
 
 ## Test hooks:
@@ -87,6 +187,9 @@ func _maybe_screenshots() -> void:
 		player.set_physics_process(false)
 		for f in 30:
 			await get_tree().process_frame
+		var sh := hud.get_node_or_null("SurvivalHUD") as Control
+		if sh:
+			print("views: survival HUD visible=%s rect=%s in_tree=%s" % [sh.is_visible_in_tree(), sh.get_global_rect(), sh.is_inside_tree()])
 		get_viewport().get_texture().get_image().save_png("%s/%s_aerial_%d.png" % [dir, map_name, int(shot[0].x)])
 	# Edge test: walk north into the boundary for 8 s and report where the walker stops.
 	if not bounds_polygon.is_empty():
@@ -112,13 +215,33 @@ func _views(spec: String) -> void:
 		player.place_at(Vector2(float(v[0]), float(v[2])), float(v[3]))
 		player.global_position.y = player.ground_height(player.global_position) + float(v[1])
 		player.head.rotation_degrees.x = float(v[4])
-		for f in 40:
+		if v.size() > 5:   # optional 6th value: an item to hold, to check the hand
+			GS.new_game()
+			GS.add_item(v[5], 1)
+			GS.set_active(0)
+		for f in int(OS.get_environment("VIEW_FRAMES")) if OS.get_environment("VIEW_FRAMES") != "" else 40:
 			await get_tree().process_frame
+		var sh := hud.get_node_or_null("SurvivalHUD") as Control
+		if sh:
+			print("views: survival HUD visible=%s rect=%s in_tree=%s" % [sh.is_visible_in_tree(), sh.get_global_rect(), sh.is_inside_tree()])
 		get_viewport().get_texture().get_image().save_png("%s/%s_view_%d.png" % [dir, map_name, i])
 	get_tree().quit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F10:
+		GS.delete_save()
+		GS.new_game()
+		actions.rebuild_camp()
+		_pickups.clear_fixed()
+		start.spawn_pickups(_pickups)
+		start.spawn_metals(map_name, _pickups)
+		if start.has_start():
+			_go_to_start()
+		else:
+			_go_to_survey(0)
+		GS.say("New game")
+		return
 	if event.is_action_pressed("fast_travel") and not survey_points.is_empty():
 		_go_to_survey((_survey_index + 1) % survey_points.size())
 	elif event.is_action_pressed("switch_map") and switch_scene != "":

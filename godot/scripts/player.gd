@@ -1,13 +1,14 @@
 class_name TestWalker
 extends CharacterBody3D
 ## First-person test walker for checking scale and crossing times.
-##   WASD move · Shift sprint · Space jump · F hover (fixed height, ignores slopes)
+##   WASD jog (3.25 m/s) · Ctrl walk (1.4) · Shift sprint (6) · Space jump · F hover (fixed height, ignores slopes)
 ##   V fly (free flight; 1/2/3 = 10/20/50 m/s; Space up, C down; goes past the edge walls)
 ##   T start/stop crossing timer · F1 jump to the next survey point · Esc frees the mouse
 
 signal teleported
 
 @export var walk_speed := MapConfig.WALK_SPEED
+@export var jog_speed := MapConfig.JOG_SPEED
 @export var sprint_speed := MapConfig.SPRINT_SPEED
 @export var jump_velocity := 4.5
 @export var mouse_sensitivity := 0.0025
@@ -20,6 +21,12 @@ var terrain: Terrain3D
 var bounds := Rect2()  # world XZ rect the player is kept inside
 var bounds_polygon := PackedVector2Array()  # playable edge; the walker can't leave it
 var _last_inside := Vector3.ZERO
+var _fall_peak := 0.0          # highest y since leaving the ground, for fall damage
+var _was_floor := true
+const SPRINT_STAMINA := 12.0   # per second
+const JUMP_STAMINA := 8.0
+const SAFE_FALL := 4.0         # metres you can drop without getting hurt
+const FALL_HURT := 9.0         # health per metre past that
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -32,6 +39,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if GS.ui_open:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -51,20 +60,27 @@ func _unhandled_input(event: InputEvent) -> void:
 		$CollisionShape3D.disabled = flying
 		if not flying:
 			_land()
-	elif event.is_action_pressed("speed_1"):
+	elif flying and event.is_action_pressed("speed_1"):
 		fly_speed = FLY_SPEEDS[0]
-	elif event.is_action_pressed("speed_2"):
+	elif flying and event.is_action_pressed("speed_2"):
 		fly_speed = FLY_SPEEDS[1]
-	elif event.is_action_pressed("speed_3"):
+	elif flying and event.is_action_pressed("speed_3"):
 		fly_speed = FLY_SPEEDS[2]
 
 
 func _physics_process(delta: float) -> void:
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input := Vector2.ZERO if GS.ui_open else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dir := (transform.basis * Vector3(input.x, 0, input.y))
 	dir.y = 0
 	dir = dir.normalized()
-	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+	var sprinting := Input.is_action_pressed("sprint") and input.length() > 0.1 and not GS.ui_open
+	if sprinting and not flying and not hovering:
+		sprinting = GS.stamina > 1.0
+		if sprinting:
+			GS.drain_stamina(SPRINT_STAMINA, delta)
+	var speed := sprint_speed if sprinting else (walk_speed if Input.is_action_pressed("walk_slow") else jog_speed)
+	if hovering:
+		speed = MapConfig.HOVER_SPEED * (1.6 if Input.is_action_pressed("sprint") else 1.0)
 
 	if flying:
 		# Free flight along the view direction; Space climbs, C descends.
@@ -97,8 +113,20 @@ func _physics_process(delta: float) -> void:
 		velocity.x = dir.x * speed
 		velocity.z = dir.z * speed
 		move_and_slide()
+		_fall_check()
 
 	_keep_in_bounds()
+
+
+func _fall_check() -> void:
+	var on := is_on_floor()
+	if not on:
+		_fall_peak = maxf(_fall_peak, global_position.y) if not _was_floor else global_position.y
+	elif not _was_floor:
+		var drop := _fall_peak - global_position.y
+		if drop > SAFE_FALL:
+			GS.hurt((drop - SAFE_FALL) * FALL_HURT, "You hit the ground hard")
+	_was_floor = on
 
 
 ## Drop out of flight: back inside the playable edge if needed, then onto the ground.
@@ -128,6 +156,8 @@ func place_at(xz: Vector2, facing_deg: float = 90.0) -> void:
 	$CollisionShape3D.disabled = false
 	rotation_degrees.y = facing_deg
 	velocity = Vector3.ZERO
+	_was_floor = true
+	_fall_peak = pos.y
 	reset_physics_interpolation()
 	teleported.emit()
 

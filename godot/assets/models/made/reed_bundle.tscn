@@ -1,0 +1,28 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/cards/grass_tall_seedheads.png" id="1_1lfeo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5sy4"]
+transparency = 2
+alpha_scissor_threshold = 0.45
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_color = Color(0.78, 0.82, 0.62, 1)
+albedo_texture = ExtResource("1_1lfeo")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_snm6c"]
+_surfaces = [{
+"aabb": AABB(-0.3, 0, -0.3, 0.6, 0.9, 0.6),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAAAA"),
+"format": 34359738391,
+"material": SubResource("StandardMaterial3D_l5sy4"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("mpmZvgAAAIAAAACAmpmZPgAAAAAAAAAAmpmZPmZmZj8AAAAAmpmZvgAAAIAAAACAmpmZPmZmZj8AAAAAmpmZvmZmZj8AAAAAJDlZvgAAAIAkOVm+JDlZPgAAAAAkOVk+JDlZPmZmZj8kOVk+JDlZvgAAAIAkOVm+JDlZPmZmZj8kOVk+JDlZvmZmZj8kOVm+PG6powAAAICamZm+PG6pIwAAAACamZk+PG6pI2ZmZj+amZk+PG6powAAAICamZm+PG6pI2ZmZj+amZk+PG6po2ZmZj+amZm+JDlZPgAAAIAkOVm+JDlZvgAAAAAkOVk+JDlZvmZmZj8kOVk+JDlZPgAAAIAkOVm+JDlZvmZmZj8kOVk+JDlZPmZmZj8kOVm+/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]
+
+[node name="ReedBundle" type="Node3D" unique_id=501139823]
+
+[node name="Reeds" type="MeshInstance3D" parent="." unique_id=1477793376]
+mesh = SubResource("ArrayMesh_snm6c")

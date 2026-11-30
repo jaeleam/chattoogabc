@@ -47,7 +47,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_markers.visible = not _markers.visible
 
 
+var _layers_dir := ""
+
+
 func build(layers_dir: String, _places: Places) -> void:
+	_layers_dir = layers_dir
 	_markers = Node3D.new()
 	_markers.name = "Markers"
 	add_child(_markers)
@@ -60,6 +64,9 @@ func build(layers_dir: String, _places: Places) -> void:
 	var res = _load(layers_dir + "/chattooga_resources.json")
 	if res:
 		_build_sites(res.sites)
+	var metals = _load(layers_dir + "/chattooga_metals.json")
+	if metals:
+		_build_metals(metals)
 	var fauna = _load(layers_dir + "/chattooga_fauna.json")
 	if fauna:
 		_build_features(fauna.features)
@@ -201,10 +208,20 @@ func _build_landmarks(landmarks: Array) -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.55, 0.50, 0.44)
 	mat.roughness = 1.0
+	# Landmarks that are now real things in the world (hero trees, the carved crater) get a label only.
+	var heroes := []
+	var hp := _layers_dir + "/chattooga_hero_trees.json"
+	if FileAccess.file_exists(hp):
+		for t in JSON.parse_string(FileAccess.get_file_as_string(hp)).get("hero_trees", []):
+			heroes.append(Vector2(t.pos_xyz[0], t.pos_xyz[2]))
 	for l in landmarks:
 		var p := Vector3(l.pos_xyz[0], l.pos_xyz[1], l.pos_xyz[2])
 		var h: float = float(l.get("silhouette_height_m", 10.0))
-		if h < 2.0:  # a terrain feature (a knob, a sink): label only
+		var real := "crater" in String(l.name).to_lower()
+		for hv in heroes:
+			if hv.distance_to(Vector2(p.x, p.z)) < 40.0:
+				real = true
+		if h < 2.0 or real:  # a terrain feature (a knob, a sink): label only
 			_label(String(l.name), p + Vector3(0, 12.0, 0), Color(1.0, 0.95, 0.75), 5000.0, 2.2)
 			continue
 		var mi := MeshInstance3D.new()
@@ -303,6 +320,45 @@ func _build_sites(sites: Array) -> void:
 				if Vector2(f[0], f[1]).length() > 0.1:
 					_line([[p.x, p.y, p.z], [p.x + f[0] * 20.0, p.y, p.z + f[1] * 20.0]], Color(0.9, 0.9, 0.9), 1.5)
 			_label(title, p + Vector3(0, style[1] + 4.0, 0), style[0].lightened(0.4), 2500.0, 1.2)
+
+
+## map-data's metals progression (markers, M). The sage caches stay unmarked on purpose.
+func _build_metals(m: Dictionary) -> void:
+	var iron := Color(0.55, 0.32, 0.2)
+	var si: Dictionary = m.get("soft_iron", {})
+	if si.has("main_mass"):
+		var p: Array = si.main_mass.pos_xyz
+		var v := Vector3(p[0], p[1], p[2])
+		_pillar(v, 14.0, iron)
+		_label("Sky-iron (tier 4)", v + Vector3(0, 18.0, 0), iron.lightened(0.4), 3000.0, 1.3)
+		# The mass itself: a dark, rusty lump at the crater floor, too big to move.
+		var lump := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.8
+		sm.height = 1.1
+		lump.mesh = sm
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.25, 0.16, 0.11)
+		mat.metallic = 0.6
+		mat.roughness = 0.7
+		lump.material_override = mat
+		lump.position = v + Vector3(0, 0.25, 0)
+		add_child(lump)
+	for f in si.get("fragments", []):
+		_pillar(Vector3(f.pos_xyz[0], f.pos_xyz[1], f.pos_xyz[2]), 3.0, iron)
+	for c in m.get("copper_caves", []):
+		var p: Array = c.cave_entrance_xyz
+		var v := Vector3(p[0], p[1], p[2])
+		_pillar(v, 12.0, Color(0.85, 0.5, 0.25))
+		_label("Copper cave (tier 3) · %s den" % String(c.get("den_at_entrance", "")).replace("_", " "), v + Vector3(0, 16.0, 0), Color(1.0, 0.75, 0.5), 3000.0, 1.2)
+	for h in m.get("hematite_beds", []):
+		var v := Vector3(h.pos_xyz[0], h.pos_xyz[1], h.pos_xyz[2])
+		_pillar(v, 10.0, Color(0.6, 0.15, 0.12))
+		_label("Hematite (tier 5)", v + Vector3(0, 13.0, 0), Color(0.9, 0.5, 0.45), 2500.0, 1.1)
+	for c in m.get("clay_beds", []):
+		var v := Vector3(c.pos_xyz[0], c.pos_xyz[1], c.pos_xyz[2])
+		_pillar(v, 6.0, Color(0.6, 0.66, 0.72))
+		_label("Clay", v + Vector3(0, 8.0, 0), Color(0.8, 0.85, 0.9), 1500.0, 1.0)
 
 
 func _build_features(features: Array) -> void:

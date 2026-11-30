@@ -35,14 +35,14 @@
   {
    "id": 5,
    "name": "limestone_rubble",
-   "texture": null,
-   "fallback_slot_until_made": 3
+   "texture": "art/textures/ground_limestone_rubble.png",
+   "fallback_slot_until_made": null
   },
   {
    "id": 6,
    "name": "beech_litter",
-   "texture": null,
-   "fallback_slot_until_made": 0
+   "texture": "art/textures/ground_beech_litter.png",
+   "fallback_slot_until_made": null
   },
   {
    "id": 7,
@@ -70,43 +70,43 @@
   }
  ],
  "share_pct": {
-  "plateau_duff": 28.1,
-  "sandy_opening": 0.5,
-  "lichen_sandstone": 3.5,
-  "boulder_field": 2.2,
+  "plateau_duff": 24.8,
+  "sandy_opening": 1.2,
+  "lichen_sandstone": 6.5,
+  "boulder_field": 0.2,
   "seep_moss": 0.2,
-  "limestone_rubble": 2.2,
-  "beech_litter": 37.1,
-  "grass_opening": 18.5,
-  "bottomland_mud_sedge": 2.7,
+  "limestone_rubble": 0.3,
+  "beech_litter": 40.6,
+  "grass_opening": 18.1,
+  "bottomland_mud_sedge": 2.8,
   "stream_bank_gravel": 0.4,
-  "ridge_rock": 4.7
+  "ridge_rock": 4.9
  },
  "rules": {
-  "plateau_duff": "plateau top, default (west of the brow)",
+  "plateau_duff": "plateau top, default, mixed with sandy patches, lichen outcrops and grass",
   "sandy_opening": "plateau openings and flat glades",
   "lichen_sandstone": "~40 m band along the brow, the bluff face, and Lookout ground steeper than 35 deg",
-  "boulder_field": "upper half of the escarpment slope (sandstone)",
+  "boulder_field": "patches in the gaps right under the bluff (the boulders themselves are meshes from chattooga_boulders.png)",
   "seep_moss": "within 10 m of water or swamp on the plateau and the slope",
-  "limestone_rubble": "lower half of the escarpment slope and the foot (PENDING art; fallback boulder_field)",
-  "beech_litter": "valley default: beech forest and cove forest (PENDING; fallback plateau_duff)",
+  "limestone_rubble": "patches near the foot of the escarpment",
+  "beech_litter": "valley default and the whole escarpment slope up to the bluff (leaves all the way up) ",
   "grass_opening": "valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)",
   "bottomland_mud_sedge": "bottomland thicket and marsh (PENDING; fallback seep_moss)",
-  "stream_bank_gravel": "channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble -> boulder_field)",
+  "stream_bank_gravel": "channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble)",
   "ridge_rock": "valley barrens and anything steeper than 35 deg off Lookout (PENDING; fallback lichen_sandstone)"
  },
- "boulders_png": "R = density (scale instances by it), G = max size class 1 small / 2 medium / 3 large / 4 giant (mix in smaller classes too), B = 255 keep clear (the 4 ways up and streams)",
+ "boulders": "moved to scatter/chattooga_boulders.png (see scatter/chattooga_scatter.json)",
  "rock_shelters": [
   {
    "id": 1,
    "pos_xyz": [
     2556.0,
-    184.14,
+    180.09,
     606.0
    ],
    "downslope_dir_xz": [
-    0.427,
-    -0.398
+    0.155,
+    -0.334
    ],
    "kind": "rock house (big overhang, small group + fire)",
    "artifact_spot": true,
@@ -115,13 +115,13 @@
   {
    "id": 2,
    "pos_xyz": [
-    2502.0,
-    177.65,
+    2484.0,
+    170.42,
     1140.0
    ],
    "downslope_dir_xz": [
-    0.734,
-    -0.183
+    0.295,
+    -0.511
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -131,11 +131,11 @@
    "id": 3,
    "pos_xyz": [
     2790.0,
-    187.6,
+    187.57,
     1386.0
    ],
    "downslope_dir_xz": [
-    0.306,
+    0.301,
     0.017
    ],
    "kind": "shelter slab (tilted giant block)",
@@ -146,12 +146,12 @@
    "id": 4,
    "pos_xyz": [
     2706.0,
-    191.91,
+    191.79,
     1656.0
    ],
    "downslope_dir_xz": [
-    0.519,
-    0.218
+    0.501,
+    0.216
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -175,13 +175,13 @@
   {
    "id": 6,
    "pos_xyz": [
-    2862.0,
-    156.87,
-    2232.0
+    2868.0,
+    154.63,
+    2238.0
    ],
    "downslope_dir_xz": [
-    0.343,
-    -0.001
+    0.391,
+    -0.005
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -236,12 +236,12 @@
    "id": 10,
    "pos_xyz": [
     2304.0,
-    185.15,
+    175.17,
     3678.0
    ],
    "downslope_dir_xz": [
-    0.336,
-    -0.502
+    -0.177,
+    -0.431
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -251,12 +251,12 @@
    "id": 11,
    "pos_xyz": [
     2286.0,
-    184.57,
-    4014.0
+    172.6,
+    4008.0
    ],
    "downslope_dir_xz": [
-    0.479,
-    -0.45
+    0.009,
+    -0.71
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -265,13 +265,13 @@
   {
    "id": 12,
    "pos_xyz": [
-    2106.0,
-    197.46,
+    2112.0,
+    193.4,
     4644.0
    ],
    "downslope_dir_xz": [
-    0.572,
-    0.517
+    0.389,
+    0.628
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,

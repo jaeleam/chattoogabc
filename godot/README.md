@@ -47,13 +47,56 @@ All positions come straight from the JSON files (X east, Z south, meters, NW cor
 
 Stream heights: fixed in map-data (Nov 29). Every point is at or above the carved ground, checked with bilinear sampling. `map_layers.gd` keeps a 5 cm never-below-ground safety net.
 
+## What's in this build (combined build, Nov 29)
+- **Map data** from map-data `29be450`: terrain (with the Sky-Iron Crater carved in), ground control, places, minimap, scatter and fauna with model paths, the art mapping, Joe's movement speeds, the starting area and the metals progression.
+- **Metals** (`geology/chattooga_metals.json`): markers (M) for the sky-iron mass and its 34 fragments, the two copper caves (with their dens), the hematite beds and the clay beds. A dark lump sits on the crater floor as the main mass. The fragments and clay beds are pickups (Sky-Iron Fragment, Clay) to carry for the later tiers; nothing uses them yet. The copper cave interiors aren't built yet. The 9 sage caches are left unmarked and unbuilt.
+- **Starting area** (`map/start/chattooga_start.json`, `scripts/start_area.gd`): a new game begins 25 m east of the Great Beech, facing west toward it and the bluff. Beech Spring and Beech Spring Run are drawn and drinkable. The guaranteed starter pickups are there (6 cobbles in the run, 8 reed clumps, 10 stick spots, 4 straight saplings, 3 bark spots). No predators spawn within 700 m for the first 20 minutes of play. The readout shows the next first goal (spring, camp, quarry, way up, Split Rock) with distance and direction until you've been within 20 m of it. You start with nothing.
+- **Ground:** beech litter (slot 6) is now the art chat's texture, toned down a little for the valley (desaturated 38% in its packed albedo, then the slot tint).
+- **Grass and sedge** (`scripts/grass.gd`, `shaders/grass_card.gdshader`): the art chat's alpha cards as crossed quads with wind sway, from map-data's undergrowth map at 60% of its count, drawn to about 100 m around you. Sedge in bottomland and marsh, grass elsewhere. Ferns wait for their cards.
+- **First-person hands:** the art chat's right hand holds what's in the hotbar slot: a haft grip for the spear, hafted hammerstone, digging stick, torch, sticks and saplings, a stone grip for small things, open when empty.
+- **Scatter** (`terrain/v2/scatter/`, built by `tools/prototype/build_scatter_instances.py` then `tools/build_scatter.gd` into the Terrain3D instancer): 190k trees (beech, white pine, hemlock, oak and hophornbeam in their sizes, the jack pine brow set, snags; species without models use the nearest built tree), 123 hero trees, 133k boulders (the tumbled blocks, and the flat slabs on lichen sandstone, at Rock City and the caprock pavements, per map-data's rule), 12 rock-shelter slabs, 50k mossy logs, 96k small rocks, chert decor. Thinned for frame rate: trees 25%, boulders 15%, logs 30% of map-data's density. Trees draw to 1.2 km, giant boulders 3 km, small things 80–200 m.
+- **Collision for scatter** (`scripts/scatter_collision.gd`): cylinders for trunks and boulders, and the rock-shelter slabs, in 64 m cells around you. You can't walk through trees or rocks; logs you step over.
+- **Loose sticks, stones and chert** (`scripts/pickups.gd`): spread from map-data's pickup density, more stone on boulder ground and chert at the nodule and quarry sites. Never on the ways up, trails or streams.
+- **Animals** (`scripts/animals.gd`): groups appear 120–450 m from you by vegetation zone and the fauna JSON's weights and group sizes, scaled to true size. Prey run from you inside 30 m. No animations yet (the art models have none), no attacks, no hunting. Caribou, tapir, gray wolf and black bear have no models and don't appear.
+- **Player, tier 1:** inventory, hotbar, every tier 1 item, crafting, clothing, camp pieces, health, stamina, water, saving. Cold is written but switched off (`GS.COLD_ENABLED` in `scripts/game_state.gd`).
+
+## Rebuilding after a map-data sync
+From the repo root, with `map/` synced and LFS pulled:
+```
+python3 godot/tools/prototype/build_derived_maps.py --map map --godot godot          # control map, keep-clear, pickups, grass, vegetation
+godot --headless --path godot --script res://tools/build_map.gd -- --height=res://data/terrain/chattooga_height_carved_meters.exr --control-raw=res://data/ground/control_terrain3d.bin --ground=res://terrain/v2/layers/chattooga_ground.json --name=v2 --label="Map v2" --vsq=1.25 --vsq-west=1.15
+python3 godot/tools/prototype/build_scatter_instances.py --map map --out godot/terrain/v2/scatter
+godot --headless --path godot --script res://tools/build_scatter.gd                    # always after build_map
+```
+Then `build_places.py` and `build_minimap.py` as below, and copy the changed `map/**/*.json` layers into `godot/terrain/v2/layers/`.
+
+## Survival controls
+| Key | |
+|---|---|
+| 1–8, mouse wheel | pick a hotbar slot (while flying, 1–3 still set fly speed) |
+| Left click | use what's in hand: swing a tool, place a camp piece, fill the gourd at water or drink from it |
+| E | pick up the stick, stone or chert you're looking at; drink with your hands at a stream, spring or swamp; sleep on a placed bedroll (saves, and you wake there); rest in a placed tent |
+| R | turn the camp piece you're placing |
+| X | pack up the camp piece you're looking at |
+| I | inventory: pack, hotbar, worn clothing (right-click to wear or take off), crafting |
+| F9 | debug: one of every item |
+| F10 | new game (deletes the save) |
+
+- **Items:** reeds, bark strips, straight saplings (raw), hammerstone, hafted hammerstone, wooden spear, digging stick, torch (lights 14 m around you), gourd water carrier (5 drinks), bark kilt, reed cape, fibre sandals, fibre tent, reed bedroll, fire pit, and the raw stick, stone and chert.
+- **Crafting:** hammerstone (1 stone), digging stick (1 sapling), wooden spear (1 sapling), torch (1 stick), hafted hammerstone (stick + stone), fire pit (8 stones + 4 sticks), bark kilt (3 bark strips), fibre sandals (2 bark strips), reed cape (6 reeds + 1 bark strip), reed bedroll (8 reeds), fibre tent (12 reeds + 2 saplings + 2 bark strips). These are placeholders until the gear plan sets real recipes.
+- **Camp pieces** go only on level ground (under about 35°), inside the playable edge, and off the ways up, trails and streams. A green ghost means it fits.
+- **Stats:** stamina goes on sprinting (12/s) and jumps (8) and comes back after a second. Water lasts about 40 minutes; at zero you slowly lose health. Falls over 4 m hurt. At zero health you wake at your bedroll, or at the start if you haven't slept in one.
+- **Saving:** sleeping on a bedroll saves, and the game autosaves every 2 minutes. The save is `user://chattooga_save.json` (position, inventory, clothing, stats, placed camp pieces, what you've picked up).
+
 ## Controls (test walker)
 | Key | |
 |---|---|
 | WASD, mouse | move, look |
-| Shift | sprint (8 m/s; walking is 5 m/s) |
+| WASD | jog, 3.25 m/s (the normal pace) |
+| Ctrl | walk, 1.4 m/s |
+| Shift | sprint, 6 m/s (uses stamina) |
 | Space | jump (4.5 m/s, about 1 m) |
-| F | hover mode: constant speed 3 m above the ground, for straight-line timing |
+| F | hover mode: constant 5 m/s (8 with Shift), 3 m above the ground, for straight-line timing |
 | V | fly mode: free flight where you look; **1 / 2 / 3 = 10 / 20 / 50 m/s**; Space climbs, C descends. It passes the edge walls but stays over the map; V again drops you back inside the playable edge |
 | Tab | full map (a small map is always in the top-right corner, with your position and heading) |
 | T | start or stop the crossing timer (elapsed time, straight-line and walked distance) |

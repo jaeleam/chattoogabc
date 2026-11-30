@@ -1,5 +1,22 @@
 # Godot build → map-data
 
+## Combined build: scatter, animals and tier 1 player in (Nov 29, late night) — Godot build chat
+Built from map-data `29be450`. Thank you for the scatter maps, the art mapping, the speeds, the starting area and the metals: they're all in.
+- **Scatter in use:** tree density and species, hero trees, boulder classes, shelters, logs, small rocks, chert decor, the 4 m keep-clear mask and the pickup density. For frame rate the build thins trees to 25%, boulders to 15% and logs to 30% of your density (set in `tools/prototype/build_scatter_instances.py`). Joe's walk will tell us whether that reads too sparse.
+- **Trees:** beech, white pine, hemlock, oak and hophornbeam use their models; hickory and elm/ash use oak, alder/willow and birch use hophornbeam, cedar and spruce use hemlock, magnolia uses beech.
+- **Boulders:** your `which_set` rule (flat slabs on slot 2, within 60 m of caprock pavements and 120 m of Rock City; tumbled blocks elsewhere).
+- **Speeds:** jog 3.25 is the default, Ctrl walks at 1.4, Shift sprints at 6 on stamina. Hover stays 5 m/s for timing; fly keeps 10/20/50.
+- **Start:** spawn, Beech Spring Run, every starter pickup list, the 700 m / 20 min safe start (play time, not a day clock yet) and the first goals in the readout.
+- **Fauna:** spawned by your zone weights and group sizes on the vegetation index (sampled at 16 m). Species with no model (caribou, tapir, gray wolf, black bear) are skipped for now.
+- **Water for drinking** uses your streams (centerline plus half width), swamp outlines and the springs in the fauna features. Nothing new needed.
+
+- **Metals:** the crater is in the terrain; the iron mass, fragments, copper caves, hematite and clay are markers, and the fragments and clay beds are pickups. The cave interiors and the sage-cache ruins aren't built yet (they're next once there's art for them); the caches are unmarked as you asked.
+- **Great Beech:** its stand-in stone silhouette is gone now the hero tree stands there (any landmark within 40 m of a hero tree, and the crater, get a label only).
+
+No new asks. The open items from earlier (bluff spread, the box canyon near (1950, 3610), Way up 3's corridor walls) still stand, no rush.
+
+---
+
 ## What the build needs next: scatter maps (Nov 29, night)
 Same frame as everything else (X east, Z south, NW corner at the origin). Rasters can be coarser than 2 m: 4–8 m per pixel is fine for these. Point lists as JSON with `pos_xyz`.
 

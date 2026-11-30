@@ -6,6 +6,8 @@ var info: Dictionary
 var places: Places
 var layers: MapLayers
 var can_switch := false
+var start: StartArea
+var _goal := ""
 
 var _timing := false
 var _elapsed := 0.0
@@ -41,6 +43,7 @@ func _process(delta: float) -> void:
 	if _where_timer <= 0.0:
 		_where_timer = 0.5
 		_where = _describe(p)
+		_goal = start.goal_line(p) if start else ""
 
 	var size := MapConfig.world_size(info)
 	var ground := player.ground_height(p)
@@ -49,7 +52,7 @@ func _process(delta: float) -> void:
 	lines.append("MAP: %s%s" % [info.get("label", "?"), "   (F2 to compare)" if can_switch else ""])
 	lines.append(_where)
 	var west := _where.begins_with("Lookout")
-	var mode := "WALK"
+	var mode := "SPRINT" if Input.is_action_pressed("sprint") and hspeed > 4.0 else ("WALK" if Input.is_action_pressed("walk_slow") else "JOG")
 	if player.flying:
 		mode = "FLY %.0f m/s (1/2/3)" % player.fly_speed
 		hspeed = player.velocity.length()
@@ -60,11 +63,13 @@ func _process(delta: float) -> void:
 		"   %.0f m above ground" % (p.y - ground) if player.flying else ""])
 	lines.append("x %.2f / %.2f km (west→east)   z %.2f / %.2f km (north→south)" % [
 		p.x / 1000.0, size.x / 1000.0, p.z / 1000.0, size.y / 1000.0])
+	if _goal != "":
+		lines.append(_goal)
 	if _timing or _elapsed > 0.0:
 		var straight := Vector2(p.x - _start.x, p.z - _start.z).length()
 		lines.append("%s %02d:%02d   straight %.2f km · walked %.2f km" % [
 			"⏱" if _timing else "■", int(_elapsed) / 60, int(_elapsed) % 60, straight / 1000.0, _path / 1000.0])
-	lines.append("WASD · Shift · Space · F hover · V fly · T timer · Tab map · F1 survey · F2 compare · M markers %s · Esc" % [
+	lines.append("WASD jog · Ctrl walk · Shift sprint · Space · F hover · V fly · T timer · Tab map · F1 survey · M markers %s · I pack · E use · Esc" % [
 		"on" if layers and layers.markers_visible() else "off"])
 	label.text = "\n".join(lines)
 

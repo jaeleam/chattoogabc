@@ -12,8 +12,11 @@ const VERTICAL_SQUEEZE := 2.0     # real height / game height
 const REAL_BASE_ELEVATION_M := 180.5  # game height 0 = this real elevation
 
 ## Player tuning, chosen for the 20–30 minute ridge-to-ridge target.
-const WALK_SPEED := 5.0
-const SPRINT_SPEED := 8.0
+# Joe's realistic speeds (map-data start json, Nov 30): jog is the normal pace, Ctrl walks, Shift sprints.
+const WALK_SPEED := 1.4
+const JOG_SPEED := 3.25
+const SPRINT_SPEED := 6.0
+const HOVER_SPEED := 5.0     # hover keeps the old 5 m/s for straight-line timing
 const HOVER_HEIGHT := 3.0
 
 ## Carried across map switches (F2) so you land at the same survey point.
@@ -22,6 +25,10 @@ static var survey_index := 0
 
 static func map_dir(map_name: String) -> String:
 	return "%s/%s" % [MAPS_ROOT, map_name]
+
+
+static func scene_path(map_name: String) -> String:
+	return "res://scenes/main.tscn" if map_name == DEFAULT_MAP else "res://scenes/main_%s.tscn" % map_name
 
 
 static func data_dir(map_name: String) -> String:

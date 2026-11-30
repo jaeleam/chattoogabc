@@ -1,0 +1,310 @@
+extends Node
+## The player's state: inventory, hotbar, what you're wearing, health, stamina, thirst, warmth,
+## placed camp pieces and picked-up loose items, plus saving and loading. Autoload "GS".
+## Designs carried over from Driftwright (slot array with the hotbar first, stamina that pauses
+## before it comes back, warmth from shelter and fire), rewritten for Seven Sages.
+
+signal changed            # inventory or equipment changed
+signal message(text: String, color: Color)
+
+const SAVE_PATH := "user://chattooga_save.json"
+const NSLOTS := Items.HOTBAR + Items.PACK
+
+## Cold is coded but off until Joe turns it on (Nov 29). When on, warmth drains with the
+## plateau's height, night and wet ground, and clothing, the torch, fire and the tent keep it up.
+const COLD_ENABLED := false
+
+const MAX_HEALTH := 100.0
+const MAX_STAMINA := 100.0
+const MAX_THIRST := 100.0
+const THIRST_PER_SEC := 100.0 / (40.0 * 60.0)   # a full drink lasts about 40 minutes of play
+const STAMINA_DELAY := 1.0                       # seconds after spending before it comes back
+const STAMINA_REGEN := 25.0                      # per second
+
+var slots: Array = []          # each: {} or {"id": String, "n": int, "charges": int (gourds)}
+var active := 0                # hotbar slot in hand
+var equip := {}                # slot name -> item id
+var health := MAX_HEALTH
+var stamina := MAX_STAMINA
+var thirst := MAX_THIRST
+var warmth := 100.0
+var placed: Array = []         # camp pieces out in the world: {"id", "pos": [x,y,z], "yaw"}
+var picked := {}               # loose pickups already taken: "cellx,cellz,i" -> true
+var bed := []                  # [x, y, z] where you wake, set by sleeping on a bedroll
+var ui_open := false
+var play_time := 0.0          # seconds played in this game (the safe start uses it)
+var goals_done := {}          # first goals reached: name -> true
+var _stam_t := 0.0
+
+
+func _init() -> void:
+	new_game()
+
+
+func new_game() -> void:
+	slots = []
+	for i in NSLOTS:
+		slots.append({})
+	equip = {}
+	health = MAX_HEALTH
+	stamina = MAX_STAMINA
+	thirst = MAX_THIRST
+	warmth = 100.0
+	placed = []
+	picked = {}
+	bed = []
+	active = 0
+	play_time = 0.0
+	goals_done = {}
+	# You start with nothing: the cobbles in Beech Spring Run are the first hammerstone (map-data's start).
+	changed.emit()
+
+
+# --- Inventory -----------------------------------------------------------------
+
+## Adds n of an item, stacking first, hotbar before pack. Returns how many didn't fit.
+func add_item(id: String, n: int = 1) -> int:
+	var it := Items.get_item(id)
+	if it.is_empty():
+		return n
+	var cap: int = int(it.get("stack", 1))
+	for i in NSLOTS:
+		if n <= 0:
+			break
+		var s: Dictionary = slots[i]
+		if not s.is_empty() and s.id == id and s.n < cap:
+			var k := mini(cap - s.n, n)
+			s.n += k
+			n -= k
+	for i in NSLOTS:
+		if n <= 0:
+			break
+		if slots[i].is_empty():
+			var k := mini(cap, n)
+			slots[i] = {"id": id, "n": k}
+			if it.type == "water":
+				slots[i]["charges"] = 0
+			n -= k
+	changed.emit()
+	return n
+
+
+func count(id: String) -> int:
+	var c := 0
+	for s in slots:
+		if not s.is_empty() and s.id == id:
+			c += int(s.n)
+	return c
+
+
+func remove(id: String, n: int = 1) -> void:
+	for i in range(NSLOTS - 1, -1, -1):
+		if n <= 0:
+			break
+		var s: Dictionary = slots[i]
+		if not s.is_empty() and s.id == id:
+			var k := mini(int(s.n), n)
+			s.n -= k
+			n -= k
+			if s.n <= 0:
+				slots[i] = {}
+	changed.emit()
+
+
+func active_slot() -> Dictionary:
+	return slots[active]
+
+
+func active_id() -> String:
+	var s: Dictionary = slots[active]
+	return "" if s.is_empty() else String(s.id)
+
+
+func active_item() -> Dictionary:
+	return Items.get_item(active_id())
+
+
+func set_active(i: int) -> void:
+	active = posmod(i, Items.HOTBAR)
+	changed.emit()
+
+
+## Does anything in the pack do this? ("chop", "dig", "knap", ...)
+func can(action: String) -> bool:
+	for s in slots:
+		if not s.is_empty() and action in Items.get_item(s.id).get("does", []):
+			return true
+	return false
+
+
+func swap(a: int, b: int) -> void:
+	var t = slots[a]
+	slots[a] = slots[b]
+	slots[b] = t
+	changed.emit()
+
+
+## Wear or take off the item in slot i.
+func toggle_wear(i: int) -> void:
+	var s: Dictionary = slots[i]
+	if s.is_empty():
+		return
+	var it := Items.get_item(s.id)
+	if it.get("type") != "wear":
+		return
+	var where: String = it.slot
+	var old: String = equip.get(where, "")
+	equip[where] = s.id
+	slots[i] = {}
+	if old != "":
+		add_item(old, 1)
+	changed.emit()
+	say("Wearing %s" % it.name)
+
+
+func take_off(where: String) -> void:
+	var id: String = equip.get(where, "")
+	if id == "":
+		return
+	if add_item(id, 1) == 0:
+		equip.erase(where)
+		changed.emit()
+
+
+func can_craft(r: Dictionary) -> bool:
+	for id in r.cost:
+		if count(id) < int(r.cost[id]):
+			return false
+	return true
+
+
+func craft(r: Dictionary) -> bool:
+	if not can_craft(r):
+		return false
+	for id in r.cost:
+		remove(id, int(r.cost[id]))
+	add_item(r.out, 1)
+	say("Made a %s" % Items.item_name(r.out), Color(0.95, 0.8, 0.45))
+	return true
+
+
+## Debug (F9): one of everything, and a full gourd.
+func give_all() -> void:
+	for id in Items.ITEMS:
+		if count(id) == 0 and not equip.values().has(id):
+			add_item(id, 1 if Items.ITEMS[id].stack == 1 else 10)
+	for s in slots:
+		if not s.is_empty() and Items.get_item(s.id).get("type") == "water":
+			s["charges"] = int(Items.get_item(s.id).charges)
+	say("Debug: one of every item", Color(0.6, 0.8, 1.0))
+
+
+# --- Stats -----------------------------------------------------------------------
+
+func spend_stamina(n: float) -> bool:
+	if stamina < n:
+		return false
+	stamina -= n
+	_stam_t = STAMINA_DELAY
+	return true
+
+
+func drain_stamina(per_sec: float, delta: float) -> void:
+	stamina = maxf(0.0, stamina - per_sec * delta)
+	_stam_t = STAMINA_DELAY
+
+
+func hurt(n: float, why: String = "") -> void:
+	health = maxf(0.0, health - n)
+	if why != "":
+		say(why, Color(1, 0.45, 0.35))
+
+
+func drink(amount: float) -> void:
+	thirst = minf(MAX_THIRST, thirst + amount)
+
+
+func clothing_warmth() -> float:
+	var w := 0.0
+	for k in equip:
+		w += float(Items.get_item(equip[k]).get("warmth", 0.0))
+	return w
+
+
+func tick(delta: float, shelter_warmth: float, altitude: float) -> void:
+	if _stam_t > 0.0:
+		_stam_t -= delta
+	else:
+		stamina = minf(MAX_STAMINA, stamina + STAMINA_REGEN * delta)
+	play_time += delta
+	thirst = maxf(0.0, thirst - THIRST_PER_SEC * delta)
+	if thirst <= 0.0:
+		health = maxf(0.0, health - 0.5 * delta)   # parched: slow harm
+	elif thirst > 50.0 and health < MAX_HEALTH:
+		health = minf(MAX_HEALTH, health + 0.15 * delta)  # slowly heal when watered
+	if COLD_ENABLED:
+		# Colder with height (the plateau) and at night; clothing and shelter push back.
+		var chill := 0.02 + maxf(0.0, altitude - 150.0) * 0.0004
+		var guard := clothing_warmth() * 0.002 + shelter_warmth * 0.004
+		warmth = clampf(warmth + (guard - chill) * 60.0 * delta, 0.0, 100.0)
+		if warmth <= 0.0:
+			health = maxf(0.0, health - 0.8 * delta)
+
+
+func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
+	message.emit(text, color)
+
+
+# --- Save / load -------------------------------------------------------------------
+
+func save_game(player_pos: Vector3, yaw: float) -> void:
+	var d := {"version": 1, "slots": slots, "active": active, "equip": equip, "health": health,
+		"stamina": stamina, "thirst": thirst, "warmth": warmth, "placed": placed, "picked": picked.keys(),
+		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	f.store_string(JSON.stringify(d))
+	f.close()
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+## Returns {"pos": Vector3, "yaw": float} or {} if there's no save.
+func load_game() -> Dictionary:
+	if not has_save():
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if typeof(d) != TYPE_DICTIONARY:
+		return {}
+	slots = d.get("slots", slots)
+	while slots.size() < NSLOTS:
+		slots.append({})
+	for s in slots:
+		if not s.is_empty():
+			s.n = int(s.n)
+			if s.has("charges"):
+				s.charges = int(s.charges)
+	active = int(d.get("active", 0))
+	equip = d.get("equip", {})
+	health = float(d.get("health", MAX_HEALTH))
+	stamina = float(d.get("stamina", MAX_STAMINA))
+	thirst = float(d.get("thirst", MAX_THIRST))
+	warmth = float(d.get("warmth", 100.0))
+	placed = d.get("placed", [])
+	picked = {}
+	for k in d.get("picked", []):
+		picked[k] = true
+	bed = d.get("bed", [])
+	play_time = float(d.get("play_time", 0.0))
+	goals_done = {}
+	for k in d.get("goals_done", []):
+		goals_done[k] = true
+	changed.emit()
+	var p: Array = d.get("pos", [])
+	return {"pos": Vector3(p[0], p[1], p[2]) if p.size() == 3 else Vector3.ZERO, "yaw": float(d.get("yaw", 0.0))}
+
+
+func delete_save() -> void:
+	if has_save():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))

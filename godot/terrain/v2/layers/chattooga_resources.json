@@ -1292,7 +1292,7 @@
    "tier": "major",
    "pos_xyz": [
     2480.0,
-    222.26,
+    213.22,
     912.0
    ],
    "rock": "Plateau sandstone & coal measures",
@@ -1302,9 +1302,9 @@
    "type": "coal_seam",
    "tier": "major",
    "pos_xyz": [
-    2048.0,
-    214.92,
-    4264.0
+    2088.0,
+    239.91,
+    3432.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Coal seam exposed in a bluff or creek gorge (Pennsylvanian coal measures)"
@@ -1324,9 +1324,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    1076.0,
-    284.25,
-    2874.0
+    1742.0,
+    267.9,
+    1560.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"
@@ -1335,9 +1335,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    2756.0,
-    62.8,
-    4846.0
+    2296.0,
+    283.95,
+    2664.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"
@@ -1346,9 +1346,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    2560.0,
-    276.05,
-    2222.0
+    1636.0,
+    262.48,
+    4510.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"
@@ -1357,9 +1357,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    1490.0,
-    313.71,
-    2054.0
+    1368.0,
+    280.58,
+    2828.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"
@@ -1368,9 +1368,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    1168.0,
-    299.12,
-    826.0
+    766.0,
+    239.49,
+    3456.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"
@@ -1379,9 +1379,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    2464.0,
-    123.84,
-    4056.0
+    2728.0,
+    117.39,
+    902.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"
@@ -1390,9 +1390,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    1708.0,
-    292.43,
-    964.0
+    1120.0,
+    343.69,
+    1368.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"
@@ -1401,9 +1401,9 @@
    "type": "coal_float",
    "tier": "field",
    "pos_xyz": [
-    2530.0,
-    280.79,
-    2990.0
+    2052.0,
+    291.83,
+    648.0
    ],
    "rock": "Plateau sandstone & coal measures",
    "note": "Loose coal float washed out of a thin seam"

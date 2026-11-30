@@ -1,0 +1,174 @@
+class_name SurvivalHUD
+extends Control
+## The survival overlay: health, stamina and water bars (warmth only once the cold is switched on),
+## the hotbar along the bottom, a crosshair, the look prompt, and short messages.
+
+var actions: PlayerActions
+var _bars := {}
+var _hot := []
+var _prompt: Label
+var _msgs: VBoxContainer
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Under a CanvasLayer the full-rect anchors don't size us, so follow the window size by hand.
+	size = get_viewport_rect().size
+	get_viewport().size_changed.connect(func(): size = get_viewport_rect().size)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var bars := VBoxContainer.new()
+	bars.anchor_left = 0.0
+	bars.anchor_top = 1.0
+	bars.anchor_bottom = 1.0
+	bars.offset_left = 20
+	bars.offset_top = -118
+	bars.offset_right = 260
+	bars.add_theme_constant_override("separation", 5)
+	add_child(bars)
+	_bar(bars, "health", Color(0.78, 0.22, 0.2))
+	_bar(bars, "stamina", Color(0.85, 0.75, 0.3))
+	_bar(bars, "thirst", Color(0.3, 0.6, 0.9))
+	if GS.COLD_ENABLED:
+		_bar(bars, "warmth", Color(0.95, 0.55, 0.25))
+
+	var hot := HBoxContainer.new()
+	hot.anchor_left = 0.5
+	hot.anchor_right = 0.5
+	hot.anchor_top = 1.0
+	hot.anchor_bottom = 1.0
+	hot.offset_left = -284
+	hot.offset_top = -82
+	hot.add_theme_constant_override("separation", 6)
+	add_child(hot)
+	for i in Items.HOTBAR:
+		var p := Panel.new()
+		p.custom_minimum_size = Vector2(64, 64)
+		var tex := TextureRect.new()
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tex.offset_left = 4
+		tex.offset_top = 4
+		tex.offset_right = -4
+		tex.offset_bottom = -4
+		p.add_child(tex)
+		var key := Label.new()
+		key.text = str(i + 1)
+		key.position = Vector2(4, 1)
+		key.add_theme_font_size_override("font_size", 12)
+		p.add_child(key)
+		var n := Label.new()
+		n.set_anchors_preset(Control.PRESET_FULL_RECT)
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		n.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		n.offset_right = -4
+		n.add_theme_font_size_override("font_size", 12)
+		n.autowrap_mode = TextServer.AUTOWRAP_WORD
+		p.add_child(n)
+		hot.add_child(p)
+		_hot.append({"panel": p, "tex": tex, "n": n})
+
+	var cross := Label.new()
+	cross.text = "·"
+	cross.add_theme_font_size_override("font_size", 28)
+	cross.set_anchors_preset(Control.PRESET_CENTER)
+	cross.offset_left = -4
+	cross.offset_top = -20
+	add_child(cross)
+
+	_prompt = Label.new()
+	_prompt.set_anchors_preset(Control.PRESET_CENTER)
+	_prompt.offset_left = -300
+	_prompt.offset_right = 300
+	_prompt.offset_top = 26
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 17)
+	_prompt.add_theme_color_override("font_outline_color", Color.BLACK)
+	_prompt.add_theme_constant_override("outline_size", 5)
+	add_child(_prompt)
+
+	_msgs = VBoxContainer.new()
+	_msgs.anchor_left = 0.5
+	_msgs.anchor_right = 0.5
+	_msgs.anchor_top = 1.0
+	_msgs.anchor_bottom = 1.0
+	_msgs.offset_left = -300
+	_msgs.offset_right = 300
+	_msgs.offset_top = -200
+	_msgs.offset_bottom = -96
+	_msgs.alignment = BoxContainer.ALIGNMENT_END
+	add_child(_msgs)
+	GS.message.connect(_on_message)
+	GS.changed.connect(_refresh_hotbar)
+	_refresh_hotbar()
+
+
+func _bar(parent: Control, key: String, col: Color) -> void:
+	var row := HBoxContainer.new()
+	var l := Label.new()
+	l.text = key.capitalize() if key != "thirst" else "Water"
+	l.custom_minimum_size = Vector2(70, 0)
+	l.add_theme_font_size_override("font_size", 13)
+	row.add_child(l)
+	var b := ProgressBar.new()
+	b.custom_minimum_size = Vector2(160, 16)
+	b.show_percentage = false
+	b.max_value = 100
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = col
+	b.add_theme_stylebox_override("fill", fill)
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0, 0, 0, 0.45)
+	b.add_theme_stylebox_override("background", bg)
+	row.add_child(b)
+	parent.add_child(row)
+	_bars[key] = b
+
+
+func _process(_delta: float) -> void:
+	_bars.health.value = GS.health
+	_bars.stamina.value = GS.stamina
+	_bars.thirst.value = GS.thirst
+	if _bars.has("warmth"):
+		_bars.warmth.value = GS.warmth
+	_prompt.text = actions.prompt if actions and not GS.ui_open else ""
+	visible = true
+	for i in _hot.size():
+		(_hot[i].panel as Panel).modulate = Color(1.0, 0.9, 0.55) if i == GS.active else Color(1, 1, 1, 0.8)
+
+
+func _refresh_hotbar() -> void:
+	for i in _hot.size():
+		var s: Dictionary = GS.slots[i]
+		var h: Dictionary = _hot[i]
+		if s.is_empty():
+			h.tex.texture = null
+			h.n.text = ""
+			continue
+		var tex := Icons.icon(s.id)
+		h.tex.texture = tex
+		var txt := ""
+		if Items.get_item(s.id).get("type") == "water":
+			txt = "%d" % int(s.get("charges", 0))
+		elif int(s.n) > 1:
+			txt = "x%d" % s.n
+		if not tex:
+			txt = Items.item_name(s.id) + ("\n" + txt if txt != "" else "")
+		h.n.text = txt
+
+
+func _on_message(text: String, col: Color) -> void:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 4)
+	_msgs.add_child(l)
+	while _msgs.get_child_count() > 4:
+		_msgs.get_child(0).free()
+	var tw := create_tween()
+	tw.tween_interval(3.5)
+	tw.tween_property(l, "modulate:a", 0.0, 1.0)
+	tw.tween_callback(l.queue_free)

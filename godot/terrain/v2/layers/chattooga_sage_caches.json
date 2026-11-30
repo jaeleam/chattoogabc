@@ -1,0 +1,151 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin",
+ "what": "Lost caches of earlier sages. Their tech holds copper to recycle (tier 3) before the deep copper caves; plus lore and recipe hints.",
+ "caches": [
+  {
+   "name": "Cache behind the falls",
+   "pos_xyz": [
+    2144.0,
+    136.79,
+    4208.0
+   ],
+   "dist_from_start_m": 1772,
+   "hidden": "in the dry overhang behind the pour-off",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper awl",
+    "copper beads (recycle)",
+    "a sage's carved bone tablet (lore)"
+   ],
+   "gate": "find the falls; climb behind the water"
+  },
+  {
+   "name": "Rock City cache",
+   "pos_xyz": [
+    2384.0,
+    266.32,
+    3200.0
+   ],
+   "dist_from_start_m": 1075,
+   "hidden": "deep in the lanes of the maze, under a leaning slab",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper blade fragment (recycle)",
+    "pigment kit (ochre, charcoal)"
+   ],
+   "gate": "reach the plateau; navigate the maze"
+  },
+  {
+   "name": "Scramble-top cache",
+   "pos_xyz": [
+    1840.0,
+    267.87,
+    3686.0
+   ],
+   "dist_from_start_m": 1741,
+   "hidden": "cairn at the top of the hidden scramble",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper fish hooks (recycle)",
+    "a map scratched on bark (marks a copper cave)"
+   ],
+   "gate": "find the hidden 5th way up"
+  },
+  {
+   "name": "Shelter cache",
+   "pos_xyz": [
+    2556.0,
+    180.09,
+    606.0
+   ],
+   "dist_from_start_m": 2552,
+   "hidden": "buried under the hearth of the farthest rock shelter",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper sheet scrap (recycle)",
+    "a cracked clay pot (pottery hint)"
+   ],
+   "gate": "dig at the hearth (digging stick)"
+  },
+  {
+   "name": "Sink ledge cache",
+   "pos_xyz": [
+    7016.0,
+    13.88,
+    4152.0
+   ],
+   "dist_from_start_m": 3757,
+   "hidden": "on a ledge just above the water of the sinkhole pond",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper bracelet (recycle)",
+    "river-pearl string"
+   ],
+   "gate": "climb down the sinkhole rim"
+  },
+  {
+   "name": "Crater-rim cache",
+   "pos_xyz": [
+    1804.0,
+    263.11,
+    2102.0
+   ],
+   "dist_from_start_m": 1866,
+   "hidden": "stone-lined pit on the crater rim, left by a sage who studied the sky-iron",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "notes on cold-hammering iron (tier-4 recipe hint)",
+    "copper pin (recycle)"
+   ],
+   "gate": "reach the crater"
+  },
+  {
+   "name": "Ledge ruin 1",
+   "pos_xyz": [
+    4504.0,
+    54.74,
+    1656.0
+   ],
+   "dist_from_start_m": 1714,
+   "hidden": "under a low limestone overhang",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper needle (recycle)",
+    "bone flute"
+   ],
+   "gate": "find it (no marker)"
+  },
+  {
+   "name": "Ledge ruin 2",
+   "pos_xyz": [
+    9200.0,
+    35.34,
+    2504.0
+   ],
+   "dist_from_start_m": 5781,
+   "hidden": "under a low limestone overhang",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper scraper (recycle)",
+    "dried medicine bundle"
+   ],
+   "gate": "find it (no marker)"
+  },
+  {
+   "name": "Ledge ruin 3",
+   "pos_xyz": [
+    7040.0,
+    37.11,
+    2480.0
+   ],
+   "dist_from_start_m": 3637,
+   "hidden": "under a low limestone overhang",
+   "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
+   "contents": [
+    "copper gorget fragment (recycle)",
+    "sage star chart scratched on slate"
+   ],
+   "gate": "find it (no marker)"
+  }
+ ]
+}

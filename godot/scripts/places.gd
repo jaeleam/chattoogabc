@@ -13,6 +13,9 @@ var ways_up: Array = []
 var ridgelines: Array = []
 var regions := {}        # id -> {name, gameplay, danger_1to5}
 var landmarks: Array = []
+var _streams: Array = []   # all 113: {half_width, points: [[x, y, z], ...]}
+var _swamps: Array = []    # {poly: PackedVector2Array, y}
+var _springs: Array = []   # Vector3
 var _regions := PackedByteArray()
 var _reg_w := 0
 var _reg_h := 0
@@ -48,6 +51,22 @@ func load_map(map_name: String) -> bool:
 		for r in poi.get("regions", []):
 			regions[int(r.id)] = r
 		landmarks = poi.get("landmarks", [])
+	var st_path := dir + "/layers/chattooga_streams.json"
+	if FileAccess.file_exists(st_path):
+		for st in JSON.parse_string(FileAccess.get_file_as_string(st_path)).streams:
+			_streams.append({"half": float(st.width_m) * 0.5, "points": st.points_xyz})
+	var sw_path := dir + "/layers/chattooga_swamps.json"
+	if FileAccess.file_exists(sw_path):
+		for sw in JSON.parse_string(FileAccess.get_file_as_string(sw_path)).swamps:
+			var poly := PackedVector2Array()
+			for pt in sw.outline_xz:
+				poly.append(Vector2(pt[0], pt[1]))
+			_swamps.append({"poly": poly, "y": float(sw.water_y)})
+	var fa_path := dir + "/layers/chattooga_fauna.json"
+	if FileAccess.file_exists(fa_path):
+		for f in JSON.parse_string(FileAccess.get_file_as_string(fa_path)).features:
+			if f.type == "spring":
+				_springs.append(Vector3(f.pos_xyz[0], f.pos_xyz[1], f.pos_xyz[2]))
 	if FileAccess.file_exists(dir + "/regions.bin"):
 		_regions = FileAccess.get_file_as_bytes(dir + "/regions.bin")
 		var world := MapConfig.world_size(MapConfig.load_info(map_name))
@@ -63,6 +82,28 @@ func region_at(pos: Vector3) -> Dictionary:
 	var cx := clampi(int(pos.x / REGION_CELL), 0, _reg_w - 1)
 	var cz := clampi(int(pos.z / REGION_CELL), 0, _reg_h - 1)
 	return regions.get(int(_regions[cz * _reg_w + cx]), {})
+
+
+## Water you can drink from or fill a gourd at, within reach: "" or what it is.
+func water_at(pos: Vector3, reach: float = 3.0) -> String:
+	var p := Vector2(pos.x, pos.z)
+	for sp in _springs:
+		if p.distance_to(Vector2(sp.x, sp.z)) < 6.0 and absf(pos.y - sp.y) < 4.0:
+			return "the spring"
+	for sw in _swamps:
+		if absf(pos.y - sw.y) < 3.0 and Geometry2D.is_point_in_polygon(p, sw.poly):
+			return "the swamp"
+	for st in _streams:
+		var pts: Array = st.points
+		var lim: float = st.half + reach
+		for i in range(0, pts.size() - 1):
+			var a := Vector2(pts[i][0], pts[i][2])
+			if absf(a.x - p.x) > 60.0 or absf(a.y - p.y) > 60.0:
+				continue
+			var b := Vector2(pts[i + 1][0], pts[i + 1][2])
+			if p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)) < lim and absf(pos.y - float(pts[i][1])) < 3.5:
+				return "the water"
+	return ""
 
 
 ## Nearest landmark within max_dist: {name, dist, dir} or {}.
