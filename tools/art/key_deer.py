@@ -44,6 +44,85 @@ for pb in P:
     pb.rotation_mode = 'QUATERNION'
 
 
+def fix_tail_weights(r_tail=0.045):
+    """Tripo spread the tail bones' weights down the backs of the thighs, so lifting the tail dragged a strip of rump
+    skin out with it. Keep tail weights only near the tail itself; hand the rest to the hind leg on that side."""
+    me_ob = [o for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith('Icosphere')][0]
+    gi = {g.name: g.index for g in me_ob.vertex_groups}
+    segs = [(arm.matrix_world @ B[t].head_local, arm.matrix_world @ B[t].tail_local) for t in TAIL]
+    tip_z = segs[-1][1].z
+
+    def dist_to_tail(p):
+        best = 1e9
+        for a, b in segs:
+            ab = b - a
+            t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+            best = min(best, (a + ab * t - p).length)
+        return best
+
+    from mathutils.kdtree import KDTree
+    tail_idx = {gi[t] for t in TAIL if t in gi}
+    clean = [v for v in me_ob.data.vertices if not any(g.group in tail_idx and g.weight > 0.01 for g in v.groups)]
+    kd = KDTree(len(clean))
+    for i, v in enumerate(clean):
+        kd.insert(me_ob.matrix_world @ v.co, i)
+    kd.balance()
+    plan = []
+    for v in me_ob.data.vertices:
+        p = me_ob.matrix_world @ v.co
+        d = dist_to_tail(p)
+        keep = max(0.0, min(1.0, (r_tail * 1.6 - d) / (r_tail * 0.6)))
+        if p.z < tip_z - 0.02:          # nothing below the tail tip belongs to the tail
+            keep = 0.0
+        keep *= max(0.0, min(1.0, (0.04 - abs(p.y)) / 0.015))   # the tail is narrow: thigh skin either side isn't it
+        if keep >= 1.0 or not any(g.group in tail_idx and g.weight > 0 for g in v.groups):
+            continue
+        # borrow the skin weights of the nearest vertex that the tail doesn't move
+        _, j, _ = kd.find(p)
+        donor = [(g.group, g.weight) for g in clean[j].groups]
+        plan.append((v.index, keep, donor))
+    for vi, keep, donor in plan:
+        v = me_ob.data.vertices[vi]
+        for g in v.groups:
+            g.weight *= keep if g.group in tail_idx else 1.0
+        old_total = sum(g.weight for g in v.groups if g.group not in tail_idx)
+        tail_total = sum(g.weight for g in v.groups if g.group in tail_idx)
+        for g in v.groups:
+            if g.group not in tail_idx:
+                g.weight *= keep
+        for grp, w in donor:
+            me_ob.vertex_groups[grp].add([vi], w * (1 - keep), 'ADD')
+    moved = len(plan)
+    print('tail weights moved off', moved, 'thigh vertices')
+
+
+fix_tail_weights()
+
+
+def smooth_rump(passes=6):
+    """Blend the skin weights over the rump and the backs of the thighs, so the skin between the legs stretches
+    with them instead of tearing into flaps when the hind legs swing far in the gallop."""
+    me_ob = [o for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith('Icosphere')][0]
+    hip = arm.matrix_world @ B[LEGS['LH'][0]].head_local
+    stifle = arm.matrix_world @ B[LEGS['LH'][1]].head_local
+    for v in me_ob.data.vertices:
+        p = me_ob.matrix_world @ v.co
+        v.select = p.x < hip.x + 0.06 and stifle.z - 0.06 < p.z < hip.z + 0.05
+    bpy.ops.object.select_all(action='DESELECT')
+    me_ob.select_set(True)
+    bpy.context.view_layer.objects.active = me_ob
+    bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
+    me_ob.data.use_paint_mask_vertex = True
+    bpy.ops.object.vertex_group_smooth(group_select_mode='ALL', factor=0.6, repeat=passes)
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode='ALL', lock_active=False)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.context.view_layer.objects.active = arm
+    print('rump weights smoothed on', sum(v.select for v in me_ob.data.vertices), 'vertices')
+
+
+smooth_rump()
+
+
 def axis_local(name, world_axis):
     return (B[name].matrix_local.to_3x3().inverted() @ Vector(world_axis)).normalized()
 
@@ -210,14 +289,16 @@ def make_run():
         t = f / n
         pose = Pose()
         for k, ph in phases.items():
-            stride(pose, k, t + ph, duty=0.34, amp=34 if k.endswith('H') else 32, lift_amt=1.0)
+            stride(pose, k, t + ph, duty=0.34, amp=22 if k.endswith('H') else 28, lift_amt=0.65 if k.endswith('H') else 1.0)
         flex = math.sin(2 * math.pi * (t + 0.05))             # back flexes and extends with the stride
-        for i, b in enumerate(BACK):
-            pose.turn(b, 3.5 * flex * (1 if i < 2 else -1))
+        for i, b in enumerate(BACK):                          # front of the back only: the tail hangs off the root,
+            if i >= 2:                                        # so bending the pelvis bones would pull the rump off it
+                pose.turn(b, -3.5 * flex)
+        tail(pose, 0, sway=0)
         pose.root_extra = Quaternion(axis_local(ROOT, (0, 1, 0)), math.radians(5 * math.sin(2 * math.pi * (t + 0.3))))
         pose.loc = Vector((0, 0, 0.05 * HEIGHT * max(0.0, math.sin(2 * math.pi * (t + 0.25)))))
         head_neck(pose, neck_pitch=10 + 6 * math.sin(2 * math.pi * t), head_pitch=-6)
-        tail(pose, 40, sway=0)                               # whitetail flags when it runs
+        tail(pose, 7, sway=0)                                # tail lifts when it runs (the mesh tears if lifted much more)
         key(pose, f)
     finish(act, True)
 
@@ -231,7 +312,7 @@ def make_alert():
         up = ease(t / 0.2)
         head_neck(pose, neck_pitch=-22 * up, head_pitch=10 * up, yaw=8 * up)
         ears(pose, 25 * up)
-        tail(pose, 45 * ease((t - 0.1) / 0.2))
+        tail(pose, 7 * ease((t - 0.1) / 0.2))
         for i, b in enumerate(BACK):
             pose.turn(b, -2 * up * (1 if i < 2 else 0))
         stamp = 0.0
@@ -272,6 +353,60 @@ def make_death():
 
 
 make_idle(); make_walk(); make_run(); make_alert(); make_death()
+
+
+def relax_torn_skin(clip='run', limit=1.7, rings=2, passes=25):
+    """Find rump skin that tears in a clip (edges stretched past `limit` times their rest length, behind the hips)
+    and blend its weights with the skin around it until it moves with its neighbours."""
+    import numpy as np
+    me_ob = [o for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith('Icosphere')][0]
+    hip_x = (arm.matrix_world @ B[LEGS['LH'][0]].head_local).x
+    act = bpy.data.actions[clip]
+    arm.animation_data.action = act
+    if getattr(act, 'slots', None) and len(act.slots):
+        arm.animation_data.action_slot = act.slots[0]
+    rest = np.array([(me_ob.matrix_world @ v.co)[:] for v in me_ob.data.vertices])
+    E = np.array([e.vertices[:] for e in me_ob.data.edges])
+    rl = np.linalg.norm(rest[E[:, 0]] - rest[E[:, 1]], axis=1) + 1e-9
+    bad = set()
+    a, b = [int(x) for x in act.frame_range]
+    for fr in range(a, b + 1):
+        sc.frame_set(fr)
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = me_ob.evaluated_get(dg)
+        m = ev.to_mesh()
+        Pd = np.array([v.co[:] for v in m.vertices])
+        ev.to_mesh_clear()
+        st = np.linalg.norm(Pd[E[:, 0]] - Pd[E[:, 1]], axis=1) / rl
+        for i in np.where(st > limit)[0]:
+            for vi in E[i]:
+                if rest[vi][0] < hip_x + 0.03:
+                    bad.add(int(vi))
+    arm.animation_data.action = None
+    sc.frame_set(0)
+    nbr = {}
+    for e in me_ob.data.edges:
+        i, j = e.vertices
+        nbr.setdefault(i, set()).add(j); nbr.setdefault(j, set()).add(i)
+    sel = set(bad)
+    for _ in range(rings):
+        sel |= {n for v in sel for n in nbr.get(v, ())}
+    for v in me_ob.data.vertices:
+        v.select = v.index in sel
+    bpy.ops.object.select_all(action='DESELECT')
+    me_ob.select_set(True)
+    bpy.context.view_layer.objects.active = me_ob
+    bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
+    me_ob.data.use_paint_mask_vertex = True
+    bpy.ops.object.vertex_group_smooth(group_select_mode='ALL', factor=0.8, repeat=passes)
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode='ALL', lock_active=False)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.context.view_layer.objects.active = arm
+    print('torn rump skin relaxed:', len(bad), 'vertices,', len(sel), 'with their neighbours')
+
+
+relax_torn_skin('run')
+relax_torn_skin('run')
 
 for a in bpy.data.actions:
     print('ACTION', a.name, tuple(int(x) for x in a.frame_range))
