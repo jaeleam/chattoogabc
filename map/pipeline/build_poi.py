@@ -153,6 +153,14 @@ else:
     p_ = best((reg == 5) & swamp, rng.random((GH, GW))); r, c = p_ if p_ else (GH // 2, GW // 2)
 add_lm('Cedar Spring', r, c, 'a dark spire grove of Atlantic white cedar around a clear spring in the middle of the swamp',
        'Atlantic white cedar grew inland in spring-fed swamps then (Cahaba Pond)', 'the one firm, dry, clean-water spot deep in the Bottoms', 20)
+# 11 Sky-Iron Crater (tier-4 soft iron; build_metals.py)
+_mp = f'{MAP}/geology/chattooga_metals.json'
+if os.path.exists(_mp):
+    _cr = json.load(open(_mp))['soft_iron']['crater']
+    r, c = rc(_cr['center_xyz'])
+    add_lm('Sky-Iron Crater', r, c, 'a fresh-looking impact crater ~32 m across with a raised rim and scorched ground; a rust-brown iron mass in the bottom and fragments scattered for a kilometre beyond',
+           "loosely inspired by the Holland's Store iron meteorite found in Chattooga County (1887); the crater itself is exaggerated", 'tier-4 soft iron; a reason to climb Lookout', 0)
+
 # ---------- points of interest: fill gaps so nothing is > ~250 m from something ----------
 TYPES = {  # name: (valid mask, description, gameplay)
     'sinkhole': (np.isin(rock, [3, 4]) & (slope < 8) & ~water & ~swamp & np.isin(reg, [3, 4, 5]),

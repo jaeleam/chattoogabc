@@ -89,6 +89,8 @@ sticks = near_pts(treed, 10, near_c, 160) or near_pts(veg > 0, 10, near_c, 120)
 saplings = near_pts(treed, 4, near_c, 180, 12)                   # straight saplings: spear, digging stick
 fibre_bark = near_pts(treed, 3, near_c, 200, 15)                 # bark strips for the kilt/cape
 
+clay_end = P(*path[-1])   # where the run meets the swamp: a clay bank for the first pots
+
 # ---------- first goals ----------
 def nearest(points):
     return min(points, key=lambda p: np.hypot(p[0] - spawn[0], p[2] - spawn[2]))
@@ -101,6 +103,7 @@ goals = [
     leg('Chert quarry', nearest([s_['pos_xyz'] for s_ in res if s_['type'] == 'chert_quarry']), 'Tier 2: chert to knap with the hammerstone'),
     leg('Rock shelter', nearest([q['pos_xyz'] for q in ground['rock_shelters']]), 'first artifact spot in the boulder field; risk + reward'),
     leg('Split Rock', [l for l in poi['landmarks'] if l['name'] == 'Split Rock'][0]['pos_xyz'], 'landmark; hints at a way up Lookout'),
+    leg('Clay bank (end of the spring run)', clay_end, 'clay for pottery (tier 2)'),
     leg('Nearest way up', nearest([r_['bottom_xyz'] for r_ in esc['routes'] if 'scramble' not in r_['kind']]), 'the plateau, later'),
 ]
 danger = {

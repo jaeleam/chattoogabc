@@ -189,3 +189,20 @@ note once Joe picks the spot.
 - **First goals** (`first_goals`, with walk/jog minutes at 1.4 / 3.25 m/s): spring, rock shelter, chert quarry, nearest
   way up, Split Rock, Chelsea camp (15 min walk).
 - Preview: `start/chattooga_start_preview.png`.
+
+## Nov 30: metals progression, sky-iron crater, lost sage caches — re-sync all of `map/` (terrain changed slightly)
+Joe's tiers: 2 = chert, fur, bow, pottery; **3 = copper**; **4 = soft iron**; **5 = hard (smelted) iron**.
+- **Terrain:** a **Sky-Iron Crater** is carved on the plateau at (1804, 263, 2102): ~32 m across, 5 m deep, with a
+  1.6 m rim and ejecta fading out over 60 m. Max slope ~42°, so it's walkable into. It's also an 11th landmark in
+  `poi/chattooga_poi.json`. Re-import the heightmap.
+- **`geology/chattooga_metals.json`:**
+  - `soft_iron`: the main mass (too big to move; chip pieces off, which is loud) and 34 fragments (fist-sized or
+    head-sized) strewn NNW→SSE along the plateau.
+  - `copper_caves`: two cave entrances with `vein_depth_m` 260 / 340. The cave interiors are yours to build: a winding
+    passage with a crawl, a pit and a stream, torch needed. Copper is in the last chamber, with small nuggets in the
+    stream gravel before it. The short-faced bear and dire wolf dens are at the entrances.
+  - `hematite_beds` (tier 5, with distance from the start), `smelter` needs, and 8 `clay_beds`.
+- **`geology/chattooga_sage_caches.json`:** 9 caches. Each is a small sage ruin under an overhang: a tumbled dry-stone
+  wall, a collapsed pole-and-bark roof, a soot ceiling, carved marks, and a stone-lined pit or niche. Each has contents
+  (copper to recycle, lore, recipe hints) and a `gate` (what it takes to reach). Leave them unmarked in game.
+- **Start:** `first_goals` now includes a clay bank where Beech Spring Run meets the swamp (9 min walk).

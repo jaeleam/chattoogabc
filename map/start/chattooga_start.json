@@ -263,6 +263,18 @@
    "why": "landmark; hints at a way up Lookout"
   },
   {
+   "name": "Clay bank (end of the spring run)",
+   "pos_xyz": [
+    4008.0,
+    44.24,
+    2470.0
+   ],
+   "dist_m": 777,
+   "walk_min": 9.2,
+   "jog_min": 4.0,
+   "why": "clay for pottery (tier 2)"
+  },
+  {
    "name": "Nearest way up",
    "pos_xyz": [
     2872.0,
