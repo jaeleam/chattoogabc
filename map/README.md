@@ -168,6 +168,20 @@ wet-ground test is looser (`build_water.py`), so marsh and sloughs spread wider 
 low ground around them is bottomland thicket. Gameplay: slow going, fog at dawn, ambush predators, tapir and giant beaver,
 rich in cane, cattail, fish and furs.
 
+### geology/ — metals progression (Joe, Nov 30)
+Tiers: **2** chert, fur, bow, pottery · **3 copper** · **4 soft iron** · **5 hard (smelted) iron**.
+- `chattooga_metals.json`:
+  - **Tier 3 copper:** veins 260 m and 340 m inside two caves, behind the short-faced bear and dire wolf dens.
+    Deliberately game-y; there's no real copper in this limestone.
+  - **Tier 4 soft iron:** the **Sky-Iron Crater** on the plateau (1804, 2102): ~32 m across, 5 m deep, carved into the
+    terrain by `build_crater.py`. It has a main mass plus 34 fragments in a strewn field. Loosely inspired by the real
+    Holland's Store iron meteorite (Chattooga County, 1887).
+  - **Tier 5:** the 3 Red Mountain hematite beds plus a smelter (charcoal, clay furnace, bellows).
+  - 8 **clay beds** (pottery, furnace).
+- `chattooga_sage_caches.json`: 9 **lost sage caches**, each a small ruin under an overhang (tumbled wall, collapsed
+  roof, soot, carved marks). They hold copper items to recycle (tier 3), plus lore and recipe hints.
+- Preview: `chattooga_metals_preview.png`.
+
 ### start/ — the starting area (Joe, Nov 30: option A)
 `chattooga_start.json`: spawn at the **Great Beech** in the Inner Valley under Lookout (facing west), a new **Beech
 Spring** at the foot of Lookout 240 m west, and **Beech Spring Run** (also appended to `water/chattooga_streams.json`)
