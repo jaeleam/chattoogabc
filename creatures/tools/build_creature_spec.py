@@ -1,0 +1,734 @@
+"""Creature design data for Seven Sages (Chattooga County, ~12,500 years ago, fall).
+
+One source of truth: edit the tables here, then run
+    python3 creatures/tools/build_creature_spec.py
+It writes creatures/chattooga_creatures.json for the build chat. The docs in creatures/*.md
+explain the same numbers; keep them in step when you change something here.
+
+Species ids match map-data's map/fauna/chattooga_fauna.json. Zone weights, group sizes and
+true sizes stay in that file; this one adds behaviour, spawn rules, animations and drops.
+
+Units: metres, seconds, m/s. Damage and hit points use the build's weapon scale
+(godot/scripts/items.gd): hammerstone 6, hafted hammerstone 10, wooden spear 14, digging stick 4;
+player health 100.
+"""
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+# --------------------------------------------------------------------------------------------
+# 1. Encounters: how often you see something, and where it is put so you can see it
+# --------------------------------------------------------------------------------------------
+ENCOUNTERS = {
+    "target_seconds_between_sightings": [120, 180],
+    "sighting": {
+        "what_counts": "an animal or flock on screen, at least 16 px tall at 1080p, with a clear ray from the camera to its head, chest or rump, for 1.2 s within any 3 s; or 10+ birds of a flock in view",
+        "min_px_tall_1080p": 16,
+        "min_visible_s": 1.2,
+        "rays": ["head", "chest", "rump"],
+        "note": "16 px at the default 75 deg vertical FOV is about (animal height x 52) metres away. Track 'seconds since last sighting' and 'sightings in the last 10 min' on a debug HUD so Joe can tune by playing.",
+    },
+    "readable_distance_factor": 50,
+    "sight_class_by_zone": {
+        "grass_openings": "open", "pine_savanna": "open", "marsh": "open",
+        "parkland": "semi", "talus_woodland": "semi", "rocky_barrens": "semi",
+        "closed_forest": "closed", "hardwood_groves": "closed", "bottomland_thicket": "closed",
+    },
+    "max_staged_distance_by_sight_class": {"open": 140, "semi": 100, "closed": 60},
+    "ambient": {
+        "ring_m": [60, 320],
+        "forward_share": 0.65,
+        "forward_cone_deg": 120,
+        "max_large_groups": 10,
+        "spawn_out_of_view": "spawn only where the camera can't see the spot (outside the view or blocked by terrain or trees), unless it is 180 m or more away",
+        "despawn_m": 400,
+        "despawn_only_when_unseen_s": 10,
+        "seen_groups_persist_to_m": 500,
+        "anchor_snap_chance": 0.7,
+        "anchor_snap_radius_m": 120,
+        "spawn_tick_s": 2.0,
+        "empty_pool_fallback": "if the zone gives no species, use the region's list instead of skipping the attempt",
+    },
+    "director": {
+        "nudge_after_s": 75,
+        "force_after_s": 140,
+        "min_gap_s": 40,
+        "heading": "average velocity over the last 8 s; the camera's forward if standing still",
+        "cone_deg": 35,
+        "placement_tries": 6,
+        "line_of_sight": "ray from the camera to the animal's chest height clear of terrain and trunks",
+        "fallback": "crossing: the group enters from 70-90 deg to the side, 60-80 m out and out of view, and walks across the player's path 40-60 m ahead",
+        "activity_mix_in_active_hours": {"graze_forage_or_drink": 0.6, "crossing": 0.3, "bedded": 0.1},
+        "activity_mix_off_hours": {"bedded": 0.7, "graze_forage_or_drink": 0.3},
+        "off_hours_weight": 0.35,
+        "repeat_species_weight": 0.3,
+        "min_distance_rule": "never closer than the species' flee distance + 5 m (prey) or 40 m (predators, except jaguar glimpses)",
+    },
+    "flush": {
+        "roll_every_m_walked": 45,
+        "chance_by_zone": {
+            "grass_openings": 0.35, "bottomland_thicket": 0.35, "parkland": 0.30, "pine_savanna": 0.30,
+            "hardwood_groves": 0.25, "closed_forest": 0.15, "marsh": 0.10, "rocky_barrens": 0.10, "talus_woodland": 0.10,
+        },
+        "where": "8-20 m ahead, within 50 deg of heading, hidden in grass or litter until the player is inside its flee distance",
+        "min_gap_s": 30,
+        "species": ["cottontail", "wild_turkey", "passenger_pigeon", "gray_fox", "beautiful_armadillo"],
+    },
+    "sky": {
+        "pigeon_flyover_every_s": [180, 360],
+        "zones": ["parkland", "hardwood_groves", "closed_forest"],
+        "flock_birds": [100, 300],
+        "height_m": [40, 80],
+        "season": "fall (the whole game for now)",
+        "render": "one MultiMesh or GPU particles flock, not separate animals",
+    },
+    "nature_events": {
+        "every_s": [600, 900],
+        "list": [
+            {"id": "wolves_run_deer", "where": "grass_openings or parkland edge", "what": "a dire wolf pack chases a deer or elk across an opening 80-140 m ahead; a kill leaves a carcass"},
+            {"id": "elk_rut", "where": "grazing_ground", "what": "bulls bugle and spar at the edge of a herd (fall rut)"},
+            {"id": "mastodons_at_water", "where": "spring or mineral_lick, Mastodon Lick landmark", "what": "a family group drinks and dusts; the matriarch watches the player"},
+            {"id": "bear_on_carcass", "where": "bone_scatter POI", "what": "a short-faced bear feeds on a carcass; wolves or a fox wait at 40-60 m"},
+            {"id": "pigeon_megaflock", "where": "beech (parkland, hardwood_groves)", "what": "a flock of thousands passes over for 20-40 s; the light dims"},
+            {"id": "beaver_at_dam", "where": "beaver_dam POI at dusk", "what": "a giant beaver works the dam, tail-slaps and dives when it sees you"},
+            {"id": "caribou_pass", "where": "game trails through ridge gaps, cold months", "what": "a caribou herd files along a trail (only once the caribou model is built)"},
+        ],
+    },
+    "predators": {
+        "cooldown_after_predator_s": 240,
+        "apex_cooldown_s": 900,
+        "apex_species": ["short_faced_bear"],
+        "no_apex_before_play_s": 600,
+        "safe_start": "keep map-data's rule: no predators within 700 m of the spawn for the first 20 minutes",
+        "near_camps": "no predator spawns within 300 m of a people camp (chattooga_camps.json)",
+        "crest_multiplier": {"within_m_of_ridgeline": 40, "predator_weight": 0.3, "deer_turkey_weight": 1.2},
+    },
+    "noise": {
+        "player_speed_multiplier": {"still": 0.6, "walk": 1.0, "jog": 1.6, "sprint": 2.2, "crouch_if_added": 0.5},
+        "sight_multiplier_by_class": {"open": 1.3, "semi": 1.0, "closed": 0.7},
+        "detection": "an animal notices the player inside alert_m x speed multiplier x sight multiplier; wind and smell can come later",
+    },
+}
+
+# Danger 1-5 is map-data's (map/poi/chattooga_poi.json -> regions).
+REGIONS = {
+    "1": {"name": "Lookout Plateau", "danger": 4, "density": 0.8, "predator_share_max": 0.35,
+          "boost": {"short_faced_bear": 1.5, "dire_wolf": 1.5, "caribou": 2.0, "elk": 1.2},
+          "cut": {"wild_turkey": 0.5, "cottontail": 0.7},
+          "note": "cold, open jack pine savanna: long sight lines, fewer but bigger animals"},
+    "2": {"name": "Lookout Bluffs & Boulder Field", "danger": 4, "density": 0.6, "predator_share_max": 0.35,
+          "boost": {"jaguar": 2.0, "gray_fox": 2.0, "flat_headed_peccary": 1.5, "black_bear": 1.5},
+          "cut": {"elk": 0.3, "caribou": 0.3, "mastodon": 0.5},
+          "note": "dens and ambush cover; spawn predators at den, rock_ledge_shelter and cave anchors. Boulder tops over 1.5 m are an escape from wolves"},
+    "3": {"name": "Inner Valley", "danger": 2, "density": 1.3, "predator_share_max": 0.10,
+          "boost": {"elk": 1.5, "white_tailed_deer": 1.2, "mastodon": 1.5, "wild_turkey": 1.2, "cottontail": 1.5},
+          "cut": {},
+          "note": "the showcase valley: grazing herds in view of the Lookout wall; mastodons at Mastodon Lick"},
+    "4": {"name": "Ridge & Valley", "danger": 2, "density": 1.0, "predator_share_max": 0.15,
+          "boost": {"passenger_pigeon": 1.3, "ground_sloth": 1.3, "white_tailed_deer": 1.1},
+          "cut": {},
+          "note": "crests are sanctuaries (predators x0.3 within 40 m of a ridgeline); sloths at giant beeches"},
+    "5": {"name": "Summerville Bottoms", "danger": 3, "density": 1.0, "predator_share_max": 0.25,
+          "boost": {"tapir": 2.0, "giant_beaver": 2.0, "jaguar": 2.0},
+          "cut": {"dire_wolf": 0.5, "elk": 0.5, "caribou": 0.3},
+          "note": "short sight lines: staged distance 30-70 m; jaguar ambush at sloughs and fords"},
+    "6": {"name": "Taylor's Ridge", "danger": 2, "density": 0.8, "predator_share_max": 0.10,
+          "boost": {"white_tailed_deer": 1.2, "wild_turkey": 1.2, "gray_fox": 1.3},
+          "cut": {},
+          "note": "a crest highway: few predators, deer and turkey along the top"},
+}
+
+# --------------------------------------------------------------------------------------------
+# 2. Animation clip families. Clip names are the ones the build will look for.
+# --------------------------------------------------------------------------------------------
+CLIP_INFO = {
+    "idle": "loop; standing, breathing, ear and tail flicks",
+    "walk": "loop, in place; authored at the species' walk speed",
+    "run": "loop, in place; authored at the species' run speed",
+    "death": "one-shot; collapse and settle (the carcass stays as this last frame)",
+    "graze": "loop; head down eating (forage for omnivores, peck for birds)",
+    "alert": "one-shot into a held loop; head up, staring at the player",
+    "hit": "one-shot, short; flinch from a hit",
+    "attack": "one-shot; the species' main strike",
+    "bedded": "loop; lying down, head up",
+    "fly": "loop; flapping flight",
+    "takeoff": "one-shot; ground to air",
+}
+
+# --------------------------------------------------------------------------------------------
+# 3. Species. Ids match chattooga_fauna.json. 'models' come from there.
+# --------------------------------------------------------------------------------------------
+S = {}
+
+S["white_tailed_deer"] = dict(
+    social="family groups of does and fawns; bucks alone or in pairs, following does in the fall rut",
+    role="prey", active="dawn/dusk; beds in thickets and edges at midday",
+    render_cap=6, speeds={"walk": 1.3, "run": 12.0},
+    alert_m=60, flee_m=30, alert_hold_s=[2, 4],
+    on_notice="head up, tail flag, foot stamp, snort; the group freezes and stares",
+    flee="bound away 150-250 m to cover, then stop and look back once (a second sighting) before going on",
+    defend="buck in rut, cornered within 10 m: one antler charge",
+    attack={"damage": 12, "cooldown_s": 3, "who": "buck only, rut, cornered"},
+    hp={"doe": 45, "buck": 55},
+    bedded="bedded deer notice at half range and flush at 15 m",
+    anchors=["grazing_ground", "burned_glade", "spring", "canebrake"],
+    staged_max_m=60, flushable=False,
+    anim_family="cervid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze", "alert", "hit", "bedded"],
+           "P3": ["stamp_snort (alert flourish)", "attack (buck antler charge)", "look_back (stop mid-flee and turn head)"]},
+)
+S["elk"] = dict(
+    social="herds led by an old cow; in fall a rutting bull holds a harem and bugles",
+    role="prey (bulls defend in rut)", active="dawn/dusk; day in the open on the plateau",
+    render_cap=12, speeds={"walk": 1.4, "run": 11.0},
+    alert_m=80, flee_m=45, alert_hold_s=[2, 5],
+    on_notice="lead cow barks; the herd bunches and faces the player",
+    flee="the herd runs 300 m as one, following the lead cow, then regroups and grazes again",
+    defend="rut bull: bugles and thrashes brush at 50 m; charges if the player stays inside 25 m during the display; breaks off after one hit or 30 m",
+    attack={"damage": 25, "cooldown_s": 4, "who": "bull, rut"},
+    hp={"cow": 90, "bull": 120},
+    bedded="",
+    anchors=["grazing_ground", "spring", "burned_glade"],
+    staged_max_m=90, flushable=False,
+    anim_family="cervid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze", "alert", "hit", "attack (bull charge)"],
+           "P3": ["bugle (head up, mouth open, 3 s)", "thrash (antlers in brush)", "spar (two bulls, paired clip)", "bedded"]},
+)
+S["caribou"] = dict(
+    social="large herds; seasonal, pouring through the ridge gaps along trails in the cold months",
+    role="prey", active="day",
+    render_cap=15, speeds={"walk": 1.4, "run": 11.0},
+    alert_m=70, flee_m=25, alert_hold_s=[3, 6],
+    on_notice="curious: one or two walk toward the player to 40 m to look, then rear and bound off",
+    flee="the herd runs 200 m and turns to look again",
+    defend="none", attack=None,
+    hp={"any": 70},
+    bedded="",
+    anchors=["trail", "grazing_ground"],
+    staged_max_m=85, flushable=False,
+    anim_family="cervid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze", "alert", "hit"],
+           "P3": ["approach_look (curious walk with head high)", "rear_and_bound (alarm)"]},
+    not_built=True,
+)
+S["mastodon"] = dict(
+    social="family groups of cows and calves led by a matriarch; bulls alone",
+    role="neutral giant (defensive)", active="day",
+    render_cap=8, speeds={"walk": 1.6, "run": 6.5},
+    alert_m=60, flee_m=0, alert_hold_s=[3, 8],
+    on_notice="the matriarch turns to face the player, ears spread, trunk up and smelling; the rest keep feeding",
+    flee="does not flee; walks away slowly if the player keeps out of range",
+    defend="family: trumpets and shakes its head at 35 m; charges if the player comes inside 20 m. Bull: display at 40 m, charge at 25 m. A charge runs 25 m or until the player is 40 m off. Trunks and trees: thick trunks block a charge",
+    attack={"damage": 45, "cooldown_s": 5, "who": "cow (family); bull hits 60", "knockback": True},
+    hp={"cow": 450, "bull": 600},
+    bedded="",
+    anchors=["mineral_lick", "spring", "landmark: Mastodon Lick"],
+    staged_max_m=150, flushable=False,
+    anim_family="proboscidean",
+    anims={"P1": ["idle", "walk", "run (charge)", "death"], "P2": ["graze (browse with trunk)", "alert (ears out, trunk up)", "attack (tusk sweep)", "hit"],
+           "P3": ["trumpet_display (head shake)", "drink (trunk to mouth)", "dust (throw dirt over back)"]},
+)
+S["flat_headed_peccary"] = dict(
+    social="noisy herds; bed together in caves and rocky barrens by day",
+    role="defensive prey", active="dusk/night; bedded in caves and ledges by day",
+    render_cap=12, speeds={"walk": 1.2, "run": 7.0},
+    alert_m=35, flee_m=15, alert_hold_s=[1, 2],
+    on_notice="grunting stops; clacking teeth; heads up",
+    flee="most scatter in several directions and regroup 100 m off",
+    defend="1-3 animals bluff-charge, stopping 3 m short. A real charge if a herd member is hit or the player comes inside 6 m: up to 3 attack at once",
+    attack={"damage": 10, "cooldown_s": 2, "who": "up to 3 herd members"},
+    hp={"any": 40},
+    bedded="bedded herds in caves: entering a cave with peccaries in it triggers the charge",
+    anchors=["den", "rock_ledge_shelter", "cave"],
+    staged_max_m=45, flushable=False,
+    anim_family="suid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (root)", "alert", "attack (charge and bite)", "hit"],
+           "P3": ["bluff_charge (stop short, clack)", "bedded"]},
+)
+S["tapir"] = dict(
+    social="alone or a mother and calf", role="shy prey", active="night",
+    render_cap=2, speeds={"walk": 1.2, "run": 6.0},
+    alert_m=50, flee_m=30, alert_hold_s=[1, 2],
+    on_notice="nose up, whistles",
+    flee="crashes through thicket to the nearest water, swims and sinks out of sight for 30-60 s",
+    defend="cornered with no way to water: shoves and bites once",
+    attack={"damage": 8, "cooldown_s": 3, "who": "cornered only"},
+    hp={"any": 90},
+    bedded="",
+    anchors=["slough", "marsh edge", "ford"],
+    staged_max_m=50, flushable=False,
+    anim_family="tapir",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (browse)", "alert", "hit", "swim"],
+           "P3": ["submerge", "attack (shove)"]},
+    not_built=True,
+)
+S["ground_sloth"] = dict(
+    social="alone", role="neutral giant (defensive)", active="day",
+    render_cap=1, speeds={"walk": 0.9, "run": 2.0},
+    alert_m=30, flee_m=0, alert_hold_s=[2, 4],
+    on_notice="drops from browsing upright, turns its head slowly",
+    flee="ambles away at walking pace; too slow to run",
+    defend="inside 6 m: rears onto its hind legs and spreads its claws (2 s warning); swipes at 3 m",
+    attack={"damage": 30, "cooldown_s": 3, "who": "defensive only"},
+    hp={"any": 220},
+    bedded="",
+    anchors=["giant_beech", "hardwood grove"],
+    staged_max_m=75, flushable=False,
+    anim_family="sloth",
+    anims={"P1": ["idle", "walk", "death", "browse_upright (signature: on hind legs pulling branches)"], "P2": ["alert", "rear_up (warning)", "attack (claw swipe)", "hit"],
+           "P3": ["run (shuffle)", "sit_feed"]},
+)
+S["giant_beaver"] = dict(
+    social="alone or a family of up to 3", role="prey", active="dusk/night, at water",
+    render_cap=3, speeds={"walk": 1.0, "run": 3.0, "swim": 2.0},
+    alert_m=40, flee_m=25, alert_hold_s=[1, 2],
+    on_notice="stops chewing; sits up",
+    flee="runs for the water, tail-slaps (loud; alerts animals nearby) and dives; surfaces 30 m away after 30-60 s",
+    defend="caught on land more than 15 m from water and cornered: bites",
+    attack={"damage": 12, "cooldown_s": 2, "who": "cornered on land"},
+    hp={"any": 50},
+    bedded="",
+    anchors=["beaver_dam", "slough", "marsh"],
+    staged_max_m=35, flushable=False,
+    anim_family="rodent",
+    anims={"P1": ["idle", "walk", "swim", "death"], "P2": ["graze (gnaw)", "alert (sit up)", "hit", "run"],
+           "P3": ["tail_slap_dive", "attack (bite)"]},
+)
+S["wolf"] = dict(
+    social="small packs of 2-4", role="wary predator, scavenger", active="dusk/night",
+    render_cap=4, speeds={"walk": 1.5, "run": 10.0},
+    alert_m=90, flee_m=0, alert_hold_s=[2, 4],
+    on_notice="stops and watches, then shadows the player at 60-100 m for up to 2 minutes, slipping in and out of view",
+    flee="backs off 20 m if the player sprints at it; leaves when one wolf is under half health",
+    defend="",
+    attack={"damage": 8, "cooldown_s": 1.5, "who": "only with 3+ wolves and the player under 40% health, or at a carcass at night"},
+    hp={"any": 45},
+    fire="keeps 10 m from a lit torch and 15 m from a campfire",
+    bedded="",
+    anchors=["den", "trail"],
+    staged_max_m=45, flushable=False,
+    anim_family="canid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["alert", "attack (bite)", "hit", "trot (shadowing)"],
+           "P3": ["howl", "eat (at carcass)", "sneak (low walk)"]},
+    not_built=True,
+)
+S["dire_wolf"] = dict(
+    social="packs of 4-8 with a lead wolf", role="predator", active="dusk/night",
+    render_cap=8, speeds={"walk": 1.5, "run": 9.0},
+    alert_m=100, flee_m=0, alert_hold_s=[2, 4],
+    on_notice="the pack drops low and stalks to 40 m",
+    flee="retreats when two wolves are down or under 30% health, or the lead wolf dies",
+    defend="",
+    attack={"damage": 14, "cooldown_s": 1.5, "who": "attacks in the open when the pack is 4+, or a lone player at night; two flank, the rest hold the front"},
+    hp={"any": 70},
+    fire="won't close inside 8 m of a lit torch but waits in the dark; a campfire keeps them 15 m off",
+    escape="can't climb boulders taller than 1.5 m: a boulder top is safe",
+    bedded="",
+    anchors=["grazing_ground", "den"],
+    staged_max_m=50, flushable=False,
+    anim_family="canid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["sneak (stalk, low)", "attack (bite)", "hit", "alert"],
+           "P3": ["howl", "eat (at carcass)", "circle (trot around the player)"]},
+)
+S["jaguar"] = dict(
+    social="alone", role="ambush predator", active="night",
+    render_cap=1, speeds={"walk": 1.3, "run": 12.0, "run_burst_s": 3, "run_after_burst": 6.0},
+    alert_m=60, flee_m=0, alert_hold_s=[1, 2],
+    on_notice="never shows itself in the open: stalks from cover within 30 m of water, in groves or on rock ledges",
+    flee="if the player looks at it (in view, within 30 m, for 1.5 s), it slinks away 60% of the time and charges 40% of the time if inside 15 m",
+    defend="",
+    attack={"damage": 40, "cooldown_s": 1.5, "who": "pounces from 12 m or less when the player hasn't looked its way (within 60 deg) for 2 s; knocks down, then bites for 15 every 1.5 s until hit; any hit breaks the hold; retreats below 50% health"},
+    hp={"any": 90},
+    bedded="",
+    anchors=["slough", "ford", "spring", "rock_ledge_shelter", "den"],
+    staged_max_m=45, flushable=False,
+    anim_family="felid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["sneak (crouched stalk)", "pounce (attack)", "hit", "alert"],
+           "P3": ["bite_hold (on the player)", "slink_away", "drink"]},
+    glimpse="director may stage a jaguar only as a glimpse: slinking away at 30-45 m, never as an attack",
+)
+S["short_faced_bear"] = dict(
+    social="alone; very rare", role="apex predator and scavenger", active="any",
+    render_cap=1, speeds={"walk": 1.8, "run": 9.0},
+    alert_m=50, flee_m=0, alert_hold_s=[3, 6],
+    on_notice="investigates: walks toward the player to 50 m and stands to smell; leaves if the player backs away",
+    flee="does not flee; leaves after an exchange if under 40% health",
+    defend="at a carcass: rears and roars at 30 m; attacks if the player stays inside 20 m for 10 s. Surprised inside 15 m: charges at once",
+    attack={"damage": 35, "cooldown_s": 2, "who": "swipe 35, bite 45"},
+    hp={"any": 300},
+    smell="smells carcasses and carried fresh meat from 400 m and comes to them; drives wolves off a carcass",
+    bedded="",
+    anchors=["bone_scatter", "carcass", "trail"],
+    staged_max_m=100, flushable=False,
+    anim_family="ursid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["rear_roar (display)", "attack (swipe)", "hit", "eat (at carcass)"],
+           "P3": ["sniff (head up, standing)", "bite (attack 2)"]},
+)
+S["black_bear"] = dict(
+    social="alone, or a sow with 1-2 cubs", role="omnivore, avoids people", active="any; feeding hard on beech and oak mast in fall",
+    render_cap=3, speeds={"walk": 1.4, "run": 8.0},
+    alert_m=50, flee_m=25, alert_hold_s=[2, 3],
+    on_notice="stands up to look and smell",
+    flee="walks off, then runs; cubs climb a tree and the sow stays at its foot",
+    defend="sow with cubs: bluff charge at 20 m, stopping 5 m short; a real attack if the player comes within 8 m of the cubs",
+    attack={"damage": 20, "cooldown_s": 2, "who": "sow with cubs, or cornered"},
+    hp={"any": 130},
+    camp="raids camp food at night",
+    bedded="",
+    anchors=["giant_beech", "den", "cave"],
+    staged_max_m=45, flushable=False,
+    anim_family="ursid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (forage)", "stand_look (alert)", "attack (swipe)", "hit"],
+           "P3": ["bluff_charge", "climb (cubs)"]},
+    not_built=True,
+)
+S["wild_turkey"] = dict(
+    social="fall flocks", role="prey", active="day; roosts in trees near water at night",
+    render_cap=12, speeds={"walk": 1.0, "run": 7.0, "fly": 12.0},
+    alert_m=40, flee_m=25, alert_hold_s=[1, 3],
+    on_notice="heads up, 'putt' alarm calls",
+    flee="runs; any bird inside 12 m, or chased, flies up into the trees 30-60 m away",
+    defend="none", attack=None,
+    hp={"any": 8},
+    bedded="roosting flocks at dawn are an easy approach",
+    anchors=["giant_beech", "oak (mast)", "grazing_ground"],
+    staged_max_m=50, flushable=True,
+    anim_family="bird_ground",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (scratch and peck)", "alert (head up)", "takeoff", "fly"],
+           "P3": ["land", "roost (perched)", "gobble"]},
+)
+S["passenger_pigeon"] = dict(
+    social="flocks of hundreds to thousands, following the beech mast in fall", role="prey", active="day",
+    render_cap=300, speeds={"walk": 0.5, "fly": 15.0},
+    alert_m=40, flee_m=30, alert_hold_s=[0, 1],
+    on_notice="the nearest birds stop feeding",
+    flee="the whole ground flock rises at once with a roar of wings and lands again 100-200 m on",
+    defend="none", attack=None,
+    hp={"any": 2},
+    bedded="",
+    anchors=["giant_beech", "beech forest"],
+    staged_max_m=120, flushable=True,
+    anim_family="bird_flock",
+    anims={"P1": ["fly (loop)", "takeoff", "graze (peck)"], "P2": ["land", "death"], "P3": ["perch"]},
+    render_note="flocks as MultiMesh or particles with vertex-animated flapping; one rigged bird only for close-ups and kills",
+)
+S["gray_fox"] = dict(
+    social="alone or a pair", role="small predator, scavenger (no threat)", active="dusk/night",
+    render_cap=2, speeds={"walk": 1.2, "run": 9.0},
+    alert_m=45, flee_m=20, alert_hold_s=[2, 5],
+    on_notice="curious: watches from a rock or ledge at 30-50 m",
+    flee="runs to its den, or climbs a tree if one is within 10 m",
+    defend="cornered: bites",
+    attack={"damage": 4, "cooldown_s": 1.5, "who": "cornered only"},
+    hp={"any": 15},
+    camp="steals scraps from camp",
+    bedded="",
+    anchors=["rock_ledge_shelter", "den", "ledge_overlook"],
+    staged_max_m=30, flushable=True,
+    anim_family="canid",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["sit_watch (alert)", "hit", "climb (up a trunk)"],
+           "P3": ["pounce_mouse", "attack (bite)"]},
+)
+S["cottontail"] = dict(
+    social="alone or 2-3 nearby", role="prey", active="dawn/dusk",
+    render_cap=3, speeds={"walk": 0.8, "run": 8.0},
+    alert_m=25, flee_m=6, alert_hold_s=[0, 0],
+    on_notice="freezes flat and still (hard to see) instead of running",
+    flee="bolts at 6 m, or if looked at for 2 s within 10 m: zig-zags 20-40 m to cover",
+    defend="none", attack=None,
+    hp={"any": 5},
+    bedded="",
+    anchors=["grass edge", "canebrake", "deadfall_tangle"],
+    staged_max_m=20, flushable=True,
+    anim_family="small",
+    anims={"P1": ["idle", "hop (walk)", "run (bound)", "death"], "P2": ["graze (nibble)", "freeze (alert)"], "P3": []},
+    snare="the tier 2 snare on game trails catches cottontails",
+)
+S["beautiful_armadillo"] = dict(
+    social="alone or 2", role="harmless", active="night",
+    render_cap=2, speeds={"walk": 0.6, "run": 4.0},
+    alert_m=25, flee_m=12, alert_hold_s=[0, 0],
+    on_notice="poor eyes: it notices a walking player only at 12 m (25 m if the player jogs)",
+    flee="jumps straight up when startled (its signature), then scuttles to a thicket or burrow",
+    defend="none", attack=None,
+    hp={"any": 20},
+    armour="its shell takes 60% damage from hits that land on the back",
+    bedded="",
+    anchors=["grass edge", "bottomland"],
+    staged_max_m=25, flushable=True,
+    anim_family="small",
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (dig, nose down)", "startle_jump"], "P3": ["hit"]},
+)
+
+# --------------------------------------------------------------------------------------------
+# 4. Drops. Item ids are proposals for systems design; counts are per animal.
+# --------------------------------------------------------------------------------------------
+ITEMS = {
+    "meat": "raw meat portion (~0.5 kg); spoils; cook, dry or smoke",
+    "fat": "fat/tallow portion; torches, waterproofing, cooking",
+    "hide_small": "raw small hide (fox, cottontail, beaver)",
+    "hide_medium": "raw medium hide (deer, peccary, wolf, tapir)",
+    "hide_large": "raw large hide (elk, caribou, bear, jaguar)",
+    "hide_huge": "raw huge hide (mastodon, sloth): thick, for shields, tents and soles",
+    "fur_wolf": "wolf pelt, grizzled grey: the tier 2 wolf-fur hat",
+    "fur_bear": "bear pelt, heavy and shaggy: the tier 2 fur mantle",
+    "fur_jaguar": "jaguar pelt: a prize mantle or rug",
+    "fur_fox": "fox pelt: trim, ear flaps, small mittens",
+    "fur_beaver": "beaver pelt: dense and warm; foot-wraps and linings",
+    "fur_rabbit": "rabbit skin: strips twisted into a rabbit-skin blanket",
+    "fur_caribou": "caribou winter hide with hair: the warmest sleeping fur",
+    "sinew": "sinew bundle (backstrap and leg tendons): sewing thread, bowstring, hafting, snares",
+    "bone": "bone pieces: needles, awls, gorge hooks, spit fittings",
+    "long_bone": "long leg bone: marrow, fleshers, larger tools",
+    "antler": "antler: billet, pressure flaker, atlatl hook",
+    "feathers": "flight feathers: arrow and dart fletching",
+    "bladder": "bladder or stomach: the leather drink pouch",
+    "teeth_claws": "teeth and claws: ornaments and trophies",
+    "beaver_incisor": "giant beaver incisor: a ready-made chisel or gouge",
+    "tusk_ivory": "mastodon tusk ivory: later tiers (ornament, points, handles)",
+    "shell_plates": "armadillo shell: a bowl, or scutes for ornament",
+}
+
+DROPS = {
+    "white_tailed_deer": {"meat": [8, 12], "fat": [1, 1], "hide_medium": [1, 1], "sinew": [2, 2], "bone": [3, 4], "long_bone": [2, 2], "bladder": [1, 1], "antler": "2 (bucks)"},
+    "elk": {"meat": [20, 28], "fat": [2, 3], "hide_large": [1, 1], "sinew": [3, 4], "bone": [5, 6], "long_bone": [2, 2], "bladder": [1, 1], "teeth_claws": "2 canine 'ivories'", "antler": "4 (bulls)"},
+    "caribou": {"meat": [14, 18], "fat": [2, 2], "fur_caribou": [1, 1], "sinew": [3, 3], "bone": [4, 4], "long_bone": [2, 2], "antler": [2, 2]},
+    "mastodon": {"meat": [80, 120], "fat": [10, 15], "hide_huge": [2, 3], "sinew": [6, 8], "bone": [10, 12], "long_bone": [4, 4], "tusk_ivory": [2, 2]},
+    "flat_headed_peccary": {"meat": [5, 7], "fat": [1, 1], "hide_medium": [1, 1], "sinew": [1, 1], "bone": [2, 2], "teeth_claws": "2 tusks"},
+    "tapir": {"meat": [14, 18], "fat": [2, 2], "hide_medium": [1, 2], "sinew": [2, 2], "bone": [4, 4], "long_bone": [2, 2]},
+    "ground_sloth": {"meat": [40, 60], "fat": [4, 6], "hide_huge": [1, 1], "sinew": [4, 4], "bone": [8, 8], "long_bone": [4, 4], "teeth_claws": "3 great claws"},
+    "giant_beaver": {"meat": [6, 8], "fat": [2, 3], "fur_beaver": [1, 1], "bone": [2, 2], "beaver_incisor": [2, 2]},
+    "wolf": {"meat": [4, 5], "fur_wolf": [1, 1], "sinew": [1, 1], "bone": [2, 2], "teeth_claws": "4 fangs"},
+    "dire_wolf": {"meat": [5, 7], "fur_wolf": [1, 1], "sinew": [2, 2], "bone": [3, 3], "teeth_claws": "4 fangs"},
+    "jaguar": {"meat": [6, 8], "fur_jaguar": [1, 1], "sinew": [2, 2], "bone": [3, 3], "teeth_claws": "fangs 4, claws 8"},
+    "short_faced_bear": {"meat": [40, 50], "fat": [8, 10], "fur_bear": [1, 1], "hide_large": [1, 1], "sinew": [4, 4], "bone": [8, 8], "long_bone": [4, 4], "teeth_claws": "fangs 4, claws 10 (a trophy)"},
+    "black_bear": {"meat": [16, 22], "fat": [6, 8], "fur_bear": [1, 1], "sinew": [2, 3], "bone": [4, 4], "long_bone": [2, 2], "teeth_claws": "claws 10"},
+    "wild_turkey": {"meat": [3, 4], "feathers": [8, 12], "bone": [1, 2]},
+    "passenger_pigeon": {"meat": [1, 1], "feathers": [1, 2]},
+    "gray_fox": {"meat": [1, 2], "fur_fox": [1, 1], "bone": [1, 1]},
+    "cottontail": {"meat": [1, 2], "fur_rabbit": [1, 1], "bone": [1, 1]},
+    "beautiful_armadillo": {"meat": [3, 4], "fat": [1, 1], "shell_plates": [1, 1], "bone": [1, 1]},
+}
+
+SIZE_CLASS = {
+    "small": ["cottontail", "passenger_pigeon", "wild_turkey", "gray_fox", "beautiful_armadillo"],
+    "medium": ["white_tailed_deer", "flat_headed_peccary", "giant_beaver", "wolf", "dire_wolf", "jaguar"],
+    "large": ["elk", "caribou", "tapir", "black_bear"],
+    "huge": ["mastodon", "ground_sloth", "short_faced_bear"],
+}
+HARVEST = {
+    "small": {"tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones", "time_s": 6, "scent_m": 0},
+    "medium": {"tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide", "time_s": 20, "scent_m": 250},
+    "large": {"tool": "chert butchering knife; hide scraper later at camp", "time_s": 35, "scent_m": 400},
+    "huge": {"tool": "chert knife and axe; butcher in place in stages, take what you can carry", "time_s": 60, "scent_m": 600},
+}
+
+ANIM_PRIORITY = [
+    # wave, species, why
+    (1, "white_tailed_deer", "the most common animal in every region; doe and buck"),
+    (1, "wild_turkey", "flocks and flushes; the avian rig"),
+    (1, "cottontail", "the most frequent flush"),
+    (1, "elk", "herds in the valley and on the plateau; cow and bull"),
+    (1, "passenger_pigeon", "flyovers: fly loop and takeoff only; can be vertex-animated"),
+    (2, "dire_wolf", "the first real threat; needs attack for combat"),
+    (2, "flat_headed_peccary", "common, and the first animal that charges"),
+    (2, "mastodon", "the showcase animal; cow and bull"),
+    (2, "gray_fox", "dusk sightings and flushes"),
+    (3, "beautiful_armadillo", "night flushes"),
+    (3, "giant_beaver", "Summerville Bottoms; needs swim"),
+    (3, "ground_sloth", "rare; the upright browse is its look"),
+    (3, "jaguar", "rare by design (ambush)"),
+    (3, "short_faced_bear", "apex, very rare"),
+    (4, "black_bear", "once rigged"),
+    (4, "wolf", "once built"),
+    (4, "caribou", "once built; cold-month event"),
+    (4, "tapir", "once built"),
+]
+
+
+def build():
+    fauna_ids = [
+        "white_tailed_deer", "elk", "caribou", "mastodon", "flat_headed_peccary", "tapir", "ground_sloth",
+        "giant_beaver", "wolf", "dire_wolf", "jaguar", "short_faced_bear", "black_bear", "wild_turkey",
+        "passenger_pigeon", "gray_fox", "cottontail", "beautiful_armadillo",
+    ]
+    assert set(S) == set(fauna_ids), set(S) ^ set(fauna_ids)
+    assert set(DROPS) == set(fauna_ids)
+    assert sorted(sum(SIZE_CLASS.values(), [])) == sorted(fauna_ids)
+    assert sorted(s for _, s, _ in ANIM_PRIORITY) == sorted(fauna_ids)
+    for d in DROPS.values():
+        for k in d:
+            assert k in ITEMS, k
+    size_of = {s: c for c, ss in SIZE_CLASS.items() for s in ss}
+    wave_of = {s: w for w, s, _ in ANIM_PRIORITY}
+    species = {}
+    for sid in fauna_ids:
+        rec = dict(S[sid])
+        rec["size_class"] = size_of[sid]
+        rec["drops"] = DROPS[sid]
+        rec["harvest"] = HARVEST[size_of[sid]]
+        rec["anim_wave"] = wave_of[sid]
+        species[sid] = rec
+    out = {
+        "about": "Seven Sages creature design: encounters, behaviour, animations and drops. Species ids match map/fauna/chattooga_fauna.json, which keeps zone weights, group sizes and true sizes. Generated by creatures/tools/build_creature_spec.py; edit there.",
+        "date": "2026-11-30",
+        "units": "metres, seconds, m/s; damage and hp on the build's weapon scale (spear 14, hafted hammerstone 10, hammerstone 6, digging stick 4; player health 100)",
+        "encounters": ENCOUNTERS,
+        "regions": REGIONS,
+        "clip_info": CLIP_INFO,
+        "animation_priority": [{"wave": w, "species": s, "why": why} for w, s, why in ANIM_PRIORITY],
+        "items": ITEMS,
+        "species": species,
+    }
+    (ROOT / "chattooga_creatures.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    print("wrote", ROOT / "chattooga_creatures.json", len(species), "species")
+    write_docs(out)
+
+
+NAMES = {
+    "white_tailed_deer": "White-tailed deer", "elk": "Elk", "caribou": "Caribou", "mastodon": "Mastodon",
+    "flat_headed_peccary": "Flat-headed peccary", "tapir": "Vero tapir", "ground_sloth": "Jefferson's ground sloth",
+    "giant_beaver": "Giant beaver", "wolf": "Gray wolf", "dire_wolf": "Dire wolf", "jaguar": "Jaguar",
+    "short_faced_bear": "Short-faced bear", "black_bear": "Black bear", "wild_turkey": "Wild turkey",
+    "passenger_pigeon": "Passenger pigeon", "gray_fox": "Gray fox", "cottontail": "Cottontail",
+    "beautiful_armadillo": "Beautiful armadillo",
+}
+GEN = "<!-- Generated by creatures/tools/build_creature_spec.py from the same data as chattooga_creatures.json. Edit the script, not this file. -->\n\n"
+
+
+def _hp(h):
+    return ", ".join(f"{k} {v}" if k != "any" else str(v) for k, v in h.items())
+
+
+DANGER = {
+    "white_tailed_deer": "rare: rut buck, cornered (12)", "elk": "rut bull charge (25)", "caribou": "none",
+    "mastodon": "charge if crowded (45; bull 60)", "flat_headed_peccary": "herd charge (10 each, up to 3)",
+    "tapir": "cornered shove (8)", "ground_sloth": "claw swipe within 3 m (30)", "giant_beaver": "cornered bite (12)",
+    "wolf": "only if you're weak or at a kill (8)", "dire_wolf": "pack attack (14 each)", "jaguar": "ambush pounce (40, then 15s)",
+    "short_faced_bear": "apex (swipe 35, bite 45)", "black_bear": "sow with cubs (20)", "wild_turkey": "none",
+    "passenger_pigeon": "none", "gray_fox": "cornered bite (4)", "cottontail": "none", "beautiful_armadillo": "none",
+}
+
+
+def write_docs(out):
+    sp = out["species"]
+    # ---------------- behavior.md
+    L = [GEN, "# Behaviour sheet\n\n",
+         "How each animal acts in play. Group sizes and zone weights stay in map-data's `map/fauna/chattooga_fauna.json`; "
+         "every number here is also in `creatures/chattooga_creatures.json` under `species`.\n\n",
+         "## How every animal works\n\n",
+         "- **States:** rest or bedded → graze or forage → wander → **alert** → flee, defend or attack → dead. Predators add stalk, and scavengers add feed.\n",
+         "- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2 (crouch 0.5 if it's added). Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.\n",
+         "- **The alert pause matters most for sightings.** Prey stop and stare for the listed seconds before they run. Right now they bolt the instant you're inside 30 m, so you rarely see them at all.\n",
+         "- **Herds share alarm:** when one member goes on alert, the whole group follows within 0.5 s and flees together after its leader.\n",
+         "- **Fire:** wolves and dire wolves keep off a lit torch and a campfire (see their rows). The jaguar and the short-faced bear ignore fire.\n",
+         "- **Wounds:** a hit animal bleeds 1 hp/s for every 10 damage taken, leaving a blood trail (a decal every 3 m). Prey hit but not killed run and can collapse later, so tracking pays.\n",
+         "- **Hit points** are on the build's weapon scale: wooden spear 14, hafted hammerstone 10, hammerstone 6. So a doe takes about 4 spear hits and an elk cow about 7, but hunting large game should really wait for tier 2 points, darts and arrows.\n\n",
+         "## At a glance\n\n",
+         "| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s | Danger to player | HP |\n|---|---|---|---|---|---|---|---|\n"]
+    for sid, r in sp.items():
+        fl = f"{r['flee_m']} m" if r["flee_m"] else "doesn't flee"
+        L.append(f"| {NAMES[sid]}{' *(not built)*' if r.get('not_built') else ''} | {r['social'].split(';')[0].split(' led by')[0].split(', following')[0]} | {r['role']} | {r['active'].split(';')[0]} | {r['alert_m']} m / {fl} | {r['speeds'].get('run', r['speeds'].get('fly', ''))} | {DANGER[sid]} | {_hp(r['hp'])} |\n")
+    L.append("\nPlayer speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wolves, jaguars and bears are faster than a sprint, so the answer to a predator is cover, fire, a boulder top, or a fight, not running.\n\n## Each animal\n\n")
+    for sid, r in sp.items():
+        L.append(f"### {NAMES[sid]}{' (not built yet)' if r.get('not_built') else ''}\n")
+        L.append(f"- **Social:** {r['social']}. Show at most {r['render_cap']} at once.\n")
+        L.append(f"- **Active:** {r['active']}.\n")
+        L.append(f"- **When it notices you** ({r['alert_m']} m at a walk, holds {r['alert_hold_s'][0]}–{r['alert_hold_s'][1]} s): {r['on_notice']}.\n")
+        L.append(f"- **Flight:** {r['flee']}.\n")
+        if r.get("defend"):
+            L.append(f"- **Defends:** {r['defend']}.\n")
+        if r["attack"]:
+            L.append(f"- **Attack:** {r['attack']['damage']} damage, every {r['attack']['cooldown_s']} s: {r['attack']['who']}.\n")
+        for k, lab in (("fire", "Fire"), ("escape", "Escape"), ("smell", "Smell"), ("camp", "Camp"), ("armour", "Armour"), ("bedded", "Bedded"), ("glimpse", "Director"), ("snare", "Snare"), ("render_note", "Rendering")):
+            if r.get(k):
+                L.append(f"- **{lab}:** {r[k]}.\n")
+        L.append(f"- **Spawns at:** {', '.join(r['anchors'])}.\n\n")
+    (ROOT / "behavior.md").write_text("".join(L))
+
+    # ---------------- animations.md
+    L = [GEN, "# Animation move list (for art)\n\n",
+         "Ordered so the animals Joe sees most get moving first. **P1** stops the gliding T-pose; **P2** makes them behave; **P3** is flavour.\n\n",
+         "## Rules for every clip\n\n",
+         "- **In place, no root motion.** The game moves the animal; the clip only moves the legs. Author walk and run at the speed in the table so the build can match playback rate to ground speed.\n",
+         "- **Same clip names on every animal** (below), so one animal script drives them all.\n",
+         "- **Two models, one set of clips** where the rig matches: doe and buck, elk cow and bull, mastodon cow and bull. If the Tripo rigs differ, retarget rather than re-key.\n",
+         "- **Families share timing.** Key the doe first, then adapt to elk (and caribou later). Key the dire wolf, then the fox and gray wolf. Key the short-faced bear, then the black bear.\n",
+         "- **Death** ends on a pose that works as the carcass you butcher (lying on its side).\n\n",
+         "| Clip | What |\n|---|---|\n"]
+    for k, v in out["clip_info"].items():
+        L.append(f"| `{k}` | {v} |\n")
+    L.append("\n## Order of work\n\n")
+    for wave in (1, 2, 3, 4):
+        title = {1: "Wave 1: the most-seen animals (P1 first, then P2)", 2: "Wave 2: first threats and the showcase giant", 3: "Wave 3: rarer animals", 4: "Wave 4: once modelled and rigged"}[wave]
+        L.append(f"### {title}\n\n| Animal | Walk / run m/s | P1 | P2 | P3 | Why now |\n|---|---|---|---|---|---|\n")
+        for e in out["animation_priority"]:
+            if e["wave"] != wave:
+                continue
+            r = sp[e["species"]]
+            spd = " / ".join(str(r["speeds"][k]) for k in ("walk", "run", "fly", "swim") if k in r["speeds"])
+            L.append(f"| {NAMES[e['species']]} | {spd} | {', '.join(r['anims']['P1'])} | {', '.join(r['anims']['P2'])} | {', '.join(r['anims']['P3']) or '—'} | {e['why']} |\n")
+        L.append("\n")
+    L.append("Suggested order inside a wave: every animal's P1, then every animal's P2. Wave 1 P1 is 27 clips across 7 models (deer and elk have two models each); with P2 it's about 50.\n\n")
+    L.append("**Note for Joe:** art reported Tripo has only a quadruped walk preset, and it broke on the wolf and bear. Hand-keying in Blender or buying an animal animation pack is still an open choice. This list works for either: a pack needs clips mapped to these names.\n")
+    (ROOT / "animations.md").write_text("".join(L))
+
+    # ---------------- hunting.md
+    L = [GEN, "# Hunting and harvesting\n\n",
+         "What each animal gives when butchered, what tool it takes, and how that feeds tier 2 (fur, hides, sinew, bone). "
+         "**Recipes and exact costs belong to systems design;** the item ids here are proposals to build those recipes on.\n\n",
+         "## The loop\n\n",
+         "1. **Kill or find.** A kill leaves a carcass where the death clip ends. Wounded prey bleed and leave a trail.\n",
+         "2. **Butcher in place.** Hold the use key over the carcass; time grows with size (below). Butchering is loud and smells: it can pull scavengers in from the listed range (wolves, foxes, and the short-faced bear from up to 600 m). That's the risk of a big kill.\n",
+         "3. **Choose what to carry.** A large carcass gives more than you can carry; what's left stays for 10 minutes, then is left to scavengers and becomes a bone scatter.\n",
+         "4. **Process at camp.** Raw hides spoil in about a day of game time unless scraped (tier 2 chert scraper) and worked at the tanning station into leather, or kept as fur (hair on). Meat spoils unless cooked, dried or smoked on the rack.\n\n",
+         "**Hide quality:** 1–2 hits leave a good hide; more hits, or a kill with blunt tools only, leave a poor one (fewer usable pieces). It rewards clean hunting with points and darts.\n\n",
+         "## Tools by carcass size\n\n| Size | Animals | Tool | Butcher time | Scent draws scavengers from |\n|---|---|---|---|---|\n"]
+    for c, ss in SIZE_CLASS.items():
+        h = HARVEST[c]
+        tool = h.get("tool_tier1") or h.get("tool")
+        L.append(f"| {c} | {', '.join(NAMES[s] for s in ss)} | {tool} | {h['time_s']} s | {str(h['scent_m']) + ' m' if h['scent_m'] else '—'} |\n")
+    L.append("\n**Tier 1 → tier 2 bridge:** with tier 1 tools only you get small game whole and meat and bone from bigger kills, but no usable hides. A sharp chert flake (struck with the hammerstone) is what opens up skinning. Whether that flake is its own item or the tier 2 butchering knife is systems design's call.\n\n")
+    L.append("## Drops per animal\n\n| Animal | Meat | Hide / fur | Sinew | Bone | Other |\n|---|---|---|---|---|---|\n")
+
+    def q(v):
+        return f"{v[0]}–{v[1]}" if isinstance(v, list) and v[0] != v[1] else (str(v[0]) if isinstance(v, list) else v)
+    for sid, r in sp.items():
+        d = r["drops"]
+        hide = "; ".join(f"{k.replace('_', ' ')} {q(v)}" for k, v in d.items() if k.startswith(("hide", "fur")))
+        lab = {"teeth_claws": "trophies:", "antler": "antler", "tusk_ivory": "tusk ivory", "beaver_incisor": "incisors", "shell_plates": "shell"}
+        other = "; ".join(f"{lab.get(k, k.replace('_', ' '))} {q(v)}" for k, v in d.items() if not k.startswith(("hide", "fur", "meat", "sinew", "bone")) and k != "long_bone")
+        bone = q(d["bone"]) if "bone" in d else "—"
+        if "long_bone" in d:
+            bone += f" + {q(d['long_bone'])} long"
+        L.append(f"| {NAMES[sid]} | {q(d.get('meat', ['—', '—']))} | {hide or '—'} | {q(d['sinew']) if 'sinew' in d else '—'} | {bone} | {other or '—'} |\n")
+    L.append("\nMeat is in portions of about 0.5 kg. Megafauna yields are game numbers (a real mastodon is tons of meat).\n\n## Where tier 2 materials come from\n\n")
+    T2 = [
+        ("Wolf-fur hat", "fur_wolf", "gray wolf or dire wolf (the dire wolf is the early, dangerous source until gray wolves are built)"),
+        ("Fur mantle (chest)", "fur_bear", "black bear or short-faced bear; elk or caribou fur as a lesser stand-in is systems design's call"),
+        ("Hide vest, loincloth-kilt, bracers, thongs", "hide_medium / hide_large → leather", "deer first (common, early), then elk"),
+        ("Fur and hide calf and foot wraps", "fur_beaver, fur_rabbit, hide scraps", "beaver and cottontail"),
+        ("Fur tents (3 sizes), fur sleeping bag", "hide_large, fur_caribou, fur_bear", "elk hides for the frame cover; caribou or bear fur for warmth"),
+        ("Hide backpack, leather drink pouch", "hide_medium, bladder", "deer"),
+        ("Flint needle sewing kit (bone needle, awl, sinew)", "bone, sinew", "deer, turkey (fine bones)"),
+        ("Knapping kit (antler billet, pressure flaker)", "antler", "buck deer, bull elk, caribou"),
+        ("Atlatl (antler hook) and darts", "antler, feathers, sinew", "deer/elk antler; turkey fletching"),
+        ("Bow and arrows, quiver", "sinew (string), feathers, hide", "deer sinew, turkey feathers"),
+        ("Snare", "sinew (or plant fibre)", "deer"),
+        ("Fishing pole (bone gorge hook)", "bone", "any"),
+        ("Cooking spit (wood and bone)", "long_bone", "deer, elk"),
+        ("Torches, waterproofing", "fat", "bear, beaver, mastodon"),
+    ]
+    L.append("| Tier 2 item | Needs | Best early source |\n|---|---|---|\n")
+    for a, b, c in T2:
+        L.append(f"| {a} | {b} | {c} |\n")
+    L.append("\nThe deer is the backbone of tier 2: hide, sinew, bone, antler and bladder from one common, safe animal. That's one reason it stays the most common spawn.\n\n## Item ids\n\n| Id | What |\n|---|---|\n")
+    for k, v in out["items"].items():
+        L.append(f"| `{k}` | {v} |\n")
+    (ROOT / "hunting.md").write_text("".join(L))
+    print("wrote behavior.md, animations.md, hunting.md")
+
+
+if __name__ == "__main__":
+    build()
