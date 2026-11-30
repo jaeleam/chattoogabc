@@ -6,6 +6,7 @@ extends Node
 
 signal changed            # inventory or equipment changed
 signal message(text: String, color: Color)
+signal discovered(id: String)  # the first time you pick up a kind of item
 
 const SAVE_PATH := "user://chattooga_save.json"
 const NSLOTS := Items.HOTBAR + Items.PACK
@@ -37,6 +38,7 @@ var bed := []                  # [x, y, z] where you wake, set by sleeping on a 
 var ui_open := false
 var play_time := 0.0          # seconds played in this game (the safe start uses it)
 var goals_done := {}          # first goals reached: name -> true
+var seen := {}                # kinds of item you've picked up before: id -> true
 var _stam_t := 0.0
 
 
@@ -59,6 +61,7 @@ func new_game() -> void:
 	active = 0
 	play_time = 0.0
 	goals_done = {}
+	seen = {}
 	# The real start is empty-handed (the cobbles in Beech Spring Run are the first hammerstone);
 	# while testing, you start with one of everything.
 	if START_WITH_ALL:
@@ -257,6 +260,15 @@ func tick(delta: float, shelter_warmth: float, altitude: float) -> void:
 			health = maxf(0.0, health - 0.8 * delta)
 
 
+## A pickup landed in your pack: say what it is (in full, the first time).
+func picked_up(id: String, n: int) -> void:
+	var name := Items.item_name(id)
+	if not seen.has(id):
+		seen[id] = true
+		discovered.emit(id)
+	say("Picked up %s%s" % [name, " ×%d" % n if n > 1 else ""])
+
+
 func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
 	message.emit(text, color)
 
@@ -266,7 +278,7 @@ func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
 func save_game(player_pos: Vector3, yaw: float) -> void:
 	var d := {"version": SAVE_VERSION, "slots": slots, "active": active, "equip": equip, "health": health,
 		"stamina": stamina, "thirst": thirst, "warmth": warmth, "placed": placed, "picked": picked.keys(),
-		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
+		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
@@ -306,6 +318,9 @@ func load_game() -> Dictionary:
 	goals_done = {}
 	for k in d.get("goals_done", []):
 		goals_done[k] = true
+	seen = {}
+	for k in d.get("seen", []):
+		seen[k] = true
 	changed.emit()
 	var p: Array = d.get("pos", [])
 	return {"pos": Vector3(p[0], p[1], p[2]) if p.size() == 3 else Vector3.ZERO, "yaw": float(d.get("yaw", 0.0))}

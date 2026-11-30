@@ -114,6 +114,7 @@ func _setup_play() -> void:
 	sh.name = "SurvivalHUD"
 	sh.actions = actions
 	hud.add_child(sh)
+	actions.sleep_started.connect(sh.sleep_fade)
 	inventory = InventoryUI.new()
 	inventory.name = "Inventory"
 	hud.add_child(inventory)
@@ -229,9 +230,9 @@ func _views(spec: String) -> void:
 		player.global_position.y = player.ground_height(player.global_position) + float(v[1])
 		player.head.rotation_degrees.x = float(v[4])
 		if v.size() > 5:   # optional 6th value: an item to hold, to check the hand
-			GS.new_game()
-			GS.add_item(v[5], 1)
+			GS.slots[0] = {"id": v[5], "n": 1}
 			GS.set_active(0)
+			GS.changed.emit()
 		if OS.get_environment("TP_TEST") != "" and i == 2:
 			for si in GS.NSLOTS:
 				if not GS.slots[si].is_empty() and Items.get_item(GS.slots[si].id).get("type") == "wear":

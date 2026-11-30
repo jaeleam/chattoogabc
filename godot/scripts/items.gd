@@ -14,7 +14,7 @@ const ITEMS := {
 		"damage": 6.0, "model": "res://assets/models/gear/tier1_hammerstone.glb", "hold": 0.11, "size": 0.12,
 		"desc": "A fist-sized river cobble. The first tool: it chops, cracks and knaps chert into blades."},
 	"hafted_hammerstone": {"name": "Hafted Hammerstone", "type": "tool", "stack": 1, "does": ["chop", "knap", "hammer"],
-		"damage": 10.0, "model": "res://assets/models/gear/tier1_hafted_hammerstone.glb", "hold": 0.6, "size": 0.5,
+		"damage": 10.0, "model": "res://assets/models/gear/tier1_hafted_hammerstone.glb", "hold": 0.48, "size": 0.5,
 		"desc": "A hammerstone lashed to a stick with reed wrappings. More reach and more force."},
 	"wooden_spear": {"name": "Wooden Spear", "type": "weapon", "stack": 1, "does": ["stab"],
 		"damage": 14.0, "reach": 2.6, "model": "res://assets/models/gear/tier1_wooden_spear.glb", "hold": 2.2, "size": 2.0,

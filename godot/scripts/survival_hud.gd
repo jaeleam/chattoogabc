@@ -8,6 +8,12 @@ var _bars := {}
 var _hot := []
 var _prompt: Label
 var _msgs: VBoxContainer
+var _card: PanelContainer
+var _card_icon: TextureRect
+var _card_name: Label
+var _card_desc: Label
+var _fade: ColorRect
+var _card_tw: Tween
 
 
 func _ready() -> void:
@@ -99,6 +105,47 @@ func _ready() -> void:
 	_msgs.offset_bottom = -96
 	_msgs.alignment = BoxContainer.ALIGNMENT_END
 	add_child(_msgs)
+	_card = PanelContainer.new()
+	_card.anchor_left = 1.0
+	_card.anchor_right = 1.0
+	_card.anchor_top = 0.5
+	_card.anchor_bottom = 0.5
+	_card.offset_left = -400
+	_card.offset_right = -20
+	_card.offset_top = -40
+	_card.modulate.a = 0.0
+	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	_card.add_child(row)
+	_card_icon = TextureRect.new()
+	_card_icon.custom_minimum_size = Vector2(72, 72)
+	_card_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_card_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(_card_icon)
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(280, 0)
+	row.add_child(col)
+	var new_l := Label.new()
+	new_l.text = "NEW ITEM"
+	new_l.add_theme_font_size_override("font_size", 11)
+	new_l.add_theme_color_override("font_color", Color(0.95, 0.8, 0.45))
+	col.add_child(new_l)
+	_card_name = Label.new()
+	_card_name.add_theme_font_size_override("font_size", 19)
+	col.add_child(_card_name)
+	_card_desc = Label.new()
+	_card_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_card_desc.add_theme_font_size_override("font_size", 13)
+	_card_desc.modulate = Color(1, 1, 1, 0.85)
+	col.add_child(_card_desc)
+	add_child(_card)
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_fade)
+	GS.discovered.connect(_on_discovered)
 	GS.message.connect(_on_message)
 	GS.changed.connect(_refresh_hotbar)
 	_refresh_hotbar()
@@ -156,6 +203,28 @@ func _refresh_hotbar() -> void:
 		if not tex:
 			txt = Items.item_name(s.id) + ("\n" + txt if txt != "" else "")
 		h.n.text = txt
+
+
+## The first time you pick something up: a card with its picture, name and what it's for.
+func _on_discovered(id: String) -> void:
+	var it := Items.get_item(id)
+	_card_icon.texture = Icons.icon(id)
+	_card_name.text = String(it.get("name", id))
+	_card_desc.text = String(it.get("desc", ""))
+	if _card_tw:
+		_card_tw.kill()
+	_card_tw = create_tween()
+	_card_tw.tween_property(_card, "modulate:a", 1.0, 0.25)
+	_card_tw.tween_interval(5.5)
+	_card_tw.tween_property(_card, "modulate:a", 0.0, 0.8)
+
+
+## Sleeping: fade to black and back.
+func sleep_fade() -> void:
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.8)
+	tw.tween_interval(1.2)
+	tw.tween_property(_fade, "color:a", 0.0, 1.2)
 
 
 func _on_message(text: String, col: Color) -> void:
