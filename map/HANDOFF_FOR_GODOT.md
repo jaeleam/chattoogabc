@@ -247,3 +247,14 @@ From Joe's walk: the creeks read as flat painted strips with grass in them, and 
 - **Your older asks** (spread the bluff over 3–4 px; slope way up 3's corridor walls) were done on Nov 29–30 (f623c70,
   60e4dad): faces capped at ~70° over 7–8 m, ravine-style corridor sides. Tell me if anything still looks wrong on the
   current build.
+
+## Nov 30: GNIS names loaded — `names/chattooga_names.json` (placeholders)
+71 names on the map, 50 inside the playable bounds. They're placeholders only, for the readout and debug labels:
+- 4 gaps: Neal Gap, Jenkins Gap, Mack White Gap, Double Hollow
+- 3 valleys ("gulfs" under Lookout): Chelsea Gulf, Lawrence Gulf, Neal Gulf
+- 7 springs: Blowing Spring, Hair Spring, Knox Spring and others
+- 2 summits: Bald Mountain, Cedar Point
+- a pillar: High Rock
+- Hawk Ridge, plus anchors for Lookout Mountain and Taylor Ridge
+- streams and modern towns
+Modern lakes and reservoirs are left out (they're not in the terrain).

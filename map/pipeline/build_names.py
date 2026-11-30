@@ -26,7 +26,7 @@ def add(name, kind, lon, lat, source, extra=None):
 
 # ---------- GNIS (optional, needs the file) ----------
 KEEP = {'Ridge', 'Gap', 'Valley', 'Summit', 'Spring', 'Cave', 'Falls', 'Cliff', 'Flat', 'Swamp', 'Bench', 'Slope', 'Arch',
-        'Basin', 'Bend', 'Range', 'Plain', 'Island', 'Lake', 'Reservoir', 'Stream', 'Populated Place', 'Pillar', 'Crater', 'Area'}
+        'Basin', 'Bend', 'Range', 'Plain', 'Island', 'Stream', 'Populated Place', 'Pillar', 'Crater', 'Area'}   # no lakes/reservoirs: modern ponds were removed from the terrain
 gfiles = glob.glob(f'{SRC}/DomesticNames_GA*.txt') + glob.glob(f'{SRC}/*/DomesticNames_GA*.txt')
 n_gnis = 0
 if gfiles:
@@ -54,7 +54,7 @@ for gp in sorted(glob.glob(f'{SRC}/NHD_H_*_GPKG.gpkg')):
         p = g.interpolate(0.5, normalized=True) if hasattr(g, 'interpolate') else g.representative_point()
         before = len(names); add(nm, 'Stream', p.x, p.y, 'USGS NHD')
         if len(names) > before: seen.add(('stream', nm))
-    for layer, kind in [('NHDWaterbody', 'Waterbody'), ('NHDPoint', 'Spring')]:
+    for layer, kind in [('NHDPoint', 'Spring')]:          # NHD waterbodies here are modern ponds/reservoirs: skipped
         try: wb = pyogrio.read_dataframe(gp, layer=layer, columns=['gnis_name'])
         except Exception: continue
         wb = wb[wb.gnis_name.notna()].to_crs(4326)
@@ -68,6 +68,17 @@ TOWNS = {'Summerville': (34.4807, -85.3477), 'Trion': (34.5434, -85.3105), 'Lyer
 if not any(n['kind'] == 'Populated Place' for n in names):
     for t, (lat, lon) in TOWNS.items(): add(t, 'Populated Place', lon, lat, 'approximate (modern town, orientation only)')
 
+# the two border features' GNIS points fall off the map: anchor them on it
+gbrow = np.load(f'{WORK}/gbrow.npy'); gcrest = np.load(f'{WORK}/gcrest.npy')
+def anchor(nm, kind, r, c):
+    if any(n['name'] == nm and n['inside_playable'] for n in names): return
+    names.append({'name': nm, 'kind': kind, 'pos_xyz': [round(c * S, 1), round(float(H[r, c]), 2), round(r * S, 1)],
+                  'inside_playable': bool(inside[r, c]), 'source': 'anchor (feature spans the map; GNIS point lies off it)'})
+for zf in (0.3, 0.7):
+    r = int(GH * zf)
+    anchor('Lookout Mountain', 'Ridge', r, int(gbrow[r] - 300 / S))
+    anchor('Taylor Ridge', 'Ridge', r, int(gcrest[r]))
+    names[-1]['name'] = 'Taylor Ridge'
 json.dump({'coord_note': 'Godot X east, Z south, meters, NW corner origin',
            'placeholder_note': 'PLACEHOLDERS ONLY (PM, Nov 30): real modern names for orientation while building and testing. They will not be in the final build; lore will name places for ~12,500 years ago.',
            'gnis_loaded': bool(gfiles), 'counts': {k: sum(1 for n in names if n['kind'] == k) for k in sorted({n['kind'] for n in names})},
