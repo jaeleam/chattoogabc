@@ -1,6 +1,6 @@
 # Seven Sages: Tier 1 systems spec (plants, wood and stone)
 
-Systems design chat, Nov 30, 2026. **Status: final for build, numbers are first-pass** (tune in playtest once harvesting works).
+Systems design chat, Nov 30, 2026. **Status: PULL. Final for build, numbers are first-pass** (tune in playtest once harvesting works).
 Data for the build chat: [`data/tier1.json`](data/tier1.json). Item ids match `godot/scripts/items.gd`; new ids are marked **new**.
 
 Time is **minutes of play** (the save's play clock) until day and night exist. When they do, the build converts with one factor.
@@ -133,10 +133,11 @@ one charge drops. Hits per charge = work ÷ power, rounded up.
   It also sets the tent frame (tent recipe tool). Hoeing, planting and tubers use it once food plants exist.
 - The hafted hammerstone costs more stamina per swing but half the swings, so it's about **a third cheaper** per charge. That's its point.
 
-### Felling trees: open, Joe to decide
-The build's "felled trees fall over and leave a stump" task needs a rule. **Recommended:** tier 1 can only cut saplings and strip bark.
-Real trees fall to the **flint axe** (tier 2, chop 12): beech or oak 60 work (5 hits), giving 6 sticks + 4 bark strips + 1 log
-(a wood item for later building). The hammerstones can't fell trees. That makes the axe a real upgrade.
+### Felling trees: decided (Joe, Nov 30)
+**Flint axe only** (tier 2). Tier 1 cuts saplings and strips bark; the hammerstones can't fell trees. Numbers are in tier2-spec.md.
+
+### Throwing and hunting
+The spear throw, power thrust, thrown stones and hit zones are in [hunting-tier1.md](hunting-tier1.md).
 
 ## 5. Survival numbers (as built, unchanged)
 

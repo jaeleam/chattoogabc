@@ -1,5 +1,5 @@
 {
- "_about": "Seven Sages tier 2 systems data, DRAFT for Joe's markup (systems design chat, 2026-11-30). Spec: docs/systems/tier2-spec.md. Not for the build until hunting exists.",
+ "_about": "Seven Sages tier 2 systems data, DO NOT PULL: draft for Joe's markup (systems design chat, 2026-11-30). Spec: docs/systems/tier2-spec.md. Not for the build until hunting exists.",
  "new_equip_slots": [
   "head",
   "hands"
@@ -12,63 +12,108 @@
  "new_items": {
   "meat": {
    "name": "Raw Meat",
-   "type": "res",
-   "stack": 10
-  },
-  "cooked_meat": {
-   "name": "Cooked Meat",
    "type": "food",
-   "stack": 10
+   "stack": 10,
+   "food": 5,
+   "spoils_min": 30
   },
-  "dried_meat": {
+  "meat_roasted": {
+   "name": "Roasted Meat",
+   "type": "food",
+   "stack": 10,
+   "food": 18,
+   "spoils_min": 90
+  },
+  "meat_cooked": {
+   "name": "Spit-Cooked Meat",
+   "type": "food",
+   "stack": 10,
+   "food": 20,
+   "spoils_min": 90
+  },
+  "meat_dried": {
    "name": "Dried Meat",
    "type": "food",
-   "stack": 20
-  },
-  "bone": {
-   "name": "Bone",
-   "type": "res",
-   "stack": 20
-  },
-  "antler": {
-   "name": "Antler",
-   "type": "res",
-   "stack": 5
-  },
-  "sinew": {
-   "name": "Sinew",
-   "type": "res",
-   "stack": 30
-  },
-  "fat": {
-   "name": "Fat",
-   "type": "res",
-   "stack": 20
-  },
-  "raw_hide": {
-   "name": "Raw Hide",
-   "type": "res",
-   "stack": 5
-  },
-  "fur_pelt": {
-   "name": "Fur Pelt",
-   "type": "res",
-   "stack": 5
+   "stack": 20,
+   "food": 15,
+   "spoils_min": null
   },
   "leather": {
    "name": "Leather",
    "type": "res",
    "stack": 20
   },
-  "cured_fur": {
-   "name": "Cured Fur",
+  "potsherd": {
+   "name": "Potsherd",
    "type": "res",
-   "stack": 10
+   "stack": 20
   },
-  "feathers": {
-   "name": "Feathers",
+  "log": {
+   "name": "Log",
    "type": "res",
-   "stack": 40
+   "stack": 5
+  },
+  "cured_fur_wolf": {
+   "name": "Cured Wolf Fur",
+   "type": "res",
+   "stack": 10,
+   "tags": [
+    "cured_fur_any"
+   ]
+  },
+  "cured_fur_bear": {
+   "name": "Cured Bear Fur",
+   "type": "res",
+   "stack": 10,
+   "tags": [
+    "cured_fur_any",
+    "cured_fur_large"
+   ]
+  },
+  "cured_fur_jaguar": {
+   "name": "Cured Jaguar Fur",
+   "type": "res",
+   "stack": 10,
+   "tags": [
+    "cured_fur_any",
+    "cured_fur_large"
+   ]
+  },
+  "cured_fur_fox": {
+   "name": "Cured Fox Fur",
+   "type": "res",
+   "stack": 10,
+   "tags": [
+    "cured_fur_any",
+    "cured_fur_small"
+   ]
+  },
+  "cured_fur_beaver": {
+   "name": "Cured Beaver Fur",
+   "type": "res",
+   "stack": 10,
+   "tags": [
+    "cured_fur_any",
+    "cured_fur_small"
+   ]
+  },
+  "cured_fur_rabbit": {
+   "name": "Cured Rabbit Fur",
+   "type": "res",
+   "stack": 10,
+   "tags": [
+    "cured_fur_any",
+    "cured_fur_small"
+   ]
+  },
+  "cured_fur_caribou": {
+   "name": "Cured Caribou Fur",
+   "type": "res",
+   "stack": 10,
+   "tags": [
+    "cured_fur_any",
+    "cured_fur_large"
+   ]
   },
   "worked_clay": {
    "name": "Worked Clay",
@@ -77,11 +122,6 @@
   },
   "bow_stave": {
    "name": "Bow Stave",
-   "type": "res",
-   "stack": 5
-  },
-  "log": {
-   "name": "Log",
    "type": "res",
    "stack": 5
   },
@@ -387,7 +427,9 @@
     "hammerstone|hafted_hammerstone"
    ],
    "station": null,
-   "time_s": 3
+   "time_s": 3,
+   "skill": "knapping",
+   "easy": true
   },
   {
    "out": "flint_digger",
@@ -401,7 +443,9 @@
     "hammerstone|hafted_hammerstone"
    ],
    "station": null,
-   "time_s": 4
+   "time_s": 4,
+   "skill": "knapping",
+   "easy": true
   },
   {
    "out": "knapping_kit",
@@ -440,7 +484,8 @@
     "knapping_kit"
    ],
    "station": null,
-   "time_s": 5
+   "time_s": 5,
+   "skill": "knapping"
   },
   {
    "out": "spear_point",
@@ -452,7 +497,8 @@
     "knapping_kit"
    ],
    "station": null,
-   "time_s": 5
+   "time_s": 5,
+   "skill": "knapping"
   },
   {
    "out": "arrowhead",
@@ -464,7 +510,8 @@
     "knapping_kit"
    ],
    "station": null,
-   "time_s": 5
+   "time_s": 5,
+   "skill": "knapping"
   },
   {
    "out": "flint_axe",
@@ -479,7 +526,8 @@
     "knapping_kit"
    ],
    "station": null,
-   "time_s": 8
+   "time_s": 8,
+   "skill": "knapping"
   },
   {
    "out": "chert_spear",
@@ -591,7 +639,8 @@
    "out": "drink_pouch",
    "n": 1,
    "cost": {
-    "leather": 2,
+    "bladder": 1,
+    "leather": 1,
     "sinew": 1
    },
    "tools": [
@@ -644,30 +693,177 @@
    "out": "leather",
    "n": 1,
    "cost": {
-    "raw_hide": 1,
+    "hide_small": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 180,
+   "skill": "hide_working"
+  },
+  {
+   "out": "leather",
+   "n": 2,
+   "cost": {
+    "hide_medium": 1,
     "fat": 1
    },
    "tools": [
     "hide_scraper"
    ],
    "station": "tanning_station",
-   "time_s": 240
+   "time_s": 240,
+   "skill": "hide_working"
   },
   {
-   "out": "cured_fur",
+   "out": "leather",
+   "n": 3,
+   "cost": {
+    "hide_large": 1,
+    "fat": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 300,
+   "skill": "hide_working"
+  },
+  {
+   "out": "leather",
+   "n": 4,
+   "cost": {
+    "hide_huge": 1,
+    "fat": 2
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 360,
+   "skill": "hide_working"
+  },
+  {
+   "out": "cured_fur_wolf",
    "n": 1,
    "cost": {
-    "fur_pelt": 1,
+    "fur_wolf": 1,
     "fat": 1
    },
    "tools": [
     "hide_scraper"
    ],
    "station": "tanning_station",
-   "time_s": 240
+   "time_s": 240,
+   "skill": "hide_working"
   },
   {
-   "out": "dried_meat",
+   "out": "cured_fur_bear",
+   "n": 1,
+   "cost": {
+    "fur_bear": 1,
+    "fat": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240,
+   "skill": "hide_working"
+  },
+  {
+   "out": "cured_fur_jaguar",
+   "n": 1,
+   "cost": {
+    "fur_jaguar": 1,
+    "fat": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240,
+   "skill": "hide_working"
+  },
+  {
+   "out": "cured_fur_fox",
+   "n": 1,
+   "cost": {
+    "fur_fox": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240,
+   "skill": "hide_working"
+  },
+  {
+   "out": "cured_fur_beaver",
+   "n": 1,
+   "cost": {
+    "fur_beaver": 1,
+    "fat": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240,
+   "skill": "hide_working"
+  },
+  {
+   "out": "cured_fur_rabbit",
+   "n": 1,
+   "cost": {
+    "fur_rabbit": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240,
+   "skill": "hide_working"
+  },
+  {
+   "out": "cured_fur_caribou",
+   "n": 1,
+   "cost": {
+    "fur_caribou": 1,
+    "fat": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240,
+   "skill": "hide_working"
+  },
+  {
+   "out": "meat_roasted",
+   "n": 1,
+   "cost": {
+    "meat": 1
+   },
+   "tools": [],
+   "station": "fire_pit_lit|large_campfire_lit",
+   "time_s": 20,
+   "tier": 1,
+   "note": "hunger pass"
+  },
+  {
+   "out": "meat_cooked",
+   "n": 3,
+   "cost": {
+    "meat": 3
+   },
+   "tools": [],
+   "station": "cooking_spit",
+   "time_s": 45
+  },
+  {
+   "out": "meat_dried",
    "n": 1,
    "cost": {
     "meat": 1
@@ -678,21 +874,23 @@
    "smoking_time_s": 480
   },
   {
-   "out": "cooked_meat",
-   "n": 1,
+   "out": "worked_clay",
+   "n": 2,
    "cost": {
-    "meat": 1
+    "clay": 3,
+    "grass": 2,
+    "water_drinks": 1
    },
    "tools": [],
-   "station": "cooking_spit",
-   "time_s": 45
+   "station": "clay_pit",
+   "time_s": 4
   },
   {
    "out": "worked_clay",
    "n": 2,
    "cost": {
     "clay": 3,
-    "grass": 2,
+    "potsherd": 1,
     "water_drinks": 1
    },
    "tools": [],
@@ -739,7 +937,11 @@
    "station": "large_campfire_lit",
    "time_s": 360,
    "fuel_sticks": 2,
-   "batch": 3
+   "batch": 3,
+   "skill": "pottery",
+   "fail_gives": {
+    "potsherd": 1
+   }
   },
   {
    "out": "clay_pot",
@@ -751,7 +953,11 @@
    "station": "large_campfire_lit",
    "time_s": 360,
    "fuel_sticks": 2,
-   "batch": 3
+   "batch": 3,
+   "skill": "pottery",
+   "fail_gives": {
+    "potsherd": 1
+   }
   },
   {
    "out": "storage_jar",
@@ -763,13 +969,17 @@
    "station": "large_campfire_lit",
    "time_s": 360,
    "fuel_sticks": 2,
-   "batch": 3
+   "batch": 3,
+   "skill": "pottery",
+   "fail_gives": {
+    "potsherd": 1
+   }
   },
   {
    "out": "fur_hat",
    "n": 1,
    "cost": {
-    "cured_fur": 1,
+    "cured_fur_wolf": 1,
     "leather": 1,
     "sinew": 1
    },
@@ -783,7 +993,21 @@
    "out": "fur_mantle",
    "n": 1,
    "cost": {
-    "cured_fur": 2,
+    "cured_fur_bear": 1,
+    "leather": 2,
+    "sinew": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 8
+  },
+  {
+   "out": "fur_mantle",
+   "n": 1,
+   "cost": {
+    "cured_fur_caribou": 2,
     "leather": 2,
     "sinew": 2
    },
@@ -811,7 +1035,7 @@
    "n": 1,
    "cost": {
     "leather": 2,
-    "cured_fur": 1,
+    "#cured_fur_any": 1,
     "sinew": 1
    },
    "tools": [
@@ -824,7 +1048,7 @@
    "out": "fur_footwraps",
    "n": 1,
    "cost": {
-    "cured_fur": 1,
+    "#cured_fur_small": 1,
     "leather": 1,
     "sinew": 1
    },
@@ -880,7 +1104,7 @@
    "cost": {
     "sapling": 2,
     "stick": 2,
-    "bone": 1
+    "long_bone": 1
    },
    "tools": [],
    "station": null,
@@ -910,7 +1134,7 @@
    "cost": {
     "sapling": 4,
     "leather": 3,
-    "cured_fur": 1,
+    "#cured_fur_any": 1,
     "sinew": 4
    },
    "tools": [
@@ -926,7 +1150,7 @@
    "cost": {
     "sapling": 8,
     "leather": 8,
-    "cured_fur": 2,
+    "#cured_fur_any": 2,
     "sinew": 6
    },
    "tools": [
@@ -942,7 +1166,7 @@
    "cost": {
     "sapling": 12,
     "leather": 14,
-    "cured_fur": 4,
+    "#cured_fur_any": 4,
     "sinew": 10
    },
    "tools": [
@@ -956,8 +1180,23 @@
    "out": "fur_sleeping_bag",
    "n": 1,
    "cost": {
-    "cured_fur": 2,
+    "cured_fur_bear": 1,
     "leather": 2,
+    "sinew": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 6,
+   "placed": true
+  },
+  {
+   "out": "fur_sleeping_bag",
+   "n": 1,
+   "cost": {
+    "cured_fur_caribou": 2,
+    "leather": 1,
     "sinew": 2
    },
    "tools": [
@@ -969,77 +1208,89 @@
   }
  ],
  "butchering": {
-  "tool_gets": {
-   "hammerstone": [
-    "meat",
-    "bone",
-    "fat",
-    "antler"
+  "source": "creature-design branch, creatures/hunting.md and chattooga_creatures.json (drops, times, scent)",
+  "chert_edge_item": "hide_scraper",
+  "tools_by_size": {
+   "small": [
+    "hands"
    ],
-   "hide_scraper": [
-    "meat",
-    "bone",
-    "fat",
-    "antler",
-    "raw_hide",
-    "fur_pelt",
-    "feathers"
+   "medium": [
+    "hide_scraper|butchering_knife"
    ],
-   "butchering_knife": [
-    "meat",
-    "bone",
-    "fat",
-    "antler",
-    "raw_hide",
-    "fur_pelt",
-    "feathers",
-    "sinew"
+   "large": [
+    "butchering_knife"
+   ],
+   "huge": [
+    "butchering_knife",
+    "flint_axe"
    ]
   },
-  "knife_time_factor": 0.5,
-  "classes": {
-   "small": {
-    "meat": 1,
-    "bone": 1,
-    "fat": 0,
-    "hide": 1,
-    "sinew": 0,
-    "time_s": 3,
-    "bird_feathers": 4
-   },
-   "medium": {
-    "meat": 4,
-    "bone": 2,
-    "fat": 1,
-    "hide": 2,
-    "pelt": 1,
-    "sinew": 2,
-    "antler_male": 1,
-    "time_s": 8
-   },
-   "large": {
-    "meat": 8,
-    "bone": 4,
-    "fat": 3,
-    "hide": 4,
-    "pelt": 2,
-    "sinew": 4,
-    "antler_male": 2,
-    "time_s": 15
-   },
-   "megafauna": {
-    "meat": 20,
-    "bone": 8,
-    "fat": 6,
-    "hide": 6,
-    "sinew": 6,
-    "tusk": 1,
-    "time_s": 30
-   }
-  },
-  "_note": "Each species gives hide OR pelt (furbearers give pelt). Which species is which class: creature design."
+  "without_edge": "meat, bone, long_bone and fat only; hide/fur ruined",
+  "poor_hide": "leather output halved, minimum 1"
  },
- "felling_proposal": {
+ "crafting_skills": {
+  "levels_xp": [
+   6,
+   16,
+   32,
+   56,
+   90
+  ],
+  "xp_success": 2,
+  "xp_fail": 1,
+  "time_per_level": -0.06,
+  "fail_chance": {
+   "pottery": [
+    0.35,
+    0.26,
+    0.18,
+    0.11,
+    0.06,
+    0.03
+   ],
+   "knapping": [
+    0.3,
+    0.22,
+    0.15,
+    0.1,
+    0.06,
+    0.03
+   ],
+   "hide_working": [
+    0.2,
+    0.14,
+    0.09,
+    0.06,
+    0.03,
+    0.01
+   ],
+   "fire_making": [
+    0.3,
+    0.22,
+    0.15,
+    0.1,
+    0.05,
+    0.0
+   ]
+  },
+  "easy_recipe_bonus": -0.1,
+  "on_fail": "inputs lost, tools kept; see fail_gives"
+ },
+ "hunger": {
+  "max": 100,
+  "drain_per_min": 1.6666666666666667,
+  "at_zero": {
+   "hp_per_s": -0.1,
+   "stamina_regen_mult": 0.5
+  },
+  "heal_needs": {
+   "water_above": 50,
+   "hunger_above": 50
+  },
+  "switch_on_with": "cold"
+ },
+ "felling": {
+  "decided": "flint axe only",
   "tool": "flint_axe",
   "trees": [
    "beech",

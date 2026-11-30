@@ -1,15 +1,16 @@
 # Seven Sages: systems design
 
 The rules of play, written before the build chat codes them. Branch `systems-design`. Owner: the systems design chat.
+The build chat merges this branch into `godot` itself. **Only build what's marked PULL.** DO NOT PULL docs are drafts for Joe.
 
-| Doc | Status | What's in it |
+| Doc | Pull? | What's in it |
 |---|---|---|
-| [tier1-spec.md](tier1-spec.md) | **Final for build** (first-pass numbers) | Tier 1 recipes, fire, gatherables and regrowth, harvesting rules and tool powers |
-| [data/tier1.json](data/tier1.json) | Final for build | The same as data: new items, recipes, fire, regrow rules, gatherables, tool powers |
-| [tier2-spec.md](tier2-spec.md) | Draft for Joe | Chert, fur, bow, pottery: materials, butchering, stations, recipes, clothing, camp |
-| [data/tier2.json](data/tier2.json) | Draft | The same as data |
+| [tier1-spec.md](tier1-spec.md) + [data/tier1.json](data/tier1.json) | **PULL** | Tier 1 recipes, fire, gatherables and regrowth, harvesting rules and tool powers |
+| [hunting-tier1.md](hunting-tier1.md) + [data/hunting_tier1.json](data/hunting_tier1.json) | **PULL** (once animals can be hit) | Spear thrust, power thrust and throw; thrown stones; hit zones; the deer and small-game check |
+| [tier2-spec.md](tier2-spec.md) + [data/tier2.json](data/tier2.json) | **DO NOT PULL** | Tier 2 draft: chert, fur, bow, pottery, stations, clothing, camp, felling, hunger |
+| [skills.md](skills.md) | **DO NOT PULL** | Craft skills (pottery, knapping, hide-working, fire-making); data in tier2.json |
 
-Item ids match `godot/scripts/items.gd` on branch `godot`. Every recipe input and output in the data is checked against
-`items.gd` plus the new items listed in each data file.
+Item ids match `godot/scripts/items.gd` (branch `godot`) and creature design's ids (branch `creature-design`). Every recipe input
+and output in the data is checked against those plus the new items listed in each data file.
 
-**Units:** craft times in seconds; regrowth and burn times in minutes of play (the save's play clock) until day and night exist.
+**Units:** craft times in seconds; regrowth, burn and spoil times in minutes of play until day and night exist.
