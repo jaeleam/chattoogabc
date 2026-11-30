@@ -42,7 +42,7 @@ What each animal gives when butchered, what tool it takes, and how that feeds ti
 
 Small game must be huntable in tier 1, and a wooden spear can kill a deer: hard, not instant. Spears will be throwable (systems design is speccing the throw).
 
-**Hit zones:** vital ×2.0; head and neck ×1.5; body ×1.0; leg ×0.5 (slows the animal to 60% speed for 30 s).
+**Hit zones:** vital ×2.0; head and neck ×1.5; body ×1.0; leg ×0.6 (limps: run speed x0.6 for the rest of its life (systems design's rule, adopted)).
 
 **Bleeding:** 1.0 hp/s for every 10 damage, for 20 s. A blood decal every 3 m while bleeding; wounded prey run 150-250 m, then stop and stand or bed down.
 
@@ -51,7 +51,7 @@ Small game must be huntable in tier 1, and a wooden spear can kill a deer: hard,
 - A doe has 45 hp; a wooden spear does 14 (thrown damage is systems design's number; these use 14).
 - Vital hit: 28 damage, then 2.8 hp/s for 20 s = dead in about 6 s, 50-80 m away. One good throw from cover, then a short track.
 - Body hit: 14 damage, then 1.4 hp/s for 20 s = 42 total. The doe survives on 3 hp and beds down after 150-250 m. Follow the blood and finish it.
-- Leg hit: 7 damage and it's slowed; you can run it down only in thick cover.
+- Leg hit: 8 damage and it limps for good (x0.6 speed): you can catch it in thick cover.
 - What makes it hard: getting inside throwing range (deer notice you at 60 m and run at 30 m), and the alert pause is your only window. Approach from cover, walk don't jog, and catch them grazing or bedded.
 - Bucks have 55 hp: a vital hit still kills, a body hit needs two.
 

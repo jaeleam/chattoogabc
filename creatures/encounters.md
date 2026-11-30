@@ -44,14 +44,28 @@ An animal (or a flock) on screen, **at least 16 px tall at 1080p**, with a clear
 - **Snap to places animals use** (70% of spawns, within 120 m): grazers to grazing grounds, springs, licks, fords and burned glades; browsers to giant beeches; den animals to dens, rock-ledge shelters and caves; beavers and tapirs to beaver dams and sloughs; mastodons to licks, springs and the Mastodon Lick. These spots are mostly open, so the animals are visible, and players learn where to find them.
 - If a zone has no species for the spot, **use the region's list** instead of giving up.
 
-### Springs (updated Nov 30, night)
-Map data is moving the gameplay springs onto the **7 real springs** (GNIS: Blowing, Gamble, Hair, Hemphill, Knox, Perennial, Marble). As of this note the fauna file still lists 14 inferred springs, so:
-- **Read springs from the data** (`features` of type `spring`); don't hard-code positions. The rules below work for 14 or 7.
-- **Spring hubs:** within 300 m of a spring, grazers and browsers count ×1.5 at dawn and dusk, and the jaguar ×1.5 at night.
-- **A resident group at each spring** (deer or elk; mastodons where a lick is close by), so going back to a spring finds animals.
-- **Drinking isn't only at springs:** with half as many, the "drink" activity also uses any stream, ford or slough within 150 m.
+### Springs (updated Nov 30, night, for map-data cfa33d0)
+Springs are now the **7 real GNIS springs plus Beech Spring** (8 instead of 14), each named in the fauna file. Read them from the data (`features` of type `spring`); don't hard-code positions.
+
+There are fewer water stops, and two pairs sit close: **Blowing + Beech** (627 m, by the start, with a lick 184 m from Blowing) and **Gamble + Hair** (621 m). The rest are 1–2.7 km from their nearest neighbour. To keep animals from piling up there:
+- **Small, mild hubs:** within **200 m** of a spring, grazers and browsers count ×1.3 at dawn and dusk, and the jaguar ×1.3 at night. This applies to ambient spawns only; the director ignores it.
+- **A cap per spring:** at most **2 groups within 250 m** (its resident plus one), and only one of them a large herd (elk or mastodons). A lick near a spring counts toward that spring's cap.
+- **Close pairs share one hub and one cap** (springs under 800 m apart): one resident between them, at one spring at dawn and the other at dusk.
+- **6 residents**, one per hub, so going back finds animals there:
+
+  | Hub | Resident |
+  |---|---|
+  | Blowing / Beech | deer; no herd and no mastodons for the first 20 minutes (safe start) |
+  | Gamble / Hair | elk |
+  | Hemphill | deer |
+  | Knox | mastodon family (a lick 350 m away) |
+  | Perennial | deer or elk |
+  | Marble | elk |
+
+- **Drinking isn't tied to springs:** animals also drink at any stream, ford (8 now) or slough within 150 m.
+- **One group per anchor:** each spring, ford, lick, grazing ground or den holds one group at a time. The next spawn snaps to the next-nearest anchor, or stays where it rolled.
+- **Spacing:** groups at least **120 m** apart. The director never stages within 150 m of an existing group, or of its last staged spot in the past 3 minutes.
 - **Beech Spring** at the start keeps the safe-start rule (prey only for the first 20 minutes).
-- Mineral licks stay anchors wherever map data puts them.
 
 ### 3. The encounter director (the guarantee)
 It tracks the time since your last sighting.
