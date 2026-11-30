@@ -76,23 +76,59 @@ fl['g'] = [to_game(g) for g in fl.geometry.force_2d()]
 swamps_g = [to_game(g) for g in swamps.geometry.force_2d()]
 
 # stream class by order: (full width m, depth m) in game units
-CLS = {1: (1.6, 0.35), 2: (2.4, 0.6), 3: (3.6, 0.9), 4: (5.5, 1.3), 5: (8.0, 1.9), 6: (12.0, 2.8), 7: (14.0, 3.2)}
+# Widened for the 2 m grid and for readability in game (Joe's walk, Nov 30: creeks read as flat painted strips)
+CLS = {1: (2.6, 0.9), 2: (3.4, 1.1), 3: (4.6, 1.3), 4: (6.5, 1.6), 5: (9.0, 2.1), 6: (13.0, 2.8), 7: (16.0, 3.2)}
+WATER_FRAC = {1: 0.5, 2: 0.5, 3: 0.55, 4: 0.6, 5: 0.65, 6: 0.65, 7: 0.7}   # water surface height above the bed, as a share of depth
 # Representative, not exhaustive: keep the river, named creeks of order >= 2, and any order >= 3 stream.
 intermittent = fl.fcode.isin([46003, 46007])
 keep = (fl.streamorder >= 3) | (fl.gnis_name.notna() & (fl.streamorder >= 2) & ~intermittent)
 fl = fl[keep].copy()
 print('streams kept', len(fl), 'named', fl.gnis_name.nunique())
-CLS[0] = (1.2, 0.2)
+CLS[0] = (1.2, 0.2); WATER_FRAC[0] = 0.5
 
 # ---------- rasterize centerlines (higher order wins) ----------
 fl = fl.sort_values('streamorder')
 shapes = [(g, int(o) + 1) for g, o in zip(fl.g, fl.streamorder)]
 cl = rasterize(shapes, out_shape=(GH, GW), fill=0, all_touched=True, dtype='uint8')
 print('centerline px', (cl > 0).sum())
+# ---------- Beech Spring Run (starting area, Joe Nov 30): a spring at the foot of Lookout west of the Great Beech ----------
+# burned in as an order-1 perennial stream so it is carved, counts as water and gets keep-clear like every creek
+def _spring_run():
+    gfoot_ = ndimage.gaussian_filter1d(ndimage.median_filter(np.load(f'{WORK}/gfoot.npy'), 61), 30)
+    beech_x, beech_z = 3416.0, 3000.0                    # Great Beech landmark (build_poi), stable for this map
+    br_, bc_ = int(beech_z / M.SPACING), int(beech_x / M.SPACING)
+    Hs_ = ndimage.gaussian_filter(H, 3)
+    rr_, cc_ = np.mgrid[max(0, br_ - 200):br_ + 201, max(0, bc_ - 220):bc_ + 1]
+    d_ = np.hypot(rr_ - br_, cc_ - bc_) * M.SPACING
+    ok_ = (d_ > 220) & (d_ < 420) & (np.abs(cc_ - gfoot_[rr_]) * M.SPACING < 60)
+    sc_ = np.where(ok_, -np.abs(rr_ - br_) * M.SPACING / 200 + 0.002 * H[rr_, cc_], -np.inf)
+    k_ = np.argmax(sc_); sr_, scl_ = rr_.flat[k_], cc_.flat[k_]
+    path_ = [(sr_, scl_)]; r_, c_ = sr_, scl_; seen_ = {(r_, c_)}
+    for _ in range(900):
+        best_ = None
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if dr == dc == 0: continue
+                r2, c2 = r_ + dr, c_ + dc
+                if (r2, c2) in seen_ or not (0 <= r2 < GH and 0 <= c2 < GW): continue
+                v = Hs_[r2, c2] + (0.004 * np.hypot(r2 - br_, c2 - bc_) if c2 < bc_ else 0)
+                if best_ is None or v < best_[0]: best_ = (v, r2, c2)
+        if best_ is None or Hs_[best_[1], best_[2]] > Hs_[r_, c_] + 0.3: break
+        r_, c_ = best_[1], best_[2]; seen_.add((r_, c_)); path_.append((r_, c_))
+        if np.hypot(r_ - sr_, c_ - scl_) * M.SPACING > 900: break
+    return np.array(path_)
+spring_path = _spring_run()
+_sm = np.zeros((GH, GW), bool); _sm[spring_path[:, 0], spring_path[:, 1]] = True
+cl[_sm & (cl == 0)] = 2                                     # order 1
+json.dump({'spring_rc': [int(spring_path[0, 0]), int(spring_path[0, 1])], 'path_rc': spring_path.tolist()}, open(f'{WORK}/spring.json', 'w'))
 dist, (ir, ic) = ndimage.distance_transform_edt(cl == 0, return_indices=True)
 dist_m = dist * M.SPACING
 ocls = cl[ir, ic].astype(int) - 1
 hw = np.vectorize(lambda o: CLS[o][0] / 2)(np.arange(8))[ocls]
+_rng = np.random.default_rng(17)
+_wn = ndimage.zoom(ndimage.gaussian_filter(_rng.standard_normal((GH // 10 + 2, GW // 10 + 2)), 1.5), 10, order=1)[:GH, :GW]
+WIDTH_VAR = np.clip(1 + 0.6 * _wn / max(_wn.std(), 1e-6) * 0.5, 0.65, 1.5)   # narrows at riffles, widens into pools
+hw = hw * WIDTH_VAR
 dep = np.vectorize(lambda o: CLS[o][1])(np.arange(8))[ocls]
 
 def smoothstep(a, b, x):
@@ -102,12 +138,13 @@ def smoothstep(a, b, x):
 Hs = ndimage.gaussian_filter(H, 2.0)
 chan_h = ndimage.minimum_filter(Hs, size=5)[ir, ic]       # bed reference from nearest centerline
 t = dist_m / np.maximum(hw, 1e-6)
-carve_profile = 1 - smoothstep(0.55, 1.9, t)              # flat-ish bed, sloping banks out to ~1.9 half-widths
+carve_profile = 1 - smoothstep(0.6, 2.3, t)               # flat-ish bed, sloping banks out to ~2.3 half-widths
 bed = chan_h - dep
 carved = np.where(carve_profile > 0, np.minimum(H, H * (1 - carve_profile) + bed * carve_profile), H)
 
 water = (t <= 1.0) & (ocls >= 1)                          # perennial channels hold water; dry gullies don't
-surface = np.where(water, chan_h - 0.15 * dep, np.nan)
+wfrac = np.vectorize(lambda o: WATER_FRAC[o])(np.arange(8))[ocls]
+surface = np.where(water, bed + wfrac * dep, np.nan)          # water sits below the bank tops, not flush with the ground
 
 # ---------- swamps: NHD marsh polygons + derived wet bottomland ----------
 sw_nhd = rasterize([(g, 1) for g in swamps_g], out_shape=(GH, GW), fill=0, dtype='uint8') if swamps_g else np.zeros((GH, GW), 'uint8')
@@ -165,10 +202,19 @@ for _, r in fl[(fl.streamorder >= 3) | fl.gnis_name.notna()].iterrows():
         if inside.sum() < 2: continue
         xy = xy[inside]
         ys = ndimage.map_coordinates(np.nan_to_num(surface, nan=0) + 0, [xy[:, 1], xy[:, 0]], order=1)
+        wv = ndimage.map_coordinates(WIDTH_VAR, [xy[:, 1], xy[:, 0]], order=1)
         paths.append({'name': r.gnis_name if isinstance(r.gnis_name, str) else None, 'order': int(r.streamorder), 'width_m': CLS[int(r.streamorder)][0],
                       'depth_m': CLS[int(r.streamorder)][1],
-                      'points_xyz': [[round(x * M.SPACING, 2), round(float(y), 2), round(z * M.SPACING, 2)] for (x, z), y in zip(xy, ys)]})
+                      'points_xyz': [[round(x * M.SPACING, 2), round(float(y), 2), round(z * M.SPACING, 2)] for (x, z), y in zip(xy, ys)],
+                      'widths_m': [round(float(CLS[int(r.streamorder)][0] * w), 2) for w in wv]})
+sp_ = spring_path[::3]
+wv = WIDTH_VAR[sp_[:, 0], sp_[:, 1]]
+paths.append({'name': 'Beech Spring Run', 'order': 1, 'width_m': CLS[1][0], 'depth_m': CLS[1][1],
+              'points_xyz': [[round(c * M.SPACING, 2), 0.0, round(r * M.SPACING, 2)] for r, c in sp_],
+              'widths_m': [round(float(CLS[1][0] * w), 2) for w in wv],
+              'note': 'spring-fed run at the starting area (gameplay addition; carved like the other creeks)'})
 json.dump({'coord_note': 'Godot units: X east (map columns), Z south (map rows), Y up; origin at map top-left corner; meters',
+           'width_note': 'width_m is the class width; widths_m gives the width at each point (narrower at riffles, wider at pools)',
            'streams': paths}, open(f'{OUT}/chattooga_streams.json', 'w'), allow_nan=False)
 print('paths', len(paths), 'named', len({p["name"] for p in paths if p["name"]}))
 np.save(f'{WORK}/carved.npy', carved); np.save(f'{WORK}/water.npy', water); np.save(f'{WORK}/swamp.npy', swamp)
