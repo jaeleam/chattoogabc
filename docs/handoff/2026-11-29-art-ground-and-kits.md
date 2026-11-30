@@ -114,6 +114,18 @@ All checked front, side and back against their sheets, and every rig pose-tested
   - snags 12 m and 7 m
   - log about 4 m
 
+## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
+The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
+
+**Clothing, mix and match** (`art/models/clothing/`):
+- `tier1_kilt_average.glb`, `tier1_cape_average.glb`, `tier1_sandals_average.glb` are each **one garment, skinned to the same Mixamo skeleton as `characters/survivor_male_average_rigged.glb`**. Each file holds the armature plus the garment.
+- **In Godot:** instance the average body, then reparent each garment's MeshInstance3D under the body's Skeleton3D, or point its `skeleton` path at it. Any combination works. The body's hide shorts are part of the body mesh and act as the base layer.
+- Checked on the body from four sides and in a bent-limb pose: they follow the body without tearing (`previews/tier1_clothing_*.png`).
+- **Other builds:** `clothing/unfitted/` holds the raw garment meshes. `tools/art/fit_garment.py` refits them to any rigged body (small, large, and later the female bodies). It places the garment by the body's bones, pushes it 4 mm off the skin, and copies the body's weights. Fitting costs no credits.
+- Facing is +X, the same as the bodies.
+
+**Tools and camp** (`art/gear/tier1_tools.png`, `tier1_camp.png`): the sheets are approved, but they aren't built in 3D yet.
+
 ---
 
 ## What's next
