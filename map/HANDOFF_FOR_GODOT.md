@@ -155,3 +155,37 @@ brow edge and on boulders up top.
 - **Scatter:** `chattooga_scatter.json` → `models_from_art` maps the boulder classes, rock-shelter slab, brow pines,
   snags, mossy log and chert nodule to their glb files and true sizes. All face +X, normalized to ~1 m.
 - No terrain changes.
+
+## Nov 30: the art chat's trees, tumbled boulders, beech litter and chert are mapped (json only)
+- **Ground slot 6 = `art/textures/ground_beech_litter.png`** (no more fallback). It covers ~41% of the ground: the valley
+  forest and the escarpment slope.
+- **`scatter/chattooga_scatter.json` → `models_from_art`:**
+  - **Trees:** beech, white pine, hemlock, oak and hophornbeam are mapped to species ids 1, 5, 4, 3 and 2, with true
+    heights and a suggested young/mid/mature mix. That's ~90% of all trees. Still missing models: hickory, elm/ash,
+    magnolia, alder/willow, birch, cedar and spruce; use the nearest built tree until they exist.
+  - **Boulders:** two sets. The **tumbled blocks** are for the boulder field and ridge outcrops (giant upright/wedge,
+    large tumbled/split, medium cube/pillar, small wedge/block). The **flat slabs** are for the brow, plateau outcrops,
+    Rock City and pavements. Rule: flat slabs where the ground slot is 2 or at Rock City and pavement POIs; tumbled
+    blocks everywhere else.
+  - **Chert:** whole nodule plus `chert_nodule_broken.glb` for the collectible.
+
+## Nov 30: movement speeds (Joe's decision)
+Joe picked **realistic movement**: **walk ~1.4 m/s, jog ~3–3.5 m/s (the normal travel pace), sprint ~6 m/s on stamina.**
+The current walker's 5 m/s "walk" and 8 m/s sprint are a jog and a fast run. The map stays the same size:
+brow → Taylor's crest is ~7.7 km, so ~40 min at a jog and ~90 min at a walk. Joe: "we can adjust if it feels too big."
+Keep a fast debug speed (fly or hover) for testing. Starting-area candidates and walk/jog times are coming in a separate
+note once Joe picks the spot.
+
+## Nov 30: starting area — `map/start/chattooga_start.json` (Joe picked option A)
+- **Spawn:** (3440, 63.3, 3000), 25 m east of the Great Beech, facing **west** (-X): the beech in front, the Lookout bluff
+  behind it.
+- **New water:** Beech Spring at (3218, 2902), at the foot of Lookout, and **Beech Spring Run**, ~1 km, 1.2 m wide, not
+  carved. It's appended to `water/chattooga_streams.json` (order 1), so your ribbon code draws it. It passes ~110 m from
+  the beech and ends in the swamp to the NE.
+- **Guaranteed starter pickups** (exact points): 6 cobbles in the run bed (the first hammerstone), 8 reed clumps on its
+  banks, 10 stick spots, 4 straight saplings (spear, digging stick), 3 bark-strip trees. These are on top of the general
+  pickups map.
+- **Safe start:** no predator or hostile spawns within 700 m of the spawn for the first ~20 in-game minutes; prey is fine.
+- **First goals** (`first_goals`, with walk/jog minutes at 1.4 / 3.25 m/s): spring, rock shelter, chert quarry, nearest
+  way up, Split Rock, Chelsea camp (15 min walk).
+- Preview: `start/chattooga_start_preview.png`.

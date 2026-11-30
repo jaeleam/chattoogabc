@@ -219,14 +219,29 @@ json.dump({
     'budget_expected_counts_inside_bounds': budget,
     'models_from_art': {
         'note': 'branch art/animal-library, art/models/. All face +X and are normalized to ~1 m: rotate -90 deg about Y and scale to the true size given.',
-        'boulders': {'4': ['rocks/sandstone_boulder_giant.glb', 'about 10 m'], '3': ['rocks/sandstone_boulder_large.glb', 'about 3 m'],
-                     '2': ['rocks/sandstone_boulder_medium.glb', 'about 1 m'], '1': ['rocks/sandstone_boulder_small.glb', 'about 0.5 m'],
-                     'rock_shelters': ['rocks/sandstone_shelter_slab.glb', 'about 11 m long']},
+        'boulders': {
+            'boulder_field_and_ridge_outcrops (tumbled blocks)': {
+                '4': [['rocks/sandstone_boulder_giant_upright.glb', 'rocks/sandstone_boulder_giant_wedge.glb'], '9-10 m'],
+                '3': [['rocks/sandstone_boulder_large_tumbled.glb', 'rocks/sandstone_boulder_large_split.glb'], '3-3.5 m'],
+                '2': [['rocks/sandstone_boulder_medium_cube.glb', 'rocks/sandstone_boulder_medium_pillar.glb'], '1-1.2 m'],
+                '1': [['rocks/sandstone_boulder_small_wedge.glb', 'rocks/sandstone_boulder_small_block.glb'], '0.5 m']},
+            'brow_caprock_plateau_outcrops_pavements (flat slabs)': {
+                '4': [['rocks/sandstone_boulder_giant.glb'], 'about 10 m'], '3': [['rocks/sandstone_boulder_large.glb'], 'about 3 m'],
+                '2': [['rocks/sandstone_boulder_medium.glb'], 'about 1 m'], '1': [['rocks/sandstone_boulder_small.glb'], 'about 0.5 m']},
+            'which_set': 'use the flat slabs where the ground slot is 2 (lichen sandstone) or around Rock City and pavement POIs; tumbled blocks everywhere else',
+            'rock_shelters': ['rocks/sandstone_shelter_slab.glb', 'about 11 m long']},
         'trees': {'6': [['plants/jack_pine_brow_corkscrew.glb', 'plants/jack_pine_brow_dwarf.glb', 'plants/jack_pine_brow_s_curve.glb',
                          'plants/jack_pine_brow_creeping.glb', 'plants/jack_pine_brow_split_trunk.glb', 'plants/jack_pine_brow_half_dead.glb'], '1-4 m, each on its own sandstone root slab: brow band only'],
                   '14': [['plants/jack_pine_snag_standing.glb', 'plants/jack_pine_snag_broken_top.glb'], '12 m / 7 m'],
-                  'missing': 'beech, white pine, hemlock, oak, hophornbeam (about 90% of all trees) have no models yet: use stand-ins'},
-        'scatter': {'mossy_log': ['scatter/mossy_log.glb', 'about 4 m'], 'chert_nodule': ['scatter/chert_nodule.glb', 'fist to head size; retint blue-grey (the model lost its colour)']}}},
+                  '1': [['plants/beech_young.glb', 'plants/beech_mid.glb', 'plants/beech_mature.glb'], '4 / 12 / 22 m; crowns sparse: add copper leaf cards later (Joe)'],
+                  '3': [['plants/oak_mid.glb', 'plants/oak_mature.glb'], '12 / 22 m; leaf cards later'],
+                  '2': [['plants/hophornbeam_young.glb', 'plants/hophornbeam_mature.glb'], '5 / 10 m'],
+                  '4': [['plants/hemlock_young.glb', 'plants/hemlock_mid.glb', 'plants/hemlock_mature.glb'], '4 / 14 / 25 m'],
+                  '5': [['plants/white_pine_young.glb', 'plants/white_pine_mid.glb', 'plants/white_pine_mature.glb'], '5 / 15 / 28 m'],
+                  'snags_general': [['plants/beech_snag.glb'], '15 m'],
+                  'size_mix': 'suggested per spot: ~20% young, ~40% mid, ~40% mature; delete the ground discs/plates the models sit on',
+                  'still_missing': 'hickory (8), elm/ash (9), magnolia (10), alder/willow (11), birch (12), Atlantic white cedar (13), red spruce (7; sheet ready): use the nearest built tree until made'},
+        'scatter': {'mossy_log': ['scatter/mossy_log.glb', 'about 4 m'], 'chert_nodule': ['scatter/chert_nodule.glb', 'fist to head size; whole nodule'], 'chert_nodule_broken': ['scatter/chert_nodule_broken.glb', 'split nodule: the collectible pickup / knapped state']}}},
     open(f'{OUT}/chattooga_scatter.json', 'w'), indent=1)
 print('scatter budget', budget)
 
