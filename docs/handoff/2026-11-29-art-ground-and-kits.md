@@ -191,7 +191,7 @@ The full Tier 2 plan is in `claude/seven-sages-player-gear.md`. **Lore (Joe):** 
 - **Chert tools:** scraper, butchering knife, spear points and hafted spear, needle kit. Axe, digger and knapping kit.
 - **Gear:** drink pouch, fishing pole, hide backpack, snare.
 - **Camp:** fur tents in three sizes, fur sleeping bag, tanning station, large campfire and spit, clay pit with pottery and a drying rack.
-- **Missing: the atlatl, bow and quiver sheet.** The image model's safety filter refused it twice (as "illicit", then "violence"), even framed as museum artifacts. It still needs another model or another approach.
+- **Ranged weapons, done as separate sheets:** `tier2_atlatl_darts.png` (atlatl with antler hook, finger loops and bannerstone, plus two darts), `tier2_quiver.png`, and `tier2_bow_arrows_nanobanana.png`. GPT Image refuses any bow (four tries), so the bow was drawn with **Nano Banana Pro** in the same style; the Seedream 5 Pro try is in `explorations/`. **For future weapon sheets, use Nano Banana Pro.**
 - **Animals for the next Tripo top-up** (map-data spawns): caribou, Vero tapir, gray wolf, black bear. Standard layout.
 - **Atlantic white cedar redrawn** (`art/plants/atlantic_white_cedar_sheet.png`): narrow spire with scaly foliage, per the map-data note.
 
@@ -220,6 +220,16 @@ The full Tier 2 plan is in `claude/seven-sages-player-gear.md`. **Lore (Joe):** 
 | `art/gear/explorations/tier2_style_c_sage_quillwork.png` | xzjaZ2RTFd9QUuiHbRU0 |
 | `art/gear/explorations/tier2_style_d_dark_predator.png` | C72Kvb3Q8bzcaS6gBR2c |
 | `art/gear/explorations/tier2_rejected_buckskin_parka.png` | wYhmBl2KTpTCAAJqgX8Z |
+
+## 8j. Animal hide rugs: decorations (late night, Nov 29)
+`art/rugs/`: top-down hide rugs for every furred animal.
+- **Trophy rugs with the head on:** short-faced bear, black bear and jaguar (`rugs_trophy_bears_jaguar.png`), and dire wolf and gray wolf (`rugs_trophy_wolves.png`; the wolf heads are drawn in profile, flat).
+- **Flat hides:**
+  - deer, elk, caribou and mastodon (`rugs_flat_deer_elk_caribou_mastodon.png`)
+  - ground sloth, tapir, peccary, giant beaver, gray fox and cottontail (`rugs_flat_sloth_tapir_peccary_beaver_fox_rabbit.png`)
+- **No Tripo needed for the flat ones:** cut each into an alpha texture (`tools/art/make_cards.py` works) on a thin plane with a slight drape. The bear and jaguar heads can stay flat too, or get a Tripo head later for a raised trophy look.
+- **True lengths:** short-faced bear 3.5 m, black bear 2 m, jaguar 2.4 m, dire wolf 2.3 m, gray wolf 2 m, deer 1.6 m, elk 2.3 m, caribou 2 m, mastodon 3 m, sloth 2.8 m, tapir 2 m, peccary 1.1 m, beaver 1.6 m, fox 1 m, cottontail 0.4 m.
+- Skipped: turkey and pigeon (no pelt), armadillo (shell).
 
 ## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
 The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
