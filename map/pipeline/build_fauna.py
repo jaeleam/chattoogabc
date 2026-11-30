@@ -136,6 +136,17 @@ fords = []
 for k in range(1, n3 + 1):
     r, c = map(int, ndimage.center_of_mass(lab3 == k))
     if far_enough(r, c, fords, 250): fords.append((r, c)); add('ford', r, c, note='shallow crossing where trails meet the water')
+# guarantee shallow crossings along the Chattooga about every 1.3 km (the river is a real barrier; fords are the way over)
+_st = json.load(open(f'{MAP}/water/chattooga_streams.json'))['streams']
+_ins = np.load(f'{WORK}/inside.npy') if os.path.exists(f'{WORK}/inside.npy') else np.ones((GH, GW), bool)
+for _s in [x for x in _st if x['order'] >= 7]:
+    acc = 1300.0; last = None
+    for x_, y_, z_ in _s['points_xyz']:
+        if last is not None: acc += np.hypot(x_ - last[0], z_ - last[1])
+        last = (x_, z_)
+        r, c = int(z_ / S), int(x_ / S)
+        if acc >= 1300 and 0 <= r < GH and 0 <= c < GW and _ins[r, c] and far_enough(r, c, fords, 700):
+            fords.append((r, c)); add('ford', r, c, note='shoal: shallow riffle over gravel, knee-deep crossing'); acc = 0.0
 
 # ---------- dens and hotspots ----------
 caves = [s for s in res['sites'] if s['type'] == 'cave_entrance']
@@ -146,7 +157,7 @@ for cv, sp in zip(caves, den_species):
 # ---------- species spawn rules ----------
 # zone keys kept stable for the build; parkland = beech-hophornbeam forest, closed_forest = plateau mixed forest,
 # hardwood_groves = cove forest (names changed for the ~12,500-yr snapshot, geometry did not)
-Z = {1: 'grass_openings', 2: 'parkland', 3: 'closed_forest', 4: 'hardwood_groves', 5: 'bottomland_thicket', 6: 'marsh', 7: 'rocky_barrens', 9: 'talus_woodland'}
+Z = {1: 'grass_openings', 2: 'parkland', 3: 'closed_forest', 4: 'hardwood_groves', 5: 'bottomland_thicket', 6: 'marsh', 7: 'rocky_barrens', 9: 'talus_woodland', 10: 'pine_savanna'}
 species = [
  # name, zones (weights), group, activity, season, threat, evidence, notes
  dict(id='white_tailed_deer', name='White-tailed deer', zones={2: 3, 4: 3, 5: 2, 1: 1, 3: 1}, group=[1, 6], active='dawn/dusk', season='all year', threat='prey',
@@ -187,6 +198,10 @@ species = [
  dict(id='beautiful_armadillo', name='Beautiful armadillo', zones={1: 2, 2: 2, 5: 2}, group=[1, 2], active='night', season='all year', threat='low',
       evidence='regional: Dasypus bellus, late Pleistocene of the Southeast', notes='Digs in soft ground along openings and bottomland edges.'),
 ]
+SAVANNA = {'elk': 3, 'caribou': 3, 'mastodon': 2, 'white_tailed_deer': 2, 'dire_wolf': 2, 'wolf': 2, 'short_faced_bear': 1,
+           'wild_turkey': 1, 'cottontail': 2, 'flat_headed_peccary': 1, 'gray_fox': 1}   # plateau savanna (Nov 30)
+for s in species:
+    if s['id'] in SAVANNA: s['zones'][10] = SAVANNA[s['id']]
 for s in species: s['zones'] = {Z[k]: v for k, v in s['zones'].items()}
 # models from the art chat (branch art/animal-library); all face +X and are normalized to ~1 m: scale to true size
 _M = 'art/models/animals/'

@@ -115,6 +115,7 @@ project doc `claude/seven-sages-plant-list.md`.
 | 7 | Rocky barrens & bluffs (stunted pine, oak scrub) | 5% |
 | 8 | Water | |
 | 9 | Open talus woodland: scattered oak and beech among boulders on Lookout's lower slope | 4% |
+| 10 | **Jack pine savanna** (Joe, Nov 30): Lookout plateau top. Mostly grass, with jack pine clumps (~25% of it) and charred snags; dense woods (zone 3) only in hollows, on north slopes, at canyon heads and along creeks | plateau ~58% |
 
 ### fauna/
 `chattooga_fauna.json`:

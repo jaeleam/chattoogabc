@@ -170,7 +170,7 @@ TYPES = {  # name: (valid mask, description, gameplay)
     'slough': (swamp & (reg == 5), 'a still, dark slough or old channel with standing dead trees', 'fish, waterfowl, beaver; deep in places'),
     'beaver_dam': ((ndimage.distance_transform_edt(~water) * S < 15) & (reg == 5) & (slope < 5),
                    'a giant-beaver dam backing up a creek into a pond', 'crossing point, furs, wood; the dam can be broken'),
-    'burned_glade': ((veg == 1) & np.isin(reg, [1, 3, 4]), 'a recent lightning-burn: charred snags and fresh green regrowth', 'grazing animals, charcoal, open sightlines'),
+    'burned_glade': (np.isin(veg, [1, 10]) & np.isin(reg, [1, 3, 4]), 'a recent lightning-burn: charred snags and fresh green regrowth', 'grazing animals, charcoal, open sightlines'),
     'deadfall_tangle': (np.isin(veg, [2, 3, 4]) & (slope < 20), 'a windthrow tangle of fallen trunks and root plates', 'firewood, hiding, small game dens; slow to cross'),
     'giant_beech': ((veg == 2) & (slope < 15), 'an old giant beech with a hollow base', 'beechnuts, shelter in the hollow, squirrels and bears in mast years'),
     'ledge_overlook': (crest_px & np.isin(reg, [4, 6]), 'a rock ledge on a ridge crest with a view', 'scouting point; spot herds and camps'),

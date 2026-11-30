@@ -220,3 +220,18 @@ From Joe's walk: the creeks read as flat painted strips with grass in them, and 
 - **Look suggestions on your side:** a flowing-water material (scrolling normals, slight transparency showing the bed,
   bank foam or shallow fade at the edges) instead of the flat dark ribbon. Use `keep_clear.png` G (2 m) for grass, not
   only the 4 m undergrowth map, so no tufts stand in narrow water.
+
+## Nov 30: Lookout plateau is now a jack pine savanna (Joe), and the river has 6 fords — re-sync json/png
+- **Vegetation zone 10 = jack pine savanna** across the plateau top: ~58% of the plateau region. About a quarter of it is
+  jack pine clumps; the rest is grass with lone pines and charred snags (burn scars). Hemlock / white pine / beech
+  (zone 3) now holds only the hollows, north slopes, canyon heads and creek sides (~34%). The brow stays lichen rock with
+  twisted pines.
+- **Ground:** grass opening (slot 7) is the savanna base; needle duff (slot 0) under the clumps; sandy patches and lichen
+  outcrops mixed in.
+- **Trees:** clumps ~230/ha (jack pine, some white pine), open savanna ~6/ha, burn scars ~25/ha of snags. Total trees
+  dropped to ~690k. Grass tufts went up (~10M). Until the free-standing jack pines are built, use the brow pines and the
+  young/mid white pines for the clumps.
+- **Fauna:** `pine_savanna` (zone 10) weights for elk, caribou, mastodon, deer, wolves, dire wolf, short-faced bear,
+  turkey, cottontail, peccary and gray fox.
+- **Fords:** the wider channels left trails crossing the river only twice, so shoal fords are now guaranteed every
+  ~1.3 km along the Chattooga: 6 in all.
