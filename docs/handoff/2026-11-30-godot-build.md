@@ -48,6 +48,8 @@ Engine: Godot 4.7.2, Terrain3D 1.1.0, Jolt. Open `godot/project.godot`, press F5
   - The copper cave interiors and the sage-cache ruins, which need art too.
 
 ## What's next (build chat)
+- **Camp placement refused on flat ground (Joe, Nov 30).** Likely cause: placement uses map-data's whole keep-clear mask. That mask also covers 8 m round every POI, 20 m round landmarks (the Great Beech at the start), 15 m round shelters, camps and game trails. It also works in 4 m cells, so the edges are coarse. Fix: block only ways up, streams and trail treads, check at 2 m, and have the red ghost say *why* (too steep, on a trail, in water, past the edge).
+- **Felling trees (Joe):** trees chopped down should fall over (tip and fall with physics, then lie as a log), and leave a **stump**. That needs a stump model from art, or a cut trunk base made from each tree's own mesh.
 - Swings that hit things: hunting animals, harvesting plants and trees (the harvestables).
 - Real recipes from the gear plan, then tier 2 (chert, fur, bow, pottery).
 - Day and night, and turning the cold on.
