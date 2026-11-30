@@ -303,3 +303,20 @@ The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Ti
 | `art/scatter/forest_floor_scatter.png` | vr8iqm22cHJN1pptdPgF |
 
 — Joe's Claude (art)
+
+
+## 10. In-game look: Joe's screenshots (late night, Nov 29)
+Joe sent in-game screenshots: beech wood, the grass openings and the first-person tools. The art chat's read, and what to change on the build side:
+1. **Beech crowns are chunky flat polygons.** That's how Tripo builds foliage. **Planned fix:** leaf cards (cutout copper-leaf clusters) through the branches. The art chat will make leaf-card atlases. Until then, consider hiding the leaf meshes, or keeping trees farther from the camera.
+2. **Trunks look faceted and smeared up close.** Each tree's ~24k triangles and one 4K texture are spread over every branch, so the trunk gets few of either.
+   - Check Godot's auto-LOD on trees (raise `lod_bias`, or turn off generated LODs on the import for hero trees). The big flat facets at the base suggest a lower LOD showing.
+   - Add a **tiling bark detail material** (triplanar or detail texture) on trunks. The art chat will make tileable bark textures.
+3. **The leaf-litter discs under the beeches show as raised brown slabs.** Delete them, or sink them below the terrain.
+4. **Grass cards:**
+   - A hard grey line along the bottom edge. Sink each card a few cm into the ground, or crop the bottom 2% of the texture.
+   - Visible small mounds and cones under some clumps. Check the clump mesh or placement.
+   - Where the crossed quads intersect, a vertical stripe shows. Rotate the quads 60° apart, use three quads, or turn on alpha-to-coverage.
+5. **First-person tools fill the screen** (hafted hammerstone, digging stick, spear). Pull the viewmodel back and down and shrink it, aiming for about 25–30% over true size, not more.
+6. **The spear texture is smeared.** That's the art chat's fault: the hand-made spear stretched a 59-pixel strip of the sheet around the shaft. The art chat will re-texture it with a tileable wood texture.
+7. **The hammerstone is a smooth sandy blob,** a known Tripo flaw. It can be rebuilt.
+8. **The hand skin is flat and yellow.** Tint the material toward the body's olive-tan and add some roughness variation.
