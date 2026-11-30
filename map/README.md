@@ -183,6 +183,12 @@ Tiers: **2** chert, fur, bow, pottery · **3 copper** · **4 soft iron** · **5 
   roof, soot, carved marks). They hold copper items to recycle (tier 3), plus lore and recipe hints.
 - Preview: `chattooga_metals_preview.png`.
 
+### names/ — placeholder place names (PM, Nov 30)
+`chattooga_names.json`: real modern names placed in game coordinates, **for orientation while building only; they
+won't be in the final build**. Sources: named streams, waterbodies and springs (USGS NHD), towns, and, once
+`map/source/DomesticNames_GA.txt` is added, USGS GNIS ridges, gaps, valleys, summits, springs, caves, falls and cliffs.
+Each entry has `name`, `kind`, `pos_xyz`, `inside_playable` and `source`.
+
 ### start/ — the starting area (Joe, Nov 30: option A)
 `chattooga_start.json`: spawn at the **Great Beech** in the Inner Valley under Lookout (facing west), a new **Beech
 Spring** at the foot of Lookout 240 m west, and **Beech Spring Run** (also appended to `water/chattooga_streams.json`)

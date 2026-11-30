@@ -102,11 +102,11 @@
   {
    "name": "Ledge ruin 1",
    "pos_xyz": [
-    5272.0,
-    64.01,
-    4032.0
+    8184.0,
+    41.09,
+    2704.0
    ],
-   "dist_from_start_m": 2103,
+   "dist_from_start_m": 4753,
    "hidden": "under a low limestone overhang",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -118,11 +118,11 @@
   {
    "name": "Ledge ruin 2",
    "pos_xyz": [
-    6840.0,
-    59.76,
-    544.0
+    7224.0,
+    55.57,
+    944.0
    ],
-   "dist_from_start_m": 4194,
+   "dist_from_start_m": 4306,
    "hidden": "under a low limestone overhang",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -134,11 +134,11 @@
   {
    "name": "Ledge ruin 3",
    "pos_xyz": [
-    9384.0,
-    76.49,
-    2960.0
+    9952.0,
+    115.42,
+    1768.0
    ],
-   "dist_from_start_m": 5944,
+   "dist_from_start_m": 6628,
    "hidden": "under a low limestone overhang",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [

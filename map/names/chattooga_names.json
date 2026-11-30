@@ -1,0 +1,522 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin",
+ "placeholder_note": "PLACEHOLDERS ONLY (PM, Nov 30): real modern names for orientation while building and testing. They will not be in the final build; lore will name places for ~12,500 years ago.",
+ "gnis_loaded": false,
+ "counts": {
+  "Populated Place": 6,
+  "Stream": 20,
+  "Waterbody": 8
+ },
+ "names": [
+  {
+   "name": "Storey Mill Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    11115.6,
+    84.18,
+    1875.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.29215,
+    34.45922
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Allgood Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    1996.7,
+    295.47,
+    128.6
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.42766,
+    34.58628
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Alpine Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    5055.2,
+    39.47,
+    3582.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45015,
+    34.4908
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Berry Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    557.2,
+    233.96,
+    2341.2
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.50761,
+    34.56015
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Blalock Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    254.5,
+    223.55,
+    2692.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.5191,
+    34.55534
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Chattooga River",
+   "kind": "Stream",
+   "pos_xyz": [
+    9007.1,
+    0.0,
+    5352.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.39312,
+    34.40512
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Chelsea Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    4507.8,
+    42.03,
+    2466.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.44292,
+    34.52167
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Gamble Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    1125.9,
+    280.15,
+    1038.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.46388,
+    34.57734
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Gilbert Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    280.5,
+    228.46,
+    4518.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.54845,
+    34.5142
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Gilreath Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    1444.0,
+    268.45,
+    775.8
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.45,
+    34.57809
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Henry Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    8232.7,
+    13.96,
+    1264.3
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.3314,
+    34.49935
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Keiselburg Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    159.9,
+    244.5,
+    1901.0
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.50741,
+    34.57374
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Lowe Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    9196.2,
+    16.09,
+    2424.8
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.32862,
+    34.46171
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Mills Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    2528.5,
+    96.69,
+    3592.2
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.48432,
+    34.50878
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Mosteller Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    8569.1,
+    7.43,
+    5685.3
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.41564,
+    34.40685
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Raccoon Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    8335.4,
+    4.34,
+    3952.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.38159,
+    34.44255
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Spring Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    2260.0,
+    294.0,
+    45.8
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.418,
+    34.5837
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Teloga Creek",
+   "kind": "Stream",
+   "pos_xyz": [
+    5377.2,
+    29.1,
+    1095.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.39171,
+    34.53694
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Town Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    7840.5,
+    23.04,
+    1888.7
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.35277,
+    34.49137
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Wade Branch",
+   "kind": "Stream",
+   "pos_xyz": [
+    877.6,
+    264.0,
+    2520.6
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.50328,
+    34.55226
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Hair Lake",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    6784.0,
+    21.3,
+    2567.0
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.39357,
+    34.49211
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Lake Lahusage",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    527.9,
+    211.03,
+    3603.6
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.52623,
+    34.53082
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Lake Wanda Reita",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    7739.7,
+    31.63,
+    1159.9
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.34228,
+    34.50844
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Lower Lake",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    9271.8,
+    18.27,
+    3375.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.34364,
+    34.44016
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Maddox Lake",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    8724.5,
+    12.77,
+    1414.5
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.31761,
+    34.48727
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Mountain Cove Lake",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    1231.9,
+    300.13,
+    99.1
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.45389,
+    34.60123
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Upper Lake",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    9573.0,
+    22.4,
+    3321.6
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.33719,
+    34.43837
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Wildlife Lake",
+   "kind": "Waterbody",
+   "pos_xyz": [
+    9062.8,
+    9.02,
+    3181.6
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.34512,
+    34.44699
+   ],
+   "source": "USGS NHD"
+  },
+  {
+   "name": "Summerville",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    8304.1,
+    14.55,
+    2143.8
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.3477,
+    34.4807
+   ],
+   "source": "approximate (modern town, orientation only)"
+  },
+  {
+   "name": "Lyerly",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    9019.3,
+    11.12,
+    5592.9
+   ],
+   "inside_playable": false,
+   "lonlat": [
+    -85.4044,
+    34.4037
+   ],
+   "source": "approximate (modern town, orientation only)"
+  },
+  {
+   "name": "Menlo",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    4444.1,
+    50.42,
+    4323.0
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.4794,
+    34.4834
+   ],
+   "source": "approximate (modern town, orientation only)"
+  },
+  {
+   "name": "Chelsea",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    5131.2,
+    37.88,
+    2293.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.426,
+    34.518
+   ],
+   "source": "approximate (modern town, orientation only)"
+  },
+  {
+   "name": "Teloga",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    2517.6,
+    125.26,
+    1064.7
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.433,
+    34.56
+   ],
+   "source": "approximate (modern town, orientation only)"
+  },
+  {
+   "name": "Pennville",
+   "kind": "Populated Place",
+   "pos_xyz": [
+    8090.6,
+    21.1,
+    930.4
+   ],
+   "inside_playable": true,
+   "lonlat": [
+    -85.33,
+    34.509
+   ],
+   "source": "approximate (modern town, orientation only)"
+  }
+ ]
+}
