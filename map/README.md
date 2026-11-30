@@ -168,6 +168,14 @@ wet-ground test is looser (`build_water.py`), so marsh and sloughs spread wider 
 low ground around them is bottomland thicket. Gameplay: slow going, fog at dawn, ambush predators, tapir and giant beaver,
 rich in cane, cattail, fish and furs.
 
+### start/ — the starting area (Joe, Nov 30: option A)
+`chattooga_start.json`: spawn at the **Great Beech** in the Inner Valley under Lookout (facing west), a new **Beech
+Spring** at the foot of Lookout 240 m west, and **Beech Spring Run** (also appended to `water/chattooga_streams.json`)
+flowing ~1 km past the start. Guaranteed starter pickups within ~200 m (cobbles for the hammerstone, reeds, sticks,
+straight saplings, bark), a 700 m predator-free start for ~20 min, and the first goals with walk/jog times: the spring
+3 / 1 min, a rock shelter 8 / 3, the chert quarry 9 / 4, the nearest way up 10 / 4, Split Rock 12 / 5, the Chelsea
+camp 15 / 7. Preview: `chattooga_start_preview.png`.
+
 ### scatter/ — scatter maps for the build (Nov 29)
 All in the same frame. Scales and tables in `chattooga_scatter.json`.
 - `chattooga_trees.png` (4 m): R × 2 = trees per hectare, G = dominant species id, B = second species id (~70/30 mix).

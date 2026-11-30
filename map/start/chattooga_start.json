@@ -1,0 +1,304 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin",
+ "chosen": "Option A (Joe, Nov 30): the Great Beech, Inner Valley under Lookout",
+ "speeds_m_s": {
+  "walk": 1.4,
+  "jog": 3.25,
+  "sprint": 6.0
+ },
+ "spawn": {
+  "pos_xyz": [
+   3440.0,
+   63.28,
+   3000.0
+  ],
+  "facing": "face -X (west): the Great Beech in front, the Lookout bluff behind it"
+ },
+ "spring": {
+  "pos_xyz": [
+   3218.0,
+   67.88,
+   2902.0
+  ],
+  "note": "new spring at the foot of Lookout (gameplay addition; real spring country)"
+ },
+ "spring_run": {
+  "name": "Beech Spring Run",
+  "length_m": 1166,
+  "closest_to_great_beech_m": 109,
+  "note": "appended to water/chattooga_streams.json; width 1.2 m, shallow, not carved"
+ },
+ "starter_pickups": {
+  "cobbles_hammerstone": [
+   [
+    3406.0,
+    56.71,
+    2856.0
+   ],
+   [
+    3412.0,
+    56.43,
+    2850.0
+   ],
+   [
+    3420.0,
+    56.19,
+    2842.0
+   ],
+   [
+    3362.0,
+    58.59,
+    2900.0
+   ],
+   [
+    3398.0,
+    57.24,
+    2864.0
+   ],
+   [
+    3370.0,
+    58.23,
+    2892.0
+   ]
+  ],
+  "reeds": [
+   [
+    3448.0,
+    55.5,
+    2816.0
+   ],
+   [
+    3408.0,
+    56.92,
+    2860.0
+   ],
+   [
+    3242.0,
+    64.65,
+    2928.0
+   ],
+   [
+    3358.0,
+    58.91,
+    2910.0
+   ],
+   [
+    3290.0,
+    61.41,
+    2950.0
+   ],
+   [
+    3318.0,
+    60.13,
+    2944.0
+   ],
+   [
+    3464.0,
+    54.97,
+    2796.0
+   ],
+   [
+    3400.0,
+    56.85,
+    2858.0
+   ]
+  ],
+  "sticks": [
+   [
+    3548.0,
+    79.92,
+    2986.0
+   ],
+   [
+    3466.0,
+    68.92,
+    3006.0
+   ],
+   [
+    3450.0,
+    78.02,
+    3130.0
+   ],
+   [
+    3522.0,
+    78.6,
+    3004.0
+   ],
+   [
+    3576.0,
+    81.83,
+    2966.0
+   ],
+   [
+    3562.0,
+    73.25,
+    2950.0
+   ],
+   [
+    3498.0,
+    76.01,
+    3026.0
+   ],
+   [
+    3438.0,
+    75.65,
+    3140.0
+   ],
+   [
+    3516.0,
+    61.35,
+    2860.0
+   ],
+   [
+    3538.0,
+    74.27,
+    2966.0
+   ]
+  ],
+  "straight_saplings": [
+   [
+    3616.0,
+    89.98,
+    2974.0
+   ],
+   [
+    3474.0,
+    81.75,
+    3080.0
+   ],
+   [
+    3572.0,
+    85.31,
+    3116.0
+   ],
+   [
+    3538.0,
+    76.1,
+    2974.0
+   ]
+  ],
+  "bark_strips": [
+   [
+    3522.0,
+    88.61,
+    3052.0
+   ],
+   [
+    3516.0,
+    72.0,
+    2974.0
+   ],
+   [
+    3466.0,
+    69.98,
+    3018.0
+   ]
+  ],
+  "note": "guaranteed, within ~150-220 m of the spawn; on top of the general pickups map"
+ },
+ "safe_start": {
+  "radius_m": 700,
+  "minutes": 20,
+  "rule": "no predator or hostile spawns within 700 m of the spawn for the first ~20 in-game minutes; prey (deer, turkey, cottontail) welcome"
+ },
+ "first_goals": [
+  {
+   "name": "Beech Spring",
+   "pos_xyz": [
+    3218.0,
+    67.88,
+    2902.0
+   ],
+   "dist_m": 243,
+   "walk_min": 2.9,
+   "jog_min": 1.2,
+   "why": "water; the run below it has cobbles and reeds"
+  },
+  {
+   "name": "Chelsea settled camp",
+   "pos_xyz": [
+    4680.0,
+    54.3,
+    2768.0
+   ],
+   "dist_m": 1262,
+   "walk_min": 15.0,
+   "jog_min": 6.5,
+   "why": "people, first quest/trade, safety at night"
+  },
+  {
+   "name": "Chert quarry",
+   "pos_xyz": [
+    3776.0,
+    64.58,
+    3632.0
+   ],
+   "dist_m": 716,
+   "walk_min": 8.5,
+   "jog_min": 3.7,
+   "why": "Tier 2: chert to knap with the hammerstone"
+  },
+  {
+   "name": "Rock shelter",
+   "pos_xyz": [
+    2778.0,
+    191.13,
+    2940.0
+   ],
+   "dist_m": 665,
+   "walk_min": 7.9,
+   "jog_min": 3.4,
+   "why": "first artifact spot in the boulder field; risk + reward"
+  },
+  {
+   "name": "Split Rock",
+   "pos_xyz": [
+    3440.0,
+    61.04,
+    2032.0
+   ],
+   "dist_m": 968,
+   "walk_min": 11.5,
+   "jog_min": 5.0,
+   "why": "landmark; hints at a way up Lookout"
+  },
+  {
+   "name": "Nearest way up",
+   "pos_xyz": [
+    2872.0,
+    76.74,
+    3672.0
+   ],
+   "dist_m": 880,
+   "walk_min": 10.5,
+   "jog_min": 4.5,
+   "why": "the plateau, later"
+  }
+ ],
+ "danger_for_reference": {
+  "nearest_hostile_camp": {
+   "name": "hostile camp",
+   "pos_xyz": [
+    2848.0,
+    59.41,
+    4392.0
+   ],
+   "dist_m": 1513,
+   "walk_min": 18.0,
+   "jog_min": 7.8,
+   "why": "avoid early"
+  },
+  "nearest_den": {
+   "name": "den",
+   "pos_xyz": [
+    6248.0,
+    73.18,
+    2936.0
+   ],
+   "dist_m": 2809,
+   "walk_min": 33.4,
+   "jog_min": 14.4,
+   "why": "predator den"
+  }
+ }
+}

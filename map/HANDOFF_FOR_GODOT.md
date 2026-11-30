@@ -175,3 +175,17 @@ The current walker's 5 m/s "walk" and 8 m/s sprint are a jog and a fast run. The
 brow → Taylor's crest is ~7.7 km, so ~40 min at a jog and ~90 min at a walk. Joe: "we can adjust if it feels too big."
 Keep a fast debug speed (fly or hover) for testing. Starting-area candidates and walk/jog times are coming in a separate
 note once Joe picks the spot.
+
+## Nov 30: starting area — `map/start/chattooga_start.json` (Joe picked option A)
+- **Spawn:** (3440, 63.3, 3000), 25 m east of the Great Beech, facing **west** (-X): the beech in front, the Lookout bluff
+  behind it.
+- **New water:** Beech Spring at (3218, 2902), at the foot of Lookout, and **Beech Spring Run**, ~1 km, 1.2 m wide, not
+  carved. It's appended to `water/chattooga_streams.json` (order 1), so your ribbon code draws it. It passes ~110 m from
+  the beech and ends in the swamp to the NE.
+- **Guaranteed starter pickups** (exact points): 6 cobbles in the run bed (the first hammerstone), 8 reed clumps on its
+  banks, 10 stick spots, 4 straight saplings (spear, digging stick), 3 bark-strip trees. These are on top of the general
+  pickups map.
+- **Safe start:** no predator or hostile spawns within 700 m of the spawn for the first ~20 in-game minutes; prey is fine.
+- **First goals** (`first_goals`, with walk/jog minutes at 1.4 / 3.25 m/s): spring, rock shelter, chert quarry, nearest
+  way up, Split Rock, Chelsea camp (15 min walk).
+- Preview: `start/chattooga_start_preview.png`.
