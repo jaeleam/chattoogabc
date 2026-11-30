@@ -124,7 +124,22 @@ The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Ti
 - **Other builds:** `clothing/unfitted/` holds the raw garment meshes. `tools/art/fit_garment.py` refits them to any rigged body (small, large, and later the female bodies). It places the garment by the body's bones, pushes it 4 mm off the skin, and copies the body's weights. Fitting costs no credits.
 - Facing is +X, the same as the bodies.
 
-**Tools and camp** (`art/gear/tier1_tools.png`, `tier1_camp.png`): the sheets are approved, but they aren't built in 3D yet.
+**Tools, camp and fire pit, built** (`art/models/gear/tier1_*.glb`, preview `previews/tier1_gear_3q.png`). Joe will check them in game.
+- **Tools:**
+  - `hammerstone`, `digging_stick`, `hafted_hammerstone` (cobble lashed to a handle with reed), `torch` (bark and reed head, unlit; add the flame in the engine)
+  - `wooden_spear`: modeled directly as a tapered pole with a charred point, because Tripo flattened it into a plank. It is the only gear model at **true size (2 m)**
+  - Attach tools to the hand bone (`mixamorig:RightHand`). Scale them by eye, per the house rule for first-person weapons if this game follows it
+- **Camp:** `tent` (reed mats and thatch on a sapling frame; doorway at the front, closed back), `bedroll_flat`, `bedroll_rolled`, `gourd_carrier`
+- **Fire pit:** `fire_pit` (stone ring, charred sticks, ash, scorched dirt). Add the fire and smoke in the engine
+- **True sizes** (everything but the spear is normalized to about 1 m on its longest side):
+  - hammerstone about 12 cm
+  - digging stick 1.2 m
+  - hafted hammerstone 50 cm
+  - torch 70 cm
+  - tent about 2.2 m long and 1.2 m tall
+  - bedroll about 2 m flat, 70 cm rolled
+  - gourd 30 cm
+  - fire pit about 1 m across
 
 ---
 
