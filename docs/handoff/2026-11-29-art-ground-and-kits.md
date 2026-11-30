@@ -129,7 +129,8 @@ The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Ti
   - `hammerstone`, `digging_stick`, `hafted_hammerstone` (cobble lashed to a handle with reed), `torch` (bark and reed head, unlit; add the flame in the engine)
   - `wooden_spear`: modeled directly as a tapered pole with a charred point, because Tripo flattened it into a plank. It is the only gear model at **true size (2 m)**
   - Attach tools to the hand bone (`mixamorig:RightHand`). Scale them by eye, per the house rule for first-person weapons if this game follows it
-- **Camp:** `tent` (reed mats and thatch on a sapling frame; doorway at the front, closed back), `bedroll_flat`, `bedroll_rolled`, `gourd_carrier`
+- **Camp:** `tent` (reed mats and thatch on a sapling frame; doorway at the front, closed back), `bedroll_open` (flat mat with a turned-down flap: **the placed camp bed**), `bedroll_rolled`, `gourd_carrier`
+- **Inventory:** `bedroll_folded` (Joe: the inventory item, shown folded). A carry strap for wearing it on the back comes later
 - **Fire pit:** `fire_pit` (stone ring, charred sticks, ash, scorched dirt). Add the fire and smoke in the engine
 - **True sizes** (everything but the spear is normalized to about 1 m on its longest side):
   - hammerstone about 12 cm
@@ -137,7 +138,7 @@ The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Ti
   - hafted hammerstone 50 cm
   - torch 70 cm
   - tent about 2.2 m long and 1.2 m tall
-  - bedroll about 2 m flat, 70 cm rolled
+  - bedroll about 2 m open, about 1 m folded, 70 cm rolled
   - gourd 30 cm
   - fire pit about 1 m across
 
