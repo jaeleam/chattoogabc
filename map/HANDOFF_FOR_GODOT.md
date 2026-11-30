@@ -110,3 +110,37 @@ little with the new swamp region; terrain grid unchanged at 5759 × 2948).
    path line on the scramble in-game; it's meant to be found.
 4. **Valley textures:** grass (slot 7) ↔ beech litter (slot 6) now blend over ~20–40 m with noise, and the blend
    channel uses its full 0–127 range (it was capped at about 64 before).
+
+## Nov 30 (overnight): scatter maps, escarpment clean-up, leaf litter up the slope — re-sync all of `map/`
+**Your 7 scatter asks → `map/scatter/`** (scales and tables in `chattooga_scatter.json`):
+1. **Trees:** `chattooga_trees.png` at 4 m. R × 2 = trees/ha, G = dominant species id, B = second species id (~70/30).
+   14 species with height ranges in the JSON. Share of trees: beech ~54%, white pine ~12%, hemlock ~11%, hophornbeam ~8%,
+   oak ~8%, the rest ~7% (jack pine ~1% on the brow, spruce ~0.2% as relics). Zone 9 talus woodland is ~90/ha so the
+   bluff shows; grass openings ~6/ha; burned glades are snags only; sanctuary tops are mostly clear; nothing on the bluff
+   face. Hero trees as points: `chattooga_hero_trees.json` (Great Beech, Lightning Pine, Cedar Spring, giant beeches, snags).
+2. **Undergrowth:** `chattooga_undergrowth.png` at 4 m. R × 0.5 = grass/sedge tufts per 100 m², G × 0.25 = ferns/shrubs.
+3. **Small scatter:** a per-slot table (instances per 100 m²) is in the JSON → `small_scatter_per_ground_slot_per_100m2`,
+   matching the art handoff's per-layer list. Derive placement from the control map.
+4. **Boulders:** now `scatter/chattooga_boulders.png` (the ground one is gone). R = 255 means 6 boulders per 100 m², all
+   classes. G = max class: 1 small 0.4–0.8 m, 2 medium 0.8–1.5 m, 3 large 1.5–4 m, 4 giant 5–12 m, with a suggested mix
+   under the max in the JSON. Off the escarpment: brow caprock, lichen outcrops on the plateau, **Rock City** (130 m of
+   giant blocks), ridge-crest outcrops, and ledges at POIs.
+5. **Keep-clear:** `chattooga_keep_clear.png` at 2 m. R = 255 means no trees, boulders or big scatter: the ways up incl.
+   the hidden scramble (+8 m), streams +3 m, swamps, fords 15 m, game trails, camps 20–60 m, shelters 15 m, landmarks
+   20 m, POIs 8 m. G = 255 means no grass either (water, trail treads, ways up, settled-camp centres).
+6. **Crafting pickups:** `chattooga_pickups.png` at 4 m. R × 0.1 = loose sticks per 100 m² (under trees, more at
+   deadfalls), G × 0.1 = loose stones (creek gravel bars, rocky ground). A starter supply is guaranteed within 400 m of
+   each settled camp. Separate from the chert/iron/coal sites.
+7. **Budget** (expected counts inside the bounds): ~770k trees, ~117 hero trees, ~134k boulders (~6% of boulder ground
+   allows giants), ~8.6M grass/sedge tufts, ~3.2M ferns/shrubs, ~1.5M sticks, ~300k stones. The tree, grass and fern
+   numbers mean distance culling, LOD and impostors from the start.
+
+**Escarpment clean-up (Joe's screenshots were from 623093e, before the face fix):** besides the 70° face cap, thin fins
+(the pillar near (2456, 1189), the wall along way up 1) and narrow slots cut by the old leak plugs are now knocked
+down or filled one at a time, keeping each change only if the escarpment stays sealed. In the escarpment zone: slots
+> 8 m deep went from 10,828 px to 74, fins > 8 m from hundreds to 26 px. Still sealed; same 5 ways up as f623c70.
+
+**Ground (Joe's walk):** the escarpment slope is now leaf litter (slot 6 → falls back to duff) all the way up to the
+bluff. Boulder-field gravel shows only in patches under the bluff, and limestone rubble only in patches near the foot.
+The plateau top mixes duff with sandy patches, lichen-rock outcrops and grass. Joe likes the lichen sandstone on the
+brow edge and on boulders up top.

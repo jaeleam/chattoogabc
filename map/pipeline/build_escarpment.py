@@ -240,6 +240,38 @@ for it in range(30):
     print('plug pass', it + 1, 'leaks plugged', len(exits), [(int(e[1] * S), int(e[0] * S)) for e in exits][:6])
 H = face_cap(H)
 gy3, gx3 = np.gradient(H, S); print('max slope after face cap', round(float(np.degrees(np.arctan(np.hypot(gx3, gy3).max()))), 1))
+# thin slivers (< ~18 m wide) left standing between bluff cuts read as fins/pillars: knock them down one at a time,
+# keeping each change only if the escarpment stays sealed
+fin_zone = ndimage.binary_dilation(face | barrier, iterations=int(40 / S)) & ~ndimage.binary_erosion(plateau, iterations=int(30 / S))
+Hop = ndimage.grey_opening(H, size=(9, 9))
+finm = fin_zone & (H - Hop > 6)
+labf, nfin = ndimage.label(ndimage.binary_dilation(finm, iterations=2))
+if nfin:
+    tall = ndimage.maximum(np.where(finm, H - Hop, 0), labf, range(1, nfin + 1))
+    kept = 0
+    for k in np.argsort(tall)[::-1][:60]:
+        if tall[k] < 8: break
+        m = labf == (k + 1)
+        Ht = H.copy(); Ht[m] = np.minimum(H[m], Hop[m] + 1.5); Ht = face_cap(Ht)
+        if not connected(walkable(Ht) & ~corr_wide & inside):
+            H = Ht; kept += 1
+    print('fins found', nfin, '| knocked down', kept)
+# narrow slots (< ~18 m wide, > 8 m deep) where the bluff wrapped into small gullies: fill them one at a time, sealed-checked
+keep_ch = ndimage.binary_dilation(water, iterations=3) | ndimage.binary_dilation(corr, iterations=2)
+Hcl = ndimage.grey_closing(H, size=(9, 9))
+slm = fin_zone & ~keep_ch & (Hcl - H > 8)
+labs, nsl = ndimage.label(ndimage.binary_dilation(slm, iterations=2) & ~keep_ch)
+if nsl:
+    deep = ndimage.maximum(np.where(slm, Hcl - H, 0), labs, range(1, nsl + 1))
+    sz = ndimage.sum(slm, labs, range(1, nsl + 1))
+    filled = 0
+    for k in np.argsort(deep * np.sqrt(sz))[::-1][:120]:
+        if deep[k] < 8: continue
+        m = labs == (k + 1)
+        Ht = H.copy(); Ht[m] = np.maximum(H[m], Hcl[m] - 1.5); Ht = face_cap(Ht)
+        if not connected(walkable(Ht) & ~corr_wide & inside):
+            H = Ht; filled += 1
+    print('slots found', nsl, '| filled', filled)
 ok_with = connected(walkable(H) & inside)
 ok_without = connected(walkable(H) & ~corr_wide & inside)
 print('plateau<->valley walkable with corridors:', ok_with, '| without corridors:', ok_without)

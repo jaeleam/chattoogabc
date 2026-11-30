@@ -70,32 +70,32 @@
   }
  ],
  "share_pct": {
-  "plateau_duff": 28.8,
-  "sandy_opening": 0.5,
-  "lichen_sandstone": 3.3,
-  "boulder_field": 2.3,
+  "plateau_duff": 24.8,
+  "sandy_opening": 1.2,
+  "lichen_sandstone": 6.5,
+  "boulder_field": 0.2,
   "seep_moss": 0.2,
-  "limestone_rubble": 2.3,
-  "beech_litter": 36.6,
+  "limestone_rubble": 0.3,
+  "beech_litter": 40.6,
   "grass_opening": 18.1,
   "bottomland_mud_sedge": 2.8,
   "stream_bank_gravel": 0.4,
   "ridge_rock": 4.9
  },
  "rules": {
-  "plateau_duff": "plateau top, default (west of the brow)",
+  "plateau_duff": "plateau top, default, mixed with sandy patches, lichen outcrops and grass",
   "sandy_opening": "plateau openings and flat glades",
   "lichen_sandstone": "~40 m band along the brow, the bluff face, and Lookout ground steeper than 35 deg",
-  "boulder_field": "upper half of the escarpment slope (sandstone)",
+  "boulder_field": "patches in the gaps right under the bluff (the boulders themselves are meshes from chattooga_boulders.png)",
   "seep_moss": "within 10 m of water or swamp on the plateau and the slope",
-  "limestone_rubble": "lower half of the escarpment slope and the foot (PENDING art; fallback boulder_field)",
-  "beech_litter": "valley default: beech forest and cove forest (PENDING; fallback plateau_duff)",
+  "limestone_rubble": "patches near the foot of the escarpment (PENDING art; fallback boulder_field)",
+  "beech_litter": "valley default and the whole escarpment slope up to the bluff (leaves all the way up) (PENDING; fallback plateau_duff)",
   "grass_opening": "valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)",
   "bottomland_mud_sedge": "bottomland thicket and marsh (PENDING; fallback seep_moss)",
   "stream_bank_gravel": "channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble -> boulder_field)",
   "ridge_rock": "valley barrens and anything steeper than 35 deg off Lookout (PENDING; fallback lichen_sandstone)"
  },
- "boulders_png": "R = density (scale instances by it), G = max size class 1 small / 2 medium / 3 large / 4 giant (mix in smaller classes too), B = 255 keep clear (the 4 ways up and streams)",
+ "boulders": "moved to scatter/chattooga_boulders.png (see scatter/chattooga_scatter.json)",
  "rock_shelters": [
   {
    "id": 1,

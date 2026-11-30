@@ -167,13 +167,27 @@ wet-ground test is looser (`build_water.py`), so marsh and sloughs spread wider 
 low ground around them is bottomland thicket. Gameplay: slow going, fog at dawn, ambush predators, tapir and giant beaver,
 rich in cane, cattail, fish and furs.
 
+### scatter/ — scatter maps for the build (Nov 29)
+All in the same frame. Scales and tables in `chattooga_scatter.json`.
+- `chattooga_trees.png` (4 m): R × 2 = trees per hectare, G = dominant species id, B = second species id (~70/30 mix).
+  14 species with height ranges in the JSON (beech ~54% of trees, white pine ~12%, hemlock ~11%, hophornbeam ~8%,
+  oak ~8%; jack pine ~1% on the brow, spruce ~0.2% as rare relics). Talus woodland kept sparse; burned glades, sanctuary
+  tops and the bluff face mostly clear.
+- `chattooga_hero_trees.json`: Great Beech, Lightning Pine, Cedar Spring grove, giant-beech POIs, burned snags.
+- `chattooga_undergrowth.png` (4 m): R × 0.5 = grass/sedge tufts per 100 m², G × 0.25 = ferns/shrubs per 100 m².
+- `chattooga_boulders.png` (2 m): R × 6/255 = boulders per 100 m² (all classes), G = max size class
+  (1 small 0.4–0.8 m, 2 medium 0.8–1.5 m, 3 large 1.5–4 m, 4 giant 5–12 m). Lookout boulder field, brow caprock,
+  plateau outcrops, Rock City, ridge-crest outcrops, ledges at POIs.
+- `chattooga_keep_clear.png` (2 m): R = 255 no trees/boulders/big scatter; G = 255 no grass either.
+- `chattooga_pickups.png` (4 m): R × 0.1 = loose sticks per 100 m², G × 0.1 = loose stones per 100 m².
+- `chattooga_scatter.json` also has small scatter per ground slot and expected counts (the budget).
+
 ### ground/ — texture region map (Nov 29)
 Ground textures for Terrain3D, same 2 m grid as the heightmap. Rules from the project doc `claude/lookout-ground-textures.md`;
 textures from the art chat (`art/textures/ground_*.png`, branch `art/animal-library`).
 - `chattooga_ground_control.png`: RGB. **R = base slot, G = overlay slot, B = blend** (0 = base only; base always dominates).
 - `chattooga_ground_index.png`: the dominant slot only. `chattooga_ground_preview.png`: coloured preview.
-- `chattooga_boulders.png`: **R = boulder density**, **G = max size class** (1 small, 2 medium, 3 large, 4 giant), **B = 255 keep clear**
-  (the 4 ways up and streams). The Lookout boulder field: giant blocks right under the bluff, thinning downslope.
+- Boulders moved to `scatter/chattooga_boulders.png`.
 - `chattooga_ground.json`: slot table, fallbacks, rules, and **12 rock-shelter points** (artifact/scavenging spots at the bluff base).
 
 | Slot | Texture | Where | Share |

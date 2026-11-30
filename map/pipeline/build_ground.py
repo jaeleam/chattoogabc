@@ -5,8 +5,6 @@ Outputs (map/ground/):
                                 B = blend (0 = all base, 255 = all overlay). Terrain3D control-map style.
 - chattooga_ground_index.png    8-bit, the single dominant slot per pixel (for previews or a simple splat).
 - chattooga_ground_preview.png  coloured preview.
-- chattooga_boulders.png        RGB: R = boulder density 0-255, G = max size class (1 small, 2 medium, 3 large,
-                                4 giant), B = 255 where boulders must NOT go (ways up, streams).
 - chattooga_ground.json         slot table (texture files, fallbacks), rules, rock-shelter points.
 Rules follow claude/lookout-ground-textures.md (project doc). Runs after build_vegetation / build_fauna.
 Usage: python build_ground.py <map_dir>"""
@@ -84,14 +82,18 @@ idx[veg == 6] = 8
 idx[(veg == 7) | (slope > 35)] = 10
 idx[bank | water] = 9
 # Lookout plateau
+# plateau top (Joe): a mix of duff, sand, lichen-crusted rock and grass among the trees
 idx[plateau] = 0
-idx[plateau & ((veg == 1) | ((slope < 6) & (n1 > 0.8)))] = 1
+idx[plateau & (slope < 8) & (n1 > 0.6)] = 1                                  # sandy patches
+idx[plateau & (veg == 1)] = 7                                                # grassy openings
+idx[plateau & ((n2 > 1.25) | ((slope > 10) & (n2 > 0.7)))] = 2               # lichen-crusted rock outcrops
 idx[plateau & near_water] = 4
 idx[brow_band] = 2
-# escarpment: sandstone boulder field above, limestone rubble below (rock change partway down)
-upper = (frac + 0.12 * n1 > 0.5) | ((rock == 1) & (frac > 0.3))
-idx[escarp & upper] = 3
-idx[escarp & ~upper] = 5
+# escarpment slope (Joe): leaves all the way up, trees and boulders standing in the litter. Leaf litter is the base;
+# boulder-field gravel only in gaps right under the bluff, limestone rubble only in patches near the foot.
+idx[escarp] = 6
+idx[escarp & (frac > 0.72) & (n2 > 0.35)] = 3
+idx[escarp & (frac < 0.18) & (n2 > 0.6)] = 5
 idx[escarp & (barrier | (slope > 40))] = 2                 # the bluff face and steep rock
 idx[escarp & near_water & (slope < 30)] = 4                # seeps
 idx[lookout & (slope > 35) & ~escarp] = 2
@@ -133,7 +135,7 @@ size[slope_zone] = 1
 size[slope_zone & (frac > 0.3)] = 2
 size[slope_zone & (frac > 0.55)] = 3
 size[slope_zone & (frac > 0.75)] = 4                       # giant blocks right under the bluff
-Image.fromarray(np.stack([(dens * 255).astype('uint8'), size, (blocked & escarp).astype('uint8') * 255], -1)).save(f'{OUT}/chattooga_boulders.png')
+np.save(f'{WORK}/boulder_dens.npy', dens.astype('float32')); np.save(f'{WORK}/boulder_size.npy', size)   # final boulder map: scatter/
 
 # ---------- rock-shelter points: giant blocks at the bluff base ----------
 inside = np.load(f'{WORK}/inside.npy')
@@ -163,18 +165,18 @@ json.dump({
     'slots': [{'id': i, 'name': n, 'texture': t, 'fallback_slot_until_made': f} for i, n, t, f in SLOTS],
     'share_pct': share,
     'rules': {
-        'plateau_duff': 'plateau top, default (west of the brow)',
+        'plateau_duff': 'plateau top, default, mixed with sandy patches, lichen outcrops and grass',
         'sandy_opening': 'plateau openings and flat glades',
         'lichen_sandstone': '~40 m band along the brow, the bluff face, and Lookout ground steeper than 35 deg',
-        'boulder_field': 'upper half of the escarpment slope (sandstone)',
+        'boulder_field': 'patches in the gaps right under the bluff (the boulders themselves are meshes from chattooga_boulders.png)',
         'seep_moss': 'within 10 m of water or swamp on the plateau and the slope',
-        'limestone_rubble': 'lower half of the escarpment slope and the foot (PENDING art; fallback boulder_field)',
-        'beech_litter': 'valley default: beech forest and cove forest (PENDING; fallback plateau_duff)',
+        'limestone_rubble': 'patches near the foot of the escarpment (PENDING art; fallback boulder_field)',
+        'beech_litter': 'valley default and the whole escarpment slope up to the bluff (leaves all the way up) (PENDING; fallback plateau_duff)',
         'grass_opening': 'valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)',
         'bottomland_mud_sedge': 'bottomland thicket and marsh (PENDING; fallback seep_moss)',
         'stream_bank_gravel': 'channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble -> boulder_field)',
         'ridge_rock': 'valley barrens and anything steeper than 35 deg off Lookout (PENDING; fallback lichen_sandstone)'},
-    'boulders_png': 'R = density (scale instances by it), G = max size class 1 small / 2 medium / 3 large / 4 giant (mix in smaller classes too), B = 255 keep clear (the 4 ways up and streams)',
+    'boulders': 'moved to scatter/chattooga_boulders.png (see scatter/chattooga_scatter.json)',
     'rock_shelters': sh_out,
     'rock_shelter_note': 'Giant tilted blocks at the bluff base: place the art kit shelter slabs (rock_shelters_and_dressing.png) here. These are the artifact and scavenging spots (Joe finds artifacts in this kind of boulder field in real life).'},
     open(f'{OUT}/chattooga_ground.json', 'w'), indent=1, allow_nan=False)
