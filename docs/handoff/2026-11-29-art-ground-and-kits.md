@@ -222,12 +222,9 @@ The full Tier 2 plan is in `claude/seven-sages-player-gear.md`. **Lore (Joe):** 
 | `art/gear/explorations/tier2_rejected_buckskin_parka.png` | wYhmBl2KTpTCAAJqgX8Z |
 
 ## 8j. Animal hide rugs: decorations (late night, Nov 29)
-`art/rugs/`: top-down hide rugs for every furred animal.
-- **Trophy rugs with the head on:** short-faced bear, black bear and jaguar (`rugs_trophy_bears_jaguar.png`), and dire wolf and gray wolf (`rugs_trophy_wolves.png`; the wolf heads are drawn in profile, flat).
-- **Flat hides:**
-  - deer, elk, caribou and mastodon (`rugs_flat_deer_elk_caribou_mastodon.png`)
-  - ground sloth, tapir, peccary, giant beaver, gray fox and cottontail (`rugs_flat_sloth_tapir_peccary_beaver_fox_rabbit.png`)
-- **No Tripo needed for the flat ones:** cut each into an alpha texture (`tools/art/make_cards.py` works) on a thin plane with a slight drape. The bear and jaguar heads can stay flat too, or get a Tripo head later for a raised trophy look.
+`art/rugs/`: top-down flat hide rugs for every furred animal. **Joe: no heads**; the head-on versions are kept in `art/rugs/explorations/`.
+- Bears and jaguar (`rugs_flat_bears_jaguar.png`), wolves (`rugs_flat_wolves.png`), deer, elk, caribou and mastodon, and sloth, tapir, peccary, beaver, fox and cottontail.
+- **No Tripo needed:** cut each into an alpha texture (`tools/art/make_cards.py` works) on a thin plane with a slight drape.
 - **True lengths:** short-faced bear 3.5 m, black bear 2 m, jaguar 2.4 m, dire wolf 2.3 m, gray wolf 2 m, deer 1.6 m, elk 2.3 m, caribou 2 m, mastodon 3 m, sloth 2.8 m, tapir 2 m, peccary 1.1 m, beaver 1.6 m, fox 1 m, cottontail 0.4 m.
 - Skipped: turkey and pigeon (no pelt), armadillo (shell).
 
