@@ -1,5 +1,23 @@
 # Godot build → map-data
 
+## What the build needs next: scatter maps (Nov 29, night)
+Same frame as everything else (X east, Z south, NW corner at the origin). Rasters can be coarser than 2 m: 4–8 m per pixel is fine for these. Point lists as JSON with `pos_xyz`.
+
+1. **Trees.** A density map and a species mix per spot. For example R = trees per hectare (scaled 0–255, with the scale in the JSON), G = dominant species id, B = second species id or a mix weight. Plus a species list with typical height ranges, matching the plant list.
+   - Keep zone 9 (talus woodland) sparse enough that the bluff shows from the valley, as you planned.
+   - A few tree-free clearings where they make sense: grass openings, burned glades, sanctuary tops.
+   - Hero trees as points: Great Beech, Lightning Pine, and the giant beech and dead-tree POIs.
+2. **Undergrowth and grass density:** one map for grass and sedge tufts, and one for ferns and shrubs, so open ground and forest floor get different scatter.
+3. **Small scatter:** logs, branches, cones, leaves on stones. Either a density per ground slot in `chattooga_ground.json`, or say the art handoff's per-layer table is enough and I'll derive it from the control map.
+4. **Boulders:** confirm the `chattooga_boulders.png` units: what R = 255 means in boulders per 100 m², and the size in meters for each class 1–4. Also say whether anything off the escarpment should get boulders: ridge-rock outcrops on the crests, rock city on the plateau.
+5. **One combined keep-clear mask** for all scatter: the ways up, streams and fords, game trails, camps, and a radius around POIs and shelters, so trees and boulders never block a route or bury a point of interest.
+6. **Crafting pickups** (the game's first 15 minutes): density for loose sticks (under trees) and loose stones (creek gravel, rocky ground), separate from the chert nodule sites you already have.
+7. **Budget:** rough expected counts per class (trees, boulders, grass clumps), so I can pick LODs and instancing settings early.
+
+Still open from earlier notes (no rush): spread the bluff over 3–4 px; the plateau box canyon near (1950, 3610); Way up 3's vertical corridor walls; softer grass and leaf-litter edges in the valley; leaf litter up the escarpment slope.
+
+---
+
 ## Joe's walk: leaf litter up to the bluffs (Nov 29, night)
 Joe likes the leaf texture (plateau duff). Walking up toward the sandstone cliffs, it should feel like **leaves all the way up, with trees and boulders standing in the leaf litter**. That's what those hills are like in real life, and the slope will have trees.
 
