@@ -1,0 +1,1358 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin",
+ "hero_trees": [
+  {
+   "name": "Lightning Pine",
+   "pos_xyz": [
+    10176.0,
+    223.48,
+    4240.0
+   ],
+   "species": 14,
+   "height_m": 32,
+   "note": "huge dead pine, split and blackened"
+  },
+  {
+   "name": "Great Beech",
+   "pos_xyz": [
+    3416.0,
+    60.88,
+    3000.0
+   ],
+   "species": 1,
+   "height_m": 34,
+   "note": "one enormous lone beech"
+  },
+  {
+   "name": "Cedar Spring",
+   "pos_xyz": [
+    6854.0,
+    16.09,
+    3098.0
+   ],
+   "species": 13,
+   "height_m": 22,
+   "note": "grove of 8-12 cedar spires around the spring"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    720.0,
+    278.3,
+    3088.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4704.0,
+    43.84,
+    592.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    10400.0,
+    180.93,
+    2944.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    10528.0,
+    173.75,
+    5048.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    768.0,
+    273.5,
+    2288.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    6752.0,
+    37.2,
+    1016.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4440.0,
+    61.49,
+    1352.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    10368.0,
+    153.83,
+    1280.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1304.0,
+    288.16,
+    920.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9912.0,
+    51.91,
+    2400.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1056.0,
+    259.26,
+    4128.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    8184.0,
+    64.58,
+    2544.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1872.0,
+    255.84,
+    2696.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4144.0,
+    52.97,
+    648.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5480.0,
+    68.19,
+    544.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5128.0,
+    40.76,
+    3520.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4864.0,
+    41.29,
+    2008.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3336.0,
+    52.26,
+    1288.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1184.0,
+    298.5,
+    2576.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    10344.0,
+    193.51,
+    3328.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3296.0,
+    60.58,
+    3592.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1656.0,
+    302.24,
+    608.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2280.0,
+    293.78,
+    1600.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    8872.0,
+    76.68,
+    1872.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9848.0,
+    76.35,
+    1184.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4384.0,
+    49.5,
+    2296.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1544.0,
+    274.58,
+    4224.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3904.0,
+    58.86,
+    2064.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3040.0,
+    98.23,
+    3280.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2264.0,
+    283.62,
+    2728.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    6472.0,
+    65.71,
+    1064.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4376.0,
+    48.07,
+    2776.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2656.0,
+    79.97,
+    3904.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9840.0,
+    57.73,
+    3416.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2592.0,
+    67.46,
+    4640.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3488.0,
+    73.4,
+    3864.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1952.0,
+    269.89,
+    3128.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9304.0,
+    61.39,
+    3736.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    7088.0,
+    31.29,
+    2320.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3144.0,
+    67.21,
+    2680.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1656.0,
+    276.26,
+    2088.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    720.0,
+    275.03,
+    2048.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3736.0,
+    59.09,
+    3216.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1056.0,
+    347.52,
+    1368.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4400.0,
+    60.33,
+    4976.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4232.0,
+    63.18,
+    4336.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5152.0,
+    49.16,
+    4120.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1232.0,
+    250.7,
+    4696.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3576.0,
+    55.67,
+    2216.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1256.0,
+    341.83,
+    1672.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    984.0,
+    283.83,
+    3192.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2120.0,
+    285.26,
+    1832.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1344.0,
+    267.48,
+    3968.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3656.0,
+    61.19,
+    1672.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3152.0,
+    78.0,
+    1776.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2576.0,
+    101.64,
+    4184.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3616.0,
+    44.2,
+    4712.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5832.0,
+    63.54,
+    4128.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1960.0,
+    257.27,
+    2288.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    7624.0,
+    38.85,
+    1280.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4376.0,
+    53.36,
+    4288.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1264.0,
+    324.61,
+    2288.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1400.0,
+    283.22,
+    576.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3640.0,
+    72.83,
+    1456.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    10304.0,
+    191.58,
+    3528.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4152.0,
+    51.81,
+    2832.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5600.0,
+    75.16,
+    4168.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4848.0,
+    42.37,
+    1656.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    8032.0,
+    20.57,
+    784.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3320.0,
+    59.62,
+    2808.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1456.0,
+    282.45,
+    992.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9584.0,
+    32.61,
+    1552.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2312.0,
+    283.73,
+    1440.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4120.0,
+    36.91,
+    1072.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4344.0,
+    54.6,
+    1768.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9248.0,
+    65.85,
+    4224.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3272.0,
+    59.78,
+    2272.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4464.0,
+    50.32,
+    4184.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3352.0,
+    55.61,
+    800.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3416.0,
+    73.62,
+    3216.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    984.0,
+    314.36,
+    840.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5920.0,
+    60.0,
+    1808.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3456.0,
+    49.12,
+    2368.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2064.0,
+    303.35,
+    1616.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    792.0,
+    329.07,
+    744.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1728.0,
+    273.1,
+    4376.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4480.0,
+    59.8,
+    2056.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3000.0,
+    80.04,
+    2504.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4792.0,
+    36.19,
+    1168.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3976.0,
+    45.16,
+    960.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    6456.0,
+    69.92,
+    2568.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    984.0,
+    296.03,
+    2480.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1856.0,
+    256.07,
+    2520.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2032.0,
+    273.28,
+    2128.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4760.0,
+    50.53,
+    3512.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    6720.0,
+    37.4,
+    944.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3056.0,
+    102.42,
+    1656.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    10056.0,
+    110.29,
+    2832.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9576.0,
+    37.02,
+    1872.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4248.0,
+    57.02,
+    2400.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5112.0,
+    41.97,
+    992.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2168.0,
+    282.84,
+    2768.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2368.0,
+    123.48,
+    4616.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    1760.0,
+    272.36,
+    1792.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3152.0,
+    59.06,
+    1168.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    3968.0,
+    63.92,
+    3984.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    6096.0,
+    68.58,
+    1920.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    9048.0,
+    41.41,
+    4384.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    7344.0,
+    49.42,
+    2064.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3648.0,
+    61.09,
+    1976.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3560.0,
+    63.23,
+    520.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    3936.0,
+    47.14,
+    712.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    8192.0,
+    64.26,
+    3424.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    6496.0,
+    32.9,
+    3936.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    6912.0,
+    32.45,
+    1600.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    10296.0,
+    194.9,
+    3880.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "giant beech",
+   "pos_xyz": [
+    2648.0,
+    92.85,
+    3656.0
+   ],
+   "species": 1,
+   "height_m": 30,
+   "note": "old giant with a hollow base"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4048.0,
+    57.33,
+    3840.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    4040.0,
+    46.88,
+    1304.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  },
+  {
+   "name": "burned snag",
+   "pos_xyz": [
+    5888.0,
+    68.9,
+    2280.0
+   ],
+   "species": 14,
+   "height_m": 16,
+   "note": "charred standing trunk at the glade centre"
+  }
+ ]
+}

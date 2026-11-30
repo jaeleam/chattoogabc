@@ -175,8 +175,40 @@ species = [
       evidence='regional: Tennessee cave finds', notes='Rare roaming apex predator and scavenger; drawn to carcasses.'),
  dict(id='black_bear', name='Black bear', zones={3: 3, 4: 2}, group=[1, 3], active='any', season='dens in winter', threat='medium',
       evidence='regional: Georgia Pleistocene finds', notes='Forest; dens in caves over winter.'),
+ # added Nov 30 to match the art chat's built models
+ dict(id='wild_turkey', name='Wild turkey', zones={2: 3, 1: 2, 4: 2, 5: 1}, group=[4, 15], active='day; roosts in trees at night', season='all year; flocks gather on beech and oak mast in fall', threat='prey',
+      evidence='regional: common in southeastern Pleistocene cave faunas', notes='Scratching in the leaf litter under beech and oak; roost trees near water.'),
+ dict(id='passenger_pigeon', name='Passenger pigeon', zones={2: 3, 4: 2, 3: 1}, group=[50, 500], active='day', season='fall: huge flocks follow the beech mast', threat='prey',
+      evidence='historic: tied to beech and oak mast across eastern forests', notes='Render as flocks; a flock event over beech forest is a fall landmark moment.'),
+ dict(id='gray_fox', name='Gray fox', zones={2: 2, 4: 2, 7: 2, 9: 2}, group=[1, 2], active='dusk/night', season='all year', threat='low',
+      evidence='regional: southeastern Pleistocene faunas', notes='Climbs trees; dens in rocky ledges and the boulder field.'),
+ dict(id='cottontail', name='Cottontail rabbit', zones={1: 3, 5: 2, 2: 1}, group=[1, 3], active='dawn/dusk', season='all year', threat='prey',
+      evidence='regional: common in southeastern cave faunas', notes='Edges of openings and canebrakes; easy early food and snare target.'),
+ dict(id='beautiful_armadillo', name='Beautiful armadillo', zones={1: 2, 2: 2, 5: 2}, group=[1, 2], active='night', season='all year', threat='low',
+      evidence='regional: Dasypus bellus, late Pleistocene of the Southeast', notes='Digs in soft ground along openings and bottomland edges.'),
 ]
 for s in species: s['zones'] = {Z[k]: v for k, v in s['zones'].items()}
+# models from the art chat (branch art/animal-library); all face +X and are normalized to ~1 m: scale to true size
+_M = 'art/models/animals/'
+MODELS = {'white_tailed_deer': ([_M + 'whitetail_doe_rigged.glb', _M + 'whitetail_buck_rigged.glb'], 'shoulder 0.9 m doe / 1.0 m buck'),
+          'elk': ([_M + 'elk_cow_rigged.glb', _M + 'elk_bull_rigged.glb'], 'shoulder 1.4 m cow / 1.5 m bull'),
+          'mastodon': ([_M + 'mastodon_cow_rigged.glb', _M + 'mastodon_bull_rigged.glb'], 'shoulder 2.3 m cow / 2.8 m bull'),
+          'flat_headed_peccary': ([_M + 'flat_headed_peccary_rigged.glb'], 'shoulder 0.75 m'),
+          'ground_sloth': ([_M + 'jeffersons_ground_sloth_rigged.glb'], 'hips 1.1 m'),
+          'giant_beaver': ([_M + 'giant_beaver_rigged.glb'], 'length 2 m'),
+          'dire_wolf': ([_M + 'dire_wolf_rigged.glb'], 'shoulder 0.8 m'),
+          'jaguar': ([_M + 'jaguar_rigged.glb'], 'shoulder 0.8 m'),
+          'short_faced_bear': ([_M + 'short_faced_bear_rigged.glb'], 'shoulder 1.6 m'),
+          'wild_turkey': ([_M + 'wild_turkey_gobbler_rigged.glb'], 'height 1 m'),
+          'passenger_pigeon': ([_M + 'passenger_pigeon_rigged.glb'], 'length 0.4 m'),
+          'gray_fox': ([_M + 'gray_fox_rigged.glb'], 'shoulder 0.4 m'),
+          'cottontail': ([_M + 'cottontail_rigged.glb'], 'length 0.4 m'),
+          'beautiful_armadillo': ([_M + 'beautiful_armadillo_rigged.glb'], 'length 1.2 m')}
+for s in species:
+    m = MODELS.get(s['id'])
+    s['models'] = m[0] if m else []
+    s['true_size'] = m[1] if m else None
+    if not m: s['model_note'] = 'no model yet (art chat): use a stand-in or leave out of spawns until built'
 
 inside = np.load(f'{WORK}/inside.npy') if os.path.exists(f'{WORK}/inside.npy') else np.ones((GH, GW), bool)
 features = [f for f in features if inside[int(np.clip(f['pos_xyz'][2] / S, 0, GH - 1)), int(np.clip(f['pos_xyz'][0] / S, 0, GW - 1))]]

@@ -15,7 +15,9 @@ MAP = sys.argv[1]
 S = M.SPACING
 N_ROUTES, MIN_SEP_M = 5, 700          # how many ways up, and how far apart along the mountain
 DROP = 20.0                           # caprock bluff height (game m)
-CORE, FADE = 5, 14                    # corridor half-width / blend distance (px, 2 m each)
+CORE, FADE = 5, 20                    # corridor half-width / blend distance (px, 2 m each); wider fade = ravine sides
+FACE_DEG = 70                         # bluff faces are capped at this slope so the drop spreads over ~7-8 m (renders cleanly)
+SCRAMBLE_DEG = 36                     # the hidden scramble up the deepest cove
 MAX_GRADE = np.tan(np.radians(28))    # corridor grade cap
 WALK_DEG = 50                         # Godot walker floor_max_angle (build chat)
 H0 = np.load(f'{WORK}/carved.npy').astype('float64')
@@ -89,6 +91,25 @@ for a, b in zip(tops[:-1], tops[1:]):
         mg, L = grade_stats(p)
         routes.append({'path': p, 'max_grade_deg_before': round(mg, 1), 'length_m': round(L, 0), 'gap_fill': True})
 routes.sort(key=lambda x: x['path'][0, 0])
+# hidden scramble (gamify, Nov 29): the walled cove at the build chat's (1950, 3610) was a dead-end box canyon, so its
+# head gets one steep, narrow way up onto the plateau: the hidden 5th way up.
+SCRAMBLES_XZ = [(1950.0, 3610.0)]
+for sx, sz in SCRAMBLES_XZ:
+    hr, hc = int(sz / S), int(sx / S)
+    win = (slice(max(0, hr - 160), hr + 161), slice(max(0, hc - 160), hc + 200))
+    sub_cost = (1 + (slope[win] / 18.0) ** 3); sub_cost[water[win]] += 30
+    dist_h = np.hypot(*(np.indices(sub_cost.shape) - np.array([hr - win[0].start, hc - win[1].start])[:, None, None])) * S
+    Hw = H0[win]; top_h = np.percentile(Hw[dist_h < 300], 97)
+    srcs = np.argwhere((Hw > top_h - 4) & (dist_h < 220))                 # plateau top around the cove head
+    flo = np.where((dist_h > 120) & (dist_h < 320) & (Hw < top_h - 40), Hw, np.inf)
+    if not len(srcs) or not np.isfinite(flo).any(): continue
+    m4 = MCP_Geometric(sub_cost); m4.find_costs([tuple(x) for x in srcs[::3]])
+    tr_, tc_ = np.unravel_index(np.argmin(flo), flo.shape)                # the cove floor below the head
+    pth = np.array(m4.traceback((tr_, tc_))) + np.array([win[0].start, win[1].start])
+    mg, L = grade_stats(pth)
+    routes.append({'path': pth, 'max_grade_deg_before': round(mg, 1), 'length_m': round(L, 0), 'scramble': True})
+    print('hidden scramble at', (sx, sz), 'top', (int(pth[0, 1] * S), int(pth[0, 0] * S)), 'bottom', (int(pth[-1, 1] * S), int(pth[-1, 0] * S)), 'length', L)
+routes.sort(key=lambda x: x['path'][0, 0])
 print('routes', [(int(x['path'][0, 0] * S), x['max_grade_deg_before'], x['length_m']) for x in routes])
 
 # ---------- grade each corridor ----------
@@ -103,9 +124,11 @@ for rt in routes:
     pr = np.interp(tt, t, p[:, 0]); pc = np.interp(tt, t, p[:, 1])
     ri, ci = pr.round().astype(int), pc.round().astype(int)
     h = ndimage.uniform_filter1d(H0[ri, ci], 15)
+    scr = rt.get('scramble', False)
+    core, fade = (2, 8) if scr else (CORE, FADE)
     # cap the grade: a few relaxation passes up and down the path
-    for _ in range(200):
-        dh = np.diff(h); lim = MAX_GRADE * S
+    for _ in range(400):
+        dh = np.diff(h); lim = (np.tan(np.radians(SCRAMBLE_DEG)) if scr else MAX_GRADE) * S
         over = np.abs(dh) > lim
         if not over.any(): break
         adj = np.clip(dh, -lim, lim) - dh
@@ -113,10 +136,10 @@ for rt in routes:
     m = np.zeros((GH, GW), bool); m[ri, ci] = True
     d, (nr, nc) = ndimage.distance_transform_edt(~m, return_indices=True)
     prof = np.zeros((GH, GW)); prof[ri, ci] = h
-    w = np.clip(1 - (d - CORE) / FADE, 0, 1)
+    w = np.clip(1 - (d - core) / fade, 0, 1); w = w * w * (3 - 2 * w)      # smoothstep: sloped ravine sides
     sel = w > 0
     H[sel] = H[sel] * (1 - w[sel]) + prof[nr, nc][sel] * w[sel]
-    corr |= d <= CORE + FADE
+    corr |= d <= core + fade
     pts = np.column_stack([ri, ci])[::10]
     rt['pts'] = pts; rt['h'] = h
     rt['max_grade_deg'] = round(float(np.degrees(np.arctan(np.abs(np.diff(h)).max() / S))), 1)
@@ -130,8 +153,10 @@ face = (~plateau) & (dp * S < 220) & (ndimage.maximum_filter(rimdrop * (dp * S <
 U0, HOLD, TAPER = 1.5, 25.0 * K, 70.0 * K                               # cliff starts 1.5 m below the brow
 taper = np.clip(1 - (u - U0 - HOLD) / TAPER, 0, 1) * (u > U0)
 dc = ndimage.distance_transform_edt(~corr) * S
-keep_corr = np.clip(dc / 20.0, 0, 1)                            # no cliff inside corridors, eased over 20 m
-shift = DROP * taper * keep_corr * face
+keep_corr = np.clip(dc / 50.0, 0, 1); keep_corr = keep_corr * keep_corr * (3 - 2 * keep_corr)   # bluff eases out over 50 m into a corridor
+# soft outer edge: the drop fades out over the last ~80 m of the face zone (a hard edge left a trench + reverse wall)
+face_w = np.clip(ndimage.gaussian_filter(face.astype('float64'), 12) * 2, 0, 1) * (~plateau) * np.clip((220 - dp * S) / 80.0, 0, 1)
+shift = DROP * taper * keep_corr * face_w
 newH = H - shift
 band = face & (shift > 0.5)
 barrier = band & (shift > DROP * 0.5)
@@ -150,16 +175,30 @@ def connected(w):
     pv = set(np.unique(lab[plateau & w])) - {0}; vv = set(np.unique(lab[valley_seed & w])) - {0}
     return bool(pv & vv)
 from skimage.graph import MCP_Geometric as _MCP
-corr_wide = ndimage.binary_dilation(corr, iterations=12)
+corr_wide = ndimage.binary_dilation(corr, iterations=28)
 plugs = np.zeros((GH, GW), bool)
 seen_exits = {}
 natural = []
-for it in range(20):
+# spread every bluff face to FACE_DEG: fill the foot of any steeper drop (cone dilation). Done inside the plug loop so
+# the leak check always sees the final faces.
+_k = np.tan(np.radians(FACE_DEG)) * S
+_st = -_k * np.array([[1.4142, 1, 1.4142], [1, 0, 1], [1.4142, 1, 1.4142]])
+def face_cap(Z):
+    for _ in range(14):
+        Zn = np.maximum(Z, ndimage.grey_dilation(Z, structure=_st))
+        if np.abs(Zn - Z).max() < 0.01: return Zn
+        Z = Zn
+    return Z
+for it in range(30):
+    H = face_cap(H)
     wk = walkable(H) & ~corr_wide & inside
     if not connected(wk): break
     m2 = _MCP(np.where(wk, 1.0, -1), fully_connected=False)
-    c2, _ = m2.find_costs([tuple(p) for p in np.argwhere(plateau & wk)[::300]])
-    tg = np.argwhere(valley_seed & wk & np.isfinite(c2))
+    labw, _ = ndimage.label(wk)
+    shared = (set(np.unique(labw[plateau & wk])) & set(np.unique(labw[valley_seed & wk]))) - {0}
+    srcp = np.argwhere(plateau & wk & np.isin(labw, list(shared)))
+    c2, _ = m2.find_costs([tuple(p) for p in srcp[::max(1, len(srcp) // 400)]])
+    tg = np.argwhere(valley_seed & wk & np.isfinite(c2) & np.isin(labw, list(shared)))
     if not len(tg): break
     exits = []
     for t in tg[:: max(1, len(tg) // 60)]:
@@ -199,6 +238,40 @@ for it in range(20):
     H = np.minimum(H, H0 - extra)
     barrier |= plug_zone & (extra > DROP * 0.5)
     print('plug pass', it + 1, 'leaks plugged', len(exits), [(int(e[1] * S), int(e[0] * S)) for e in exits][:6])
+H = face_cap(H)
+gy3, gx3 = np.gradient(H, S); print('max slope after face cap', round(float(np.degrees(np.arctan(np.hypot(gx3, gy3).max()))), 1))
+# thin slivers (< ~18 m wide) left standing between bluff cuts read as fins/pillars: knock them down one at a time,
+# keeping each change only if the escarpment stays sealed
+fin_zone = ndimage.binary_dilation(face | barrier, iterations=int(40 / S)) & ~ndimage.binary_erosion(plateau, iterations=int(30 / S))
+Hop = ndimage.grey_opening(H, size=(9, 9))
+finm = fin_zone & (H - Hop > 6)
+labf, nfin = ndimage.label(ndimage.binary_dilation(finm, iterations=2))
+if nfin:
+    tall = ndimage.maximum(np.where(finm, H - Hop, 0), labf, range(1, nfin + 1))
+    kept = 0
+    for k in np.argsort(tall)[::-1][:60]:
+        if tall[k] < 8: break
+        m = labf == (k + 1)
+        Ht = H.copy(); Ht[m] = np.minimum(H[m], Hop[m] + 1.5); Ht = face_cap(Ht)
+        if not connected(walkable(Ht) & ~corr_wide & inside):
+            H = Ht; kept += 1
+    print('fins found', nfin, '| knocked down', kept)
+# narrow slots (< ~18 m wide, > 8 m deep) where the bluff wrapped into small gullies: fill them one at a time, sealed-checked
+keep_ch = ndimage.binary_dilation(water, iterations=3) | ndimage.binary_dilation(corr, iterations=2)
+Hcl = ndimage.grey_closing(H, size=(9, 9))
+slm = fin_zone & ~keep_ch & (Hcl - H > 8)
+labs, nsl = ndimage.label(ndimage.binary_dilation(slm, iterations=2) & ~keep_ch)
+if nsl:
+    deep = ndimage.maximum(np.where(slm, Hcl - H, 0), labs, range(1, nsl + 1))
+    sz = ndimage.sum(slm, labs, range(1, nsl + 1))
+    filled = 0
+    for k in np.argsort(deep * np.sqrt(sz))[::-1][:120]:
+        if deep[k] < 8: continue
+        m = labs == (k + 1)
+        Ht = H.copy(); Ht[m] = np.maximum(H[m], Hcl[m] - 1.5); Ht = face_cap(Ht)
+        if not connected(walkable(Ht) & ~corr_wide & inside):
+            H = Ht; filled += 1
+    print('slots found', nsl, '| filled', filled)
 ok_with = connected(walkable(H) & inside)
 ok_without = connected(walkable(H) & ~corr_wide & inside)
 print('plateau<->valley walkable with corridors:', ok_with, '| without corridors:', ok_without)
@@ -238,7 +311,7 @@ out = {'coord_note': 'Godot units: X east, Z south, Y up; origin at map top-left
        'check': {'plateau_reachable_via_corridors': ok_with, 'plateau_reachable_without_corridors': ok_without},
        'routes': [{'id': i + 1, 'top_xyz': P(*rt['path'][0]), 'bottom_xyz': P(*rt['path'][-1]), 'length_m': rt['length_m'],
                    'max_grade_deg': rt['max_grade_deg'], 'max_grade_deg_before_grading': rt['max_grade_deg_before'],
-                   'kind': 'natural spur (ungraded)' if rt.get('natural') else 'graded ramp',
+                   'kind': 'natural spur (ungraded)' if rt.get('natural') else ('hidden scramble (narrow, steep, at a cove head)' if rt.get('scramble') else 'graded ramp'),
                    'points_xyz': [P(r, c) for r, c in rt['pts']] + [P(*rt['path'][-1])]} for i, rt in enumerate(routes)],
        'waterfalls_xyz': falls}
 json.dump(out, open(f'{MAP}/terrain/chattooga_escarpment.json', 'w'), indent=1, allow_nan=False)

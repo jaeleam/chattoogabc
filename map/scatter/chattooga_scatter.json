@@ -1,0 +1,299 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin. 4 m rasters: pixel (r, c) covers X 4c..4c+4, Z 4r..4r+4. 2 m rasters as the heightmap.",
+ "trees_png": {
+  "res_m": 4,
+  "R": "trees per hectare = R * 2.0",
+  "G": "dominant species id",
+  "B": "second species id (mix ~70/30)"
+ },
+ "species": [
+  {
+   "id": 1,
+   "name": "American beech",
+   "height_m": [
+    14,
+    28
+   ],
+   "note": "signature tree; smooth grey bark, copper leaves held into winter"
+  },
+  {
+   "id": 2,
+   "name": "Hophornbeam / ironwood",
+   "height_m": [
+    6,
+    14
+   ],
+   "note": "understory"
+  },
+  {
+   "id": 3,
+   "name": "Oak",
+   "height_m": [
+    15,
+    28
+   ],
+   "note": "dry slopes, ridges, opening edges; brown leaves hanging on"
+  },
+  {
+   "id": 4,
+   "name": "Eastern hemlock",
+   "height_m": [
+    15,
+    30
+   ],
+   "note": "coves, north slopes, plateau; dark evergreen"
+  },
+  {
+   "id": 5,
+   "name": "Eastern white pine",
+   "height_m": [
+    18,
+    35
+   ],
+   "note": "plateau tops and ridges"
+  },
+  {
+   "id": 6,
+   "name": "Jack pine (relic)",
+   "height_m": [
+    3,
+    15
+   ],
+   "note": "brow and bare caprock; twisted (art: brow sets A/B, parkland sizes)"
+  },
+  {
+   "id": 7,
+   "name": "Red spruce (relic)",
+   "height_m": [
+    12,
+    22
+   ],
+   "note": "rare; coldest north-facing plateau hollows (art: spruce sheet)"
+  },
+  {
+   "id": 8,
+   "name": "Hickory",
+   "height_m": [
+    15,
+    26
+   ],
+   "note": "scattered in beech forest"
+  },
+  {
+   "id": 9,
+   "name": "Elm / ash",
+   "height_m": [
+    12,
+    25
+   ],
+   "note": "banks and bottomland edges"
+  },
+  {
+   "id": 10,
+   "name": "Magnolia",
+   "height_m": [
+    8,
+    18
+   ],
+   "note": "cove forest"
+  },
+  {
+   "id": 11,
+   "name": "Alder / willow",
+   "height_m": [
+    3,
+    10
+   ],
+   "note": "shrubby; creek banks, bottomland, marsh edges"
+  },
+  {
+   "id": 12,
+   "name": "Birch",
+   "height_m": [
+    8,
+    18
+   ],
+   "note": "bottomland"
+  },
+  {
+   "id": 13,
+   "name": "Atlantic white cedar",
+   "height_m": [
+    10,
+    20
+   ],
+   "note": "dark spires in spring-fed swamps (Summerville Bottoms)"
+  },
+  {
+   "id": 14,
+   "name": "Dead snag",
+   "height_m": [
+    6,
+    20
+   ],
+   "note": "standing dead trunk (art: jack pine snags); burned glades, barrens"
+  }
+ ],
+ "undergrowth_png": {
+  "res_m": 4,
+  "R": "grass and sedge tufts per 100 m2 = R * 0.5",
+  "G": "ferns and shrubs per 100 m2 = G * 0.25"
+ },
+ "pickups_png": {
+  "res_m": 4,
+  "R": "loose sticks per 100 m2 = R * 0.1",
+  "G": "loose stones per 100 m2 = G * 0.1",
+  "note": "separate from chert/iron/coal sites in geology/; a starter supply guaranteed within 400 m of each settled camp"
+ },
+ "boulders_png": {
+  "res_m": 2,
+  "R": "boulders per 100 m2 (all classes) = R * 6/255 (R = 255 -> 6)",
+  "G": "max size class at this spot; mix in smaller classes below it",
+  "size_classes_m": {
+   "1": "small 0.4-0.8 m",
+   "2": "medium 0.8-1.5 m (knee to waist)",
+   "3": "large 1.5-4 m (car-sized)",
+   "4": "giant 5-12 m (house-sized and bigger)"
+  },
+  "suggested_class_mix_at_max": {
+   "4": "10% giant, 25% large, 35% medium, 30% small",
+   "3": "30% large, 40% medium, 30% small",
+   "2": "50% medium, 50% small",
+   "1": "all small"
+  },
+  "where": "Lookout boulder field (giant right under the bluff, thinning downslope); brow caprock; lichen outcrops on the plateau; Rock City (130 m, giant blocks); ridge-crest outcrops; ledges and pavements at POIs"
+ },
+ "keep_clear_png": {
+  "res_m": 2,
+  "R": "255 = no trees, boulders or big scatter (ways up incl. the hidden scramble, streams +3 m, swamps, fords 15 m, game trails, camps 20-60 m, shelters 15 m, landmarks 20 m, POIs 8 m)",
+  "G": "255 = no grass or undergrowth either (water, trail treads, ways up, settled-camp centres)"
+ },
+ "small_scatter_per_ground_slot_per_100m2": {
+  "plateau_duff": {
+   "logs": 0.3,
+   "branches": 3,
+   "cones_husks": 8,
+   "small_mossy_stones": 1.5,
+   "note": "fallen branches, pine/hemlock cones, beech husks"
+  },
+  "sandy_opening": {
+   "logs": 0.05,
+   "branches": 0.5,
+   "flat_slabs": 1,
+   "charred_sticks": 0.5,
+   "note": "bunchgrass from the undergrowth map"
+  },
+  "lichen_sandstone": {
+   "caprock_slabs": 1.5,
+   "silver_deadwood": 0.4,
+   "small_scatter_rocks": 3,
+   "note": "brow pines come from the tree map"
+  },
+  "boulder_field": {
+   "small_scatter_rocks": 5,
+   "logs_jammed": 0.4,
+   "leaves_on_stones": 4,
+   "note": "boulders from chattooga_boulders.png"
+  },
+  "seep_moss": {
+   "mossy_stones": 3,
+   "note": "sedge tussocks from the undergrowth map"
+  },
+  "limestone_rubble": {
+   "limestone_chips": 6,
+   "chert_nodules_decor": 0.3,
+   "note": "collectable chert stays at the geology sites"
+  },
+  "beech_litter": {
+   "logs": 0.4,
+   "branches": 3,
+   "cones_husks": 6,
+   "leaves_on_stones": 1,
+   "note": "leaf litter everywhere, incl. the escarpment slope"
+  },
+  "grass_opening": {
+   "branches": 0.3,
+   "flat_slabs": 0.3,
+   "note": "mostly grass from the undergrowth map"
+  },
+  "bottomland_mud_sedge": {
+   "logs": 0.6,
+   "branches": 2,
+   "note": "driftwood near streams"
+  },
+  "stream_bank_gravel": {
+   "pebbles": 10,
+   "driftwood": 0.5
+  },
+  "ridge_rock": {
+   "small_scatter_rocks": 4,
+   "silver_deadwood": 0.3
+  }
+ },
+ "budget_expected_counts_inside_bounds": {
+  "trees": 768289,
+  "hero_trees": 123,
+  "boulders_all_classes": 133756,
+  "boulders_giant_class4_zone_share_pct": 5.9,
+  "grass_sedge_tufts": 8593108,
+  "ferns_shrubs": 3233171,
+  "loose_sticks": 1557722,
+  "loose_stones": 299101
+ },
+ "models_from_art": {
+  "note": "branch art/animal-library, art/models/. All face +X and are normalized to ~1 m: rotate -90 deg about Y and scale to the true size given.",
+  "boulders": {
+   "4": [
+    "rocks/sandstone_boulder_giant.glb",
+    "about 10 m"
+   ],
+   "3": [
+    "rocks/sandstone_boulder_large.glb",
+    "about 3 m"
+   ],
+   "2": [
+    "rocks/sandstone_boulder_medium.glb",
+    "about 1 m"
+   ],
+   "1": [
+    "rocks/sandstone_boulder_small.glb",
+    "about 0.5 m"
+   ],
+   "rock_shelters": [
+    "rocks/sandstone_shelter_slab.glb",
+    "about 11 m long"
+   ]
+  },
+  "trees": {
+   "6": [
+    [
+     "plants/jack_pine_brow_corkscrew.glb",
+     "plants/jack_pine_brow_dwarf.glb",
+     "plants/jack_pine_brow_s_curve.glb",
+     "plants/jack_pine_brow_creeping.glb",
+     "plants/jack_pine_brow_split_trunk.glb",
+     "plants/jack_pine_brow_half_dead.glb"
+    ],
+    "1-4 m, each on its own sandstone root slab: brow band only"
+   ],
+   "14": [
+    [
+     "plants/jack_pine_snag_standing.glb",
+     "plants/jack_pine_snag_broken_top.glb"
+    ],
+    "12 m / 7 m"
+   ],
+   "missing": "beech, white pine, hemlock, oak, hophornbeam (about 90% of all trees) have no models yet: use stand-ins"
+  },
+  "scatter": {
+   "mossy_log": [
+    "scatter/mossy_log.glb",
+    "about 4 m"
+   ],
+   "chert_nodule": [
+    "scatter/chert_nodule.glb",
+    "fist to head size; retint blue-grey (the model lost its colour)"
+   ]
+  }
+ }
+}
