@@ -177,6 +177,14 @@ Answers `claude/map-data-notes-for-art.md` items 1 and 3, plus the chert note.
   - `scatter/chert_nodule.glb`: whole nodule, now blue-grey under the chalky crust. Still a little pale, so tint it bluer in the material if needed.
   - `scatter/chert_nodule_broken.glb` (new): split open, showing the glassy blue-grey inside. Use it for the collectible pickup or the knapped state.
 
+## 8h. Grass and sedge alpha cards (night, Nov 29)
+`art/cards/`: transparent PNGs with soft edges, the grey background un-mixed from the blade edges so there's no halo, and the base at the bottom edge. These answer map-data item 4 (the openings and the Summerville Bottoms).
+- `grass_low_tuft` (about 30 cm), `grass_arching` (about 60 cm), `grass_tall_seedheads` (about 90 cm)
+- `sedge_tussock_a` and `sedge_tussock_b` (about 50 cm; the two sides of one tussock)
+- **Use:** two or three crossed quads per clump, alpha-scissor or alpha-to-coverage, with wind sway in the shader.
+- The grass cards keep a faint grey line along their bottom edge. It's hidden once sunk into the ground.
+- Preview: `previews/grass_sedge_cards.png`.
+
 ## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
 The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
 
