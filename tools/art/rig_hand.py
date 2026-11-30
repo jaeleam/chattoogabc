@@ -133,7 +133,25 @@ def weld_weights():
         for i in idx: vg.add([int(i)], float(A[i, gi]), 'REPLACE')
         if len(zero): vg.remove([int(i) for i in zero])
     print('WELDED', int((np.bincount(inv) > 1).sum()), 'seam groups')
-if heat_ok: weld_weights()
+def fence_thumb():
+    # keep the palm on the hand bone: thumb weights fade out toward the palm centre and below the thumb's root
+    names_ = [g.name for g in ob.vertex_groups]; gi = {n: i for i, n in enumerate(names_)}
+    th = [gi[n] for n in names_ if n.startswith('thumb')]; hb = gi['hand']
+    P = np.array([v.co for v in me.vertices])
+    side = tsign * P[:, 1]
+    f = np.clip((side - 0.010) / 0.022, 0, 1) * np.clip((P[:, 2] - 0.012) / 0.02, 0, 1)
+    moved = 0
+    for v, k in zip(me.vertices, f):
+        if k >= 0.999: continue
+        tot = 0.0
+        for g in v.groups:
+            if g.group in th:
+                cut = g.weight * (1 - k); g.weight -= cut; tot += cut
+        if tot > 1e-4:
+            ob.vertex_groups[hb].add([v.index], tot + sum(g.weight for g in v.groups if g.group == hb), 'REPLACE'); moved += 1
+    print('THUMB FENCE moved', moved)
+if heat_ok:
+    weld_weights(); fence_thumb(); weld_weights()
 if heat_ok:
     order_w = None
 else:
@@ -163,9 +181,9 @@ sg = curl_sign()
 POSES = {
     'open': {},
     'grip_haft': {**{f'{n}_0{k}': c for n in names for k, c in zip((1, 2, 3), (70, 95, 55))},
-                  'thumb_01': 25, 'thumb_02': 45, 'thumb_03': 35},
+                  'thumb_01': 12, 'thumb_02': 35, 'thumb_03': 30},
     'grip_stone': {**{f'{n}_0{k}': c for n in names for k, c in zip((1, 2, 3), (40, 55, 35))},
-                   'thumb_01': 35, 'thumb_02': 30, 'thumb_03': 20},
+                   'thumb_01': 15, 'thumb_02': 25, 'thumb_03': 18},
 }
 arm.animation_data_create()
 for pname, P in POSES.items():

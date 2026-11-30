@@ -157,6 +157,7 @@ Joe's order for the map trees: **1. beech** (three sizes plus a snag; about half
   - Tools attach to the `hand` bone. Tune the curl angles in Godot if a grip doesn't close on a particular handle.
 - Preview: `previews/fp_hands_poses.png` (top row right hand, bottom row left: open, haft grip, stone grip, each from two angles).
 - **Known look issue:** the skin texture is a little flatter and more yellow than the body's. Tint it in the material to match.
+- **Fixed (Nov 30): a pit in the palm when the hand closed.** The thumb's root bone was pulling palm vertices in. Its weights now fade out toward the palm centre, and the grips tuck the thumb less hard. Re-pull both hand files. Preview: `previews/fp_hands_closed_fixed.png`.
 - `tools/art/rig_hand.py` re-rigs any new hand build (it finds the fingers from the palm outline).
 
 ## 8g. Map-data requests: beech litter, tumbled boulders, chert (night, Nov 29)
