@@ -55,6 +55,14 @@ def main():
         cv2.putText(img, f"Way up {r['id']}", (b[0] + 6, b[1] + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (40, 220, 255), 1, cv2.LINE_AA)
     poly = np.array([P(*q) for q in L("chattooga_bounds.json")["playable_polygon_xz"]], np.int32)
     cv2.polylines(img, [poly], True, (245, 245, 245), 2, cv2.LINE_AA)
+    poi = L("chattooga_poi.json")
+    for lm in poi.get("landmarks", []):
+        p = P(lm["pos_xyz"][0], lm["pos_xyz"][2])
+        cv2.drawMarker(img, p, (60, 60, 230), cv2.MARKER_TRIANGLE_UP, 12, 2, cv2.LINE_AA)
+        for col, th in (((255, 255, 255), 3), ((60, 60, 200), 1)):
+            cv2.putText(img, lm["name"], (p[0] + 7, p[1] + 14), cv2.FONT_HERSHEY_SIMPLEX, 0.42, col, th, cv2.LINE_AA)
+    for r in L("chattooga_ground.json").get("rock_shelters", []):
+        cv2.circle(img, P(r["pos_xyz"][0], r["pos_xyz"][2]), 3, (200, 120, 230), -1, cv2.LINE_AA)
     places = json.load(open(a.places))
     for t_ in places["towns"]:
         x, z = t_["xz"]

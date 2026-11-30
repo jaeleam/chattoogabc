@@ -11,6 +11,12 @@ var creeks: Array = []
 var springs: Array = []
 var ways_up: Array = []
 var ridgelines: Array = []
+var regions := {}        # id -> {name, gameplay, danger_1to5}
+var landmarks: Array = []
+var _regions := PackedByteArray()
+var _reg_w := 0
+var _reg_h := 0
+const REGION_CELL := 8.0  # regions.bin: one byte per 8 m cell
 var _areas := PackedByteArray()
 var _area_w := 0
 var _area_h := 0
@@ -36,7 +42,39 @@ func load_map(map_name: String) -> bool:
 	_area_h = int(size[1])
 	if FileAccess.file_exists(dir + "/areas.bin"):
 		_areas = FileAccess.get_file_as_bytes(dir + "/areas.bin")
+	var poi_path := dir + "/layers/chattooga_poi.json"
+	if FileAccess.file_exists(poi_path):
+		var poi: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(poi_path))
+		for r in poi.get("regions", []):
+			regions[int(r.id)] = r
+		landmarks = poi.get("landmarks", [])
+	if FileAccess.file_exists(dir + "/regions.bin"):
+		_regions = FileAccess.get_file_as_bytes(dir + "/regions.bin")
+		var world := MapConfig.world_size(MapConfig.load_info(map_name))
+		_reg_w = int(ceil((world.x + 2.0) / REGION_CELL))
+		_reg_h = _regions.size() / maxi(_reg_w, 1)
 	return true
+
+
+## The map-data gameplay region here: {name, gameplay, danger_1to5} or {}.
+func region_at(pos: Vector3) -> Dictionary:
+	if _regions.is_empty() or _reg_w == 0:
+		return {}
+	var cx := clampi(int(pos.x / REGION_CELL), 0, _reg_w - 1)
+	var cz := clampi(int(pos.z / REGION_CELL), 0, _reg_h - 1)
+	return regions.get(int(_regions[cz * _reg_w + cx]), {})
+
+
+## Nearest landmark within max_dist: {name, dist, dir} or {}.
+func nearest_landmark(pos: Vector3, max_dist: float) -> Dictionary:
+	var best := {}
+	var best_d := max_dist
+	for l in landmarks:
+		var d := Vector2(pos.x, pos.z).distance_to(Vector2(l.pos_xyz[0], l.pos_xyz[2]))
+		if d < best_d:
+			best_d = d
+			best = {"name": l.name, "dist": d, "dir": compass(Vector2(l.pos_xyz[0] - pos.x, l.pos_xyz[2] - pos.z))}
+	return best
 
 
 func area_at(pos: Vector3) -> String:

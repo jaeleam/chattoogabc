@@ -75,6 +75,17 @@ func build(layers_dir: String, _places: Places) -> void:
 			_pillar(p, 16.0, col)
 			var title := "%s (%s)" % [String(c.type).replace("_", " ").capitalize(), c.get("size", "")]
 			_label(title + "\n" + String(c.get("people", "")), p + Vector3(0, 21.0, 0), col, 3000.0, 1.3)
+	var poi = _load(layers_dir + "/chattooga_poi.json")
+	if poi:
+		_build_landmarks(poi.get("landmarks", []))
+		_build_pois(poi.get("pois", []))
+	var ground = _load(layers_dir + "/chattooga_ground.json")
+	if ground:
+		for r in ground.get("rock_shelters", []):
+			var p := Vector3(r.pos_xyz[0], r.pos_xyz[1], r.pos_xyz[2])
+			_pillar(p, 10.0, Color(0.95, 0.55, 0.85))
+			_label("Rock shelter %d%s" % [r.id, " (rock house)" if String(r.kind).begins_with("rock house") else ""],
+				p + Vector3(0, 14.0, 0), Color(0.95, 0.6, 0.9), 1500.0, 1.1)
 	_build_backdrop(layers_dir.get_base_dir())
 	var esc = _load(layers_dir + "/chattooga_escarpment.json")
 	if esc:
@@ -170,6 +181,54 @@ func _build_swamps(swamps: Array) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	print("MapLayers: %d of %d swamp patches drawn" % [n, swamps.size()])
+
+
+# --- Gameplay layer ------------------------------------------------------------
+
+const POI_COLOR := {
+	"burned_glade": Color(0.25, 0.22, 0.2), "bone_scatter": Color(0.95, 0.93, 0.85),
+	"rock_ledge_shelter": Color(0.9, 0.6, 0.85), "ledge_overlook": Color(1.0, 0.8, 0.3),
+	"giant_beech": Color(0.75, 0.45, 0.2), "sinkhole": Color(0.35, 0.3, 0.45),
+	"deadfall_tangle": Color(0.5, 0.35, 0.2), "canebrake": Color(0.6, 0.75, 0.3),
+	"slough": Color(0.3, 0.5, 0.55), "beaver_dam": Color(0.55, 0.4, 0.25),
+	"caprock_pavement": Color(0.85, 0.8, 0.7), "plateau_bog": Color(0.4, 0.6, 0.35),
+}
+
+
+## Landmarks are always shown: a stand-in rock silhouette at the suggested height until the
+## hero meshes exist. Their labels go with the markers (M).
+func _build_landmarks(landmarks: Array) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.55, 0.50, 0.44)
+	mat.roughness = 1.0
+	for l in landmarks:
+		var p := Vector3(l.pos_xyz[0], l.pos_xyz[1], l.pos_xyz[2])
+		var h: float = float(l.get("silhouette_height_m", 10.0))
+		if h < 2.0:  # a terrain feature (a knob, a sink): label only
+			_label(String(l.name), p + Vector3(0, 12.0, 0), Color(1.0, 0.95, 0.75), 5000.0, 2.2)
+			continue
+		var mi := MeshInstance3D.new()
+		var m := CylinderMesh.new()
+		m.top_radius = h * 0.25
+		m.bottom_radius = h * 0.45
+		m.height = h
+		m.radial_segments = 7
+		m.rings = 1
+		mi.mesh = m
+		mi.material_override = mat
+		mi.position = p + Vector3(0, h * 0.5 - 1.0, 0)
+		mi.rotation.y = float(hash(l.name) % 628) / 100.0
+		mi.name = "Landmark_" + String(l.name).validate_node_name()
+		add_child(mi)
+		_label(String(l.name), p + Vector3(0, h + 6.0, 0), Color(1.0, 0.95, 0.75), 5000.0, 2.2)
+
+
+func _build_pois(pois: Array) -> void:
+	for q in pois:
+		var p := Vector3(q.pos_xyz[0], q.pos_xyz[1], q.pos_xyz[2])
+		var col: Color = POI_COLOR.get(q.type, Color.MAGENTA)
+		_pillar(p, 5.0, col)
+		_label(String(q.type).replace("_", " ").capitalize(), p + Vector3(0, 7.0, 0), col.lightened(0.3), 600.0, 0.8)
 
 
 # --- Backdrop ----------------------------------------------------------------

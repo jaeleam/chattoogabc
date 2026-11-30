@@ -20,14 +20,15 @@ The built terrain is committed, so it opens and plays straight away.
 ## Maps
 | Map | Scene | What it is |
 |---|---|---|
-| **Map v2, wider inner valley** (main) | `scenes/main.tscn` | **11.52 × 5.90 km** (5759 × 2948 at 2 m), 18 Terrain3D regions, heights 0–377 m. Near-real heights, uneven west–east squeeze with the strip under Lookout at near-real width, walkable ridge crests, Lookout bluff with four ways up, playable edge from `chattooga_bounds.json`. |
-| Previous v2 | `scenes/main_v2_previous.tscn` | The 10.47 km version from before the inner valley was widened, with its own layers. Kept so F2 can compare the stretch under Lookout. |
+| **Map v2** | `scenes/main.tscn` | **11.52 × 5.90 km** (5759 × 2948 at 2 m), 18 Terrain3D regions, heights 0–377 m. Near-real heights, uneven west–east squeeze with the strip under Lookout at near-real width, walkable ridge crests, Lookout bluff with four ways up, playable edge from `chattooga_bounds.json`. Built from map-data `623093e`. |
+
+The earlier comparison maps (v1, the widened test and the 10.47 km v2) are retired; F2 does nothing until there's something to compare.
 
 ## What's placed from the map-data layers (v2)
 All positions come straight from the JSON files (X east, Z south, meters, NW corner at the origin). Copies live in `terrain/v2/layers/`.
 - **Playable edge:** invisible walls along `playable_polygon_xz`, one per segment. The walker is also kept inside the polygon. Tested: walking north into the edge stops at z = 500.9 (edge at 500).
 - **Water:** a flat ribbon along each of the 113 stream centerlines, at its water height and `width_m`. Always on. No swimming yet: you walk on the channel bed.
-- **Swamps:** a flat water plane at `water_y` inside each of the 29 outlines in `water/chattooga_swamps.json`.
+- **Swamps:** a flat water plane at `water_y` inside each outline in `water/chattooga_swamps.json` (30 patches, including Summerville Bottoms).
 - **Markers (M toggles):**
   - Resource sites: caves (with mouth direction), chert quarries and nodules, iron, coal.
   - Fauna features: springs, mineral licks, grazing grounds, fords, dens with species.
@@ -35,6 +36,13 @@ All positions come straight from the JSON files (X east, Z south, meters, NW cor
   - Waterfalls.
   - People's camps (14: settled, nomadic, hostile), from `people/chattooga_camps.json`.
 - **Backdrop:** map-data's 16 m backdrop, thinned to 32 m (953 × 810), drawn as one mesh 10 km past every edge. The play area is sunk 40 m beneath the detailed terrain. Built by `tools/build_backdrop.gd` into `terrain/v2/backdrop.bin`.
+- **Ground textures:** painted from map-data's `ground/chattooga_ground_control.png`. It's encoded into Terrain3D's control map (base, overlay, blend) by a short Python step into `data/ground/control_terrain3d.bin`, then `build_map.gd --control-raw`. 11 slots (`terrain/ground_assets.tres`):
+  - Slots 0–4 use the art chat's textures (duff, sandy opening, lichen sandstone, boulder field, seep moss). They're seam-healed and packed by `tools/prototype/prep_ground_textures.py` into `terrain/textures/ground/`.
+  - Slots 5–10 (limestone rubble, beech litter, grass opening, bottomland mud and sedge, stream-bank gravel, ridge rock) use their fallback slot's texture, tinted, until their art exists. To swap one in, drop `<slot_name>_albedo_height.png` and `<slot_name>_normal_rough.png` into `terrain/textures/ground/` and rebuild with `--ground`. The map doesn't change.
+- **Gameplay layer** (`poi/chattooga_poi.json`):
+  - The readout names the region (with its danger rating) from `chattooga_regions.png`, and the nearest landmark within 400 m.
+  - The 10 landmarks stand as rough stone silhouettes at `silhouette_height_m` until the hero meshes exist. They're always visible, and they're on the map.
+  - The ~470 POIs (12 types) and the 12 rock shelters from `ground/chattooga_ground.json` are markers (M).
 - **Readout names:** area, nearest named creek, nearest modern town, plus "on Way up N" or "on a ridge path" when you're on one.
 
 Stream heights: fixed in map-data (Nov 29). Every point is at or above the carved ground, checked with bilinear sampling. `map_layers.gd` keeps a 5 cm never-below-ground safety net.
@@ -50,7 +58,7 @@ Stream heights: fixed in map-data (Nov 29). Every point is at or above the carve
 | Tab | full map (a small map is always in the top-right corner, with your position and heading) |
 | T | start or stop the crossing timer (elapsed time, straight-line and walked distance) |
 | F1 | next survey point: plateau top → escarpment foot → valley floor → Taylor's crest → under Lookout at z = 1.2 and 2.95 km (looking west, then east) → Way up 1–4 (bottom, facing up) → a valley ridge path |
-| F2 | switch between the current map and the previous v2 (same survey point) |
+| F2 | switch to a comparison map, when there is one |
 | M | show or hide the markers |
 | Esc | free the mouse |
 
@@ -64,8 +72,11 @@ When `map/` changes, merge `map-data` into this branch, then from the repo root:
 ```
 git lfs pull
 bash godot/tools/sync_map_data.sh
-godot --headless --path godot --script res://tools/build_map.gd -- --height=res://data/terrain/chattooga_height_carved_meters.exr --name=v2 --label="Map v2 (wider inner valley)" --switch-to=v2_previous --vsq=1.25 --vsq-west=1.15
-cp map/terrain/chattooga_bounds.json map/terrain/chattooga_escarpment.json map/geology/chattooga_resources.json map/fauna/chattooga_fauna.json map/water/chattooga_streams.json map/water/chattooga_swamps.json map/people/chattooga_camps.json godot/terrain/v2/layers/
+python3 -c "import cv2,numpy as n; c=cv2.imread('godot/data/ground/chattooga_ground_control.png',-1).astype(n.uint32); ((c[:,:,2]<<27)|(c[:,:,1]<<22)|(c[:,:,0]<<14)).astype('<u4').tofile('godot/data/ground/control_terrain3d.bin')"
+godot --headless --path godot --script res://tools/build_map.gd -- --height=res://data/terrain/chattooga_height_carved_meters.exr --control-raw=res://data/ground/control_terrain3d.bin --ground=res://terrain/v2/layers/chattooga_ground.json --name=v2 --label="Map v2" --vsq=1.25 --vsq-west=1.15
+cp map/terrain/chattooga_bounds.json map/terrain/chattooga_escarpment.json map/geology/chattooga_resources.json map/fauna/chattooga_fauna.json map/water/chattooga_streams.json map/water/chattooga_swamps.json map/people/chattooga_camps.json map/ground/chattooga_ground.json map/poi/chattooga_poi.json godot/terrain/v2/layers/
+python3 -c "import cv2; r=cv2.imread('map/poi/chattooga_regions.png',-1); r[2::4,2::4].copy().tofile('godot/terrain/v2/regions.bin')"
+python3 godot/tools/prototype/build_minimap.py --heights map/terrain/chattooga_height_carved_16bit.png --hmax 377.1 --layers godot/terrain/v2/layers --places godot/terrain/v2/places.json --out godot/terrain/v2/minimap.png
 godot --headless --path godot --script res://tools/build_backdrop.gd -- --exr=res://data/backdrop/chattooga_backdrop_16m_meters.exr --meta=res://data/backdrop/chattooga_backdrop_meta.json --map=v2
 MAP_TRANSFORM=map/terrain/chattooga_transform.npz python3 godot/tools/prototype/build_places.py --heights map/terrain/chattooga_height_carved_16bit.png --map-dir map --out godot/terrain/v2
 ```
@@ -88,10 +99,11 @@ MAP_TRANSFORM=map/terrain/chattooga_transform.npz python3 godot/tools/prototype/
 ```
 addons/terrain_3d/   Terrain3D 1.1.0
 data/                copy of ../map layers (git-ignored; filled by tools/sync_map_data.sh)
-scenes/              main.tscn (current map), main_v2_previous.tscn (before the widening), player.tscn, hud.tscn
+scenes/              main.tscn (map v2), player.tscn, hud.tscn
 scripts/             main.gd (edge, walls, survey points), map_layers.gd (water + markers), places.gd,
                      player.gd, hud.gd, map_config.gd
-terrain/             v2/ and v2_previous/: Terrain3D data, map_info.json, places.json, areas.bin, layers/, backdrop;
+terrain/             v2/: Terrain3D data, map_info.json, places.json, areas.bin, regions.bin, minimap, layers/, backdrop;
+                     ground_assets.tres + textures/ground/ (the 11 ground slots);
                      shared placeholder material and textures
 tools/               build_map.gd, build_backdrop.gd, sync_map_data.sh, make_test_heightmap.gd
 tools/prototype/     build_places.py (area names), widen_ridges.py (the scale test that led to v2)

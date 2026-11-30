@@ -1,5 +1,20 @@
 # Godot build → map-data
 
+## Ground and gameplay layers in (Nov 29, late)
+Re-synced all of `map/` at `623093e` and rebuilt. Wired in:
+- **Ground control map → Terrain3D control map:** your R/G/B (base, overlay, blend) is encoded as `base<<27 | overlay<<22 | blend<<14`, the format Terrain3D 1.1 uses. I checked it against `Terrain3DUtil.enc_*`.
+  - All 11 slots are wired. Slots 0–4 use the art chat's textures (seam-healed and packed).
+  - Slots 5–10 use your fallback chain with a tint, so a new texture drops in without touching the map. Slot 9 resolves to 5, then 3.
+- **Regions:** `chattooga_regions.png`, stored at 8 m, drives the readout's region name and danger rating.
+- **Landmarks:** the 10 landmarks stand as rough stone silhouettes at `silhouette_height_m` until the hero meshes exist. Sentinel Knob and The Sink (height 0) get a label only. They're also on the in-game map.
+- **Markers (M):** the ~470 POIs and the 12 rock shelters.
+- **Swamps:** all 30 patches draw, Summerville Bottoms included.
+- **Not yet:** the boulder density map (`chattooga_boulders.png`). It's waiting on boulder meshes, or on stand-in boulders if Joe wants them; I'll honour the keep-clear channel.
+
+**One look note, for you or the art chat:** from a distance, the valley's slot 7 (grass opening) and slot 6 (beech litter) are strongly contrasting patches, with soft edges only 6–10 m wide. That reads a bit like camouflage until trees and grass scatter arrive. Wider or noisier transitions between 6 and 7 on the valley floor (say 20–40 m) would help.
+
+---
+
 ## Joe's walk: the caprock bluff faces (Nov 29, night)
 Joe's screenshots from two spots. On the bluff faces he saw streaky, "missing texture" vertical curtains with saw-tooth slivers and what looked like gaps. Some of them he couldn't climb over or get around.
 

@@ -9,7 +9,11 @@ extends SceneTree
 ##   --spacing=2.0      Meters between heightmap pixels (vertex spacing).
 ##   --scale=1.0        Multiply heights on import.
 ##   --offset=0.0       Add to heights on import.
-##   --control=PATH     Optional Terrain3D control map EXR (texture splat), later.
+##   --control=PATH     Optional Terrain3D control map EXR (texture splat).
+##   --control-raw=PATH Control map as raw little-endian uint32 per heightmap pixel (Terrain3D bit layout:
+##                      base<<27 | overlay<<22 | blend<<14), e.g. from map-data's ground control PNG.
+##   --ground=PATH      map-data chattooga_ground.json: builds the 11 texture slots (slots without art use
+##                      their fallback slot's texture, tinted) from terrain/textures/ground/.
 ##   --color=PATH       Optional color map PNG, later.
 ##   --name=v1          Map folder under res://terrain/ (v1 is the main map; others are tests).
 ##   --label=TEXT       Name shown in the readout.
@@ -84,7 +88,14 @@ func _run() -> void:
 
 	var fresh := args.has("rebuild-assets")
 	var material := _make_material(fresh)
-	var assets := _make_assets(fresh)
+	var assets: Terrain3DAssets
+	if args.has("ground"):
+		assets = _make_ground_assets(args.ground)
+		material.auto_shader_enabled = false
+		material.texture_filtering = Terrain3DMaterial.LINEAR_ANISOTROPIC
+		ResourceSaver.save(material, material.resource_path)
+	else:
+		assets = _make_assets(fresh)
 
 	var terrain := Terrain3D.new()
 	terrain.name = "Terrain3D"
@@ -101,6 +112,13 @@ func _run() -> void:
 	var images: Array[Image] = [img, null, null]
 	if args.has("control"):
 		images[Terrain3DRegion.TYPE_CONTROL] = Terrain3DUtil.load_image(args.control, ResourceLoader.CACHE_MODE_IGNORE)
+	if args.has("control-raw"):
+		var bytes := FileAccess.get_file_as_bytes(args["control-raw"])
+		if bytes.size() == img.get_width() * img.get_height() * 4:
+			images[Terrain3DRegion.TYPE_CONTROL] = Image.create_from_data(img.get_width(), img.get_height(), false, Image.FORMAT_RF, bytes)
+			print("build_map: control map loaded (%d px)" % (bytes.size() / 4))
+		else:
+			printerr("build_map: control map size mismatch: %d bytes for %dx%d" % [bytes.size(), img.get_width(), img.get_height()])
 	if args.has("color"):
 		images[Terrain3DRegion.TYPE_COLOR] = Terrain3DUtil.load_image(args.color, ResourceLoader.CACHE_MODE_IGNORE)
 
@@ -177,6 +195,46 @@ func _make_assets(fresh: bool) -> Terrain3DAssets:
 		a.set_texture_asset(i, ta)
 	ResourceSaver.save(a, path)
 	return load(path)
+
+
+## Ground texture slots from map-data's chattooga_ground.json. Packed textures live in
+## res://terrain/textures/ground/<name>_albedo_height.png and <name>_normal_rough.png.
+func _make_ground_assets(ground_json: String) -> Terrain3DAssets:
+	var path := "res://terrain/ground_assets.tres"
+	var g: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ground_json))
+	var slots: Array = g.slots
+	var by_id := {}
+	for sl in slots:
+		by_id[int(sl.id)] = sl
+	# A gentle tint so stand-in slots are distinguishable from the slot they borrow.
+	# Tints keep stand-in slots distinguishable from the slot they borrow, and calm the brightest
+	# art (the sand reads near-white from a distance; valley-wide beech litter reads too orange).
+	var tints := {"sandy_opening": Color(0.74, 0.71, 0.65), "limestone_rubble": Color(0.80, 0.82, 0.85),
+		"beech_litter": Color(0.95, 0.88, 0.82), "grass_opening": Color(0.60, 0.55, 0.40),
+		"bottomland_mud_sedge": Color(0.50, 0.46, 0.30), "stream_bank_gravel": Color(0.85, 0.85, 0.88),
+		"ridge_rock": Color(0.88, 0.85, 0.80)}
+	var a := Terrain3DAssets.new()
+	for sl in slots:
+		var src: Dictionary = sl
+		var hops := 0
+		while not _ground_files_exist(src.name) and src.get("fallback_slot_until_made") != null and hops < 8:
+			src = by_id[int(src.fallback_slot_until_made)]
+			hops += 1
+		var ta := Terrain3DTextureAsset.new()
+		ta.name = sl.name
+		ta.albedo_texture = load("res://terrain/textures/ground/%s_albedo_height.png" % src.name)
+		ta.normal_texture = load("res://terrain/textures/ground/%s_normal_rough.png" % src.name)
+		ta.uv_scale = 1.0 / 3.0  # each texture covers ~3 m of ground
+		ta.albedo_color = tints.get(sl.name, Color(1, 1, 1))
+		if src.name != sl.name:
+			print("build_map: ground slot %d %s -> stand-in %s" % [sl.id, sl.name, src.name])
+		a.set_texture_asset(int(sl.id), ta)
+	ResourceSaver.save(a, path)
+	return load(path)
+
+
+func _ground_files_exist(slot_name: String) -> bool:
+	return ResourceLoader.exists("res://terrain/textures/ground/%s_albedo_height.png" % slot_name)
 
 
 func _pixel_texture(tex_name: String, light: Color, dark: Color, seed_i: int) -> Texture2D:

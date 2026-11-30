@@ -73,6 +73,9 @@ func _describe(p: Vector3) -> String:
 	if not places:
 		return ""
 	var parts := PackedStringArray()
+	var reg := places.region_at(p)
+	if not reg.is_empty():
+		parts.append("%s (danger %d/5)" % [reg.name, int(reg.get("danger_1to5", 0))])
 	var area := places.area_at(p)
 	if area != "":
 		parts.append(area)
@@ -81,6 +84,9 @@ func _describe(p: Vector3) -> String:
 		parts.append("on %s to the plateau" % places.ways_up[way.index].name)
 	elif not places.nearest_line(p, places.ridgelines, 20.0).is_empty():
 		parts.append("on a ridge path")
+	var lm := places.nearest_landmark(p, 400.0)
+	if not lm.is_empty():
+		parts.append("at %s" % lm.name if lm.dist < 40.0 else "%s %.0f m %s" % [lm.name, lm.dist, lm.dir])
 	var creek := places.nearest_creek(p)
 	if not creek.is_empty():
 		parts.append(("on " if creek.dist < 15.0 else "by ") + String(creek.name))
