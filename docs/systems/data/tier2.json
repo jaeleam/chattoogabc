@@ -1,0 +1,1055 @@
+{
+ "_about": "Seven Sages tier 2 systems data, DRAFT for Joe's markup (systems design chat, 2026-11-30). Spec: docs/systems/tier2-spec.md. Not for the build until hunting exists.",
+ "new_equip_slots": [
+  "head",
+  "hands"
+ ],
+ "tier1_protection": {
+  "reed_cape": 1,
+  "bark_kilt": 1,
+  "fibre_sandals": 0
+ },
+ "new_items": {
+  "meat": {
+   "name": "Raw Meat",
+   "type": "res",
+   "stack": 10
+  },
+  "cooked_meat": {
+   "name": "Cooked Meat",
+   "type": "food",
+   "stack": 10
+  },
+  "dried_meat": {
+   "name": "Dried Meat",
+   "type": "food",
+   "stack": 20
+  },
+  "bone": {
+   "name": "Bone",
+   "type": "res",
+   "stack": 20
+  },
+  "antler": {
+   "name": "Antler",
+   "type": "res",
+   "stack": 5
+  },
+  "sinew": {
+   "name": "Sinew",
+   "type": "res",
+   "stack": 30
+  },
+  "fat": {
+   "name": "Fat",
+   "type": "res",
+   "stack": 20
+  },
+  "raw_hide": {
+   "name": "Raw Hide",
+   "type": "res",
+   "stack": 5
+  },
+  "fur_pelt": {
+   "name": "Fur Pelt",
+   "type": "res",
+   "stack": 5
+  },
+  "leather": {
+   "name": "Leather",
+   "type": "res",
+   "stack": 20
+  },
+  "cured_fur": {
+   "name": "Cured Fur",
+   "type": "res",
+   "stack": 10
+  },
+  "feathers": {
+   "name": "Feathers",
+   "type": "res",
+   "stack": 40
+  },
+  "worked_clay": {
+   "name": "Worked Clay",
+   "type": "res",
+   "stack": 20
+  },
+  "bow_stave": {
+   "name": "Bow Stave",
+   "type": "res",
+   "stack": 5
+  },
+  "log": {
+   "name": "Log",
+   "type": "res",
+   "stack": 5
+  },
+  "spear_point": {
+   "name": "Large Spear Point",
+   "type": "res",
+   "stack": 5
+  },
+  "arrowhead": {
+   "name": "Arrowhead",
+   "type": "res",
+   "stack": 40
+  },
+  "clay_bowl_unfired": {
+   "name": "Unfired Bowl",
+   "type": "res",
+   "stack": 5
+  },
+  "clay_pot_unfired": {
+   "name": "Unfired Pot",
+   "type": "res",
+   "stack": 3
+  },
+  "storage_jar_unfired": {
+   "name": "Unfired Storage Jar",
+   "type": "res",
+   "stack": 1
+  },
+  "hide_scraper": {
+   "name": "Hide Scraper",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "scrape",
+    "cut"
+   ],
+   "power": {
+    "cut": 2
+   },
+   "damage": 4
+  },
+  "flint_digger": {
+   "name": "Flint Digger",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "dig"
+   ],
+   "power": {
+    "dig": 8
+   },
+   "damage": 3,
+   "aim": "ground"
+  },
+  "knapping_kit": {
+   "name": "Knapping Kit",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "knap"
+   ]
+  },
+  "butchering_knife": {
+   "name": "Butchering Knife",
+   "type": "weapon",
+   "stack": 1,
+   "does": [
+    "cut",
+    "chop"
+   ],
+   "power": {
+    "cut": 6,
+    "chop": 2
+   },
+   "damage": 12,
+   "reach": 1.4
+  },
+  "flint_axe": {
+   "name": "Flint Axe",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "chop",
+    "hammer"
+   ],
+   "power": {
+    "chop": 12,
+    "hammer": 4
+   },
+   "damage": 16,
+   "reach": 1.9
+  },
+  "chert_spear": {
+   "name": "Chert-Tipped Spear",
+   "type": "weapon",
+   "stack": 1,
+   "does": [
+    "stab"
+   ],
+   "damage": 22,
+   "reach": 2.6
+  },
+  "sewing_kit": {
+   "name": "Sewing Kit",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "sew"
+   ]
+  },
+  "atlatl": {
+   "name": "Atlatl",
+   "type": "weapon",
+   "stack": 1,
+   "ammo": "dart"
+  },
+  "dart": {
+   "name": "Dart",
+   "type": "ammo",
+   "stack": 10,
+   "stack_with_quiver": 40,
+   "damage": 28,
+   "range_m": 30
+  },
+  "bow": {
+   "name": "Bow",
+   "type": "weapon",
+   "stack": 1,
+   "ammo": "arrow",
+   "draw_s": 0.8
+  },
+  "arrow": {
+   "name": "Arrow",
+   "type": "ammo",
+   "stack": 10,
+   "stack_with_quiver": 40,
+   "damage": 24,
+   "range_m": 40
+  },
+  "quiver": {
+   "name": "Quiver",
+   "type": "gear",
+   "stack": 1
+  },
+  "drink_pouch": {
+   "name": "Leather Drink Pouch",
+   "type": "water",
+   "stack": 1,
+   "charges": 8,
+   "drink": 35.0
+  },
+  "hide_backpack": {
+   "name": "Hide Backpack",
+   "type": "gear",
+   "stack": 1,
+   "pack_slots": 8
+  },
+  "fishing_pole": {
+   "name": "Fishing Pole",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "fish"
+   ]
+  },
+  "snare": {
+   "name": "Snare",
+   "type": "camp",
+   "stack": 5
+  },
+  "clay_bowl": {
+   "name": "Clay Bowl",
+   "type": "gear",
+   "stack": 5
+  },
+  "clay_pot": {
+   "name": "Clay Pot",
+   "type": "water",
+   "stack": 1,
+   "charges": 10,
+   "drink": 35.0,
+   "does": [
+    "boil"
+   ]
+  },
+  "storage_jar": {
+   "name": "Storage Jar",
+   "type": "camp",
+   "stack": 1,
+   "storage_slots": 8
+  },
+  "fur_hat": {
+   "name": "Wolf-Fur Hat",
+   "type": "wear",
+   "slot": "head",
+   "stack": 1,
+   "warmth": 4,
+   "protection": 2
+  },
+  "fur_mantle": {
+   "name": "Fur Mantle and Hide Vest",
+   "type": "wear",
+   "slot": "chest",
+   "stack": 1,
+   "warmth": 12,
+   "protection": 4
+  },
+  "leather_bracers": {
+   "name": "Leather Bracers",
+   "type": "wear",
+   "slot": "hands",
+   "stack": 1,
+   "warmth": 2,
+   "protection": 2
+  },
+  "hide_kilt": {
+   "name": "Hide Kilt with Fur Panel",
+   "type": "wear",
+   "slot": "legs",
+   "stack": 1,
+   "warmth": 6,
+   "protection": 2
+  },
+  "fur_footwraps": {
+   "name": "Fur and Hide Foot-Wraps",
+   "type": "wear",
+   "slot": "feet",
+   "stack": 1,
+   "warmth": 4,
+   "protection": 1
+  },
+  "large_campfire": {
+   "name": "Large Campfire",
+   "type": "camp",
+   "stack": 1,
+   "warmth": 40,
+   "light_range": 16,
+   "max_fuel": 16
+  },
+  "tanning_station": {
+   "name": "Hide Tanning Station",
+   "type": "camp",
+   "stack": 1,
+   "slots": 2
+  },
+  "drying_rack": {
+   "name": "Drying and Smoking Rack",
+   "type": "camp",
+   "stack": 1,
+   "slots": 6,
+   "smoke_within_m": 4
+  },
+  "cooking_spit": {
+   "name": "Cooking Spit",
+   "type": "camp",
+   "stack": 1
+  },
+  "clay_pit": {
+   "name": "Clay Pit",
+   "type": "camp",
+   "stack": 1
+  },
+  "fur_tent_small": {
+   "name": "One-Person Fur Tent",
+   "type": "camp",
+   "stack": 1,
+   "warmth": 25,
+   "rest": true,
+   "sleeps": 1
+  },
+  "fur_lodge_family": {
+   "name": "Family Fur Lodge",
+   "type": "camp",
+   "stack": 1,
+   "warmth": 30,
+   "rest": true,
+   "sleeps": 4
+  },
+  "fur_lodge_large": {
+   "name": "Large Fur Lodge",
+   "type": "camp",
+   "stack": 1,
+   "warmth": 35,
+   "rest": true,
+   "sleeps": 8
+  },
+  "fur_sleeping_bag": {
+   "name": "Fur Sleeping Bag",
+   "type": "camp",
+   "stack": 1,
+   "sleep": true,
+   "sleep_warmth": 20
+  }
+ },
+ "recipes": [
+  {
+   "out": "hide_scraper",
+   "n": 1,
+   "cost": {
+    "chert": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone"
+   ],
+   "station": null,
+   "time_s": 3
+  },
+  {
+   "out": "flint_digger",
+   "n": 1,
+   "cost": {
+    "chert": 1,
+    "stick": 1,
+    "cordage": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "knapping_kit",
+   "n": 1,
+   "cost": {
+    "antler": 1,
+    "cordage": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "knapping_kit",
+   "n": 1,
+   "cost": {
+    "bone": 2,
+    "cordage": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "butchering_knife",
+   "n": 1,
+   "cost": {
+    "chert": 2,
+    "cordage": 1
+   },
+   "tools": [
+    "knapping_kit"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "spear_point",
+   "n": 1,
+   "cost": {
+    "chert": 2
+   },
+   "tools": [
+    "knapping_kit"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "arrowhead",
+   "n": 4,
+   "cost": {
+    "chert": 1
+   },
+   "tools": [
+    "knapping_kit"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "flint_axe",
+   "n": 1,
+   "cost": {
+    "chert": 3,
+    "sapling": 1,
+    "sinew": 2,
+    "pitch": 1
+   },
+   "tools": [
+    "knapping_kit"
+   ],
+   "station": null,
+   "time_s": 8
+  },
+  {
+   "out": "chert_spear",
+   "n": 1,
+   "cost": {
+    "wooden_spear": 1,
+    "spear_point": 1,
+    "sinew": 1,
+    "pitch": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "atlatl",
+   "n": 1,
+   "cost": {
+    "stick": 1,
+    "antler": 1,
+    "sinew": 1
+   },
+   "tools": [
+    "butchering_knife"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "dart",
+   "n": 2,
+   "cost": {
+    "sapling": 1,
+    "arrowhead": 2,
+    "sinew": 2,
+    "feathers": 2
+   },
+   "tools": [
+    "butchering_knife"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "bow_stave",
+   "n": 1,
+   "cost": {
+    "sapling": 1
+   },
+   "tools": [],
+   "station": "drying_rack",
+   "time_s": 600
+  },
+  {
+   "out": "bow",
+   "n": 1,
+   "cost": {
+    "bow_stave": 1,
+    "sinew": 3
+   },
+   "tools": [
+    "butchering_knife"
+   ],
+   "station": null,
+   "time_s": 8
+  },
+  {
+   "out": "arrow",
+   "n": 4,
+   "cost": {
+    "sapling": 1,
+    "arrowhead": 4,
+    "sinew": 2,
+    "feathers": 4
+   },
+   "tools": [
+    "butchering_knife"
+   ],
+   "station": null,
+   "time_s": 6
+  },
+  {
+   "out": "quiver",
+   "n": 1,
+   "cost": {
+    "leather": 2,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "sewing_kit",
+   "n": 1,
+   "cost": {
+    "bone": 2,
+    "sinew": 2
+   },
+   "tools": [
+    "butchering_knife"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "drink_pouch",
+   "n": 1,
+   "cost": {
+    "leather": 2,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "hide_backpack",
+   "n": 1,
+   "cost": {
+    "leather": 4,
+    "sinew": 2,
+    "cordage": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 8
+  },
+  {
+   "out": "fishing_pole",
+   "n": 1,
+   "cost": {
+    "sapling": 1,
+    "cordage": 3,
+    "bone": 1
+   },
+   "tools": [
+    "butchering_knife"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "snare",
+   "n": 1,
+   "cost": {
+    "cordage": 3,
+    "stick": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 3,
+   "placed": true
+  },
+  {
+   "out": "leather",
+   "n": 1,
+   "cost": {
+    "raw_hide": 1,
+    "fat": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240
+  },
+  {
+   "out": "cured_fur",
+   "n": 1,
+   "cost": {
+    "fur_pelt": 1,
+    "fat": 1
+   },
+   "tools": [
+    "hide_scraper"
+   ],
+   "station": "tanning_station",
+   "time_s": 240
+  },
+  {
+   "out": "dried_meat",
+   "n": 1,
+   "cost": {
+    "meat": 1
+   },
+   "tools": [],
+   "station": "drying_rack",
+   "time_s": 900,
+   "smoking_time_s": 480
+  },
+  {
+   "out": "cooked_meat",
+   "n": 1,
+   "cost": {
+    "meat": 1
+   },
+   "tools": [],
+   "station": "cooking_spit",
+   "time_s": 45
+  },
+  {
+   "out": "worked_clay",
+   "n": 2,
+   "cost": {
+    "clay": 3,
+    "grass": 2,
+    "water_drinks": 1
+   },
+   "tools": [],
+   "station": "clay_pit",
+   "time_s": 4
+  },
+  {
+   "out": "clay_bowl_unfired",
+   "n": 1,
+   "cost": {
+    "worked_clay": 1
+   },
+   "tools": [],
+   "station": "clay_pit",
+   "time_s": 4
+  },
+  {
+   "out": "clay_pot_unfired",
+   "n": 1,
+   "cost": {
+    "worked_clay": 3
+   },
+   "tools": [],
+   "station": "clay_pit",
+   "time_s": 4
+  },
+  {
+   "out": "storage_jar_unfired",
+   "n": 1,
+   "cost": {
+    "worked_clay": 5
+   },
+   "tools": [],
+   "station": "clay_pit",
+   "time_s": 4
+  },
+  {
+   "out": "clay_bowl",
+   "n": 1,
+   "cost": {
+    "clay_bowl_unfired": 1
+   },
+   "tools": [],
+   "station": "large_campfire_lit",
+   "time_s": 360,
+   "fuel_sticks": 2,
+   "batch": 3
+  },
+  {
+   "out": "clay_pot",
+   "n": 1,
+   "cost": {
+    "clay_pot_unfired": 1
+   },
+   "tools": [],
+   "station": "large_campfire_lit",
+   "time_s": 360,
+   "fuel_sticks": 2,
+   "batch": 3
+  },
+  {
+   "out": "storage_jar",
+   "n": 1,
+   "cost": {
+    "storage_jar_unfired": 1
+   },
+   "tools": [],
+   "station": "large_campfire_lit",
+   "time_s": 360,
+   "fuel_sticks": 2,
+   "batch": 3
+  },
+  {
+   "out": "fur_hat",
+   "n": 1,
+   "cost": {
+    "cured_fur": 1,
+    "leather": 1,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 6
+  },
+  {
+   "out": "fur_mantle",
+   "n": 1,
+   "cost": {
+    "cured_fur": 2,
+    "leather": 2,
+    "sinew": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 8
+  },
+  {
+   "out": "leather_bracers",
+   "n": 1,
+   "cost": {
+    "leather": 2,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "hide_kilt",
+   "n": 1,
+   "cost": {
+    "leather": 2,
+    "cured_fur": 1,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 6
+  },
+  {
+   "out": "fur_footwraps",
+   "n": 1,
+   "cost": {
+    "cured_fur": 1,
+    "leather": 1,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "large_campfire",
+   "n": 1,
+   "cost": {
+    "stone": 12,
+    "stick": 8
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 6,
+   "placed": true
+  },
+  {
+   "out": "tanning_station",
+   "n": 1,
+   "cost": {
+    "sapling": 4,
+    "cordage": 4,
+    "stone": 2
+   },
+   "tools": [
+    "digging_stick"
+   ],
+   "station": null,
+   "time_s": 8,
+   "placed": true
+  },
+  {
+   "out": "drying_rack",
+   "n": 1,
+   "cost": {
+    "sapling": 4,
+    "stick": 6,
+    "cordage": 3
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 8,
+   "placed": true
+  },
+  {
+   "out": "cooking_spit",
+   "n": 1,
+   "cost": {
+    "sapling": 2,
+    "stick": 2,
+    "bone": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 5,
+   "placed": true,
+   "place_over": [
+    "fire_pit",
+    "large_campfire"
+   ]
+  },
+  {
+   "out": "clay_pit",
+   "n": 1,
+   "cost": {
+    "stone": 4
+   },
+   "tools": [
+    "digging_stick"
+   ],
+   "station": null,
+   "time_s": 6,
+   "placed": true
+  },
+  {
+   "out": "fur_tent_small",
+   "n": 1,
+   "cost": {
+    "sapling": 4,
+    "leather": 3,
+    "cured_fur": 1,
+    "sinew": 4
+   },
+   "tools": [
+    "digging_stick"
+   ],
+   "station": null,
+   "time_s": 10,
+   "placed": true
+  },
+  {
+   "out": "fur_lodge_family",
+   "n": 1,
+   "cost": {
+    "sapling": 8,
+    "leather": 8,
+    "cured_fur": 2,
+    "sinew": 6
+   },
+   "tools": [
+    "digging_stick"
+   ],
+   "station": null,
+   "time_s": 14,
+   "placed": true
+  },
+  {
+   "out": "fur_lodge_large",
+   "n": 1,
+   "cost": {
+    "sapling": 12,
+    "leather": 14,
+    "cured_fur": 4,
+    "sinew": 10
+   },
+   "tools": [
+    "digging_stick"
+   ],
+   "station": null,
+   "time_s": 18,
+   "placed": true
+  },
+  {
+   "out": "fur_sleeping_bag",
+   "n": 1,
+   "cost": {
+    "cured_fur": 2,
+    "leather": 2,
+    "sinew": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 6,
+   "placed": true
+  }
+ ],
+ "butchering": {
+  "tool_gets": {
+   "hammerstone": [
+    "meat",
+    "bone",
+    "fat",
+    "antler"
+   ],
+   "hide_scraper": [
+    "meat",
+    "bone",
+    "fat",
+    "antler",
+    "raw_hide",
+    "fur_pelt",
+    "feathers"
+   ],
+   "butchering_knife": [
+    "meat",
+    "bone",
+    "fat",
+    "antler",
+    "raw_hide",
+    "fur_pelt",
+    "feathers",
+    "sinew"
+   ]
+  },
+  "knife_time_factor": 0.5,
+  "classes": {
+   "small": {
+    "meat": 1,
+    "bone": 1,
+    "fat": 0,
+    "hide": 1,
+    "sinew": 0,
+    "time_s": 3,
+    "bird_feathers": 4
+   },
+   "medium": {
+    "meat": 4,
+    "bone": 2,
+    "fat": 1,
+    "hide": 2,
+    "pelt": 1,
+    "sinew": 2,
+    "antler_male": 1,
+    "time_s": 8
+   },
+   "large": {
+    "meat": 8,
+    "bone": 4,
+    "fat": 3,
+    "hide": 4,
+    "pelt": 2,
+    "sinew": 4,
+    "antler_male": 2,
+    "time_s": 15
+   },
+   "megafauna": {
+    "meat": 20,
+    "bone": 8,
+    "fat": 6,
+    "hide": 6,
+    "sinew": 6,
+    "tusk": 1,
+    "time_s": 30
+   }
+  },
+  "_note": "Each species gives hide OR pelt (furbearers give pelt). Which species is which class: creature design."
+ },
+ "felling_proposal": {
+  "tool": "flint_axe",
+  "trees": [
+   "beech",
+   "oak"
+  ],
+  "work": 60,
+  "yield": {
+   "stick": 6,
+   "bark_strip": 4,
+   "log": 1
+  }
+ }
+}
