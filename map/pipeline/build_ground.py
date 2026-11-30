@@ -48,7 +48,7 @@ SLOTS = [  # id, name, texture file from the art chat (or None = pending), fallb
     (3, 'boulder_field', 'art/textures/ground_boulder_field.png', None),
     (4, 'seep_moss', 'art/textures/ground_seep_moss.png', None),
     (5, 'limestone_rubble', 'art/textures/ground_limestone_rubble.png', None),
-    (6, 'beech_litter', None, 5),            # until a pure beech-litter texture exists: limestone rubble (copper beech + oak leaves)
+    (6, 'beech_litter', 'art/textures/ground_beech_litter.png', None),
     (7, 'grass_opening', None, 1),
     (8, 'bottomland_mud_sedge', None, 4),
     (9, 'stream_bank_gravel', None, 5),
@@ -171,7 +171,7 @@ json.dump({
         'boulder_field': 'patches in the gaps right under the bluff (the boulders themselves are meshes from chattooga_boulders.png)',
         'seep_moss': 'within 10 m of water or swamp on the plateau and the slope',
         'limestone_rubble': 'patches near the foot of the escarpment',
-        'beech_litter': 'valley default and the whole escarpment slope up to the bluff (leaves all the way up) (PENDING; fallback limestone_rubble, which is copper beech and oak leaves over limestone)',
+        'beech_litter': 'valley default and the whole escarpment slope up to the bluff (leaves all the way up) ',
         'grass_opening': 'valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)',
         'bottomland_mud_sedge': 'bottomland thicket and marsh (PENDING; fallback seep_moss)',
         'stream_bank_gravel': 'channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble)',

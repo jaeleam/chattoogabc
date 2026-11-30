@@ -155,3 +155,16 @@ brow edge and on boulders up top.
 - **Scatter:** `chattooga_scatter.json` → `models_from_art` maps the boulder classes, rock-shelter slab, brow pines,
   snags, mossy log and chert nodule to their glb files and true sizes. All face +X, normalized to ~1 m.
 - No terrain changes.
+
+## Nov 30: the art chat's trees, tumbled boulders, beech litter and chert are mapped (json only)
+- **Ground slot 6 = `art/textures/ground_beech_litter.png`** (no more fallback). It covers ~41% of the ground: the valley
+  forest and the escarpment slope.
+- **`scatter/chattooga_scatter.json` → `models_from_art`:**
+  - **Trees:** beech, white pine, hemlock, oak and hophornbeam are mapped to species ids 1, 5, 4, 3 and 2, with true
+    heights and a suggested young/mid/mature mix. That's ~90% of all trees. Still missing models: hickory, elm/ash,
+    magnolia, alder/willow, birch, cedar and spruce; use the nearest built tree until they exist.
+  - **Boulders:** two sets. The **tumbled blocks** are for the boulder field and ridge outcrops (giant upright/wedge,
+    large tumbled/split, medium cube/pillar, small wedge/block). The **flat slabs** are for the brow, plateau outcrops,
+    Rock City and pavements. Rule: flat slabs where the ground slot is 2 or at Rock City and pavement POIs; tumbled
+    blocks everywhere else.
+  - **Chert:** whole nodule plus `chert_nodule_broken.glb` for the collectible.

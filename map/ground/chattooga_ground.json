@@ -41,8 +41,8 @@
   {
    "id": 6,
    "name": "beech_litter",
-   "texture": null,
-   "fallback_slot_until_made": 5
+   "texture": "art/textures/ground_beech_litter.png",
+   "fallback_slot_until_made": null
   },
   {
    "id": 7,
@@ -89,7 +89,7 @@
   "boulder_field": "patches in the gaps right under the bluff (the boulders themselves are meshes from chattooga_boulders.png)",
   "seep_moss": "within 10 m of water or swamp on the plateau and the slope",
   "limestone_rubble": "patches near the foot of the escarpment",
-  "beech_litter": "valley default and the whole escarpment slope up to the bluff (leaves all the way up) (PENDING; fallback limestone_rubble, which is copper beech and oak leaves over limestone)",
+  "beech_litter": "valley default and the whole escarpment slope up to the bluff (leaves all the way up) ",
   "grass_opening": "valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)",
   "bottomland_mud_sedge": "bottomland thicket and marsh (PENDING; fallback seep_moss)",
   "stream_bank_gravel": "channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble)",
