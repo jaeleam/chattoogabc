@@ -1,0 +1,482 @@
+"""Route A: key idle, walk, run, alert and death on any four-legged Tripo rig, by script, on the animal's own skeleton.
+
+Run:  python3 key_quadruped.py <rigged.glb> <out_anim.glb> <preset>
+Presets: deer, elk, wolf, bear (gait timing and pose amounts; see PRESETS below).
+
+Tripo's bone labels can't be trusted (on the doe the back is labelled a limb and the tail tip a leg), so everything is
+found from the skeleton's shape:
+  legs   chains that end near the ground, from the branch point down; front or hind by which end of the body they're at,
+         left or right by side;
+  head   the chain to the bone that reaches furthest forward; neck = the bones on it in front of the front legs;
+  back   the bones on that chain between the hind and front legs;
+  tail   a chain that ends furthest back and isn't a leg;
+  ears   short side branches off the head bones.
+Each joint's fold direction is worked out from the leg's rest shape (the direction that shortens the leg), so it
+works on hooves and paws, two-bone and five-bone legs alike.
+
+It also cleans the skin weights Tripo leaves around the tail and rump (see the deer notes in the handoff), then checks
+the run and death clips for skin that tears and blends it with its neighbours.
+"""
+import bpy, sys, math
+import numpy as np
+from mathutils import Vector, Quaternion, Matrix
+from mathutils.kdtree import KDTree
+
+src, dst, preset = sys.argv[1], sys.argv[2], sys.argv[3]
+FPS = 30
+
+PRESETS = {
+    #           walk: cycle frames, swing deg hind/front, lift; run: frames, swing, hind lift, phases; style flags
+    'deer': dict(walk=(36, 17, 15, 0.75), run=(18, 22, 28, 0.65, {'LH': 0.0, 'RH': 0.1, 'LF': 0.48, 'RF': 0.58}),
+                 spine_flex=3.5, tail_lift=7, neck_alert=-22, alert_stamp=True, roll=-82),
+    'elk':  dict(walk=(42, 16, 14, 0.7), run=(22, 20, 26, 0.6, {'LH': 0.0, 'RH': 0.1, 'LF': 0.48, 'RF': 0.58}),
+                 spine_flex=2.5, tail_lift=5, neck_alert=-18, alert_stamp=True, roll=-82),
+    'wolf': dict(walk=(30, 20, 18, 0.8), run=(16, 26, 30, 0.8, {'LH': 0.0, 'RH': 0.08, 'LF': 0.5, 'RF': 0.58}),
+                 spine_flex=7, tail_lift=12, neck_alert=-12, alert_stamp=False, roll=-82),
+    'bear': dict(walk=(44, 14, 14, 0.6), run=(22, 20, 22, 0.6, {'LH': 0.0, 'RH': 0.12, 'LF': 0.5, 'RF': 0.62}),
+                 spine_flex=4, tail_lift=0, neck_alert=-14, alert_stamp=False, roll=-80),
+}
+PR = PRESETS[preset]
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=src)
+sc = bpy.context.scene
+sc.render.fps = FPS
+arm = [o for o in bpy.data.objects if o.type == 'ARMATURE'][0]
+mesh = [o for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith('Icosphere')][0]
+bpy.context.view_layer.objects.active = arm
+for a in list(bpy.data.actions):
+    bpy.data.actions.remove(a)
+P = arm.pose.bones
+B = arm.data.bones
+for pb in P:
+    pb.rotation_mode = 'QUATERNION'
+
+W = arm.matrix_world
+head = {b.name: W @ b.head_local for b in B}
+tail_ = {b.name: W @ b.tail_local for b in B}
+kids = {b.name: [c.name for c in b.children] for b in B}
+par = {b.name: (b.parent.name if b.parent else None) for b in B}
+leaves = [b.name for b in B if not b.children]
+root = [b.name for b in B if b.parent is None][0]
+
+Pm = np.array([(mesh.matrix_world @ v.co)[:] for v in mesh.data.vertices])
+ground = Pm[:, 2].min()
+xmin, xmax = Pm[:, 0].min(), Pm[:, 0].max()
+length = xmax - xmin
+
+
+def path_up(name):
+    out = [name]
+    while par[out[-1]] is not None:
+        out.append(par[out[-1]])
+    return out[::-1]   # root ... name
+
+
+# ---- head: the leaf reaching furthest forward ----
+head_leaf = max((n for n in leaves if abs(tail_[n].y) < 0.02), key=lambda n: tail_[n].x)
+main = path_up(head_leaf)
+
+# ---- legs: leaves near the ground ----
+feet = [n for n in leaves if tail_[n].z < ground + 0.2 * (Pm[:, 2].max() - ground)]
+LEGS = {}
+for f in feet:
+    chain = path_up(f)
+    # leg starts at the first bone below the branch off the main body path (or off the root)
+    start = 0
+    for i, n in enumerate(chain):
+        if n in main or n == root:
+            start = i + 1
+    leg = chain[start:]
+    # drop a sideways "shoulder" connector that starts on the midline
+    while len(leg) > 2 and abs(head[leg[0]].y) < 0.01 and abs(tail_[leg[0]].y) > 0.03 and tail_[leg[0]].z > head[leg[0]].z - 0.02:
+        leg = leg[1:]
+    front = tail_[f].x > (xmin + xmax) / 2
+    side = 'L' if np.mean([tail_[n].y for n in leg]) > 0 else 'R'
+    LEGS[side + ('F' if front else 'H')] = leg
+assert set(LEGS) == {'LF', 'RF', 'LH', 'RH'}, f'legs found: {list(LEGS)}'
+
+front_x = min(head[LEGS['LF'][0]].x, head[LEGS['RF'][0]].x)
+hind_x = max(head[LEGS['LH'][0]].x, head[LEGS['RH'][0]].x)
+on_main = [n for n in main if n != root]
+fwd = [n for n in on_main if head[n].x >= front_x - 0.02]
+HEADB = fwd[-2:]
+NECK = fwd[-6:-2]
+BACK = [n for n in on_main if hind_x - 0.05 < head[n].x < front_x - 0.02]
+legset = {n for l in LEGS.values() for n in l}
+# tail: the leaf furthest back that isn't a foot
+tail_leaf = min((n for n in leaves if n not in feet and n not in legset), key=lambda n: tail_[n].x)
+TAIL = [n for n in path_up(tail_leaf) if n != root and n not in on_main and head[n].x < hind_x]
+if tail_[tail_leaf].x > hind_x - 0.02:
+    TAIL = []
+EARS = [n for n in leaves if par[n] in on_main and n not in (head_leaf,) and abs(tail_[n].y) > 0.02
+        and head[n].x > front_x and n not in legset][:2]
+
+print('LEGS', {k: v for k, v in LEGS.items()})
+print('NECK', NECK, 'HEAD', HEADB, 'BACK', BACK, 'TAIL', TAIL, 'EARS', EARS)
+
+
+def axis_local(name, world_axis):
+    return (B[name].matrix_local.to_3x3().inverted() @ (W.to_3x3().inverted() @ Vector(world_axis))).normalized()
+
+
+# fold direction per joint: the sign that shortens the leg (tip toward the hip)
+FOLD = {}
+for k, leg in LEGS.items():
+    pts = [head[n].copy() for n in leg] + [tail_[leg[-1]].copy()]
+    signs = []
+    for j in range(1, len(leg)):
+        best = None
+        for s in (1, -1):
+            R = Matrix.Rotation(math.radians(15 * s), 3, 'Y')
+            piv = pts[j]
+            tip = piv + R @ (pts[-1] - piv)
+            d = (tip - pts[0]).length
+            if best is None or d < best[0]:
+                best = (d, s)
+        signs.append(best[1])
+    signs[-1] = 1   # the hoof or paw always curls back and down when lifted (a +Y turn), never up toward the shin
+    FOLD[k] = signs
+
+
+# paws (plantigrade or digitigrade feet whose last bone lies along the ground) vs hooves (last bone points down)
+PAW = {k: abs((tail_[v[-1]] - head[v[-1]]).x) > abs((tail_[v[-1]] - head[v[-1]]).z) for k, v in LEGS.items()}
+print('PAW', PAW)
+
+
+def fold_amounts(n_joints, front):
+    """Degrees per joint for a full lift, last joint = hoof or paw. Hind: stifle, hock, fetlock; front: elbow, knee."""
+    base = [30, 60, 34] if front else [30, 50, 34]   # from the foot upward
+    out = [0.0] * n_joints
+    for i in range(n_joints):
+        from_end = n_joints - 1 - i
+        out[i] = base[from_end] if from_end < len(base) else 8
+    return out
+
+
+def q_about(name, world_axis, deg):
+    return Quaternion(axis_local(name, world_axis), math.radians(deg))
+
+
+class Pose:
+    def __init__(self):
+        self.rot = {}
+        self.loc = Vector((0, 0, 0))
+        self.root_extra = Quaternion()
+
+    def turn(self, name, deg, axis=(0, 1, 0)):
+        if not deg:
+            return
+        self.rot[name] = q_about(name, axis, deg) @ self.rot.get(name, Quaternion())
+
+
+def key(pose, frame):
+    for pb in P:
+        q = pose.rot.get(pb.name, Quaternion())
+        if pb.name == root:
+            q = pose.root_extra @ q
+            pb.location = B[root].matrix_local.to_3x3().inverted() @ (W.to_3x3().inverted() @ pose.loc)
+            pb.keyframe_insert('location', frame=frame)
+        pb.rotation_quaternion = q
+        pb.keyframe_insert('rotation_quaternion', frame=frame)
+
+
+def new_action(name):
+    arm.animation_data_create()
+    act = bpy.data.actions.new(name)
+    act.use_fake_user = True
+    arm.animation_data.action = act
+    for pb in P:
+        pb.location = (0, 0, 0)
+        pb.rotation_quaternion = (1, 0, 0, 0)
+    return act
+
+
+def finish(act):
+    arm.animation_data.action = None
+
+
+ease = lambda t: 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, t)))
+lerp = lambda a, b, t: a + (b - a) * t
+LEGLEN = {k: (head[v[0]] - tail_[v[-1]]).length for k, v in LEGS.items()}
+HIND_LEN = (LEGLEN['LH'] + LEGLEN['RH']) / 2
+
+
+def leg(pose, which, s, lift):
+    """s: swing degrees, + = foot forward. lift: 0..1 fold."""
+    chain = LEGS[which]
+    front = which.endswith('F')
+    if front and len(chain) >= 4:
+        pose.turn(chain[0], -0.35 * s)
+        pose.turn(chain[1], -0.65 * s)
+    else:
+        pose.turn(chain[0], -s)
+    amts = fold_amounts(len(chain) - 1, front)
+    folds = [sgn * amt * lift for sgn, amt in zip(FOLD[which], amts)]
+    if PAW[which] and folds:
+        # a paw lies flat: cancel the leg's swing and the joints above it so the sole stays level on the ground,
+        # then let it hang and curl back a little as the foot lifts
+        folds[-1] = s - sum(folds[:-1]) + 25 * lift
+    for j, f in enumerate(folds):
+        pose.turn(chain[j + 1], f)
+
+
+def stride(pose, which, phase, duty, amp, lift_amt):
+    p = phase % 1.0
+    if p < duty:
+        s, lift = lerp(amp, -amp, p / duty), 0.0
+    else:
+        t = (p - duty) / (1 - duty)
+        s, lift = lerp(-amp, amp, ease(t)), math.sin(math.pi * t) * lift_amt
+    leg(pose, which, s, lift)
+
+
+def head_neck(pose, neck_pitch=0.0, head_pitch=0.0, yaw=0.0):
+    for n in NECK:
+        pose.turn(n, neck_pitch / max(1, len(NECK)))
+        pose.turn(n, yaw / max(1, len(NECK)), axis=(0, 0, 1))
+    for n in HEADB:
+        pose.turn(n, head_pitch / max(1, len(HEADB)))
+
+
+def tail(pose, raise_deg, sway=0.0):
+    for n in TAIL:
+        pose.turn(n, raise_deg / len(TAIL))
+        pose.turn(n, sway / len(TAIL), axis=(0, 0, 1))
+
+
+def ears(pose, fwd):
+    for n in EARS:
+        pose.turn(n, -fwd)
+
+
+def back_flex(pose, amount):
+    # bend only the front part of the back; the pelvis carries the tail and rump skin
+    half = BACK[len(BACK) // 2:]
+    for n in half:
+        pose.turn(n, -amount / max(1, len(half)))
+
+
+# ======================= clips =======================
+def make_idle():
+    act = new_action('idle')
+    n = 120
+    for f in range(0, n + 1, 2):
+        t = f / n
+        pose = Pose()
+        br = math.sin(2 * math.pi * t * 2)
+        back_flex(pose, 0.8 * br)
+        pose.loc = Vector((0, 0, 0.002 * HIND_LEN * br))
+        head_neck(pose, neck_pitch=1.5 * br, yaw=6 * math.sin(2 * math.pi * t))
+        flick = max(0.0, math.sin(2 * math.pi * t * 3)) ** 8
+        ears(pose, 10 * flick)
+        tail(pose, 0.4 * PR['tail_lift'] + 6 * flick, sway=8 * math.sin(2 * math.pi * t * 3))
+        shift = 1.5 * math.sin(2 * math.pi * t)
+        leg(pose, 'LH', shift, 0); leg(pose, 'RH', -shift, 0)
+        key(pose, f)
+    finish(act)
+
+
+def make_walk():
+    act = new_action('walk')
+    n, ah, af, lift = PR['walk']
+    phases = {'LH': 0.0, 'LF': 0.25, 'RH': 0.5, 'RF': 0.75}
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        for k, ph in phases.items():
+            stride(pose, k, t + ph, 0.62, ah if k.endswith('H') else af, lift)
+        pose.loc = Vector((0, 0, -0.008 * HIND_LEN * (0.5 + 0.5 * math.cos(4 * math.pi * t))))
+        pose.root_extra = Quaternion(axis_local(root, (1, 0, 0)), math.radians(1.5 * math.sin(2 * math.pi * t)))
+        head_neck(pose, neck_pitch=3 * math.sin(4 * math.pi * t + 0.6))
+        tail(pose, 0.3 * PR['tail_lift'], sway=6 * math.sin(2 * math.pi * t))
+        key(pose, f)
+    finish(act)
+
+
+def make_run():
+    act = new_action('run')
+    n, ah, af, hlift, phases = PR['run']
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        for k, ph in phases.items():
+            stride(pose, k, t + ph, 0.34, ah if k.endswith('H') else af, hlift if k.endswith('H') else 1.0)
+        back_flex(pose, PR['spine_flex'] * math.sin(2 * math.pi * (t + 0.05)))
+        pose.root_extra = Quaternion(axis_local(root, (0, 1, 0)), math.radians(4 * math.sin(2 * math.pi * (t + 0.3))))
+        pose.loc = Vector((0, 0, 0.06 * HIND_LEN * max(0.0, math.sin(2 * math.pi * (t + 0.25)))))
+        head_neck(pose, neck_pitch=8 + 5 * math.sin(2 * math.pi * t), head_pitch=-5)
+        tail(pose, PR['tail_lift'])
+        key(pose, f)
+    finish(act)
+
+
+def make_alert():
+    act = new_action('alert')
+    n = 60
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        up = ease(t / 0.2)
+        head_neck(pose, neck_pitch=PR['neck_alert'] * up, head_pitch=-0.4 * PR['neck_alert'] * up, yaw=8 * up)
+        ears(pose, 25 * up)
+        tail(pose, PR['tail_lift'] * ease((t - 0.1) / 0.2))
+        stamp = 0.0
+        if PR['alert_stamp']:
+            for t0 in (0.4, 0.6):
+                if t0 < t < t0 + 0.15:
+                    stamp = math.sin(math.pi * (t - t0) / 0.15)
+        leg(pose, 'LF', 4 * stamp, 0.6 * stamp)
+        leg(pose, 'LH', -3 * up, 0.08 * up); leg(pose, 'RH', -3 * up, 0.08 * up)
+        pose.loc = Vector((0, 0, -0.012 * HIND_LEN * up))
+        key(pose, f)
+    finish(act)
+
+
+def make_death():
+    act = new_action('death')
+    n = 54
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        buckle, drop = ease(t / 0.45), ease(t / 0.42)
+        roll, settle = ease((t - 0.35) / 0.45), ease((t - 0.75) / 0.25)
+        for k in ('LF', 'RF'):
+            leg(pose, k, -4 * buckle + 10 * roll, 0.7 * buckle * (1 - 0.6 * roll))
+        for k in ('LH', 'RH'):
+            leg(pose, k, -2 * buckle + 12 * roll, 0.6 * buckle * (1 - 0.5 * roll))
+        head_neck(pose, neck_pitch=25 * buckle - 15 * roll + 20 * settle, head_pitch=10 * buckle)
+        ears(pose, -20 * buckle)
+        tail(pose, -8 * buckle)
+        pose.root_extra = Quaternion(axis_local(root, (1, 0, 0)), math.radians(PR['roll'] * roll))
+        body_w = (Pm[:, 1].max() - Pm[:, 1].min())
+        pose.loc = Vector((0, 0.5 * body_w * roll, -(0.55 * HIND_LEN * drop + 0.08 * HIND_LEN * roll)))
+        key(pose, f)
+    finish(act)
+
+
+# ======================= skin weight clean-up =======================
+def vgroups():
+    return {g.name: g.index for g in mesh.vertex_groups}
+
+
+def fix_tail_weights(r_tail):
+    if not TAIL:
+        return
+    gi = vgroups()
+    tail_idx = {gi[t] for t in TAIL if t in gi}
+    segs = [(head[t], tail_[t]) for t in TAIL]
+    tip_z = min(min(a.z, b.z) for a, b in segs)
+
+    def dist(p):
+        best = 1e9
+        for a, b in segs:
+            ab = b - a
+            tt = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-9)))
+            best = min(best, (a + ab * tt - p).length)
+        return best
+
+    clean = [v for v in mesh.data.vertices if not any(g.group in tail_idx and g.weight > 0.01 for g in v.groups)]
+    kd = KDTree(len(clean))
+    for i, v in enumerate(clean):
+        kd.insert(mesh.matrix_world @ v.co, i)
+    kd.balance()
+    plan = []
+    for v in mesh.data.vertices:
+        if not any(g.group in tail_idx and g.weight > 0 for g in v.groups):
+            continue
+        p = mesh.matrix_world @ v.co
+        keep = max(0.0, min(1.0, (r_tail * 1.6 - dist(p)) / (r_tail * 0.6)))
+        if p.z < tip_z - 0.02:
+            keep = 0.0
+        keep *= max(0.0, min(1.0, (r_tail - abs(p.y)) / (0.35 * r_tail)))
+        if keep >= 1.0:
+            continue
+        _, j, _ = kd.find(p)
+        plan.append((v.index, keep, [(g.group, g.weight) for g in clean[j].groups]))
+    for vi, keep, donor in plan:
+        for g in mesh.data.vertices[vi].groups:
+            g.weight *= keep
+        for grp, w in donor:
+            mesh.vertex_groups[grp].add([vi], w * (1 - keep), 'ADD')
+    print('tail weights moved off', len(plan), 'vertices')
+
+
+def smooth_selected(passes, factor):
+    bpy.ops.object.select_all(action='DESELECT')
+    mesh.select_set(True)
+    bpy.context.view_layer.objects.active = mesh
+    bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
+    mesh.data.use_paint_mask_vertex = True
+    bpy.ops.object.vertex_group_smooth(group_select_mode='ALL', factor=factor, repeat=passes)
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode='ALL', lock_active=False)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.context.view_layer.objects.active = arm
+
+
+def smooth_rump():
+    hip = max(head[LEGS['LH'][0]].x, head[LEGS['RH'][0]].x)
+    top = max(head[LEGS['LH'][0]].z, head[LEGS['RH'][0]].z)
+    for v in mesh.data.vertices:
+        p = mesh.matrix_world @ v.co
+        v.select = p.x < hip + 0.06 and top - 0.6 * HIND_LEN < p.z < top + 0.05
+    smooth_selected(6, 0.6)
+
+
+def relax_torn_skin(clip, limit=1.7, rings=2, passes=25):
+    act = bpy.data.actions[clip]
+    arm.animation_data.action = act
+    if getattr(act, 'slots', None) and len(act.slots):
+        arm.animation_data.action_slot = act.slots[0]
+    rest = Pm
+    E = np.array([e.vertices[:] for e in mesh.data.edges])
+    rl = np.linalg.norm(rest[E[:, 0]] - rest[E[:, 1]], axis=1) + 1e-9
+    bad = set()
+    a, b = [int(x) for x in act.frame_range]
+    for fr in range(a, b + 1):
+        sc.frame_set(fr)
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = mesh.evaluated_get(dg)
+        m = ev.to_mesh()
+        Pd = np.array([v.co[:] for v in m.vertices])
+        ev.to_mesh_clear()
+        st = np.linalg.norm(Pd[E[:, 0]] - Pd[E[:, 1]], axis=1) / rl
+        for i in np.where(st > limit)[0]:
+            bad.update(int(x) for x in E[i])
+    arm.animation_data.action = None
+    sc.frame_set(0)
+    nbr = {}
+    for e in mesh.data.edges:
+        i, j = e.vertices
+        nbr.setdefault(i, set()).add(j); nbr.setdefault(j, set()).add(i)
+    sel = set(bad)
+    for _ in range(rings):
+        sel |= {nn for v in sel for nn in nbr.get(v, ())}
+    for v in mesh.data.vertices:
+        v.select = v.index in sel
+    if sel:
+        smooth_selected(passes, 0.8)
+    print(f'{clip}: relaxed {len(bad)} torn vertices ({len(sel)} with neighbours)')
+
+
+fix_tail_weights(r_tail=0.045 * length / 0.9)
+smooth_rump()
+make_idle(); make_walk(); make_run(); make_alert(); make_death()
+for clip in ('run', 'run', 'walk', 'death'):
+    relax_torn_skin(clip)
+
+for a in bpy.data.actions:
+    print('ACTION', a.name, tuple(int(x) for x in a.frame_range))
+arm.animation_data_create()
+for a in bpy.data.actions:
+    tr = arm.animation_data.nla_tracks.new()
+    tr.name = a.name
+    tr.strips.new(a.name, int(a.frame_range[0]), a)
+    tr.mute = True
+arm.animation_data.action = None
+for o in list(bpy.data.objects):
+    if o.type == 'MESH' and o.name.startswith('Icosphere'):
+        bpy.data.objects.remove(o)
+bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_animations=True,
+                          export_animation_mode='ACTIONS', export_force_sampling=True, export_frame_step=1)
+print('WROTE', dst)
