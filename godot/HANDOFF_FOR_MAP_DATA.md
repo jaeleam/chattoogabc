@@ -1,5 +1,14 @@
 # Godot build → map-data
 
+## Joe's walk: leaf litter up to the bluffs (Nov 29, night)
+Joe likes the leaf texture (plateau duff). Walking up toward the sandstone cliffs, it should feel like **leaves all the way up, with trees and boulders standing in the leaf litter**. That's what those hills are like in real life, and the slope will have trees.
+
+**Ask:** on the escarpment slope (talus woodland, zone 9), make leaf litter the base slot (duff, slot 0, or beech litter, slot 6). Keep slot 3, the boulder-field gravel, only as a light overlay in the gaps right around the densest boulders under the bluff, and slot 5, limestone rubble, only as a light overlay near the foot. The boulders themselves come from the boulder density map as meshes.
+
+Godot side next pass: breaking up the tiling (detiling and macro variation in Terrain3D), so the leaves don't read as one repeated tile.
+
+---
+
 ## Ground and gameplay layers in (Nov 29, late)
 Re-synced all of `map/` at `623093e` and rebuilt. Wired in:
 - **Ground control map → Terrain3D control map:** your R/G/B (base, overlay, blend) is encoded as `base<<27 | overlay<<22 | blend<<14`, the format Terrain3D 1.1 uses. I checked it against `Terrain3DUtil.enc_*`.
