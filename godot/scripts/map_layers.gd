@@ -152,7 +152,8 @@ func _build_water(streams: Array) -> void:
 	mi.name = "Water"
 	mi.mesh = st.commit()
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = WATER_COLOR
+	mat.albedo_color = Color(WATER_COLOR, 0.45)   # see-through, so stream-bed cobbles show
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.roughness = 0.08
 	mat.metallic_specular = 0.8
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED

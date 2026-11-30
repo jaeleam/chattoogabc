@@ -7,7 +7,8 @@ extends Node3D
 const CELL := 32.0
 const RADIUS := 2            # cells each way (a 160 m square)
 const SCALE := 0.12          # map-data's density is a full starter supply; we lay out a fraction
-const MAX_PER_CELL := 6
+const STONE_SCALE := 0.25    # stones are scarcer on the map, and you need them first: lay out more
+const MAX_PER_CELL := 10
 const LAYER := 4             # physics layer 3 (value 4): pickups, for the interaction ray
 
 var target: Node3D
@@ -43,8 +44,25 @@ func setup(map_name: String, player: Node3D, t: Terrain3D) -> void:
 				if not _chert_sites.has(c):
 					_chert_sites[c] = []
 				_chert_sites[c].append([s.pos_xyz[0], s.pos_xyz[1], s.pos_xyz[2], 6 if s.type == "chert_quarry" else 2])
+	_load_loose(dir + "/scatter/loose_stones.bin")
 	for id in ["stick", "stone", "chert", "reed", "bark_strip", "sapling", "soft_iron", "clay"]:
 		_meshes[id] = _fit_mesh(id)
+
+
+var _loose := PackedFloat32Array()
+var _loose_cells := {}       # Vector2i -> PackedInt32Array of record indices
+
+
+## The map's small rocks (from the scatter build) are real stones you can pick up.
+func _load_loose(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		return
+	_loose = FileAccess.get_file_as_bytes(path).to_float32_array()
+	for i in _loose.size() / 5:
+		var c := Vector2i(int(_loose[i * 5] / CELL), int(_loose[i * 5 + 2] / CELL))
+		if not _loose_cells.has(c):
+			_loose_cells[c] = PackedInt32Array()
+		_loose_cells[c].append(i)
 
 
 ## Is this 4 m cell kept clear (ways up, trails, streams, camps)? Also used for camp placement.
@@ -93,7 +111,7 @@ func _build(c: Vector2i) -> Node3D:
 		stones = _dens[(dz * _dw + dx) * 2 + 1] / 10.0
 	var area := CELL * CELL / 100.0
 	var n_sticks := mini(MAX_PER_CELL, _poisson(rng, sticks * area * SCALE))
-	var n_stones := mini(MAX_PER_CELL, _poisson(rng, stones * area * SCALE))
+	var n_stones := mini(MAX_PER_CELL, _poisson(rng, stones * area * STONE_SCALE))
 	var idx := 0
 	for kind in [["stick", n_sticks], ["stone", n_stones]]:
 		for i in kind[1]:
@@ -104,6 +122,10 @@ func _build(c: Vector2i) -> Node3D:
 			if GS.picked.has(key) or kept_clear(x, z):
 				continue
 			_spawn(node, kind[0], Vector3(x, 0, z), rng.randf() * TAU, key, 1)
+	for i in _loose_cells.get(c, PackedInt32Array()):
+		var key := "rock:%d" % i
+		if not GS.picked.has(key):
+			_spawn(node, "stone", Vector3(_loose[i * 5], 0, _loose[i * 5 + 2]), _loose[i * 5 + 3], key, 1, _loose[i * 5 + 4] / 0.2)
 	for s in _chert_sites.get(c, []):
 		var key := "chert:%d,%d" % [int(s[0]), int(s[2])]
 		if not GS.picked.has(key):
@@ -111,7 +133,7 @@ func _build(c: Vector2i) -> Node3D:
 	return node
 
 
-func _spawn(parent: Node3D, id: String, pos: Vector3, yaw: float, key: String, n: int) -> void:
+func _spawn(parent: Node3D, id: String, pos: Vector3, yaw: float, key: String, n: int, size_mul := 1.0) -> void:
 	var h: float = terrain.data.get_height(pos) if terrain and terrain.data else 0.0
 	if is_nan(h):
 		return
@@ -126,7 +148,7 @@ func _spawn(parent: Node3D, id: String, pos: Vector3, yaw: float, key: String, n
 	var mi := MeshInstance3D.new()
 	var md: Array = _meshes[id]
 	mi.mesh = md[0]
-	mi.transform = md[1]
+	mi.transform = Transform3D(Basis.from_scale(Vector3.ONE * size_mul), Vector3.ZERO) * md[1]
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var it := Items.get_item(id)
 	if it.has("tint"):

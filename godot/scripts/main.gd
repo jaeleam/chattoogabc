@@ -187,6 +187,19 @@ func _maybe_screenshots() -> void:
 		player.set_physics_process(false)
 		for f in 30:
 			await get_tree().process_frame
+		if OS.get_environment("PICKUP_TEST") != "":
+			var pk := get_node("Pickups")
+			var near := 0
+			var nearest := 1e9
+			for b in pk.find_children("*", "StaticBody3D", true, false):
+				var d: float = (b as Node3D).global_position.distance_to(player.global_position)
+				nearest = minf(nearest, d)
+				if d < 30.0:
+					near += 1
+			actions._update_prompt()
+			print("pickup test: %d pickups within 30 m, nearest %.1f m, prompt '%s', stones before %d" % [near, nearest, actions.prompt, GS.count("stone")])
+			actions._interact()
+			print("pickup test: stones after %d" % GS.count("stone"))
 		var sh := hud.get_node_or_null("SurvivalHUD") as Control
 		if sh:
 			print("views: survival HUD visible=%s rect=%s in_tree=%s" % [sh.is_visible_in_tree(), sh.get_global_rect(), sh.is_inside_tree()])
@@ -221,6 +234,19 @@ func _views(spec: String) -> void:
 			GS.set_active(0)
 		for f in int(OS.get_environment("VIEW_FRAMES")) if OS.get_environment("VIEW_FRAMES") != "" else 40:
 			await get_tree().process_frame
+		if OS.get_environment("PICKUP_TEST") != "":
+			var pk := get_node("Pickups")
+			var near := 0
+			var nearest := 1e9
+			for b in pk.find_children("*", "StaticBody3D", true, false):
+				var d: float = (b as Node3D).global_position.distance_to(player.global_position)
+				nearest = minf(nearest, d)
+				if d < 30.0:
+					near += 1
+			actions._update_prompt()
+			print("pickup test: %d pickups within 30 m, nearest %.1f m, prompt '%s', stones before %d" % [near, nearest, actions.prompt, GS.count("stone")])
+			actions._interact()
+			print("pickup test: stones after %d" % GS.count("stone"))
 		var sh := hud.get_node_or_null("SurvivalHUD") as Control
 		if sh:
 			print("views: survival HUD visible=%s rect=%s in_tree=%s" % [sh.is_visible_in_tree(), sh.get_global_rect(), sh.is_inside_tree()])

@@ -257,14 +257,14 @@
    "name": "chert_decor",
    "glb": "res://assets/models/scatter/chert_nodule.glb",
    "range": 60,
-   "count": 480
+   "count": 461
   },
   {
    "id": 37,
    "name": "small_rock",
    "glb": "res://assets/models/rocks/sandstone_boulder_small.glb",
    "range": 80,
-   "count": 95656
+   "count": 0
   }
  ],
  "tree_density": 0.25,
@@ -276,7 +276,7 @@
   "rock_shelters": 12,
   "mossy_log": 49939,
   "small_rock": 95656,
-  "chert_decor": 480
+  "chert_decor": 461
  },
  "colliders": 309609,
  "record_floats": 8,

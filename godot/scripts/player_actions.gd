@@ -6,7 +6,7 @@ extends Node3D
 ## Camp placement follows Driftwright's camp: a green or red ghost where you look, level ground only,
 ## and here also never on the ways up, trails or streams (map-data's keep-clear map) or past the edge.
 
-const REACH := 3.2
+const REACH := 3.5
 const PLACE_REACH := 7.0
 const PICKUP_LAYER := 4
 const CAMP_LAYER := 8
@@ -301,8 +301,33 @@ func _look_hit(reach: float, mask: int) -> Dictionary:
 	return player.get_world_3d().direct_space_state.intersect_ray(q)
 
 
-func _interact() -> void:
+## What you're looking at to interact with: the crosshair ray first, then the nearest pickup within
+## 0.8 m of the spot on the ground you're looking at, so small stones and sticks are easy to grab.
+func _look_target() -> Dictionary:
 	var hit := _look_hit(REACH, PICKUP_LAYER | CAMP_LAYER)
+	if not hit.is_empty():
+		return hit
+	var ground := _look_hit(REACH + 0.5, 1)
+	if ground.is_empty():
+		return {}
+	var q := PhysicsShapeQueryParameters3D.new()
+	var sph := SphereShape3D.new()
+	sph.radius = 0.8
+	q.shape = sph
+	q.transform = Transform3D(Basis.IDENTITY, ground.position)
+	q.collision_mask = PICKUP_LAYER
+	var best := {}
+	var best_d := 1e9
+	for r in player.get_world_3d().direct_space_state.intersect_shape(q, 8):
+		var d: float = (r.collider as Node3D).global_position.distance_to(ground.position)
+		if d < best_d:
+			best_d = d
+			best = {"collider": r.collider}
+	return best
+
+
+func _interact() -> void:
+	var hit := _look_target()
 	if not hit.is_empty():
 		var c: Object = hit.collider
 		if c.has_meta("pickup"):
@@ -342,7 +367,7 @@ func _use_camp(c: Object) -> void:
 
 func _update_prompt() -> void:
 	prompt = ""
-	var hit := _look_hit(REACH, PICKUP_LAYER | CAMP_LAYER)
+	var hit := _look_target()
 	if not hit.is_empty():
 		var c: Object = hit.collider
 		if c.has_meta("pickup"):

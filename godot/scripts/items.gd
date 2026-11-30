@@ -49,7 +49,7 @@ const ITEMS := {
 	# --- Resources (pickups for now; harvestables come later) ---
 	"stick": {"name": "Stick", "type": "res", "stack": 30, "model": "res://assets/models/scatter/mossy_log.glb", "hold": 0.6, "size": 0.7,
 		"desc": "A dry stick from under the trees."},
-	"stone": {"name": "Stone", "type": "res", "stack": 30, "model": "res://assets/models/rocks/sandstone_boulder_small.glb", "hold": 0.15, "size": 0.12,
+	"stone": {"name": "Stone", "type": "res", "stack": 30, "model": "res://assets/models/rocks/sandstone_boulder_small_block.glb", "hold": 0.12, "size": 0.2,
 		"desc": "A loose stone. Good for a hammerstone."},
 	"chert": {"name": "Chert", "type": "res", "stack": 20, "model": "res://assets/models/scatter/chert_nodule_broken.glb", "hold": 0.15, "size": 0.15,
 		"desc": "A waxy nodule of chert. Knap it with a hammerstone (tier 2)."},

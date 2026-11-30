@@ -6,6 +6,7 @@ Reads map/scatter/*.png + chattooga_scatter.json, map/ground/chattooga_ground_in
 hero trees and rock shelters. Writes:
   OUT_DIR/instances.bin   float32 records: mesh_id, x, y, z, yaw, tilt_x, tilt_z, scale  (8 floats)
   OUT_DIR/instances.json  mesh table (id -> glb, base offset per unit scale, draw distance) + counts
+  OUT_DIR/loose_stones.bin float32 records: x, y, z, yaw, size (5 floats): the small rocks, picked up as stones
   OUT_DIR/colliders.bin   float32 records: kind(0 tree cylinder, 1 boulder, 2 log), x, y, z, radius, height, yaw (7 floats)
 All positions in map-data's frame (X east, Z south, NW corner at the origin). Seeded, so reruns match.
 """
@@ -224,6 +225,7 @@ def main():
         rock_d[i] = sum(float(d.get(k, 0)) for k in rock_keys) * a.rock_density
         chert_d[i] = float(d.get("chert_nodules_decor", 0))
     counts = {}
+    loose = []   # small rocks become pickable stones in the game (x, y, z, yaw, size), not instancer decor
     for kind, dens in (("mossy_log", log_d), ("small_rock", rock_d), ("chert_decor", chert_d)):
         lam = dens[np.clip(G, 0, len(slot_names) - 1)] * 4.0 / 100.0
         n = rng.poisson(lam)
@@ -236,6 +238,11 @@ def main():
         x, z = x[ok], z[ok]
         y = height(x, z)
         L = {"mossy_log": (3.0, 7.0), "small_rock": (0.15, 0.5), "chert_decor": (0.12, 0.3)}[kind]
+        if kind == "small_rock":
+            for i in range(len(x)):
+                loose.append((x[i], y[i], z[i], rng.uniform(0, 6.283), rng.uniform(0.14, 0.3)))
+            counts[kind] = int(len(x))
+            continue
         for i in range(len(x)):
             size = rng.uniform(*L)
             _, base, ext = MODELS[kind]
@@ -249,6 +256,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     np.array(recs, dtype="<f4").tofile(f"{a.out}/instances.bin")
     np.array(cols, dtype="<f4").tofile(f"{a.out}/colliders.bin")
+    np.array(loose, dtype="<f4").tofile(f"{a.out}/loose_stones.bin")
     per_model = np.bincount(np.array([r[0] for r in recs], dtype=int), minlength=len(names))
     table = [{"id": i, "name": nm, "glb": "res://assets/models/" + MODELS[nm][0],
               "range": RANGE.get(nm, TREE_RANGE), "count": int(per_model[i])} for i, nm in enumerate(names)]
