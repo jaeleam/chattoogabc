@@ -13,6 +13,91 @@ What each animal gives when butchered, what tool it takes, and how that feeds ti
 
 **Hide quality:** 1–2 hits leave a good hide; more hits, or a kill with blunt tools only, leave a poor one (fewer usable pieces). It rewards clean hunting with points and darts.
 
+## Size class and materials (for systems design)
+
+**Pelt** = kept with the hair on (fur). **Hide** = hair scraped off and tanned into leather. Any pelt can also be scraped into leather.
+
+| Animal | Size | Covering | Antler | Feathers | Key material |
+|---|---|---|---|---|---|
+| White-tailed deer | medium | hide | bucks | — | sinew, bone, bladder: the tier 2 workhorse |
+| Elk | large | hide | bulls | — | big hide for tents; canine ivories |
+| Caribou *(not built)* | large | pelt | both sexes | — | warmest sleeping fur |
+| Mastodon | megafauna | hide | — | — | thick hide, tusk ivory, a lot of meat and fat |
+| Flat-headed peccary | medium | hide | — | — | tusks |
+| Vero tapir *(not built)* | large | hide | — | — | thick hide |
+| Jefferson's ground sloth | megafauna | hide | — | — | great claws |
+| Giant beaver | medium | pelt | — | — | incisors (chisels), fat |
+| Gray wolf *(not built)* | medium | pelt | — | — | wolf fur (hat) |
+| Dire wolf | medium | pelt | — | — | wolf fur (hat) |
+| Jaguar | medium | pelt | — | — | prize pelt |
+| Short-faced bear | megafauna | pelt | — | — | bear fur (mantle), claws, fat |
+| Black bear *(not built)* | large | pelt | — | — | bear fur (mantle), fat |
+| Wild turkey | small | feathers | — | yes | fletching |
+| Passenger pigeon | small | feathers | — | yes | food in bulk |
+| Gray fox | small | pelt | — | — | trim fur |
+| Cottontail | small | pelt | — | — | rabbit skins (blanket strips) |
+| Beautiful armadillo | small | shell | — | — | shell bowl |
+
+## Tier 1 hunting (Joe, Nov 30)
+
+Small game must be huntable in tier 1, and a wooden spear can kill a deer: hard, not instant. Spears will be throwable (systems design is speccing the throw).
+
+**Hit zones:** vital ×2.0; head and neck ×1.5; body ×1.0; leg ×0.5 (slows the animal to 60% speed for 30 s).
+
+**Bleeding:** 1.0 hp/s for every 10 damage, for 20 s. A blood decal every 3 m while bleeding; wounded prey run 150-250 m, then stop and stand or bed down.
+
+**A deer with a tier 1 spear:**
+
+- A doe has 45 hp; a wooden spear does 14 (thrown damage is systems design's number; these use 14).
+- Vital hit: 28 damage, then 2.8 hp/s for 20 s = dead in about 6 s, 50-80 m away. One good throw from cover, then a short track.
+- Body hit: 14 damage, then 1.4 hp/s for 20 s = 42 total. The doe survives on 3 hp and beds down after 150-250 m. Follow the blood and finish it.
+- Leg hit: 7 damage and it's slowed; you can run it down only in thick cover.
+- What makes it hard: getting inside throwing range (deer notice you at 60 m and run at 30 m), and the alert pause is your only window. Approach from cover, walk don't jog, and catch them grazing or bedded.
+- Bucks have 55 hp: a vital hit still kills, a body hit needs two.
+
+**Tier 1 methods:**
+
+- **Thrown spear:** every animal; the main tier 1 hunting weapon once throwing is in (systems design).
+- **Thrown stone:** any stone pickup, 6 damage, short range: kills cottontails and pigeons, stuns turkeys for 2 s.
+- **Proposed: rabbit stick:** for systems design: a curved throwing stick (tier 1, 1 sapling or branch). Spins flat, 8 damage, wide hit; the classic small-game tool.
+- **Proposed: deadfall:** for systems design: a figure-4 deadfall (sticks and a flat stone), no cordage needed. Set on a game trail, it catches a cottontail or armadillo overnight. The tier 2 snare replaces it.
+- **By hand:** armadillos can be grabbed if you reach one before it bolts; fish in shallow spring runs can be grabbed or pinned.
+
+**Tier 1 targets:** cottontail, wild turkey, passenger pigeon, beautiful armadillo, giant beaver (on land), white-tailed deer (hard), fish (shallows).
+
+## More small game (proposals for animal research and art)
+
+Joe asked for rabbits *and the like*. The cottontail is built; these would round out tier 1 hunting. Animal research should confirm each for ~12,500 years ago, and art would need to build them. They go through the production manager.
+
+| Animal | Where | Tier 1 way to get it | Drops | Why |
+|---|---|---|---|---|
+| Gray squirrel | beech and oak forest (parkland, hardwood groves) | thrown stone or rabbit stick | meat 1, small pelt | the most common small game in a beech-oak forest; constant movement helps sightings |
+| Ruffed grouse | closed and mixed forest, plateau | thrown stick or stone at a flush | meat 1, feathers 4 | a loud flush underfoot; plateau forests |
+| Raccoon | creeks, bottomland, sloughs | spear; trees itself when chased | meat 2, pelt (ringed tail) | night camp raider; fur for hats and trim |
+| Muskrat | marsh, sloughs, Summerville Bottoms | spear at the bank; deadfall | meat 1, small dense pelt | small fur source in the swamp region |
+| Eastern box turtle | forest floor and edges | pick up by hand | meat 1, shell (bowl, rattle) | the easiest food in the game; a shell container |
+| Waterfowl (wood duck, mallard, Canada goose) | marsh, sloughs, the river (map-data already lists waterfowl for the Bottoms) | thrown stick at a take-off; tier 2 arrows | meat 1-3, feathers 6-10, down | map-data's Summerville Bottoms plan already includes them |
+
+## Fish
+
+Proposed species for the upper Coosa drainage (the Chattooga River and its creeks), for animal research to confirm. Fishing poles and gorge hooks are tier 2; tier 1 is grabbing and spearing in shallow water.
+
+- **Where:** fish spawn in water from map-data's streams (by stream order), swamps and sloughs; most around fords, spring runs, pools below falls (Pour-off Falls) and sloughs.
+- **Behaviour:** visible as shapes in clear creeks; scatter if the player comes within 5 m at a jog or 3 m at a walk, then settle back after 10-20 s. Bottom fish (catfish, bullhead, eel) are only out at night or in murky water.
+- **Drops:** meat 1-3 portions, small bones (gorge hooks, needles); gar also gives scales.
+- **Art:** simple swim-loop and flop clips; fish can be vertex-animated (no rig).
+
+| Fish | Water | Length m | Meat | Tier 1 | Tier 2 |
+|---|---|---|---|---|---|
+| Brook trout | cold plateau creeks and spring runs (order 1-2); late-glacial cold water | 0.25 | 1 | grab or pin in shallow runs | pole and gorge hook |
+| Redhorse sucker | river and creek runs; schools at springs and fords | 0.5 | 2 | spear in riffles at fords | pole, weir |
+| Redeye (Coosa) bass | rocky creek pools | 0.3 | 1 | spear in pools | pole and gorge hook |
+| Redbreast sunfish | creeks, slow pools | 0.18 | 1 | grab in shallows | pole |
+| Channel catfish | the river's deep pools and backwaters | 0.6 | 3 | no (deep water) | pole with bait at night |
+| Brown bullhead | sloughs and marsh | 0.3 | 1 | grab in the mud at low water | pole |
+| Longnose gar | sloughs and river backwaters (Summerville Bottoms); hard diamond scales: arrow points and ornaments | 1.0 | 3 | spear when it basks at the surface | pole |
+| American eel | the river and larger creeks, under rocks | 0.8 | 3 | grab under rocks at night | pole, eel pot |
+
 ## Tools by carcass size
 
 | Size | Animals | Tool | Butcher time | Scent draws scavengers from |
@@ -20,7 +105,7 @@ What each animal gives when butchered, what tool it takes, and how that feeds ti
 | small | Cottontail, Passenger pigeon, Wild turkey, Gray fox, Beautiful armadillo | by hand (pluck or skin small game), hammerstone to crack bones | 6 s | — |
 | medium | White-tailed deer, Flat-headed peccary, Giant beaver, Gray wolf, Dire wolf, Jaguar | a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide | 20 s | 250 m |
 | large | Elk, Caribou, Vero tapir, Black bear | chert butchering knife; hide scraper later at camp | 35 s | 400 m |
-| huge | Mastodon, Jefferson's ground sloth, Short-faced bear | chert knife and axe; butcher in place in stages, take what you can carry | 60 s | 600 m |
+| megafauna | Mastodon, Jefferson's ground sloth, Short-faced bear | chert knife and axe; butcher in place in stages, take what you can carry | 60 s | 600 m |
 
 **Tier 1 → tier 2 bridge:** with tier 1 tools only you get small game whole and meat and bone from bigger kills, but no usable hides. A sharp chert flake (struck with the hammerstone) is what opens up skinning. Whether that flake is its own item or the tier 2 butchering knife is systems design's call.
 

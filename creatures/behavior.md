@@ -11,8 +11,9 @@ How each animal acts in play. Group sizes and zone weights stay in map-data's `m
 - **The alert pause matters most for sightings.** Prey stop and stare for the listed seconds before they run. Right now they bolt the instant you're inside 30 m, so you rarely see them at all.
 - **Herds share alarm:** when one member goes on alert, the whole group follows within 0.5 s and flees together after its leader.
 - **Fire:** wolves and dire wolves keep off a lit torch and a campfire (see their rows). The jaguar and the short-faced bear ignore fire.
-- **Wounds:** a hit animal bleeds 1 hp/s for every 10 damage taken, leaving a blood trail (a decal every 3 m). Prey hit but not killed run and can collapse later, so tracking pays.
-- **Hit points** are on the build's weapon scale: wooden spear 14, hafted hammerstone 10, hammerstone 6. So a doe takes about 4 spear hits and an elk cow about 7, but hunting large game should really wait for tier 2 points, darts and arrows.
+- **Hit zones:** vital (heart and lungs, behind the front leg) ×2, head and neck ×1.5, body ×1, leg ×0.5 and slowed.
+- **Wounds:** a hit animal bleeds 1 hp/s for every 10 damage, for 20 s, leaving a blood trail (a decal every 3 m). Wounded prey run 150–250 m, then stop or bed down, so tracking pays. Details in `hunting.md`.
+- **Hit points** are on the build's weapon scale: wooden spear 14, hafted hammerstone 10, hammerstone 6. Joe: a tier 1 spear **can** kill a deer, but it should be hard; a vital hit plus a short track does it. Elk and bigger should wait for tier 2 points, darts and arrows.
 
 ## At a glance
 
