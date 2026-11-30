@@ -114,6 +114,13 @@ All checked front, side and back against their sheets, and every rig pose-tested
   - snags 12 m and 7 m
   - log about 4 m
 
+## 8b. Deer, elk and mastodons (night, Nov 29)
+`animals/{whitetail_doe,whitetail_buck,elk_cow,elk_bull,mastodon_bull,mastodon_cow}_rigged.glb`: built from the original approved sheets, checked front, side and back, and given the Tripo quadruped rig with a pose test (`previews/deer_elk_mastodon_*.png`).
+- Facing is +X, normalized to about 1 m.
+- **True shoulder heights:** doe 0.9 m, buck 1.0 m, cow elk 1.4 m, bull elk 1.5 m, bull mastodon 2.8 m, cow mastodon 2.3 m.
+
+Every approved animal is now built and rigged.
+
 ## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
 The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
 
