@@ -249,7 +249,7 @@ From Joe's walk: the creeks read as flat painted strips with grass in them, and 
   current build.
 
 ## Nov 30: GNIS names loaded — `names/chattooga_names.json` (placeholders)
-71 names on the map, 50 inside the playable bounds. They're placeholders only, for the readout and debug labels:
+71 names on the map, 53 inside the playable bounds. They're placeholders only, for the readout and debug labels:
 - 4 gaps: Neal Gap, Jenkins Gap, Mack White Gap, Double Hollow
 - 3 valleys ("gulfs" under Lookout): Chelsea Gulf, Lawrence Gulf, Neal Gulf
 - 7 springs: Blowing Spring, Hair Spring, Knox Spring and others
