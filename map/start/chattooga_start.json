@@ -17,54 +17,54 @@
  "spring": {
   "pos_xyz": [
    3218.0,
-   67.88,
+   66.85,
    2902.0
   ],
   "note": "new spring at the foot of Lookout (gameplay addition; real spring country)"
  },
  "spring_run": {
   "name": "Beech Spring Run",
-  "length_m": 1166,
+  "length_m": 1142,
   "closest_to_great_beech_m": 109,
-  "note": "appended to water/chattooga_streams.json; width 1.2 m, shallow, not carved"
+  "note": "in water/chattooga_streams.json; carved like the other creeks (order 1, ~2.6 m wide, ~0.9 m deep)"
  },
  "starter_pickups": {
   "cobbles_hammerstone": [
    [
     3406.0,
-    56.71,
+    55.64,
     2856.0
    ],
    [
     3412.0,
-    56.43,
+    55.42,
     2850.0
    ],
    [
     3420.0,
-    56.19,
+    55.21,
     2842.0
    ],
    [
     3362.0,
-    58.59,
+    57.53,
     2900.0
    ],
    [
     3398.0,
-    57.24,
+    56.05,
     2864.0
    ],
    [
     3370.0,
-    58.23,
+    57.18,
     2892.0
    ]
   ],
   "reeds": [
    [
     3448.0,
-    55.5,
+    55.05,
     2816.0
    ],
    [
@@ -74,7 +74,7 @@
    ],
    [
     3242.0,
-    64.65,
+    63.98,
     2928.0
    ],
    [
@@ -84,7 +84,7 @@
    ],
    [
     3290.0,
-    61.41,
+    60.79,
     2950.0
    ],
    [
@@ -94,7 +94,7 @@
    ],
    [
     3464.0,
-    54.97,
+    54.79,
     2796.0
    ],
    [
@@ -157,41 +157,41 @@
   ],
   "straight_saplings": [
    [
-    3616.0,
-    89.98,
-    2974.0
+    3604.0,
+    77.83,
+    2930.0
    ],
    [
-    3474.0,
-    81.75,
-    3080.0
+    3550.0,
+    68.15,
+    2904.0
    ],
    [
-    3572.0,
-    85.31,
-    3116.0
+    3502.0,
+    70.81,
+    2980.0
    ],
    [
-    3538.0,
-    76.1,
-    2974.0
+    3568.0,
+    76.8,
+    2956.0
    ]
   ],
   "bark_strips": [
    [
-    3522.0,
-    88.61,
-    3052.0
+    3424.0,
+    65.99,
+    3058.0
    ],
    [
-    3516.0,
-    72.0,
-    2974.0
+    3440.0,
+    71.9,
+    3072.0
    ],
    [
-    3466.0,
-    69.98,
-    3018.0
+    3554.0,
+    77.06,
+    2966.0
    ]
   ],
   "note": "guaranteed, within ~150-220 m of the spawn; on top of the general pickups map"
@@ -206,7 +206,7 @@
    "name": "Beech Spring",
    "pos_xyz": [
     3218.0,
-    67.88,
+    66.85,
     2902.0
    ],
    "dist_m": 243,
@@ -217,13 +217,13 @@
   {
    "name": "Chelsea settled camp",
    "pos_xyz": [
-    4680.0,
-    54.3,
-    2768.0
+    4008.0,
+    59.24,
+    2384.0
    ],
-   "dist_m": 1262,
-   "walk_min": 15.0,
-   "jog_min": 6.5,
+   "dist_m": 838,
+   "walk_min": 10.0,
+   "jog_min": 4.3,
    "why": "people, first quest/trade, safety at night"
   },
   {
@@ -265,9 +265,9 @@
   {
    "name": "Clay bank (end of the spring run)",
    "pos_xyz": [
-    4008.0,
-    44.24,
-    2470.0
+    4010.0,
+    43.35,
+    2472.0
    ],
    "dist_m": 777,
    "walk_min": 9.2,
@@ -291,13 +291,13 @@
   "nearest_hostile_camp": {
    "name": "hostile camp",
    "pos_xyz": [
-    2848.0,
-    59.41,
-    4392.0
+    2008.0,
+    272.37,
+    3304.0
    ],
-   "dist_m": 1513,
-   "walk_min": 18.0,
-   "jog_min": 7.8,
+   "dist_m": 1464,
+   "walk_min": 17.4,
+   "jog_min": 7.5,
    "why": "avoid early"
   },
   "nearest_den": {

@@ -77,7 +77,7 @@ SPECIES = [  # id, name, height range m, notes (matches claude/seven-sages-plant
     (3, 'Oak', (15, 28), 'dry slopes, ridges, opening edges; brown leaves hanging on'),
     (4, 'Eastern hemlock', (15, 30), 'coves, north slopes, plateau; dark evergreen'),
     (5, 'Eastern white pine', (18, 35), 'plateau tops and ridges'),
-    (6, 'Jack pine (relic)', (3, 15), 'brow and bare caprock; twisted (art: brow sets A/B, parkland sizes)'),
+    (6, 'Jack pine', (3, 15), 'plateau savanna clumps and the brow; twisted, flat-topped (art: brow sets built; parkland 4/9/15 m sheet ready)'),
     (7, 'Red spruce (relic)', (12, 22), 'rare; coldest north-facing plateau hollows (art: spruce sheet)'),
     (8, 'Hickory', (15, 26), 'scattered in beech forest'),
     (9, 'Elm / ash', (12, 25), 'banks and bottomland edges'),
@@ -103,6 +103,10 @@ setz(veg == 6, 15, 11, 13)                                                   # m
 setz(veg == 7, 35, 6, 3); setz((veg == 7) & (reg != 1) & (reg != 2), 35, 3, 5)  # barrens: stunted pine / oak scrub
 setz(veg == 9, 90, 3, 1); setz((veg == 9) & (northness > 0.2), 90, 4, 1)     # talus woodland: sparse so the bluff shows
 setz(veg == 1, 6, 3, 1)                                                      # openings: a lone tree here and there
+savanna = veg == 10; clumps = np.load(f'{WORK}/savanna_clumps.npy')
+setz(savanna, 6, 6, 14)                                                      # savanna: scattered lone jack pines and snags
+setz(savanna & clumps, 230, 6, 5)                                            # jack pine clumps (some white pine)
+setz(savanna & ~clumps & (n3 > 1.6), 25, 14, 6)                              # burn scars: charred snags
 brow_band = (ctrl == 2) & (reg == 1)
 setz(brow_band, 55, 6, 5)                                                    # brow: twisted jack pines
 setz((veg == 6) & summ & (n2 > 0.3), 60, 13, 11)                             # cedar spires in the Bottoms swamps
@@ -137,7 +141,7 @@ json.dump({'coord_note': 'Godot X east, Z south, meters, NW corner origin', 'her
 # ---------- undergrowth ----------
 grass = np.zeros((GH, GW)); fern = np.zeros((GH, GW))
 grass[veg == 1] = 60; grass[veg == 5] = 35; grass[veg == 6] = 70; grass[veg == 7] = 15
-grass[veg == 2] = 3; grass[veg == 3] = 4; grass[veg == 9] = 4; grass[ctrl == 7] = 60; grass[ctrl == 1] = 25; grass[brow_band] = 20
+grass[savanna] = 55; grass[savanna & clumps] = 10; grass[veg == 2] = 3; grass[veg == 3] = 4; grass[veg == 9] = 4; grass[ctrl == 7] = 60; grass[ctrl == 1] = 25; grass[brow_band] = 20
 fern[veg == 2] = 6; fern[veg == 3] = 10; fern[veg == 4] = 25; fern[veg == 9] = 8; fern[veg == 5] = 12; fern[(veg == 3) & (northness > 0.3)] = 18
 grass *= np.clip(1 + 0.5 * n2, 0.2, 1.8); fern *= np.clip(1 + 0.5 * n3, 0.2, 1.8)
 grass[kc_soft | water | ~inside] = 0; fern[kc_hard | ~inside] = 0

@@ -54,12 +54,12 @@
   },
   {
    "id": 6,
-   "name": "Jack pine (relic)",
+   "name": "Jack pine",
    "height_m": [
     3,
     15
    ],
-   "note": "brow and bare caprock; twisted (art: brow sets A/B, parkland sizes)"
+   "note": "plateau savanna clumps and the brow; twisted, flat-topped (art: brow sets built; parkland 4/9/15 m sheet ready)"
   },
   {
    "id": 7,
@@ -231,14 +231,14 @@
   }
  },
  "budget_expected_counts_inside_bounds": {
-  "trees": 768544,
-  "hero_trees": 120,
-  "boulders_all_classes": 133706,
-  "boulders_giant_class4_zone_share_pct": 5.9,
-  "grass_sedge_tufts": 8593127,
-  "ferns_shrubs": 3233230,
-  "loose_sticks": 1558571,
-  "loose_stones": 299117
+  "trees": 690509,
+  "hero_trees": 114,
+  "boulders_all_classes": 138758,
+  "boulders_giant_class4_zone_share_pct": 5.7,
+  "grass_sedge_tufts": 10067217,
+  "ferns_shrubs": 2828876,
+  "loose_sticks": 1397901,
+  "loose_stones": 308201
  },
  "models_from_art": {
   "note": "branch art/animal-library, art/models/. All face +X and are normalized to ~1 m: rotate -90 deg about Y and scale to the true size given.",

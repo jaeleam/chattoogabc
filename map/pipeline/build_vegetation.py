@@ -51,15 +51,21 @@ ZONES = {
     7: ('Rocky barrens & bluffs (stunted pine, oak scrub)', (150, 140, 130)),
     8: ('Water', (50, 100, 180)),
     9: ('Open talus woodland (scattered oak, beech, boulders): Lookout lower slope', (140, 120, 90)),
+    10: ('Jack pine savanna (grass, jack pine clumps, burn scars): Lookout plateau top', (196, 178, 110)),
 }
 z = np.full((GH, GW), 2, 'uint8')                                   # default: beech-hophornbeam forest
 valley = (H < 45 * K) & (slope < 10)
 z[valley & (n1 + 0.5 * n2 > -0.1)] = 1                              # grassy openings on the valley floor
 z[(H < 70 * K) & (slope < 6) & (n1 + 0.5 * n2 > 0.9)] = 1               # a few openings on higher benches
 plateau = (rock == 1) & (H > 90 * K)
-z[plateau & (n1 > -0.6)] = 3                                        # plateau: hemlock / white pine / beech
-z[(northness > 0.35) & (slope > 12)] = 3                             # cold north-facing slopes
-z[plateau & (slope < 5) & (n2 > 1.2)] = 2                           # beech stands in plateau glades
+# plateau top (Joe, Nov 30): fire-swept jack pine savanna, mostly grass with pine clumps; dense hemlock / white pine /
+# beech only where it's sheltered and damp (hollows, north slopes, canyon heads, creek sides)
+z[plateau] = 10
+sheltered = (hollow < -2.2 * K) | ((northness > 0.5) & (slope > 10)) | (dwater < 40) | (slope > 22)
+z[plateau & sheltered] = 3
+z[~plateau & (northness > 0.35) & (slope > 12)] = 3                  # cold north-facing slopes (off the plateau)
+clumps = plateau & (z == 10) & (fbm(25) + 0.35 * n2 > 0.75)          # jack pine clumps: ~25% of the savanna
+np.save(f'{T}/savanna_clumps.npy', clumps)
 grove = (hollow < -1.5 * K) & (northness < 0.1) & (H < 80 * K) & (slope > 5) & (slope < 32) & (n2 > 0.0)
 z[grove] = 4                                                        # sheltered hollows: cove forest
 # inner valley at the Lookout foot (Joe, Nov 29): keep its floor open so the valley and the first small ridge read,

@@ -1,5 +1,5 @@
 """Runs after build_escarpment.py, on the final carved surface.
-1) Re-samples the Y of every stream point in water/chattooga_streams.json: water surface = channel bed + 0.85 * depth, never below the ground at the point.
+1) Re-samples the Y of every stream point in water/chattooga_streams.json: water surface = channel bed + 0.5-0.7 * depth, never below the ground at the point.
    (build_water sampled the water-surface raster, which is empty for small creeks outside the water mask, so they
    read as Y ~ 0; and the escarpment step reshaped the ground after that.) Where the surface raster has a valid
    level at or above the bed (the river), it is kept.
@@ -32,7 +32,8 @@ for s in d['streams']:
     c, r = pts[:, 0] / S, pts[:, 2] / S
     b = ndimage.map_coordinates(bed, [r, c], order=1)
     sv = ndimage.map_coordinates(np.where(surf > -5, surf, np.nan), [r, c], order=0)
-    y = b + 0.85 * s['depth_m']
+    frac = {1: 0.5, 2: 0.5, 3: 0.55, 4: 0.6, 5: 0.65, 6: 0.65, 7: 0.7}.get(s['order'], 0.5)
+    y = b + frac * s['depth_m']
     use = np.isfinite(sv) & (sv >= b + 0.2 * s['depth_m'])
     y[use] = sv[use]
     g = ndimage.map_coordinates(H, [r, c], order=1)
@@ -40,7 +41,7 @@ for s in d['streams']:
     y = np.maximum(y, g + 0.1)          # uncarved small creeks and bluff waterfalls ride just over the actual ground
     stats.append(float((y < g - 0.01).mean()))
     s['points_xyz'] = [[round(float(x), 2), round(float(yy), 2), round(float(z), 2)] for x, yy, z in zip(pts[:, 0], y, pts[:, 2])]
-d['height_note'] = 'Y = water surface: channel bed on the final carved terrain + 0.85 x depth_m, never below the ground at the point (river keeps its surface raster level). Points where Y drops fast are bluff waterfalls.'
+d['height_note'] = 'Y = water surface: channel bed on the final carved terrain + 0.5-0.7 x depth_m (about half a metre below the bank tops on small creeks), never below the ground at the point (river keeps its surface raster level). Points where Y drops fast are bluff waterfalls.'
 json.dump(d, open(p, 'w'), allow_nan=False)
 print('streams', len(stats), 'with any point below the ground at its exact spot:', sum(v > 0 for v in stats),
       ' worst share', round(max(stats), 3))

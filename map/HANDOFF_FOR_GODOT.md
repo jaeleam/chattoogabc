@@ -206,3 +206,32 @@ Joe's tiers: 2 = chert, fur, bow, pottery; **3 = copper**; **4 = soft iron**; **
   wall, a collapsed pole-and-bark roof, a soot ceiling, carved marks, and a stone-lined pit or niche. Each has contents
   (copper to recycle, lore, recipe hints) and a `gate` (what it takes to reach). Leave them unmarked in game.
 - **Start:** `first_goals` now includes a clay bank where Beech Spring Run meets the swamp (9 min walk).
+
+## Nov 30 (late): streams rebuilt — re-sync all of `map/` (terrain changed)
+From Joe's walk: the creeks read as flat painted strips with grass in them, and Beech Spring Run had beech trees in it.
+- **Beech Spring Run** is now generated in `build_water.py`. It's carved, counts as water (so it's in the keep-clear and
+  vegetation masks), and is in `streams.json` with the others. Nothing grows in it now.
+- **All channels widened and deepened** for the 2 m grid: class widths 2.6 / 3.4 / 4.6 / 6.5 / 9 / 13 / 16 m for orders
+  1–7, depths 0.9–3.2 m, with banks sloping out to ~2.3 half-widths.
+- **Width varies along every stream** (0.65–1.5×: riffles and pools). New per-point `widths_m` in `streams.json`; please
+  use it for the ribbon width.
+- **Water sits below the banks:** Y = bed + 0.5–0.7 × depth, so about half a metre below the bank tops on small creeks
+  instead of flush with the ground.
+- **Look suggestions on your side:** a flowing-water material (scrolling normals, slight transparency showing the bed,
+  bank foam or shallow fade at the edges) instead of the flat dark ribbon. Use `keep_clear.png` G (2 m) for grass, not
+  only the 4 m undergrowth map, so no tufts stand in narrow water.
+
+## Nov 30: Lookout plateau is now a jack pine savanna (Joe), and the river has 6 fords — re-sync json/png
+- **Vegetation zone 10 = jack pine savanna** across the plateau top: ~58% of the plateau region. About a quarter of it is
+  jack pine clumps; the rest is grass with lone pines and charred snags (burn scars). Hemlock / white pine / beech
+  (zone 3) now holds only the hollows, north slopes, canyon heads and creek sides (~34%). The brow stays lichen rock with
+  twisted pines.
+- **Ground:** grass opening (slot 7) is the savanna base; needle duff (slot 0) under the clumps; sandy patches and lichen
+  outcrops mixed in.
+- **Trees:** clumps ~230/ha (jack pine, some white pine), open savanna ~6/ha, burn scars ~25/ha of snags. Total trees
+  dropped to ~690k. Grass tufts went up (~10M). Until the free-standing jack pines are built, use the brow pines and the
+  young/mid white pines for the clumps.
+- **Fauna:** `pine_savanna` (zone 10) weights for elk, caribou, mastodon, deer, wolves, dire wolf, short-faced bear,
+  turkey, cottontail, peccary and gray fox.
+- **Fords:** the wider channels left trails crossing the river only twice, so shoal fords are now guaranteed every
+  ~1.3 km along the Chattooga: 6 in all.

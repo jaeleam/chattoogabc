@@ -84,6 +84,9 @@ idx[bank | water] = 9
 # Lookout plateau
 # plateau top (Joe): a mix of duff, sand, lichen-crusted rock and grass among the trees
 idx[plateau] = 0
+clumps = np.load(f'{WORK}/savanna_clumps.npy')
+idx[plateau & (veg == 10)] = 7                                               # savanna: grass is the base
+idx[plateau & (veg == 10) & clumps] = 0                                      # needle duff under the pine clumps
 idx[plateau & (slope < 8) & (n1 > 0.6)] = 1                                  # sandy patches
 idx[plateau & (veg == 1)] = 7                                                # grassy openings
 idx[plateau & ((n2 > 1.25) | ((slope > 10) & (n2 > 0.7)))] = 2               # lichen-crusted rock outcrops
