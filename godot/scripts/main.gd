@@ -232,6 +232,11 @@ func _views(spec: String) -> void:
 			GS.new_game()
 			GS.add_item(v[5], 1)
 			GS.set_active(0)
+		if OS.get_environment("INV_TEST") != "" and i == 1:
+			for si in GS.NSLOTS:
+				if not GS.slots[si].is_empty() and Items.get_item(GS.slots[si].id).get("type") == "wear":
+					GS.toggle_wear(si)
+			inventory.toggle()
 		for f in int(OS.get_environment("VIEW_FRAMES")) if OS.get_environment("VIEW_FRAMES") != "" else 40:
 			await get_tree().process_frame
 		if OS.get_environment("PICKUP_TEST") != "":

@@ -28,8 +28,8 @@ func _ready() -> void:
 	add_child(dim)
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.custom_minimum_size = Vector2(980, 560)
-	panel.position = Vector2(-490, -280)
+	panel.custom_minimum_size = Vector2(1260, 640)
+	panel.position = Vector2(-630, -320)
 	add_child(panel)
 	var root := HBoxContainer.new()
 	root.add_theme_constant_override("separation", 24)
@@ -53,12 +53,17 @@ func _ready() -> void:
 	_info.add_theme_font_size_override("font_size", 14)
 	left.add_child(_info)
 
+	var mid := VBoxContainer.new()
+	mid.custom_minimum_size = Vector2(250, 0)
+	root.add_child(mid)
+	mid.add_child(_title("You  (drag to turn)"))
+	mid.add_child(Doll.new())
+	mid.add_child(_title("Wearing  (right-click to take off)"))
+	_wear = VBoxContainer.new()
+	mid.add_child(_wear)
 	var right := VBoxContainer.new()
 	right.custom_minimum_size = Vector2(340, 0)
 	root.add_child(right)
-	right.add_child(_title("Wearing  (right-click to take off)"))
-	_wear = VBoxContainer.new()
-	right.add_child(_wear)
 	right.add_child(_title("Make"))
 	_recipes = VBoxContainer.new()
 	right.add_child(_recipes)
@@ -167,7 +172,7 @@ func _refresh() -> void:
 		row.text = "%s:  %s" % [slot.capitalize(), Items.item_name(id) if id != "" else "—"]
 		row.icon = Icons.icon(id) if id != "" else null
 		row.expand_icon = true
-		row.custom_minimum_size = Vector2(320, 40)
+		row.custom_minimum_size = Vector2(250, 40)
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		row.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT: GS.take_off(slot))
 		_wear.add_child(row)

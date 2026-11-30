@@ -13,6 +13,9 @@ const NSLOTS := Items.HOTBAR + Items.PACK
 ## Cold is coded but off until Joe turns it on (Nov 29). When on, warmth drains with the
 ## plateau's height, night and wet ground, and clothing, the torch, fire and the tent keep it up.
 const COLD_ENABLED := false
+## Testing: a new game starts with a copy of every item (Joe, Nov 29). Set false for the real start.
+const START_WITH_ALL := true
+const SAVE_VERSION := 2         # saves from older builds are ignored, so this build starts fresh
 
 const MAX_HEALTH := 100.0
 const MAX_STAMINA := 100.0
@@ -56,7 +59,10 @@ func new_game() -> void:
 	active = 0
 	play_time = 0.0
 	goals_done = {}
-	# You start with nothing: the cobbles in Beech Spring Run are the first hammerstone (map-data's start).
+	# The real start is empty-handed (the cobbles in Beech Spring Run are the first hammerstone);
+	# while testing, you start with one of everything.
+	if START_WITH_ALL:
+		give_all()
 	changed.emit()
 
 
@@ -196,7 +202,7 @@ func give_all() -> void:
 	for s in slots:
 		if not s.is_empty() and Items.get_item(s.id).get("type") == "water":
 			s["charges"] = int(Items.get_item(s.id).charges)
-	say("Debug: one of every item", Color(0.6, 0.8, 1.0))
+	say("One of every item, for testing", Color(0.6, 0.8, 1.0))
 
 
 # --- Stats -----------------------------------------------------------------------
@@ -258,7 +264,7 @@ func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
 # --- Save / load -------------------------------------------------------------------
 
 func save_game(player_pos: Vector3, yaw: float) -> void:
-	var d := {"version": 1, "slots": slots, "active": active, "equip": equip, "health": health,
+	var d := {"version": SAVE_VERSION, "slots": slots, "active": active, "equip": equip, "health": health,
 		"stamina": stamina, "thirst": thirst, "warmth": warmth, "placed": placed, "picked": picked.keys(),
 		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -275,7 +281,7 @@ func load_game() -> Dictionary:
 	if not has_save():
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if typeof(d) != TYPE_DICTIONARY:
+	if typeof(d) != TYPE_DICTIONARY or int(d.get("version", 0)) < SAVE_VERSION:
 		return {}
 	slots = d.get("slots", slots)
 	while slots.size() < NSLOTS:
