@@ -121,6 +121,15 @@ All checked front, side and back against their sheets, and every rig pose-tested
 
 Every approved animal is now built and rigged.
 
+## 8c. Beech (night, Nov 29): Joe's tree priority #1
+Joe's order for the map trees: **1. beech** (three sizes plus a snag; about half the map, and the copper leaves are the signature look), **2. white pine and hemlock** (the plateau), **3. oak and hophornbeam**.
+
+`plants/beech_{young,mid,mature,snag}.glb`, about 24k tris each, from `art/plants/beech_sizes_sheet.png`. Preview: `previews/beech_views.png`.
+- Trunks and branches are strong: smooth silver bark, root flare, long horizontal limbs.
+- **The leaves came out as sparse copper clumps,** not full crowns. **Joe's call: keep them, and add the crowns later with leaf cards.** That means cutout copper beech-leaf clusters scattered through the branches in the engine. The art chat will make the leaf-card texture when it's wanted.
+- The young, mid and mature trees each sit on a small leaf-litter disc. Delete it, or blend it into the ground.
+- **True heights:** young 4 m, mid 12 m, mature 22 m, snag 15 m. Facing doesn't matter for trees.
+
 ## 9. Tier 1 player gear: clothing done for the average build (night, Nov 29)
 The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Tier 1 is plants and wood only, and Tier 2 is flint and chert tools. Sheets are in `art/gear/`.
 
@@ -153,7 +162,7 @@ The gear plan (Joe) is in `claude/seven-sages-player-gear.md` in the project: Ti
 
 ## What's next
 - **Build chat:** drop the section 6 models into a test scene, fix their facing and scale, and try a Mixamo walk on a survivor and the rigs on the animals. Report anything that breaks.
-- **Art chat:** Tier 1 starting-gear sheets are in progress (plant-fibre clothes, hammerstone, wooden spear, digging stick, hafted hammerstone, torch, fibre tent, sleeping bag, gourd water carrier). Tier 2 is flint and chert tools. Taller free-standing jack pines (not on rock slabs) come later. The older animal sheets (deer, elk, mastodons) still need their side views checked before 3D.
+- **Art chat:** Tier 1 starting-gear sheets are in progress (plant-fibre clothes, hammerstone, wooden spear, digging stick, hafted hammerstone, torch, fibre tent, sleeping bag, gourd water carrier). Tier 2 is flint and chert tools. Free-standing parkland jack pines (4, 9 and 15 m), the mature jack pine and the spruce are cut and ready to build, and a spruce sizes sheet is drawn. They're parked behind Joe's order: white pine and hemlock next, then oak and hophornbeam. The older animal sheets (deer, elk, mastodons) still need their side views checked before 3D.
 - NEEDS JOE: review the limestone and seep sheets (the six animals and the jaguar were approved by building them).
 - NEEDS JOE: merge `art/animal-library` when he's happy with it.
 
