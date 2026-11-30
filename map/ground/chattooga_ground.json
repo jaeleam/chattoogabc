@@ -70,17 +70,17 @@
   }
  ],
  "share_pct": {
-  "plateau_duff": 28.1,
+  "plateau_duff": 28.8,
   "sandy_opening": 0.5,
-  "lichen_sandstone": 3.5,
-  "boulder_field": 2.2,
+  "lichen_sandstone": 3.3,
+  "boulder_field": 2.3,
   "seep_moss": 0.2,
-  "limestone_rubble": 2.2,
-  "beech_litter": 37.1,
-  "grass_opening": 18.5,
-  "bottomland_mud_sedge": 2.7,
+  "limestone_rubble": 2.3,
+  "beech_litter": 36.6,
+  "grass_opening": 18.1,
+  "bottomland_mud_sedge": 2.8,
   "stream_bank_gravel": 0.4,
-  "ridge_rock": 4.7
+  "ridge_rock": 4.9
  },
  "rules": {
   "plateau_duff": "plateau top, default (west of the brow)",
@@ -101,12 +101,12 @@
    "id": 1,
    "pos_xyz": [
     2556.0,
-    184.14,
+    180.09,
     606.0
    ],
    "downslope_dir_xz": [
-    0.427,
-    -0.398
+    0.155,
+    -0.334
    ],
    "kind": "rock house (big overhang, small group + fire)",
    "artifact_spot": true,
@@ -115,13 +115,13 @@
   {
    "id": 2,
    "pos_xyz": [
-    2502.0,
-    177.65,
+    2484.0,
+    170.42,
     1140.0
    ],
    "downslope_dir_xz": [
-    0.734,
-    -0.183
+    0.295,
+    -0.511
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -131,11 +131,11 @@
    "id": 3,
    "pos_xyz": [
     2790.0,
-    187.6,
+    187.57,
     1386.0
    ],
    "downslope_dir_xz": [
-    0.306,
+    0.301,
     0.017
    ],
    "kind": "shelter slab (tilted giant block)",
@@ -146,12 +146,12 @@
    "id": 4,
    "pos_xyz": [
     2706.0,
-    191.91,
+    191.79,
     1656.0
    ],
    "downslope_dir_xz": [
-    0.519,
-    0.218
+    0.501,
+    0.216
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -175,13 +175,13 @@
   {
    "id": 6,
    "pos_xyz": [
-    2862.0,
-    156.87,
-    2232.0
+    2868.0,
+    154.63,
+    2238.0
    ],
    "downslope_dir_xz": [
-    0.343,
-    -0.001
+    0.391,
+    -0.005
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -236,12 +236,12 @@
    "id": 10,
    "pos_xyz": [
     2304.0,
-    185.15,
+    175.17,
     3678.0
    ],
    "downslope_dir_xz": [
-    0.336,
-    -0.502
+    -0.177,
+    -0.431
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -251,12 +251,12 @@
    "id": 11,
    "pos_xyz": [
     2286.0,
-    184.57,
-    4014.0
+    172.6,
+    4008.0
    ],
    "downslope_dir_xz": [
-    0.479,
-    -0.45
+    0.009,
+    -0.71
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -265,13 +265,13 @@
   {
    "id": 12,
    "pos_xyz": [
-    2106.0,
-    197.46,
+    2112.0,
+    193.4,
     4644.0
    ],
    "downslope_dir_xz": [
-    0.572,
-    0.517
+    0.389,
+    0.628
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,

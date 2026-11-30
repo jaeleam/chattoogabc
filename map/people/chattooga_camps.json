@@ -8,16 +8,16 @@
    "people": "25-60 (several families)",
    "structures": "hide-and-pole lodges, drying racks, hearths, a work floor",
    "pos_xyz": [
-    8696.0,
-    14.17,
-    3504.0
+    8688.0,
+    13.68,
+    3512.0
    ],
    "near": [
-    "Chattooga River 44 m",
-    "spring 130 m",
-    "ford 58 m",
-    "creek mouth 261 m",
-    "grazing ground 147 m"
+    "Chattooga River 43 m",
+    "spring 127 m",
+    "ford 151 m",
+    "creek mouth 272 m",
+    "grazing ground 142 m"
    ],
    "fall_activities": [
     "drying meat and hides for winter",
@@ -26,9 +26,9 @@
     "trading and meeting other bands"
    ],
    "real_world": {
-    "lat": 34.44656,
-    "lon": -85.36303,
-    "near": "about 4.0 km S of Summerville"
+    "lat": 34.44652,
+    "lon": -85.36342,
+    "near": "about 4.1 km S of Summerville"
    }
   },
   {
@@ -37,13 +37,15 @@
    "people": "25-60 (several families)",
    "structures": "hide-and-pole lodges, drying racks, hearths, a work floor",
    "pos_xyz": [
-    8616.0,
-    17.77,
-    1096.0
+    8464.0,
+    15.27,
+    1272.0
    ],
    "near": [
-    "Chattooga River 49 m",
-    "ford 182 m"
+    "Chattooga River 114 m",
+    "ford 130 m",
+    "grazing ground 699 m",
+    "cave 423 m"
    ],
    "fall_activities": [
     "drying meat and hides for winter",
@@ -52,9 +54,9 @@
     "trading and meeting other bands"
    ],
    "real_world": {
-    "lat": 34.49533,
-    "lon": -85.31415,
-    "near": "about 1.9 km SE of Pennville"
+    "lat": 34.49464,
+    "lon": -85.32306,
+    "near": "about 1.6 km S of Pennville"
    }
   },
   {
@@ -95,7 +97,7 @@
    ],
    "near": [
     "Chattooga River 71 m",
-    "ford 143 m",
+    "ford 81 m",
     "creek mouth 424 m",
     "grazing ground 10 m"
    ],
@@ -116,12 +118,12 @@
    "role": "hunting camp",
    "people": "3-8 hunters; brush shelters, a meat-drying rack, a lookout",
    "pos_xyz": [
-    1936.0,
-    286.99,
-    616.0
+    1912.0,
+    285.12,
+    624.0
    ],
    "near": [
-    "grazing ground 6 m"
+    "grazing ground 0 m"
    ],
    "fall_activities": [
     "following herds before winter",
@@ -129,8 +131,8 @@
     "scouting for the caribou arriving with the cold"
    ],
    "real_world": {
-    "lat": 34.57331,
-    "lon": -85.43177,
+    "lat": 34.57344,
+    "lon": -85.43248,
     "near": "about 1.4 km S of Teloga"
    }
   },
@@ -191,12 +193,13 @@
    "role": "plateau hunting camp",
    "people": "3-6 hunters up top; brush lean-tos at a glade edge",
    "pos_xyz": [
-    2240.0,
-    307.8,
-    1752.0
+    2296.0,
+    291.87,
+    1656.0
    ],
    "near": [
-    "grazing ground 493 m"
+    "way up Lookout 717 m",
+    "grazing ground 368 m"
    ],
    "fall_activities": [
     "following herds before winter",
@@ -204,8 +207,8 @@
     "scouting for the caribou arriving with the cold"
    ],
    "real_world": {
-    "lat": 34.54865,
-    "lon": -85.45178,
+    "lat": 34.54977,
+    "lon": -85.44829,
     "near": "about 4.0 km NW of Chelsea"
    }
   },
@@ -266,6 +269,31 @@
    "spawn": "pops up and moves; reuse after cleared",
    "tactic": "watches a way up Lookout from cover",
    "pos_xyz": [
+    2008.0,
+    263.71,
+    3760.0
+   ],
+   "near": [
+    "way up Lookout 337 m",
+    "grazing ground 409 m"
+   ],
+   "fall_activities": [
+    "raiding hunters and stone carriers",
+    "watching crossings"
+   ],
+   "real_world": {
+    "lat": 34.50819,
+    "lon": -85.493,
+    "near": "about 3.0 km NW of Menlo"
+   }
+  },
+  {
+   "type": "hostile_camp",
+   "size": "small",
+   "people": "3-6 raiders",
+   "spawn": "pops up and moves; reuse after cleared",
+   "tactic": "watches a way up Lookout from cover",
+   "pos_xyz": [
     3040.0,
     61.19,
     1032.0
@@ -291,55 +319,6 @@
    "spawn": "pops up and moves; reuse after cleared",
    "tactic": "watches a trail from cover",
    "pos_xyz": [
-    8000.0,
-    25.82,
-    4840.0
-   ],
-   "near": [
-    "spring 138 m"
-   ],
-   "fall_activities": [
-    "raiding hunters and stone carriers",
-    "watching crossings"
-   ],
-   "real_world": {
-    "lat": 34.42687,
-    "lon": -85.40388,
-    "near": "about 2.6 km N of Lyerly"
-   }
-  },
-  {
-   "type": "hostile_camp",
-   "size": "small",
-   "people": "3-6 raiders",
-   "spawn": "pops up and moves; reuse after cleared",
-   "tactic": "watches a trail from cover",
-   "pos_xyz": [
-    7000.0,
-    25.83,
-    4848.0
-   ],
-   "near": [
-    "spring 166 m",
-    "cave 291 m"
-   ],
-   "fall_activities": [
-    "raiding hunters and stone carriers",
-    "watching crossings"
-   ],
-   "real_world": {
-    "lat": 34.44237,
-    "lon": -85.43329,
-    "near": "about 5.0 km NW of Lyerly"
-   }
-  },
-  {
-   "type": "hostile_camp",
-   "size": "small",
-   "people": "3-6 raiders",
-   "spawn": "pops up and moves; reuse after cleared",
-   "tactic": "watches a trail from cover",
-   "pos_xyz": [
     6936.0,
     19.69,
     3824.0
@@ -356,6 +335,31 @@
     "lat": 34.46357,
     "lon": -85.41334,
     "near": "about 6.2 km S of Chelsea"
+   }
+  },
+  {
+   "type": "hostile_camp",
+   "size": "small",
+   "people": "3-6 raiders",
+   "spawn": "pops up and moves; reuse after cleared",
+   "tactic": "watches a trail from cover",
+   "pos_xyz": [
+    6760.0,
+    31.85,
+    5016.0
+   ],
+   "near": [
+    "spring 126 m",
+    "cave 460 m"
+   ],
+   "fall_activities": [
+    "raiding hunters and stone carriers",
+    "watching crossings"
+   ],
+   "real_world": {
+    "lat": 34.44275,
+    "lon": -85.44375,
+    "near": "about 5.6 km SE of Menlo"
    }
   }
  ],

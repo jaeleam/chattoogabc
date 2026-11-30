@@ -102,12 +102,15 @@ id1 = np.zeros((GH, GW), 'uint8'); id2 = np.zeros((GH, GW), 'uint8')
 for k in range(NS):
     m = (idx == k)
     if not m.any(): continue
-    w = ndimage.gaussian_filter(m.astype('float32'), 3.0) * (1 + 0.15 * n2.astype('float32'))
+    if k in (6, 7):     # valley grass <-> beech litter: wide, noisy transitions (20-40 m) so it doesn't read as camouflage
+        w = ndimage.gaussian_filter(m.astype('float32'), 9.0) * (1 + 0.45 * n2.astype('float32') + 0.25 * n1.astype('float32') * (1 if k == 7 else -1))
+    else:
+        w = ndimage.gaussian_filter(m.astype('float32'), 3.0) * (1 + 0.15 * n2.astype('float32'))
     gt1 = w > best1
     gt2 = ~gt1 & (w > best2)
     best2 = np.where(gt1, best1, np.where(gt2, w, best2)); id2 = np.where(gt1, id1, np.where(gt2, k, id2)).astype('uint8')
     best1 = np.where(gt1, w, best1); id1 = np.where(gt1, k, id1).astype('uint8')
-blend = np.clip(best2 / np.maximum(best1 + best2, 1e-6), 0, 0.5) * 2 * 255 * 0.5   # 0..127: base always dominates
+blend = np.clip(best2 / np.maximum(best1 + best2, 1e-6), 0, 0.5) * 255   # 0..127: base always dominates
 blend = np.where(best2 <= 0.02, 0, blend).astype('uint8')
 id2 = np.where(blend == 0, id1, id2)
 Image.fromarray(np.stack([id1, id2, blend], -1)).save(f'{OUT}/chattooga_ground_control.png')

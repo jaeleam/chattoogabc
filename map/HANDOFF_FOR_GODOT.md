@@ -94,3 +94,19 @@ little with the new swamp region; terrain grid unchanged at 5759 × 2948).
   `water/chattooga_swamps.json` updated), bottomland around them. Suggested rules: slower movement and noisy footing in
   marsh, morning fog, jaguar/tapir/giant beaver weighted up, waterfowl and fish, cane and cattail to harvest.
 - Side effect: with more of the floor now swamp, the fords list dropped from 6 to 4 and grazing grounds from 11 to 9.
+
+## Nov 29 (late night): your bluff, cove, way-up and texture notes — fixed. Re-sync all of `map/`.
+1. **Bluff faces spread out.** Every face is now capped at 70°, done by filling the foot of any steeper drop, so the
+   20 m drop spans ~7–8 m (4 vertices). Largest step between neighbouring samples anywhere along the escarpment: 5.5 m
+   (was 20.5 m). Still sealed at your 50° walk limit (checked after the cap; one leak at (2444, 2320) found and plugged).
+   I skipped the mid-face ledge for now; easy to add if Joe wants it.
+2. **The "doubled wall with a shelf"** was the bluff zone ending abruptly while still ~14 m deep, leaving a trench and a
+   reverse wall (e.g. Z = 3900, X ≈ 2250). The drop now fades out over the last ~80 m, and corridor sides use a wider
+   smoothstep fade (40 m) with the bluff easing out over 50 m into each corridor, so the ways up read as ravines.
+3. **The box canyon at (1950, 3610)** now has a way out: a **hidden scramble** (narrow, ~10 m wide, up to ~36°) from the
+   cove floor near (2260, 3536) up to the plateau at the cove head (1840, 3686). That's Joe's hidden 5th way up. In
+   `terrain/chattooga_escarpment.json` it has `kind: "hidden scramble ..."`. **Route ids shifted**, since they're sorted
+   north to south: 1 (Z≈0.9 km), 2 (≈1.9), **3 = the scramble (≈3.7, west)**, 4 (≈3.7), 5 (≈4.3). Don't put a marker or
+   path line on the scramble in-game; it's meant to be found.
+4. **Valley textures:** grass (slot 7) ↔ beech litter (slot 6) now blend over ~20–40 m with noise, and the blend
+   channel uses its full 0–127 range (it was capped at about 64 before).
