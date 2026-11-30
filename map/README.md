@@ -14,7 +14,8 @@ Don't edit these files by hand; ask for a change and the pipeline gets re-run.**
 - **East:** Taylor's Ridge is the border. The crest is walkable with a view east; the wall sits 150 m down the far side.
   The far side is future (DLC) ground.
 - **Middle:** ridge-and-valley with the Chattooga River on the east side, named creeks, swamps and grassy openings.
-- Lookout's brow to Taylor's crest is about **7.7 km**, about 26 minutes at a 5 m/s walk in a straight line.
+- Lookout's brow to Taylor's crest is about **7.7 km**. **Movement speeds (Joe, Nov 30): walk ~1.4 m/s, jog ~3–3.5 m/s,
+  sprint ~6 m/s with stamina.** Crossing takes ~40 min at a jog and ~90 min at a walk; adjust if it feels too big.
 - **Inner valley (Nov 29):** the strip from Lookout's foot ~1.6 km east gets near-real width, so there's an open valley
   floor (~0.6–1.3 km) under the mountain and the first small ridge stands on its own instead of crowding the slope.
 - **Ridges are real obstacles and real destinations:** near-real heights, steep sides, a continuous walkable crest on

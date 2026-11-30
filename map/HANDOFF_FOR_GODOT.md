@@ -168,3 +168,10 @@ brow edge and on boulders up top.
     Rock City and pavements. Rule: flat slabs where the ground slot is 2 or at Rock City and pavement POIs; tumbled
     blocks everywhere else.
   - **Chert:** whole nodule plus `chert_nodule_broken.glb` for the collectible.
+
+## Nov 30: movement speeds (Joe's decision)
+Joe picked **realistic movement**: **walk ~1.4 m/s, jog ~3–3.5 m/s (the normal travel pace), sprint ~6 m/s on stamina.**
+The current walker's 5 m/s "walk" and 8 m/s sprint are a jog and a fast run. The map stays the same size:
+brow → Taylor's crest is ~7.7 km, so ~40 min at a jog and ~90 min at a walk. Joe: "we can adjust if it feels too big."
+Keep a fast debug speed (fly or hover) for testing. Starting-area candidates and walk/jog times are coming in a separate
+note once Joe picks the spot.
