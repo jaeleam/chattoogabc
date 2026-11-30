@@ -192,7 +192,7 @@ The full Tier 2 plan is in `claude/seven-sages-player-gear.md`. **Lore (Joe):** 
 - **Gear:** drink pouch, fishing pole, hide backpack, snare.
 - **Camp:** fur tents in three sizes, fur sleeping bag, tanning station, large campfire and spit, clay pit with pottery and a drying rack.
 - **Ranged weapons, done as separate sheets:** `tier2_atlatl_darts.png` (atlatl with antler hook, finger loops and bannerstone, plus two darts), `tier2_quiver.png`, and `tier2_bow_arrows_nanobanana.png`. GPT Image refuses any bow (four tries), so the bow was drawn with **Nano Banana Pro** in the same style; the Seedream 5 Pro try is in `explorations/`. **For future weapon sheets, use Nano Banana Pro.**
-- **Animals for the next Tripo top-up** (map-data spawns): caribou, Vero tapir, gray wolf, black bear. Standard layout.
+- **Animals for the next Tripo top-up** (map-data spawns): caribou, Vero tapir, gray wolf, black bear. Standard layout. **Black bear built in Tripo Studio** (Joe's account, Nov 29) and checked from the front and side, but it **still needs rigging and exporting**. The caribou, tapir and gray wolf views are cut and ready for Studio multi-view.
 - **Atlantic white cedar redrawn** (`art/plants/atlantic_white_cedar_sheet.png`): narrow spire with scaly foliage, per the map-data note.
 
 | File | OpenArt resource |
