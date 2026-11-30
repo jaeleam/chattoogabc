@@ -144,3 +144,14 @@ down or filled one at a time, keeping each change only if the escarpment stays s
 bluff. Boulder-field gravel shows only in patches under the bluff, and limestone rubble only in patches near the foot.
 The plateau top mixes duff with sandy patches, lichen-rock outcrops and grass. Joe likes the lichen sandstone on the
 brow edge and on boulders up top.
+
+## Nov 30: the art chat's new assets wired into the map data (small update, re-sync json)
+- **Ground:** slot 5 (limestone rubble) now has art: `art/textures/ground_limestone_rubble.png`. Slot 6 (beech litter)
+  now falls back to slot 5 instead of 0. The limestone texture is copper beech and oak leaves, which fits the valley and
+  the escarpment slope better than the needle duff until a pure beech-litter texture arrives.
+- **Fauna:** 18 species now. Added wild turkey, passenger pigeon (flocks), gray fox, cottontail and beautiful armadillo,
+  which the art chat built. Every species has `models` (glb paths on `art/animal-library`) and `true_size`. Caribou, Vero
+  tapir, gray wolf and black bear have no model yet (`model_note`); use stand-ins or skip their spawns for now.
+- **Scatter:** `chattooga_scatter.json` → `models_from_art` maps the boulder classes, rock-shelter slab, brow pines,
+  snags, mossy log and chert nodule to their glb files and true sizes. All face +X, normalized to ~1 m.
+- No terrain changes.

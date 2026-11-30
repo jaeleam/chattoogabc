@@ -216,7 +216,17 @@ json.dump({
     'keep_clear_png': {'res_m': 2, 'R': '255 = no trees, boulders or big scatter (ways up incl. the hidden scramble, streams +3 m, swamps, fords 15 m, game trails, camps 20-60 m, shelters 15 m, landmarks 20 m, POIs 8 m)',
                        'G': '255 = no grass or undergrowth either (water, trail treads, ways up, settled-camp centres)'},
     'small_scatter_per_ground_slot_per_100m2': SMALL,
-    'budget_expected_counts_inside_bounds': budget},
+    'budget_expected_counts_inside_bounds': budget,
+    'models_from_art': {
+        'note': 'branch art/animal-library, art/models/. All face +X and are normalized to ~1 m: rotate -90 deg about Y and scale to the true size given.',
+        'boulders': {'4': ['rocks/sandstone_boulder_giant.glb', 'about 10 m'], '3': ['rocks/sandstone_boulder_large.glb', 'about 3 m'],
+                     '2': ['rocks/sandstone_boulder_medium.glb', 'about 1 m'], '1': ['rocks/sandstone_boulder_small.glb', 'about 0.5 m'],
+                     'rock_shelters': ['rocks/sandstone_shelter_slab.glb', 'about 11 m long']},
+        'trees': {'6': [['plants/jack_pine_brow_corkscrew.glb', 'plants/jack_pine_brow_dwarf.glb', 'plants/jack_pine_brow_s_curve.glb',
+                         'plants/jack_pine_brow_creeping.glb', 'plants/jack_pine_brow_split_trunk.glb', 'plants/jack_pine_brow_half_dead.glb'], '1-4 m, each on its own sandstone root slab: brow band only'],
+                  '14': [['plants/jack_pine_snag_standing.glb', 'plants/jack_pine_snag_broken_top.glb'], '12 m / 7 m'],
+                  'missing': 'beech, white pine, hemlock, oak, hophornbeam (about 90% of all trees) have no models yet: use stand-ins'},
+        'scatter': {'mossy_log': ['scatter/mossy_log.glb', 'about 4 m'], 'chert_nodule': ['scatter/chert_nodule.glb', 'fist to head size; retint blue-grey (the model lost its colour)']}}},
     open(f'{OUT}/chattooga_scatter.json', 'w'), indent=1)
 print('scatter budget', budget)
 

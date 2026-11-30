@@ -29,7 +29,12 @@
    "season": "all year",
    "threat": "prey",
    "evidence": "local: the one large mammal from these cave faunas still alive today",
-   "notes": "Common everywhere along edges; early-game food and hide."
+   "notes": "Common everywhere along edges; early-game food and hide.",
+   "models": [
+    "art/models/animals/whitetail_doe_rigged.glb",
+    "art/models/animals/whitetail_buck_rigged.glb"
+   ],
+   "true_size": "shoulder 0.9 m doe / 1.0 m buck"
   },
   {
    "id": "elk",
@@ -47,7 +52,12 @@
    "season": "all year; bulls bugle in autumn rut",
    "threat": "low (bulls defend in rut)",
    "evidence": "regional: Georgia and Alabama Pleistocene finds",
-   "notes": "Herds on the grassy openings; drink at springs."
+   "notes": "Herds on the grassy openings; drink at springs.",
+   "models": [
+    "art/models/animals/elk_cow_rigged.glb",
+    "art/models/animals/elk_bull_rigged.glb"
+   ],
+   "true_size": "shoulder 1.4 m cow / 1.5 m bull"
   },
   {
    "id": "caribou",
@@ -65,7 +75,10 @@
    "season": "winter migrants, through the ridge gaps",
    "threat": "prey",
    "evidence": "local: remains in NW Georgia caves and at Ladds; Alabama has the southernmost record",
-   "notes": "Seasonal event: herds pour through the trails in cold months."
+   "notes": "Seasonal event: herds pour through the trails in cold months.",
+   "models": [],
+   "true_size": null,
+   "model_note": "no model yet (art chat): use a stand-in or leave out of spawns until built"
   },
   {
    "id": "mastodon",
@@ -84,7 +97,12 @@
    "season": "all year",
    "threat": "high if provoked; bulls solitary",
    "evidence": "regional: browsers found in spring deposits across the Southeast; dying out around 12,600 yr ago (kept common for gameplay)",
-   "notes": "Family groups of cows and calves; bulls alone. Gather at springs and licks."
+   "notes": "Family groups of cows and calves; bulls alone. Gather at springs and licks.",
+   "models": [
+    "art/models/animals/mastodon_cow_rigged.glb",
+    "art/models/animals/mastodon_bull_rigged.glb"
+   ],
+   "true_size": "shoulder 2.3 m cow / 2.8 m bull"
   },
   {
    "id": "flat_headed_peccary",
@@ -103,7 +121,11 @@
    "season": "all year",
    "threat": "medium (herd charges)",
    "evidence": "regional: used caves heavily in Tennessee",
-   "notes": "Shelter in caves and rocky barrens; noisy herds."
+   "notes": "Shelter in caves and rocky barrens; noisy herds.",
+   "models": [
+    "art/models/animals/flat_headed_peccary_rigged.glb"
+   ],
+   "true_size": "shoulder 0.75 m"
   },
   {
    "id": "tapir",
@@ -121,7 +143,10 @@
    "season": "all year",
    "threat": "low",
    "evidence": "local: Walker County (next door) record; cold-tolerant species",
-   "notes": "Shy; bottomland thickets and marsh edges by the river."
+   "notes": "Shy; bottomland thickets and marsh edges by the river.",
+   "models": [],
+   "true_size": null,
+   "model_note": "no model yet (art chat): use a stand-in or leave out of spawns until built"
   },
   {
    "id": "ground_sloth",
@@ -139,7 +164,11 @@
    "season": "all year",
    "threat": "medium (claws)",
    "evidence": "regional: southern Appalachian Pleistocene",
-   "notes": "Rare, slow browser in the hardwood groves."
+   "notes": "Rare, slow browser in the hardwood groves.",
+   "models": [
+    "art/models/animals/jeffersons_ground_sloth_rigged.glb"
+   ],
+   "true_size": "hips 1.1 m"
   },
   {
    "id": "giant_beaver",
@@ -156,7 +185,11 @@
    "season": "all year",
    "threat": "low",
    "evidence": "regional: Georgia finds",
-   "notes": "In marshes and slow river bends; lodges are landmarks."
+   "notes": "In marshes and slow river bends; lodges are landmarks.",
+   "models": [
+    "art/models/animals/giant_beaver_rigged.glb"
+   ],
+   "true_size": "length 2 m"
   },
   {
    "id": "wolf",
@@ -174,7 +207,10 @@
    "season": "all year",
    "threat": "medium",
    "evidence": "regional: red wolf with megafauna in a Tennessee cave",
-   "notes": "Low-threat early predator, per the design notes."
+   "notes": "Low-threat early predator, per the design notes.",
+   "models": [],
+   "true_size": null,
+   "model_note": "no model yet (art chat): use a stand-in or leave out of spawns until built"
   },
   {
    "id": "dire_wolf",
@@ -192,7 +228,11 @@
    "season": "all year",
    "threat": "high",
    "evidence": "regional: denned in Tennessee caves and gnawed deer bones there",
-   "notes": "Packs hunt the grassy openings; den in caves (see dens)."
+   "notes": "Packs hunt the grassy openings; den in caves (see dens).",
+   "models": [
+    "art/models/animals/dire_wolf_rigged.glb"
+   ],
+   "true_size": "shoulder 0.8 m"
   },
   {
    "id": "jaguar",
@@ -211,7 +251,11 @@
    "season": "all year",
    "threat": "high (ambush)",
    "evidence": "local: Ladds Quarry and Kingston Saltpeter Cave, Bartow County",
-   "notes": "Ambushes near water and in the groves; dens in caves."
+   "notes": "Ambushes near water and in the groves; dens in caves.",
+   "models": [
+    "art/models/animals/jaguar_rigged.glb"
+   ],
+   "true_size": "shoulder 0.8 m"
   },
   {
    "id": "short_faced_bear",
@@ -229,7 +273,11 @@
    "season": "all year",
    "threat": "apex",
    "evidence": "regional: Tennessee cave finds",
-   "notes": "Rare roaming apex predator and scavenger; drawn to carcasses."
+   "notes": "Rare roaming apex predator and scavenger; drawn to carcasses.",
+   "models": [
+    "art/models/animals/short_faced_bear_rigged.glb"
+   ],
+   "true_size": "shoulder 1.6 m"
   },
   {
    "id": "black_bear",
@@ -246,7 +294,122 @@
    "season": "dens in winter",
    "threat": "medium",
    "evidence": "regional: Georgia Pleistocene finds",
-   "notes": "Forest; dens in caves over winter."
+   "notes": "Forest; dens in caves over winter.",
+   "models": [],
+   "true_size": null,
+   "model_note": "no model yet (art chat): use a stand-in or leave out of spawns until built"
+  },
+  {
+   "id": "wild_turkey",
+   "name": "Wild turkey",
+   "zones": {
+    "parkland": 3,
+    "grass_openings": 2,
+    "hardwood_groves": 2,
+    "bottomland_thicket": 1
+   },
+   "group": [
+    4,
+    15
+   ],
+   "active": "day; roosts in trees at night",
+   "season": "all year; flocks gather on beech and oak mast in fall",
+   "threat": "prey",
+   "evidence": "regional: common in southeastern Pleistocene cave faunas",
+   "notes": "Scratching in the leaf litter under beech and oak; roost trees near water.",
+   "models": [
+    "art/models/animals/wild_turkey_gobbler_rigged.glb"
+   ],
+   "true_size": "height 1 m"
+  },
+  {
+   "id": "passenger_pigeon",
+   "name": "Passenger pigeon",
+   "zones": {
+    "parkland": 3,
+    "hardwood_groves": 2,
+    "closed_forest": 1
+   },
+   "group": [
+    50,
+    500
+   ],
+   "active": "day",
+   "season": "fall: huge flocks follow the beech mast",
+   "threat": "prey",
+   "evidence": "historic: tied to beech and oak mast across eastern forests",
+   "notes": "Render as flocks; a flock event over beech forest is a fall landmark moment.",
+   "models": [
+    "art/models/animals/passenger_pigeon_rigged.glb"
+   ],
+   "true_size": "length 0.4 m"
+  },
+  {
+   "id": "gray_fox",
+   "name": "Gray fox",
+   "zones": {
+    "parkland": 2,
+    "hardwood_groves": 2,
+    "rocky_barrens": 2,
+    "talus_woodland": 2
+   },
+   "group": [
+    1,
+    2
+   ],
+   "active": "dusk/night",
+   "season": "all year",
+   "threat": "low",
+   "evidence": "regional: southeastern Pleistocene faunas",
+   "notes": "Climbs trees; dens in rocky ledges and the boulder field.",
+   "models": [
+    "art/models/animals/gray_fox_rigged.glb"
+   ],
+   "true_size": "shoulder 0.4 m"
+  },
+  {
+   "id": "cottontail",
+   "name": "Cottontail rabbit",
+   "zones": {
+    "grass_openings": 3,
+    "bottomland_thicket": 2,
+    "parkland": 1
+   },
+   "group": [
+    1,
+    3
+   ],
+   "active": "dawn/dusk",
+   "season": "all year",
+   "threat": "prey",
+   "evidence": "regional: common in southeastern cave faunas",
+   "notes": "Edges of openings and canebrakes; easy early food and snare target.",
+   "models": [
+    "art/models/animals/cottontail_rigged.glb"
+   ],
+   "true_size": "length 0.4 m"
+  },
+  {
+   "id": "beautiful_armadillo",
+   "name": "Beautiful armadillo",
+   "zones": {
+    "grass_openings": 2,
+    "parkland": 2,
+    "bottomland_thicket": 2
+   },
+   "group": [
+    1,
+    2
+   ],
+   "active": "night",
+   "season": "all year",
+   "threat": "low",
+   "evidence": "regional: Dasypus bellus, late Pleistocene of the Southeast",
+   "notes": "Digs in soft ground along openings and bottomland edges.",
+   "models": [
+    "art/models/animals/beautiful_armadillo_rigged.glb"
+   ],
+   "true_size": "length 1.2 m"
   }
  ],
  "features": [
