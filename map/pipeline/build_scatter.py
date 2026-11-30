@@ -177,9 +177,40 @@ sticks *= np.clip(1 + 0.4 * n2, 0.3, 1.7); stones *= np.clip(1 + 0.4 * n3, 0.3, 
 near_camp = disk_mask([(q['pos_xyz'][0], q['pos_xyz'][2]) for q in camps if q['type'] == 'settled_camp'], 400)
 sticks[near_camp] = np.maximum(sticks[near_camp], 2); stones[near_camp] = np.maximum(stones[near_camp], 1)   # starter supply near camps
 sticks[water | ~inside] = 0; stones[~inside] = 0
+# standing saplings (spear, digging stick, frames): forest edges and gaps under the canopy, more at edges
+forest = np.isin(veg, [2, 3, 4, 5, 9]) | ((veg == 10) & clumps)
+edge = forest & ndimage.binary_dilation(~forest, iterations=int(20 / S))
+saplings = np.where(forest, 1.5, 0.0) + np.where(edge, 3.0, 0.0)
+saplings *= np.clip(1 + 0.5 * n1, 0.3, 1.8)
+saplings[near_camp] = np.maximum(saplings[near_camp], 1.5)
+saplings[kc_soft | water | ~inside] = 0
 PICK_SCALE = 0.1                                                              # value * 0.1 = pickups per 100 m2
 Image.fromarray(np.stack([np.clip(down(sticks) / PICK_SCALE, 0, 255).astype('uint8'), np.clip(down(stones) / PICK_SCALE, 0, 255).astype('uint8'),
-                          np.zeros((GH // 2, GW // 2), 'uint8')], -1)).save(f'{OUT}/chattooga_pickups.png')
+                          np.clip(down(saplings) / PICK_SCALE, 0, 255).astype('uint8')], -1)).save(f'{OUT}/chattooga_pickups.png')
+
+# gourd vines (systems design tier 1: the gourd water carrier). Wet ground near streams and springs; 2 charges per vine.
+springs_xy = [f['pos_xyz'] for f in fauna['features'] if f['type'] == 'spring']
+d_spring = ndimage.distance_transform_edt(~disk_mask([(p_[0], p_[2]) for p_ in springs_xy], 1)) * S if springs_xy else np.full((GH, GW), 1e9)
+d_wat = ndimage.distance_transform_edt(~water) * S
+wet = ((d_wat < 40) | (d_spring < 60) | ndimage.binary_dilation(swamp, iterations=int(20 / S))) & ~water & ~swamp & (slope < 15) & inside & ~kc_hard
+gourds = []
+beech = [p_ for p_ in springs_xy if True]
+spj = json.load(open(f'{WORK}/spring.json')) if os.path.exists(f'{WORK}/spring.json') else None
+if spj:                                                        # one guaranteed at Beech Spring
+    r0, c0 = spj['spring_rc']; rr_, cc_ = np.nonzero(wet[max(0, r0 - 15):r0 + 16, max(0, c0 - 15):c0 + 16])
+    if len(rr_): k = len(rr_) // 2; r1, c1 = rr_[k] + max(0, r0 - 15), cc_[k] + max(0, c0 - 15)
+    else: r1, c1 = r0, c0 + 4
+    gourds.append({'pos_xyz': [round(c1 * S, 1), round(float(H[r1, c1]), 2), round(r1 * S, 1)], 'charges': 2, 'note': 'Beech Spring (starting area)'})
+rr_, cc_ = np.nonzero(wet[::4, ::4])
+for i in rng.permutation(len(rr_)):
+    if len(gourds) >= 70: break
+    r1, c1 = rr_[i] * 4, cc_[i] * 4
+    if all(np.hypot(c1 * S - g['pos_xyz'][0], r1 * S - g['pos_xyz'][2]) > 350 for g in gourds):
+        gourds.append({'pos_xyz': [round(c1 * S, 1), round(float(H[r1, c1]), 2), round(r1 * S, 1)], 'charges': 2,
+                       'note': 'near a spring' if d_spring[r1, c1] < 60 else ('swamp edge' if swamp[max(0, r1 - 10):r1 + 10, max(0, c1 - 10):c1 + 10].any() else 'creek bank')})
+json.dump({'coord_note': 'Godot X east, Z south, meters, NW corner origin',
+           'what': 'gourd vines (wild gourd / bottle-gourd stand-in) for the tier-1 gourd water carrier (systems design spec); 2 charges per vine',
+           'vines': gourds}, open(f'{OUT}/chattooga_gourds.json', 'w'), indent=1)
 
 # ---------- budget ----------
 cell_ha = S * S / 1e4; cell_100 = S * S / 100
@@ -192,6 +223,7 @@ budget = {
     'ferns_shrubs': int((fern * cell_100).sum()),
     'loose_sticks': int((sticks * cell_100).sum()),
     'loose_stones': int((stones * cell_100).sum()),
+    'standing_saplings': int((saplings * cell_100).sum()) if 'saplings' in dir() else None,
 }
 SMALL = {  # per ground slot: instances per 100 m2 (logs, branches, cones/husks, leaf-on-stone, pebbles)
     'plateau_duff': {'logs': 0.3, 'branches': 3, 'cones_husks': 8, 'small_mossy_stones': 1.5, 'note': 'fallen branches, pine/hemlock cones, beech husks'},
@@ -212,6 +244,7 @@ json.dump({
     'species': [{'id': i, 'name': n, 'height_m': list(h), 'note': t} for i, n, h, t in SPECIES],
     'undergrowth_png': {'res_m': 4, 'R': f'grass and sedge tufts per 100 m2 = R * {GRASS_SCALE}', 'G': f'ferns and shrubs per 100 m2 = G * {FERN_SCALE}'},
     'pickups_png': {'res_m': 4, 'R': f'loose sticks per 100 m2 = R * {PICK_SCALE}', 'G': f'loose stones per 100 m2 = G * {PICK_SCALE}',
+                    'B': f'standing straight saplings per 100 m2 = B * {PICK_SCALE} (forest edges and gaps; spear, digging stick, frames)',
                     'note': 'separate from chert/iron/coal sites in geology/; a starter supply guaranteed within 400 m of each settled camp'},
     'boulders_png': {'res_m': 2, 'R': f'boulders per 100 m2 (all classes) = R * 6/255 (R = 255 -> 6)', 'G': 'max size class at this spot; mix in smaller classes below it',
                      'size_classes_m': {'1': 'small 0.4-0.8 m', '2': 'medium 0.8-1.5 m (knee to waist)', '3': 'large 1.5-4 m (car-sized)', '4': 'giant 5-12 m (house-sized and bigger)'},

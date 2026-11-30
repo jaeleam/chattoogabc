@@ -143,6 +143,7 @@
   "res_m": 4,
   "R": "loose sticks per 100 m2 = R * 0.1",
   "G": "loose stones per 100 m2 = G * 0.1",
+  "B": "standing straight saplings per 100 m2 = B * 0.1 (forest edges and gaps; spear, digging stick, frames)",
   "note": "separate from chert/iron/coal sites in geology/; a starter supply guaranteed within 400 m of each settled camp"
  },
  "boulders_png": {
@@ -231,14 +232,15 @@
   }
  },
  "budget_expected_counts_inside_bounds": {
-  "trees": 690476,
-  "hero_trees": 115,
-  "boulders_all_classes": 138697,
+  "trees": 691278,
+  "hero_trees": 116,
+  "boulders_all_classes": 138490,
   "boulders_giant_class4_zone_share_pct": 5.7,
-  "grass_sedge_tufts": 10064823,
-  "ferns_shrubs": 2827242,
-  "loose_sticks": 1407052,
-  "loose_stones": 317455
+  "grass_sedge_tufts": 10079635,
+  "ferns_shrubs": 2829212,
+  "loose_sticks": 1406199,
+  "loose_stones": 315925,
+  "standing_saplings": 738248
  },
  "models_from_art": {
   "note": "branch art/animal-library, art/models/. All face +X and are normalized to ~1 m: rotate -90 deg about Y and scale to the true size given.",
