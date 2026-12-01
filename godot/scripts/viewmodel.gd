@@ -19,9 +19,12 @@ const FIST := Vector3(0.035, 0.085, 0.0)       # centre of the closed fist, in t
 const HAND_BASIS := Basis(Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(0, -1, 0))
 const MX := Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
 const MZ := Basis(Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, -1))
-const SHOULDER_R := Vector3(0.32, -0.6, 0.1)
-const SHOULDER_L := Vector3(-0.32, -0.6, 0.1)
+const SHOULDER_R := Vector3(0.3, -0.72, 0.12)
+const SHOULDER_L := Vector3(-0.3, -0.72, 0.12)
 const BODY := "res://assets/models/characters/survivor_male_average_rigged.glb"
+const ARM_R := "res://assets/models/viewmodel/fp_arm_right.glb"
+const ARM_L := "res://assets/models/viewmodel/fp_arm_left.glb"
+const CURL := 1.3                             # fingers close this much past art's grip poses (Joe: grips read as claws)
 const ARM_SCALE := 1.85                        # the body model is about 1 m tall
 const FP_FOREARM := 0.13                       # how much forearm the first-person hand model carries (scaled)
 
@@ -30,13 +33,13 @@ const THIN_HEAD := ["wooden_spear", "throwing_spear", "digging_stick"]   # the w
 const GRIP_AT := {"wooden_spear": 0.3, "throwing_spear": 0.45, "hafted_hammerstone": 0.1, "digging_stick": 0.18,
 	"torch": 0.2, "stick": 0.3, "sapling": 0.3}
 const REVERSE := ["digging_stick"]             # held point-down: the working end comes out of the little-finger side
-const SPEAR_LEFT := 0.6                        # metres up the pike from the right hand to the left
+const SPEAR_LEFT := 0.45                        # metres up the pike from the right hand to the left
 
 # Rest and block poses: [grip point, thumb direction along the haft, roll in degrees about that direction].
 # Camera space: x right, y up, -z ahead. All in right-hand space (the left hand is the mirror).
 const REST := {
 	"": [Vector3(0.16, -0.16, -0.4), Vector3(-0.6, 0.5, -0.6), 0.0, true],
-	"wooden_spear": [Vector3(0.18, -0.2, -0.38), Vector3(-0.14, 0.12, -1.0), 70.0],
+	"wooden_spear": [Vector3(0.2, -0.25, -0.46), Vector3(-0.14, 0.12, -1.0), 70.0],
 	"throwing_spear": [Vector3(0.26, -0.16, -0.42), Vector3(-0.08, 0.12, -1.0), -80.0],
 	"digging_stick": [Vector3(0.2, -0.16, -0.42), Vector3(0.3, 0.9, 0.3), 0.0],
 	"hafted_hammerstone": [Vector3(0.22, -0.2, -0.44), Vector3(-0.25, 0.9, -0.35), 30.0],
@@ -101,16 +104,20 @@ func setup(cam: Camera3D, p: TestWalker) -> void:
 	_right_local = Transform3D(hb, -(hb * FIST))
 	_left_local = Transform3D(MX, Vector3.ZERO) * _right_local * Transform3D(MZ, Vector3.ZERO)
 	var tint := _skin_tint()
-	_hand = _load_hand("res://assets/models/viewmodel/fp_hand_right.glb", tint)
+	# Art's first-person arms (717f3c6, dfd9442): the hand with the survivor's arm grafted on, shoulder to
+	# fingertips, same hand space as the hands (wrist at the origin, fingers +Y). The arm is bent in code.
+	tint = Color(1, 1, 1)                  # art matched the skin at the join
+	_hand = _load_hand(ARM_R if ResourceLoader.exists(ARM_R) else "res://assets/models/viewmodel/fp_hand_right.glb", tint)
 	if _hand:
 		camera.add_child(_hand)
 		_hand_anim = _anim_of(_hand)
-	_left = _load_hand("res://assets/models/viewmodel/fp_hand_left.glb", tint)
+	_left = _load_hand(ARM_L if ResourceLoader.exists(ARM_L) else "res://assets/models/viewmodel/fp_hand_left.glb", tint)
 	if _left:
 		camera.add_child(_left)
 		_left_anim = _anim_of(_left)
-	_arm_r = _make_arm(false)
-	_arm_l = _make_arm(true)
+	if not _rigged_arm(_hand):
+		_arm_r = _make_arm(false)
+		_arm_l = _make_arm(true)
 
 
 func _anim_of(n: Node) -> AnimationPlayer:
@@ -343,6 +350,69 @@ func _pose_arm(arm: Dictionary, hand: Node3D, on: bool) -> void:
 	sk.set_bone_global_pose(int(arm.hand), Transform3D(Basis(q2) * Basis(q1) * r_hand.basis.orthonormalized(), w_sk))
 
 
+## The art arm's bones, found once per model.
+func _rigged_arm(n: Node3D) -> bool:
+	if not n:
+		return false
+	var sks := n.find_children("*", "Skeleton3D", true, false)
+	if sks.is_empty():
+		return false
+	var sk: Skeleton3D = sks[0]
+	return sk.find_bone("upperarm") >= 0 and sk.find_bone("lowerarm") >= 0
+
+
+## Bends art's grafted arm for this frame: the hand stays where it holds; the forearm runs back from the
+## wrist (or, on a long reach, straightens toward the shoulder); the upper arm reaches back to a shoulder
+## below the view, stretched or shortened to fit, so its cut end never shows.
+func _bend_arm(n: Node3D, shoulder_cam: Vector3) -> void:
+	if not n or not n.visible:
+		return
+	var sks := n.find_children("*", "Skeleton3D", true, false)
+	if sks.is_empty():
+		return
+	var sk: Skeleton3D = sks[0]
+	var b_sh := sk.find_bone("shoulder")
+	var b_up := sk.find_bone("upperarm")
+	var b_lo := sk.find_bone("lowerarm")
+	var b_fo := sk.find_bone("forearm")
+	if b_up < 0 or b_lo < 0:
+		return
+	var cam_inv := camera.global_transform.affine_inverse()
+	var to_sk := (cam_inv * sk.global_transform).affine_inverse()
+	var S := to_sk * shoulder_cam                         # the shoulder target, in the arm's own space
+	var r_up := sk.get_bone_global_rest(b_up)
+	var r_lo := sk.get_bone_global_rest(b_lo)
+	var r_fo := sk.get_bone_global_rest(b_fo) if b_fo >= 0 else r_lo
+	var hand := Vector3.ZERO
+	var fore_len := r_lo.origin.length()
+	var up_len := (r_lo.origin - r_up.origin).length()
+	var E := r_lo.origin
+	var k_a := (E - S).length() / maxf(up_len, 0.001)
+	if k_a > 1.4:
+		var straight := S + (hand - S) * (up_len / (up_len + fore_len))
+		E = E.lerp(straight, clampf((k_a - 1.4) / 0.6, 0.0, 1.0))
+	# Upper arm, shoulder to elbow.
+	var d1 := (E - S).normalized()
+	var q1 := Quaternion(r_up.basis.y.normalized(), d1)
+	var k1 := clampf((E - S).length() / maxf(up_len, 0.001), 0.4, 3.5)
+	var b1 := Basis(q1) * r_up.basis.orthonormalized()
+	if b_sh >= 0:
+		var r_sh := sk.get_bone_global_rest(b_sh)
+		sk.set_bone_global_pose(b_sh, Transform3D(Basis(q1) * r_sh.basis.orthonormalized(), S - d1 * (r_up.origin - r_sh.origin).length()))
+	sk.set_bone_global_pose(b_up, Transform3D(b1.scaled_local(Vector3(1, k1, 1)), S))
+	# Forearm, elbow to wrist (twist bone split as in the rest pose).
+	var d2 := (hand - E).normalized()
+	var q2 := Quaternion(r_lo.basis.y.normalized(), d2)
+	var k2 := (hand - E).length() / maxf(fore_len, 0.001)
+	sk.set_bone_global_pose(b_lo, Transform3D((Basis(q2) * r_lo.basis.orthonormalized()).scaled_local(Vector3(1, k2, 1)), E))
+	if b_fo >= 0:
+		var t := r_fo.origin.distance_to(r_lo.origin) / maxf(fore_len, 0.001)
+		sk.set_bone_global_pose(b_fo, Transform3D((Basis(q2) * r_fo.basis.orthonormalized()).scaled_local(Vector3(1, k2, 1)), E.lerp(hand, t)))
+	var b_h := sk.find_bone("hand")
+	if b_h >= 0:
+		sk.set_bone_global_pose(b_h, sk.get_bone_global_rest(b_h))
+
+
 # --- What's in hand ------------------------------------------------------------------
 
 ## A hand pivot: the fist at `pos`, the thumb pointing along `haft`, the forearm back toward `shoulder`,
@@ -437,12 +507,38 @@ func set_item(id: String) -> void:
 
 
 func _pose(anim: String, ap: AnimationPlayer) -> void:
-	if ap and ap.has_animation(anim):
-		if ap.current_animation == anim and not ap.is_playing():
-			return
-		ap.play(anim)
-		ap.seek(ap.get_animation(anim).length, true)
-		ap.pause()
+	if not ap or not ap.has_animation(anim):
+		return
+	if ap.get_meta("pose", "") == anim:
+		return
+	ap.set_meta("pose", anim)
+	ap.active = false
+	var root := ap.get_node_or_null(ap.root_node)
+	if not root:
+		return
+	var sks := root.find_children("*", "Skeleton3D", true, false)
+	if sks.is_empty():
+		return
+	var sk: Skeleton3D = sks[0]
+	var a := ap.get_animation(anim)
+	for t in a.get_track_count():
+		if a.track_get_type(t) != Animation.TYPE_ROTATION_3D or a.track_get_key_count(t) == 0:
+			continue
+		var bn := String(a.track_get_path(t)).get_slice(":", 1)
+		var bi := sk.find_bone(bn)
+		if bi < 0:
+			continue
+		var q: Quaternion = a.track_get_key_value(t, a.track_get_key_count(t) - 1)
+		var finger := bn.begins_with("index") or bn.begins_with("middle") or bn.begins_with("ring") or bn.begins_with("pinky") or bn.begins_with("thumb")
+		if finger and anim != "open":
+			# Close the fingers further than the pose: scale the turn away from rest.
+			var rest_q := sk.get_bone_rest(bi).basis.get_rotation_quaternion()
+			var d := rest_q.inverse() * q
+			var ang := d.get_angle()
+			if ang > 0.001:
+				d = Quaternion(d.get_axis().normalized(), ang * (CURL if not bn.begins_with("thumb") else 1.1))
+			q = rest_q * d
+		sk.set_bone_pose_rotation(bi, q)
 
 
 func toggle_torch_hand() -> void:
@@ -741,8 +837,12 @@ func tick(delta: float) -> void:
 		if _hand:
 			_hand.transform = t * _right_local
 		_place_left(on, id, t, delta)
-	_pose_arm(_arm_r, _hand, on)
-	_pose_arm(_arm_l, _left, on and _left != null and _left.visible)
+	if _arm_r.is_empty():
+		_bend_arm(_hand, SHOULDER_R)
+		_bend_arm(_left, SHOULDER_L)
+	else:
+		_pose_arm(_arm_r, _hand, on)
+		_pose_arm(_arm_l, _left, on and _left != null and _left.visible)
 
 
 ## The right fist when the torch has gone to the left hand: down by your side, out of the way.

@@ -35,11 +35,21 @@
   },
   "hit": {
    "loop": false,
-   "frames": 14
+   "frames": 18,
+   "note": "flinch: hunch, head up and away, skip sideways; recovers to stand"
   },
   "bedded": {
    "loop": true,
    "frames": 120
+  },
+  "attack": {
+   "loop": false,
+   "frames": 36,
+   "hit_frame": [
+    17,
+    25
+   ],
+   "note": "rears and strikes down twice with the front hooves"
   }
  }
 }

@@ -1,0 +1,37 @@
+# What changed: Godot build chat, Nov 30 (late): Joe's 22:20 notes
+
+Branch **`godot`**. Only Joe merges. Merged `art/animal-library` up to d25cd13. The other three branches had nothing new.
+
+1. **Arms and hands**
+   - Art's grafted first-person arms (717f3c6, rebuilt in dfd9442) replace the arms cut from the body. The arm is
+     bent in code: the forearm runs back from the wrist (or straightens on a long reach), and the upper arm reaches a
+     shoulder below the view, so the cut end stays off screen.
+   - The left hand on the pike is the full arm now (no floating forearm), and sits 0.45 m behind the right hand.
+   - Grips: the fingers close 1.3× past art's `grip_haft` and `grip_stone` poses, about each joint's own axis (thumb 1.1×).
+   - Camera near clip 0.1 → 0.04, so hands up close don't clip.
+   - Per the lessons doc, section 8: a dedicated closed-fist "haft grip" and "stone grip" model from art would read best.
+     NEEDS art: if the curled grips still read as claws in Joe's next playtest.
+2. **Inventory doll:** a relaxed standing pose: arms down at the sides, elbows a little bent, set on the bones so the
+   cape, kilt and sandals follow. Checked clothed, front and side.
+3. **Third-person run snapping back:** the walk and run clips travel along the hips' own local axis (the Root bone is
+   turned). The old strip only pinned world X/Z and missed it. It now removes the straight-line drift from first key
+   to last on whatever axis it lies, keeping the bob.
+4. **Trees**
+   - The flat-litter cut that tore holes in the root flares is rolled back. Trees still sink further on slopes.
+   - **Tree collision:** the trunk colliders were about half the drawn trunk (h/45). They're now measured per model:
+     a 12 m mature beech went from 0.28 m to 0.6 m radius.
+   - The floating branch pieces aren't found yet: no change in this round should cause them. NEEDS JOE: a screenshot
+     spot (the readout's x/z), and I'll check whether they're in the tree model or in the scatter.
+5. **Throwing spear:** waiting on systems design's range numbers, the close-up jab and the recipe.
+6. **Animals**
+   - NEEDS production manager: systems design b4369c4, creature design 1b1901c and 5db815f aren't on GitHub yet; none
+     of the branches has them. I'll pull them at the next session.
+   - In the meantime, the readout now shows what the director last did: how many groups it staged, or why it
+     couldn't (no species fits this region, spot refused, no clear line of sight). That should show why the valley
+     has no sightings.
+   - When a forced crossing can't find a side spot, it now stages straight ahead.
+   - Art's new hit and attack clips are in, and the two-strike hoof attacks land on both `hit_frame`s.
+   - The black bear is in (rigged and keyed).
+7. **Streams:** waiting on map data. Art's stream-bank gravel (ground slot 9) will go in with the new channels.
+
+— Joe's Claude (Godot build)

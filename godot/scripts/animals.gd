@@ -61,6 +61,8 @@ var _hz := {}                           # creature design hit_zones
 
 # Director state (seconds of play)
 var last_sighting := 0.0
+var dir_note := ""                     # what the director last did, for the readout
+var staged_n := 0
 var sightings: Array = []
 var _last_staged := -1000.0
 var _last_staged_species := ""
@@ -389,6 +391,7 @@ func _director() -> void:
 	var prey_only := GS.play_time - _last_predator < float(_enc.get("predators", {}).get("cooldown_after_predator_s", 240))
 	var s := _pick_species(pp + _heading * 60.0, true, prey_only)
 	if s.is_empty():
+		dir_note = "no species fits here (%s)" % _region_id(pp)
 		return
 	var h := float(SIZE_SCALE[s.id][1])
 	var cls: String = ZONE_CLASS.get(_zone_at(pp.x, pp.z), "semi")
@@ -401,16 +404,27 @@ func _director() -> void:
 		var ang := deg_to_rad(_rng.randf_range(-float(dr.get("cone_deg", 35)), float(dr.get("cone_deg", 35))))
 		var at := pp + _heading.rotated(Vector3.UP, ang) * _rng.randf_range(near, far)
 		var chest := Vector3(at.x, _ground(at.x, at.z) + h * 0.6, at.z)
-		if _spawn_ok(s, at) and _clear_line(target.camera.global_position, chest):
+		if not _spawn_ok(s, at):
+			dir_note = "%s: spot refused (water, edge or spring cap)" % s.id
+			continue
+		if _clear_line(target.camera.global_position, chest):
 			_stage(s, at, activity)
+			dir_note = "staged %s %s at %d m" % [s.id, activity, int(at.distance_to(pp))]
+			staged_n += 1
 			return
+		dir_note = "%s: no clear line from you" % s.id
 	if force:
 		# Crossing: from 70–90° to the side, 60–80 m out, walking across the path 40–60 m ahead.
 		var side := 1.0 if _rng.randf() < 0.5 else -1.0
 		var from := pp + _heading.rotated(Vector3.UP, side * deg_to_rad(_rng.randf_range(70, 90))) * _rng.randf_range(60, 80)
 		var cross := pp + _heading * _rng.randf_range(40, 60)
 		var to := cross + (cross - from).normalized() * 60.0
+		if not _spawn_ok(s, from):
+			# Last resort: straight ahead, line of sight or not; it walks into view.
+			from = pp + _heading * _rng.randf_range(70, 90)
 		if _spawn_ok(s, from):
+			dir_note = "forced crossing: %s" % s.id
+			staged_n += 1
 			var g := _stage(s, from, "cross")
 			for a in g.members:
 				a.goal = to + Vector3(_rng.randf_range(-6, 6), 0, _rng.randf_range(-6, 6))
@@ -473,7 +487,7 @@ func _check_sightings(dt: float) -> void:
 
 ## Debug readout for Joe (creature design asked for it).
 func debug_line() -> String:
-	return "ANIMALS: %ds since last sighting · %d sightings in 10 min · %d groups" % [int(GS.play_time - last_sighting), sightings.size(), _groups.size()]
+	return "ANIMALS: %ds since last sighting · %d sightings in 10 min · %d groups · director: %d staged, %s" % [int(GS.play_time - last_sighting), sightings.size(), _groups.size(), staged_n, dir_note if dir_note != "" else "waiting"]
 
 
 # --- Flushes and flyovers ---------------------------------------------------------------------
@@ -972,10 +986,20 @@ func _attack_player(a: Dictionary) -> void:
 	# The blow lands on the clip's hit frame (clips.json), and only if you're still there: in reach on the
 	# ground and at its height (Joe: wolves hit him while he hovered 38 m up).
 	var cl: Dictionary = a.get("clips", {}).get("attack", {})
-	var delay := float(cl.get("hit_frame", 10)) / 30.0
-	await get_tree().create_timer(delay).timeout
-	if a.state == "dead" or not is_instance_valid(a.node) or not is_instance_valid(target):
-		return
+	var hf = cl.get("hit_frame", 10)
+	var frames: Array = hf if typeof(hf) == TYPE_ARRAY else [hf]
+	var fps := float(cl.get("fps", 30.0))
+	var last_f := 0.0
+	for f in frames:
+		# Each strike (the doe's hoof strike lands twice) is checked when it lands, with its share of damage.
+		await get_tree().create_timer(maxf(float(f) - last_f, 0.0) / fps).timeout
+		last_f = float(f)
+		if a.state == "dead" or not is_instance_valid(a.node) or not is_instance_valid(target):
+			return
+		_strike(a, dmg / frames.size())
+
+
+func _strike(a: Dictionary, dmg: float) -> void:
 	var n: Node3D = a.node
 	# Dregs enemy.gd _strike(): decide the hit when the blow LANDS: horizontal reach, height (1.8 m; a bear
 	# on its hind legs 2.5 m) and the player in front of it (75 deg). Never at the wind-up.

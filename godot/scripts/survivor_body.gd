@@ -51,10 +51,17 @@ func _in_place() -> void:
 				continue
 			if a.track_get_key_count(t) == 0:
 				continue
+			# The travel is along the hips' own local axis (the Root bone is turned), so take out the straight-line
+			# drift from first key to last, whatever axis it's on, and keep the bob and sway (Joe: the run looped
+			# forward and snapped back).
+			var n := a.track_get_key_count(t)
 			var p0: Vector3 = a.track_get_key_value(t, 0)
-			for k in a.track_get_key_count(t):
+			var drift: Vector3 = (a.track_get_key_value(t, n - 1) as Vector3) - p0
+			var t0 := a.track_get_key_time(t, 0)
+			var span := maxf(a.track_get_key_time(t, n - 1) - t0, 0.001)
+			for k in n:
 				var p: Vector3 = a.track_get_key_value(t, k)
-				a.track_set_key_value(t, k, Vector3(p0.x, p.y, p0.z))
+				a.track_set_key_value(t, k, p - drift * ((a.track_get_key_time(t, k) - t0) / span))
 
 
 ## Plays a clip (idle, walk, run, jump, slash), blending from the last; speed scales the clip.
@@ -82,6 +89,36 @@ func refresh() -> void:
 			var g := _garment(id)
 			if g:
 				_worn[slot] = g
+
+
+## A relaxed standing pose for the inventory doll (Joe: no A-pose): arms down at the sides, elbows a little
+## bent, set straight on the bones so the clothing skinned to them follows. `out` is how far the hands stay
+## off the thighs (0 = touching).
+func relax(out := 0.2, bend := 0.25) -> void:
+	if not skeleton:
+		return
+	for side in ["Left", "Right"]:
+		var sign_z := 1.0 if side == "Right" else -1.0      # the art faces +X with its right side at +Z
+		var b_arm := skeleton.find_bone("mixamorig_%sArm" % side)
+		var b_fore := skeleton.find_bone("mixamorig_%sForeArm" % side)
+		var b_hand := skeleton.find_bone("mixamorig_%sHand" % side)
+		if b_arm < 0 or b_fore < 0:
+			continue
+		var ra := skeleton.get_bone_global_rest(b_arm)
+		var rf := skeleton.get_bone_global_rest(b_fore)
+		var rh := skeleton.get_bone_global_rest(b_hand) if b_hand >= 0 else rf
+		var up_len := rf.origin.distance_to(ra.origin)
+		var fo_len := rh.origin.distance_to(rf.origin)
+		var t_up := Vector3(0.02, -1.0, out * sign_z).normalized()
+		var t_fo := Vector3(bend, -1.0, out * 0.6 * sign_z).normalized()
+		var q1 := Quaternion(ra.basis.y.normalized(), t_up)
+		skeleton.set_bone_global_pose(b_arm, Transform3D(Basis(q1) * ra.basis.orthonormalized(), ra.origin))
+		var elbow := ra.origin + t_up * up_len
+		var fb := Basis(q1) * rf.basis.orthonormalized()
+		var q2 := Quaternion(fb.y.normalized(), t_fo)
+		skeleton.set_bone_global_pose(b_fore, Transform3D(Basis(q2) * fb, elbow))
+		if b_hand >= 0:
+			skeleton.set_bone_global_pose(b_hand, Transform3D(Basis(q2) * Basis(q1) * rh.basis.orthonormalized(), elbow + t_fo * fo_len))
 
 
 ## Puts the item in the right hand (held relaxed at the side), or clears it.

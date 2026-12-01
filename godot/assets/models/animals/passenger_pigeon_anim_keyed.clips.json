@@ -21,6 +21,11 @@
    "loop": false,
    "frames": 42,
    "note": "holds the last frame as the carcass"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 16,
+   "note": "flinch and skip sideways; recovers to stand"
   }
  },
  "missing": [

@@ -67,6 +67,18 @@ SIZE_BY = {"mossy_log": "length", "small_rock": "length", "chert_decor": "length
 BROW = ["jp_corkscrew", "jp_dwarf", "jp_s_curve", "jp_creeping", "jp_split", "jp_half_dead"]
 
 
+
+# Trunk radius / tree height, measured on each cleaned model at 4-10% of its height (Joe: you walked
+# through trees; the old h/45 collider was about half the drawn trunk on a mature beech).
+TRUNK_RH = {"beech_mature": 0.055, "beech_mid": 0.025, "beech_snag": 0.07, "beech_young": 0.05,
+            "hemlock_mature": 0.05, "hemlock_mid": 0.03, "hemlock_young": 0.03, "hophornbeam_mature": 0.022,
+            "hophornbeam_young": 0.03, "oak_mature": 0.07, "oak_mid": 0.034, "white_pine_mature": 0.03,
+            "white_pine_mid": 0.021, "white_pine_young": 0.025}
+
+
+def trunk_r(name, h):
+    return float(np.clip(h * TRUNK_RH.get(name, 0.04) * 0.9, 0.12, 1.6))
+
 def tree_model(species, h, rng):
     if species == 14:
         return rng.choice(["beech_snag", "jp_snag_standing", "jp_snag_broken"])
@@ -161,7 +173,7 @@ def main():
         recs.append((mid[name], x[i], y[i] - sink + base * sc, z[i], rng.uniform(0, 6.283), 0.0, 0.0, sc))
         if name not in BROW:
             # For trees the last field carries the mesh id (which tree it is: bark and pitch need it).
-            cols.append((0, x[i], y[i], z[i], float(np.clip(h / 45.0, 0.15, 0.7)), min(h, 8.0), float(mid[name])))
+            cols.append((0, x[i], y[i], z[i], trunk_r(name, h), min(h, 8.0), float(mid[name])))
     n_trees = len(recs)
 
     # hero trees: full size, always in
@@ -172,7 +184,7 @@ def main():
         _, base, ext = MODELS[name]
         sc = h / ext
         recs.append((mid[name], px, py - 0.3 - 0.01 * h + base * sc, pz, rng.uniform(0, 6.283), 0.0, 0.0, sc))
-        cols.append((0, px, py, pz, float(np.clip(h / 35.0, 0.3, 1.2)), min(h, 10.0), float(mid[name])))
+        cols.append((0, px, py, pz, trunk_r(name, h), min(h, 10.0), float(mid[name])))
     n_hero = len(recs) - n_trees
 
     # --- boulders (2 m raster) ---

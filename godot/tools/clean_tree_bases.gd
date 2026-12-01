@@ -78,18 +78,6 @@ func _clean(n: String) -> void:
 					if w.y > cut_y or Vector2(w.x - cx, w.z - cz).length() < cut_r:
 						drop = false
 						break
-				if not drop:
-					# Joe: a flat brown patch showed where the disc was cut. Inside the flare ring, drop the flat,
-					# upward-facing litter too; keep the trunk and the sloped root flare.
-					var nrm: Vector3 = (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized()
-					var low := true
-					var out_trunk := true
-					for w in pts:
-						if w.y > cut_y:
-							low = false
-						if Vector2(w.x - cx, w.z - cz).length() < trunk_r * 1.08:
-							out_trunk = false
-					drop = low and out_trunk and absf(nrm.y) > 0.75
 				if drop:
 					removed += 1
 					continue

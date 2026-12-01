@@ -53,6 +53,7 @@ func _ready() -> void:
 		_body.anim.active = false
 	if _body.skeleton:
 		_body.skeleton.reset_bone_poses()
+		_body.relax(0.24, 0.25)
 	GS.changed.connect(func(): _body.hold(GS.active_id()))
 	_body.hold(GS.active_id())
 	_place_camera()
