@@ -1,0 +1,35 @@
+{
+ "style": "Project doc claude/seven-sages-ui-direction.md. Zodiac and star signs removed for now; winged-bull pillars kept (Joe, Nov 30).",
+ "reference_layouts": {"hud": "ref/hud_layout_ref.jpg", "inventory": "ref/inventory_layout_ref.jpg", "design_res": [1920, 1080]},
+ "nine_slice": {
+  "frames/panel_frame.png": {"margin_px": [72, 72, 72, 72], "note": "left, top, right, bottom; corner rosettes stay inside the margin"},
+  "frames/tab.png": {"margin_px": [44, 24, 44, 24]},
+  "frames/tab_selected.png": {"margin_px": [44, 24, 44, 24]},
+  "frames/button.png": {"margin_px": [40, 22, 40, 22]},
+  "frames/button_selected.png": {"margin_px": [40, 22, 40, 22]},
+  "frames/button_disabled.png": {"margin_px": [40, 22, 40, 22]},
+  "frames/item_niche.png": {"margin_px": [34, 34, 34, 34]},
+  "frames/item_niche_selected.png": {"margin_px": [48, 48, 48, 48], "note": "the glow sits outside the stone rim"},
+  "hud/compass_strip.png": {"margin_px": [48, 20, 48, 20], "note": "stretch the middle; draw scrolling N/E/S/W letters and the north marker on top"},
+  "hud/pickup_plaque.png": {"margin_px": [52, 28, 52, 28]}
+ },
+ "meters": {
+  "channel": "hud/meter_channel.png",
+  "medallion_socket_px": {"centre": [78, 78], "radius": 62, "note": "the meter icon sits here, scaled to about 100 px"},
+  "fill_area_px": {"x": [160, 622], "y": [52, 106], "segments": 10},
+  "segment": "hud/meter_segment_tint.png",
+  "colours_hex": {"health": "#A8342A", "nourishment": "#C8962E", "hydration": "#2A4FA8", "warmth": "#D2622A"},
+  "icons": {"health": "icons/meter_health.png", "nourishment": "icons/meter_nourishment.png", "hydration": "icons/meter_hydration.png", "warmth": "icons/meter_warmth.png"},
+  "order_top_to_bottom": ["health", "hydration", "nourishment", "warmth"],
+  "behaviour": "optional: hide a meter while full, show when it drops or when the inventory is open"
+ },
+ "sundial": {"disc": "hud/sundial_disc.png", "gnomon": "hud/sundial_gnomon.png",
+  "note": "rotate the gnomon around the disc centre by time of day (the brass hub at the gnomon's lower-left end is its pivot); the sun at the top of the disc is noon, the lapis arc is night"},
+ "glow": {"active_colour_hex": "#4FA3FF", "used_for": ["selected slot", "compass north marker", "selected item"]},
+ "gear_slot_ghosts": {"files": "icons/slot_*.png", "draw_alpha": 0.35,
+  "slots": ["head", "brow", "neck", "body", "back", "armband x2", "hands", "ring x2", "belt", "legs", "feet"]},
+ "pillars": {"left": "frames/pillar_bull_left.png", "right": "frames/pillar_bull_right.png", "note": "flank menu screens full height"},
+ "crest": "frames/crest_winged_disc.png",
+ "stat_icons": {"weight": "icons/stat_weight.png", "condition": "icons/stat_condition.png", "carry": "icons/stat_carry.png"},
+ "text": "No text is baked in; the build draws all labels. Suggested font: a carved-looking serif in warm dark brown #3B2A1A, selected labels in cream #F3E6CC on red ochre."
+}

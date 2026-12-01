@@ -3,7 +3,7 @@
  "preset": "bear",
  "fps": 30,
  "in_place": true,
- "true_scale": 2.01,
+ "true_scale": 2.006,
  "clips": {
   "idle": {
    "loop": true,
@@ -12,12 +12,12 @@
   "walk": {
    "loop": true,
    "frames": 18,
-   "authored_speed_mps": 1.18
+   "authored_speed_mps": 1.17
   },
   "run": {
    "loop": true,
    "frames": 10,
-   "authored_speed_mps": 6.87
+   "authored_speed_mps": 6.85
   },
   "death": {
    "loop": false,

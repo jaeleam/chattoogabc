@@ -1,0 +1,16 @@
+{
+ "grip": "stone",
+ "side": "left",
+ "origin": "grip point (shaft centre for haft, palm cup centre for stone)",
+ "shaft_axis_blender": [
+  0.1144,
+  -0.9893,
+  0.0906
+ ],
+ "shaft_axis_godot": [
+  0.1144,
+  0.0906,
+  0.9893
+ ],
+ "note": "Orientation unchanged from fp_hand_*.glb. Godot axis = glTF (+Y up): (x, z, -y) of Blender."
+}
