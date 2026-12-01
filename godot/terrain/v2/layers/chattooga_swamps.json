@@ -1,9 +1,9 @@
 {
- "coord_note": "Godot X east, Z south, meters, origin at the map NW corner. Draw a flat water plane at water_y inside each outline; the swamp ground is carved 0.25 m below its surroundings so the plane shows as shallow standing water.",
+ "coord_note": "Godot X east, Z south, meters, origin at the map NW corner. Draw a flat water plane at water_y inside each outline; the swamp ground is carved 0.25 m below its surroundings so the plane shows as shallow standing water. water_y is the level of the pools in the swamp's low parts (held in, never spilling); the rest is mud.",
  "swamps": [
   {
    "area_m2": 23348,
-   "water_y": 12.42,
+   "water_y": 11.36,
    "outline_xz": [
     [
      8440.0,
@@ -129,7 +129,7 @@
   },
   {
    "area_m2": 40492,
-   "water_y": 11.88,
+   "water_y": 10.23,
    "outline_xz": [
     [
      8562.0,
@@ -339,7 +339,7 @@
   },
   {
    "area_m2": 90364,
-   "water_y": 10.05,
+   "water_y": 8.89,
    "outline_xz": [
     [
      8630.0,
@@ -805,7 +805,7 @@
   },
   {
    "area_m2": 7040,
-   "water_y": 11.54,
+   "water_y": 10.75,
    "outline_xz": [
     [
      8680.0,
@@ -943,7 +943,7 @@
   },
   {
    "area_m2": 8700,
-   "water_y": 11.24,
+   "water_y": 10.47,
    "outline_xz": [
     [
      8536.0,
@@ -1057,7 +1057,7 @@
   },
   {
    "area_m2": 21272,
-   "water_y": 34.61,
+   "water_y": 33.6,
    "outline_xz": [
     [
      4858.0,
@@ -1131,7 +1131,7 @@
   },
   {
    "area_m2": 3064,
-   "water_y": 37.05,
+   "water_y": 36.66,
    "outline_xz": [
     [
      3986.0,
@@ -1177,7 +1177,7 @@
   },
   {
    "area_m2": 36304,
-   "water_y": 8.84,
+   "water_y": 8.15,
    "outline_xz": [
     [
      8756.0,
@@ -1375,7 +1375,7 @@
   },
   {
    "area_m2": 2496,
-   "water_y": 49.38,
+   "water_y": 49.36,
    "outline_xz": [
     [
      4128.0,
@@ -1417,7 +1417,7 @@
   },
   {
    "area_m2": 18064,
-   "water_y": 12.19,
+   "water_y": 10.51,
    "outline_xz": [
     [
      8444.0,
@@ -1587,7 +1587,7 @@
   },
   {
    "area_m2": 25292,
-   "water_y": 8.47,
+   "water_y": 8.04,
    "outline_xz": [
     [
      8714.0,
@@ -1693,7 +1693,7 @@
   },
   {
    "area_m2": 117784,
-   "water_y": 7.37,
+   "water_y": 5.88,
    "outline_xz": [
     [
      8852.0,
@@ -2287,7 +2287,7 @@
   },
   {
    "area_m2": 9852,
-   "water_y": 46.05,
+   "water_y": 44.36,
    "outline_xz": [
     [
      4048.0,
@@ -2341,7 +2341,7 @@
   },
   {
    "area_m2": 77296,
-   "water_y": 8.18,
+   "water_y": 6.8,
    "outline_xz": [
     [
      8850.0,
@@ -2723,7 +2723,7 @@
   },
   {
    "area_m2": 170648,
-   "water_y": 11.81,
+   "water_y": 9.6,
    "outline_xz": [
     [
      7416.0,
@@ -3361,7 +3361,7 @@
   },
   {
    "area_m2": 6784,
-   "water_y": 14.45,
+   "water_y": 14.07,
    "outline_xz": [
     [
      8612.0,
@@ -3459,7 +3459,7 @@
   },
   {
    "area_m2": 73816,
-   "water_y": 5.63,
+   "water_y": 5.01,
    "outline_xz": [
     [
      8826.0,
@@ -3765,7 +3765,7 @@
   },
   {
    "area_m2": 124548,
-   "water_y": 6.54,
+   "water_y": 4.48,
    "outline_xz": [
     [
      8432.0,
@@ -4391,7 +4391,7 @@
   },
   {
    "area_m2": 49192,
-   "water_y": 8.91,
+   "water_y": 6.96,
    "outline_xz": [
     [
      8000.0,
@@ -4745,7 +4745,7 @@
   },
   {
    "area_m2": 8728,
-   "water_y": 9.36,
+   "water_y": 8.86,
    "outline_xz": [
     [
      7608.0,
@@ -4835,7 +4835,7 @@
   },
   {
    "area_m2": 33012,
-   "water_y": 5.03,
+   "water_y": 4.2,
    "outline_xz": [
     [
      8836.0,
@@ -5049,7 +5049,7 @@
   },
   {
    "area_m2": 27872,
-   "water_y": 4.51,
+   "water_y": 4.2,
    "outline_xz": [
     [
      8788.0,
@@ -5315,7 +5315,7 @@
   },
   {
    "area_m2": 20892,
-   "water_y": 4.29,
+   "water_y": 3.58,
    "outline_xz": [
     [
      8988.0,
@@ -5461,7 +5461,7 @@
   },
   {
    "area_m2": 18172,
-   "water_y": 3.41,
+   "water_y": 3.43,
    "outline_xz": [
     [
      8984.0,
@@ -5555,7 +5555,7 @@
   },
   {
    "area_m2": 37568,
-   "water_y": 2.89,
+   "water_y": 2.08,
    "outline_xz": [
     [
      9390.0,
@@ -5709,7 +5709,7 @@
   },
   {
    "area_m2": 16096,
-   "water_y": 2.73,
+   "water_y": 2.26,
    "outline_xz": [
     [
      9354.0,
@@ -5831,7 +5831,7 @@
   },
   {
    "area_m2": 6372,
-   "water_y": 2.28,
+   "water_y": 0.97,
    "outline_xz": [
     [
      9224.0,
@@ -5937,7 +5937,7 @@
   },
   {
    "area_m2": 12120,
-   "water_y": 2.56,
+   "water_y": 1.18,
    "outline_xz": [
     [
      9412.0,

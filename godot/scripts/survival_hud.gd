@@ -255,7 +255,7 @@ func _process(_delta: float) -> void:
 	if _bars.has("body heat"):
 		_bars["body heat"].value = GS.body_heat
 		var st := GS.cold_state
-		_cold_lbl.text = "%s · warmth %d vs cold %d" % [st.capitalize(), int(GS.warmth_now), int(GS.region_cold)] + (" · wet" if GS.wet_t > 0.0 else "")
+		_cold_lbl.text = "%s · warmth %d (clothes %d) vs cold %d" % [st.capitalize(), int(round(GS.warmth_now)), int(GS.clothing_warmth()), int(GS.region_cold)] + (" · wet %ds" % int(GS.wet_t) if GS.wet_t > 0.0 else "") + (" · fire" if GS.by_fire else "")
 		_cold_lbl.modulate = Color(1, 1, 1) if st == "fine" else (Color(0.7, 0.85, 1.0) if st in ["chilled", "cold"] else Color(1, 0.5, 0.45))
 		# Frost at the screen edges: faint when Chilled, heavy when Freezing.
 		_frost.color.a = {"fine": 0.0, "chilled": 0.08, "cold": 0.16, "freezing": 0.28, "hypothermia": 0.36}.get(st, 0.0)

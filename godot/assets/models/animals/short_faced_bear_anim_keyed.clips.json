@@ -1,0 +1,47 @@
+{
+ "model": "short_faced_bear_rigged.glb",
+ "preset": "bear",
+ "fps": 30,
+ "in_place": true,
+ "true_scale": 3.57,
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": 120
+  },
+  "walk": {
+   "loop": true,
+   "frames": 25,
+   "authored_speed_mps": 1.77
+  },
+  "run": {
+   "loop": true,
+   "frames": 16,
+   "authored_speed_mps": 8.96
+  },
+  "death": {
+   "loop": false,
+   "frames": 54,
+   "note": "holds the last frame as the carcass (lying on its left side)"
+  },
+  "alert": {
+   "loop": false,
+   "frames": 60,
+   "note": "one-shot into a held pose (last frame)"
+  },
+  "attack": {
+   "loop": false,
+   "frames": 36,
+   "note": "root moves forward during the lunge and returns"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 18,
+   "note": "flinch: hunch, head up and away, skip sideways; recovers to stand"
+  },
+  "graze": {
+   "loop": true,
+   "frames": 90
+  }
+ }
+}

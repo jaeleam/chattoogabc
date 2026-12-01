@@ -9,15 +9,23 @@ uniform vec3 shallow_color : source_color = vec3(0.42, 0.48, 0.42);
 uniform float speed = 0.6;
 uniform float clarity = 0.55;
 
+// Soft value noise instead of crossed sine waves (Joe saw a zigzag pattern on the water).
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
 float h(vec2 p) {
-	return sin(p.x * 1.7 + p.y * 0.9) * 0.5 + sin(p.x * -2.3 + p.y * 2.1) * 0.3 + sin(p.x * 4.1 - p.y * 3.3) * 0.2;
+	return vnoise(p) * 0.6 + vnoise(p * 2.3 + 7.1) * 0.3 + vnoise(p * 5.1 + 3.7) * 0.1;
 }
 
 void fragment() {
-	vec2 p = vec2(UV.x * 6.0, UV.y * 1.3 - TIME * speed * 1.3);
+	vec2 p = vec2(UV.x * 2.0, UV.y * 0.8 - TIME * speed * 0.8);
 	float e = 0.05;
 	float c = h(p);
-	vec3 n = normalize(vec3((h(p + vec2(e, 0.0)) - c) / e, 6.0, (h(p + vec2(0.0, e)) - c) / e));
+	vec3 n = normalize(vec3((h(p + vec2(e, 0.0)) - c) / e, 10.0, (h(p + vec2(0.0, e)) - c) / e));
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	float edge = 1.0 - abs(UV.x * 2.0 - 1.0);            // 0 at the banks, 1 mid-stream
 	ALBEDO = mix(shallow_color, deep_color, smoothstep(0.0, 0.7, edge));

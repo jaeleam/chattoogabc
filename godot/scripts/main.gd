@@ -140,6 +140,7 @@ func _setup_play() -> void:
 		an_node.regions_ref = rg
 	rg.entered.connect(sh.region_banner)
 	rg.cold_warning.connect(sh.cold_warning)
+	places.ground_at = player.ground_height
 	player.water_y = places.water_surface
 	hud.add_child(sh)
 	actions.sleep_started.connect(sh.sleep_fade)

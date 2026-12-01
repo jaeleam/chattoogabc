@@ -24,6 +24,7 @@ const SHOULDER_L := Vector3(-0.36, -0.62, 0.28)
 # The pike keeps the lower shoulders its two-handed hold was tuned on (Joe: the pike is the reference).
 const PIKE_SHOULDER_R := Vector3(0.3, -0.72, 0.12)
 const SPEARS := ["wooden_spear", "throwing_spear"]
+static var PIKE_LEFT_ROLL := 0.0
 
 
 func _shoulder(left: bool) -> Vector3:
@@ -48,8 +49,8 @@ const SPEAR_LEFT := 0.45                        # metres up the pike from the ri
 # Camera space: x right, y up, -z ahead. All in right-hand space (the left hand is the mirror).
 const REST := {
 	"": [Vector3(0.16, -0.16, -0.4), Vector3(-0.6, 0.5, -0.6), 0.0, true],
-	"wooden_spear": [Vector3(0.17, -0.32, -0.5), Vector3(-0.14, 0.12, -1.0), 70.0],
-	"throwing_spear": [Vector3(0.26, -0.16, -0.42), Vector3(-0.08, 0.12, -1.0), -80.0],
+	"wooden_spear": [Vector3(0.05, -0.34, -0.42), Vector3(0.0, 0.12, -1.0), 0.0],
+	"throwing_spear": [Vector3(0.2, -0.25, -0.42), Vector3(-0.06, 0.14, -1.0), 0.0],
 	"digging_stick": [Vector3(0.2, -0.16, -0.42), Vector3(0.3, 0.9, 0.3), 0.0],
 	"hafted_hammerstone": [Vector3(0.22, -0.2, -0.44), Vector3(-0.25, 0.9, -0.35), 30.0],
 	"hammerstone": [Vector3(0.2, -0.18, -0.42), Vector3(-0.35, 0.85, -0.3), 25.0],
@@ -413,7 +414,7 @@ func _bend_arm(n: Node3D, shoulder_cam: Vector3, straighten := false) -> void:
 	# can't sweep across the view): the shoulder point follows the elbow instead of staying put.
 	var side := signf(shoulder_cam.x) if absf(shoulder_cam.x) > 0.01 else 1.0
 	var e_cam := (cam_inv * sk.global_transform) * E
-	var away := Vector3(0.45 * side, -0.75, 0.45).normalized()
+	var away := Vector3(0.3 * side, -0.65, 0.7).normalized()
 	var s_cam := e_cam + away * up_len * (cam_inv * sk.global_transform).basis.get_scale().x * 1.3
 	if not straighten:
 		S = to_sk * s_cam
@@ -435,8 +436,9 @@ func _bend_arm(n: Node3D, shoulder_cam: Vector3, straighten := false) -> void:
 	var k1 := clampf((E - S).length() / maxf(up_len, 0.001), 0.3, 6.0)
 	var b1 := Basis(q1) * r_up.basis.orthonormalized()
 	if b_sh >= 0:
+		# The cut shoulder piece is shrunk to nothing at the top of the upper arm, so its torn edge never shows.
 		var r_sh := sk.get_bone_global_rest(b_sh)
-		sk.set_bone_global_pose(b_sh, Transform3D(Basis(q1) * r_sh.basis.orthonormalized(), S - d1 * (r_up.origin - r_sh.origin).length()))
+		sk.set_bone_global_pose(b_sh, Transform3D((Basis(q1) * r_sh.basis.orthonormalized()).scaled(Vector3.ONE * 0.05), S))
 	sk.set_bone_global_pose(b_up, Transform3D(b1.scaled_local(Vector3(ARM_THIN, k1, ARM_THIN)), S))
 	# Forearm, elbow to wrist (twist bone split as in the rest pose).
 	# Forearm at its rest line, a little slimmer (Joe: oversized), tapering back to full at the wrist.
@@ -524,6 +526,11 @@ func set_item(id: String) -> void:
 		if id in REVERSE:
 			xf = Transform3D(Basis(Vector3.RIGHT, PI), Vector3.ZERO) * xf
 		model.transform = xf
+	elif id == "hammerstone":
+		# Gripped in a closed fist, the stone through the curl of the fingers (Joe: not on an open palm).
+		_pose("grip_haft", _hand_anim)
+		var ab := _aabb(model)
+		model.position = Vector3(-0.012, 0.0, -0.02) - ab.get_center()
 	else:
 		_pose("grip_stone", _hand_anim)
 		# Small things sit in the palm, the fingers wrapped round them: centred a little toward the palm
@@ -671,9 +678,9 @@ const F_ := "follow"
 const MOVES := {
 	# The hammerstone in the fist: lift it high beside your head, then smash it down in front of you.
 	"stone": [
-		[[0.24, Vector3(0.22, 0.12, -0.32), Vector3(0.24, 0.45, -0.36), W_], [0.1, Vector3(0.06, -0.3, -0.62), Vector3(0.04, -0.5, -0.85), S_], [0.1, Vector3(0.05, -0.42, -0.6), Vector3(0.03, -0.65, -0.75), F_]],
-		[[0.2, Vector3(0.34, 0.02, -0.3), Vector3(0.6, 0.25, -0.3), W_], [0.1, Vector3(0.0, -0.22, -0.62), Vector3(-0.3, -0.35, -0.8), S_], [0.1, Vector3(-0.14, -0.34, -0.55), Vector3(-0.45, -0.5, -0.6), F_]],
-		[[0.26, Vector3(0.18, 0.2, -0.3), Vector3(0.18, 0.55, -0.4), W_], [0.1, Vector3(0.05, -0.32, -0.66), Vector3(0.02, -0.55, -0.9), S_], [0.12, Vector3(0.05, -0.4, -0.66), Vector3(0.02, -0.65, -0.85), F_]],
+		[[0.24, Vector3(0.24, 0.08, -0.5), Vector3(0.26, 0.4, -0.58), W_], [0.1, Vector3(0.06, -0.3, -0.62), Vector3(0.04, -0.5, -0.85), S_], [0.1, Vector3(0.05, -0.42, -0.6), Vector3(0.03, -0.65, -0.75), F_]],
+		[[0.2, Vector3(0.34, 0.0, -0.48), Vector3(0.6, 0.22, -0.5), W_], [0.1, Vector3(0.0, -0.22, -0.62), Vector3(-0.3, -0.35, -0.8), S_], [0.1, Vector3(-0.14, -0.34, -0.55), Vector3(-0.45, -0.5, -0.6), F_]],
+		[[0.26, Vector3(0.2, 0.14, -0.5), Vector3(0.2, 0.48, -0.6), W_], [0.1, Vector3(0.05, -0.32, -0.66), Vector3(0.02, -0.55, -0.9), S_], [0.12, Vector3(0.05, -0.4, -0.66), Vector3(0.02, -0.65, -0.85), F_]],
 	],
 	# The hafted hammerstone: a hammer. Elbow bent, the head swung round wide from your right side.
 	"hammer": [
@@ -889,8 +896,9 @@ func tick(delta: float) -> void:
 			_hand.transform = t * _right_local
 		_place_left(on, id, t, delta)
 	if _arm_r.is_empty():
-		_bend_arm(_hand, _shoulder(false), _id in SPEARS)
-		_bend_arm(_left, _shoulder(true), _id in SPEARS)
+		# Upper arms always trail off-screen (Joe: the pike's arms crossed in an X with big upper arms in view).
+		_bend_arm(_hand, _shoulder(false))
+		_bend_arm(_left, _shoulder(true))
 	else:
 		_pose_arm(_arm_r, _hand, on)
 		_pose_arm(_arm_l, _left, on and _left != null and _left.visible)
@@ -1053,7 +1061,7 @@ func _place_left(on: bool, id: String, t: Transform3D, delta: float) -> void:
 	if pike:
 		# Up the shaft from the right hand, wrapped round it from below, thumb toward the point.
 		var at := t.origin + t.basis.y.normalized() * SPEAR_LEFT
-		var lp := aim(at, t.basis.y, _shoulder(true), -110.0)
+		var lp := aim(at, t.basis.y, _shoulder(true), PIKE_LEFT_ROLL)
 		_left.visible = on
 		_left.transform = lp * _left_local
 		_pose("grip_haft", _left_anim)

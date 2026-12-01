@@ -167,7 +167,9 @@ def main():
         _, base, ext = MODELS[name]
         sc = h / ext
         # Art note: the trees stand on a small leaf-litter disc or ground plate; sink it out of sight.
-        sink = 0.3 if name in BROW else 0.3 + 0.01 * h   # the ground plates are cut off (clean_tree_bases.gd)
+        # clean_tree_bases.gd cuts the ground plate off at 5% of the height, leaving a ragged edge on the root
+        # flare; sink past it so the edge and any skirt piece are buried (Joe: jagged holes, a floating skirt).
+        sink = 0.3 if name in BROW else 0.05 * h + 0.2
         # On a slope the downhill side of the trunk base floats: sink by the rise across the trunk (Joe, Nov 30).
         sink += min(1.0, float(slope(x[i], z[i])) * (0.35 + 0.035 * h))
         recs.append((mid[name], x[i], y[i] - sink + base * sc, z[i], rng.uniform(0, 6.283), 0.0, 0.0, sc))
@@ -183,7 +185,7 @@ def main():
         name = tree_model(int(ht.get("species", 1)), h, rng)
         _, base, ext = MODELS[name]
         sc = h / ext
-        recs.append((mid[name], px, py - 0.3 - 0.01 * h + base * sc, pz, rng.uniform(0, 6.283), 0.0, 0.0, sc))
+        recs.append((mid[name], px, py - 0.2 - 0.05 * h + base * sc, pz, rng.uniform(0, 6.283), 0.0, 0.0, sc))
         cols.append((0, px, py, pz, trunk_r(name, h), min(h, 10.0), float(mid[name])))
     n_hero = len(recs) - n_trees
 

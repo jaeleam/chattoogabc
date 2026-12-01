@@ -367,7 +367,8 @@ func _water(input: Vector2, delta: float) -> bool:
 					GS.say("No air! Up to the surface!", Color(0.55, 0.75, 0.95))
 	else:
 		breath = minf(BREATH_MAX, breath + delta * 5.0)
-	if swimming:
+	# Wet (cold spec): swimming, or wading deeper than the knee (0.5 m).
+	if swimming or (in_water and wy - global_position.y > 0.5):
 		GS.wet_t = float(GS.COLD.get("warmth_sources", {}).get("wet_after_min", 3)) * 60.0
 	if not swimming:
 		return false

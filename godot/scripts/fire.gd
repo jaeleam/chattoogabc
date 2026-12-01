@@ -9,6 +9,7 @@ var light_range := 8.0
 var smoke := true
 var _light: OmniLight3D
 var _base_energy := 1.6
+var _flick := 1.0
 
 
 static func make(sz: float, rng: float, with_smoke := true) -> Fire:
@@ -24,7 +25,7 @@ func _ready() -> void:
 	if smoke:
 		add_child(_smoke())
 	_light = OmniLight3D.new()
-	_light.light_color = Color(1.0, 0.62, 0.3)
+	_light.light_color = Color(1.0, 0.55, 0.25)
 	_light.omni_range = light_range
 	_base_energy = 1.2 + size
 	_light.light_energy = _base_energy
@@ -34,12 +35,17 @@ func _ready() -> void:
 
 func _process(_d: float) -> void:
 	var t := Time.get_ticks_msec() * 0.001
-	_light.light_energy = _base_energy * (0.85 + 0.1 * sin(t * 13.0) + 0.06 * sin(t * 29.0 + 1.3))
+	# Flicker: a slow breath plus quick irregular dips, never a steady glow.
+	_flick = lerpf(_flick, randf_range(0.7, 1.05), 0.25)
+	_light.light_energy = _base_energy * (_flick + 0.06 * sin(t * 3.1) + 0.04 * sin(t * 17.0 + 1.3))
 
 
 func _flames() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
-	p.amount = int(clampf(24.0 * size / 0.4, 14, 60))
+	p.amount = int(clampf(16.0 * size / 0.4, 10, 36))
+	p.lifetime_randomness = 0.4
+	p.hue_variation_min = -0.02
+	p.hue_variation_max = 0.02
 	p.lifetime = 0.55
 	p.local_coords = false
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
@@ -57,9 +63,11 @@ func _flames() -> CPUParticles3D:
 	curve.add_point(Vector2(1, 0.0))
 	p.scale_amount_curve = curve
 	var grad := Gradient.new()
-	grad.set_color(0, Color(1.0, 0.85, 0.45, 0.95))
-	grad.add_point(0.35, Color(1.0, 0.5, 0.12, 0.85))
-	grad.set_color(1, Color(0.6, 0.12, 0.02, 0.0))
+	# Warmer and less dense (Joe: the flame was an overbright white blob; additive tongues stacked to white).
+	grad.set_color(0, Color(1.0, 0.6, 0.2, 0.42))
+	grad.add_point(0.3, Color(0.95, 0.36, 0.08, 0.36))
+	grad.add_point(0.7, Color(0.7, 0.16, 0.03, 0.18))
+	grad.set_color(1, Color(0.4, 0.06, 0.01, 0.0))
 	p.color_ramp = grad
 	var q := QuadMesh.new()
 	q.size = Vector2(size * 0.45, size * 0.6)

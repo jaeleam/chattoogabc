@@ -352,6 +352,13 @@ func _nearest_anchor(s: Dictionary, near: Vector3, r: float) -> Vector3:
 ## no predators for the first 25 minutes, then (from 35 min) half as many, one group at most, no jaguar or
 ## short-faced bear until the hour; and at any time at most 1 predator group within 400 m (2 in danger 4+).
 func _predator_ok(s: Dictionary, at: Vector3) -> bool:
+	if s.id in GIANTS or s.id in ["elk"]:
+		# Giants keep away from the start through the calm phase (first 35 min): 900 m.
+		if GS.play_time < 35.0 * 60.0 and start and start.has_start():
+			var sp: Vector3 = start.spawn
+			if Vector2(at.x - sp.x, at.z - sp.z).length() < 900.0:
+				return false
+		return true
 	if not s.id in PREDATORS:
 		return true
 	var mins := GS.play_time / 60.0
@@ -499,7 +506,8 @@ func _stage(s: Dictionary, at: Vector3, activity: String) -> Dictionary:
 	g["staged"] = true
 	# A staged group gives you a few seconds to see it before it reacts (it was bolting before it counted).
 	for a in g.members:
-		a.calm_until = GS.play_time + 6.0
+		a.calm_until = GS.play_time + 8.0
+		a.staged_until = GS.play_time + 40.0
 	return g
 
 
@@ -869,6 +877,8 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 	var cls: String = ZONE_CLASS.get(_zone_at(p.x, p.z), "semi")
 	var sight := float(_enc.get("noise", {}).get("sight_multiplier_by_class", {}).get(cls, 1.0))
 	var notice := float(s.get("alert_m", 40)) * _noise() * sight * (0.5 if a.state == "bedded" else 1.0)
+	if GS.play_time < float(a.get("staged_until", 0.0)):
+		notice *= 0.7          # a staged group arrives unwary (until creature design's rule lands)
 	if target.flying or target.hovering:
 		notice = 0.0           # animals don't notice or hunt a player in the test flight modes
 		if String(a.state) in ["stalk", "charge"]:
@@ -921,7 +931,9 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 			# Giants and defensive animals hold their ground and charge if crowded.
 			_face(a, to_p, delta)
 			_play(a, "idle")
-			var charge_r := {"mastodon": 25.0 if a.male else 20.0, "ground_sloth": 6.0, "flat_headed_peccary": 6.0, "elk": 25.0 if a.male else 0.0}.get(a.id, 0.0) as float
+			# Only when crowded (Joe: a mastodon flattened him by Beech Spring Run): a giant charges inside 8 m (a
+			# bull mastodon 12 m), or when provoked (hit; hit_animal sets that).
+			var charge_r := {"mastodon": 12.0 if a.male else 8.0, "ground_sloth": 5.0, "flat_headed_peccary": 5.0, "elk": 10.0 if a.male else 0.0}.get(a.id, 0.0) as float
 			if charge_r > 0.0 and d < charge_r:
 				a.state = "charge"
 				a.t = 25.0 / maxf(run_v, 1.0) + 1.0

@@ -11,7 +11,7 @@ extends RefCounted
 const ITEMS := {
 	# --- Tier 1 tools (start of the game: plants, wood, stone) ---
 	"hammerstone": {"name": "Hammerstone", "type": "tool", "stack": 1, "does": ["chop", "knap", "hammer"],
-		"damage": 6.0, "model": "res://assets/models/gear/tier1_hammerstone.glb", "hold": 0.13, "size": 0.12,
+		"damage": 6.0, "model": "res://assets/models/gear/tier1_hammerstone.glb", "hold": 0.15, "size": 0.12,
 		"desc": "A fist-sized river cobble. The first tool: it chops, cracks and knaps chert into blades."},
 	"hafted_hammerstone": {"name": "Hafted Hammerstone", "type": "tool", "stack": 1, "does": ["chop", "knap", "hammer"],
 		"damage": 10.0, "model": "res://assets/models/gear/tier1_hafted_hammerstone.glb", "hold": 0.42, "size": 0.5,

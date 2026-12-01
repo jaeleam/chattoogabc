@@ -13,6 +13,8 @@ var ways_up: Array = []
 var ridgelines: Array = []
 var regions := {}        # id -> {name, gameplay, danger_1to5}
 var landmarks: Array = []
+var _depth := {}           # 2 m cell index (z * 5759 + x) -> water depth in metres (map data)
+const DEPTH_W := 5759
 var _streams: Array = []   # all 113: {half_width, points: [[x, y, z], ...]}
 var _swamps: Array = []    # {poly: PackedVector2Array, y}
 var _springs: Array = []   # Vector3
@@ -51,6 +53,11 @@ func load_map(map_name: String) -> bool:
 		for r in poi.get("regions", []):
 			regions[int(r.id)] = r
 		landmarks = poi.get("landmarks", [])
+	# Map data's water depth (Dec 1, built from the final terrain): depth per 2 m cell where there's water.
+	if FileAccess.file_exists(dir + "/water_cells.bin"):
+		var raw := FileAccess.get_file_as_bytes(dir + "/water_cells.bin")
+		for o in range(0, raw.size(), 8):
+			_depth[raw.decode_s32(o)] = raw.decode_float(o + 4)
 	var st_path := dir + "/layers/chattooga_streams.json"
 	if FileAccess.file_exists(st_path):
 		for st in JSON.parse_string(FileAccess.get_file_as_string(st_path)).streams:
@@ -106,9 +113,29 @@ func water_at(pos: Vector3, reach: float = 3.0) -> String:
 	return ""
 
 
-## The water surface height under a point (springs, swamps, streams), or -INF where there's none. For
-## swimming: the player is in deep water when the feet are well under this.
+## Water depth at a point from map data's depth raster (0 where dry); -1 when the map has no raster.
+func water_depth(pos: Vector3) -> float:
+	if _depth.is_empty():
+		return -1.0
+	var cx := int(pos.x / 2.0)
+	var cz := int(pos.z / 2.0)
+	return float(_depth.get(cz * DEPTH_W + cx, 0.0))
+
+
+## The water surface height under a point, or -INF where there's none. With map data's depth raster it's the
+## ground plus the depth there (the raster agrees with the carved terrain); without one, the springs, swamps
+## and stream lines stand in.
 func water_surface(pos: Vector3) -> float:
+	var dep := water_depth(pos)
+	if dep >= 0.0:
+		return -INF if dep <= 0.0 or ground_at == null or not ground_at.is_valid() else float(ground_at.call(pos)) + dep
+	return _water_surface_lines(pos)
+
+
+var ground_at: Callable          # set by main: the terrain height at a point
+
+
+func _water_surface_lines(pos: Vector3) -> float:
 	var p := Vector2(pos.x, pos.z)
 	for sp in _springs:
 		if p.distance_to(Vector2(sp.x, sp.z)) < 6.0 and absf(pos.y - sp.y) < 4.0:
