@@ -36,8 +36,9 @@ PRESETS = {
                  spine_flex=3.5, tail_lift=7, neck_alert=-22, alert_stamp=True, roll=-82),
     'elk':  dict(walk=(42, 16, 14, 0.7), run=(22, 20, 26, 0.6, {'LH': 0.0, 'RH': 0.1, 'LF': 0.48, 'RF': 0.58}),
                  spine_flex=2.5, tail_lift=5, neck_alert=-18, alert_stamp=True, roll=-82),
-    'wolf': dict(walk=(30, 20, 18, 0.8), run=(16, 26, 30, 0.8, {'LH': 0.0, 'RH': 0.08, 'LF': 0.5, 'RF': 0.58}),
-                 spine_flex=7, tail_lift=12, neck_alert=-12, alert_stamp=False, roll=-82),
+    'wolf': dict(walk=(30, 20, 18, 0.8), run=(16, 32, 36, 0.8, {'LH': 0.0, 'RH': 0.08, 'LF': 0.5, 'RF': 0.58}),
+                 spine_flex=12, tail_lift=12, neck_alert=-12, alert_stamp=False, roll=-82, attack_style='bite',
+                 graze_neck=70),
     'rabbit': dict(walk=(24, 30, 16, 0.6), run=(10, 40, 30, 0.9, {'LH': 0.0, 'RH': 0.03, 'LF': 0.45, 'RF': 0.55}),
                  spine_flex=10, tail_lift=10, neck_alert=-6, alert_stamp=False, roll=-80, hop=True),
     'bear': dict(walk=(44, 14, 14, 0.6), run=(22, 20, 22, 0.6, {'LH': 0.0, 'RH': 0.12, 'LF': 0.5, 'RF': 0.62}),
@@ -449,7 +450,60 @@ def make_freeze():
     CLIPINFO['freeze'] = dict(loop=False, frames=n, note='one-shot into a held pose')
 
 
+def make_sneak():
+    """Stalk: a slow walk with the body crouched low, head level and forward, tail down."""
+    act = new_action('sneak')
+    n0, ah, af, lift = PR['walk']
+    duty = 0.7
+    n, v = cycle_frames(ah * 0.8, duty, WALK_V * 0.45 if WALK_V else 0, int(n0 * 1.6), 24, 80)
+    phases = {'LH': 0.0, 'LF': 0.25, 'RH': 0.5, 'RF': 0.75}
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        for k, ph in phases.items():
+            p = (t + ph) % 1.0
+            if p < duty:
+                s, l = lerp(ah * 0.8, -ah * 0.8, p / duty), 0.0
+            else:
+                u = (p - duty) / (1 - duty)
+                s, l = lerp(-ah * 0.8, ah * 0.8, ease(u)), math.sin(math.pi * u) * lift * 0.7
+            leg(pose, k, s, 0.35 + l)                       # every leg stays bent: the body rides low
+        pose.loc = Vector((0, 0, -0.16 * HIND_LEN))
+        head_neck(pose, neck_pitch=22, head_pitch=-14)
+        ears(pose, 20)
+        tail(pose, -10)
+        key(pose, f)
+    finish(act)
+    CLIPINFO['sneak'] = dict(loop=True, frames=n, authored_speed_mps=round(v, 2) if v else None)
+
+
+def make_attack_bite():
+    """Predator bite: crouch, lunge forward off the hind legs with the head driving forward, snap, recover."""
+    act = new_action('attack')
+    n = 24
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        crouch = ease(t / 0.25) * (1 - ease((t - 0.3) / 0.15))
+        lunge = math.sin(math.pi * max(0.0, min(1.0, (t - 0.25) / 0.4)))
+        snap = math.sin(math.pi * max(0.0, min(1.0, (t - 0.45) / 0.12)))
+        for k in ('LH', 'RH'):
+            leg(pose, k, -6 * lunge + 4 * crouch, 0.45 * crouch)
+        for k in ('LF', 'RF'):
+            leg(pose, k, 14 * lunge, 0.5 * lunge + 0.2 * crouch)
+        head_neck(pose, neck_pitch=10 * crouch - 18 * lunge, head_pitch=-10 * lunge + 12 * snap)
+        back_flex(pose, -8 * lunge)
+        pose.loc = Vector((0.18 * HIND_LEN * lunge, 0, -0.08 * HIND_LEN * crouch + 0.04 * HIND_LEN * lunge))
+        ears(pose, -30 * (crouch + lunge))
+        tail(pose, 6 * lunge)
+        key(pose, f)
+    finish(act)
+    CLIPINFO['attack'] = dict(loop=False, frames=n, hit_frame=12, note='root moves forward during the lunge and returns')
+
+
 def make_attack():
+    if PR.get('attack_style') == 'bite':
+        return make_attack_bite()
     """Antlered or horned charge: head drops, a driving lunge from the hind legs, a toss, back to stand."""
     act = new_action('attack')
     n = 36
