@@ -14,7 +14,9 @@ import numpy as np
 from mathutils import Vector, Quaternion
 
 src, dst, kind = sys.argv[1], sys.argv[2], sys.argv[3]
-TRUE_H = float(sys.argv[4]) if len(sys.argv) > 4 else 0
+_s = sys.argv[4] if len(sys.argv) > 4 else '0'
+FORCE_SCALE = float(_s[1:]) if _s.startswith('x') else None   # 'x1.321' = reuse a scale from an earlier clips.json
+TRUE_H = 0 if FORCE_SCALE else float(_s)
 WALK_V = float(sys.argv[5]) if len(sys.argv) > 5 else 0
 RUN_V = float(sys.argv[6]) if len(sys.argv) > 6 else 0
 FPS = 30
@@ -50,7 +52,7 @@ root = [b.name for b in B if b.parent is None][0]
 Pm = np.array([(mesh.matrix_world @ v.co)[:] for v in mesh.data.vertices])
 ground, top = Pm[:, 2].min(), Pm[:, 2].max()
 H = top - ground
-SCALE = TRUE_H / H if TRUE_H else 1.0
+SCALE = FORCE_SCALE or (TRUE_H / H if TRUE_H else 1.0)
 LEG = sum(((W @ B[n].tail_local) - (W @ B[n].head_local)).length for n in R['legs']['L'])
 HIP_Z = (W @ B[R['legs']['L'][0]].head_local).z - ground
 
@@ -211,6 +213,41 @@ def make_death():
     INFO['death'] = dict(loop=False, frames=n, note='holds the last frame as the carcass')
 
 
+def make_hit():
+    """Flinch: crouch and hop sideways, neck snaps up and away, tail fans, then settles."""
+    act = new('hit'); n = 16
+    for f in range(0, n + 1):
+        t = f / n; p = Pose()
+        j = math.sin(0.5 * math.pi * min(1.0, t / 0.25)) * (1 - ease((t - 0.25) / 0.75))
+        hop = math.sin(math.pi * min(1.0, t / 0.5))
+        neck(p, pitch=-25 * j, head=15 * j, yaw=-30 * j)
+        p.root_extra = Quaternion(ax(root, (1, 0, 0)), math.radians(12 * j))
+        for s in ('L', 'R'):
+            leg(p, s, -6 * j, 0.5 * j)
+        p.loc = Vector((-0.05 * H * j, 0.15 * H * hop, 0.06 * H * hop))
+        tail(p, 20 * j)
+        key(p, f)
+    INFO['hit'] = dict(loop=False, frames=n, note='flinch and skip sideways; recovers to stand')
+
+
+def make_attack():
+    """Gobbler fight: neck back, a jump with both feet thrown forward (spur strike), then a stabbing peck."""
+    act = new('attack'); n = 30
+    for f in range(0, n + 1):
+        t = f / n; p = Pose()
+        wind = ease(t / 0.25) * (1 - ease((t - 0.3) / 0.1))
+        jump = math.sin(math.pi * max(0.0, min(1.0, (t - 0.25) / 0.35)))
+        peck = math.sin(math.pi * max(0.0, min(1.0, (t - 0.62) / 0.2)))
+        neck(p, pitch=-30 * wind - 15 * jump + 55 * peck, head=10 * wind + 20 * peck, thrust=10 * peck)
+        for s in ('L', 'R'):
+            leg(p, s, 35 * jump - 5 * wind, 0.5 * wind + 0.8 * jump)
+        p.root_extra = Quaternion(ax(root, (0, 1, 0)), math.radians(20 * jump - 10 * peck))
+        p.loc = Vector((0.12 * H * jump, 0, 0.25 * H * jump - 0.05 * H * wind))
+        tail(p, 25 * (wind + jump))
+        key(p, f)
+    INFO['attack'] = dict(loop=False, frames=n, hit_frame=[12, 22], note='spur jump then a peck; root moves forward and returns')
+
+
 make_idle()
 if kind == 'turkey':
     make_gait('walk', WALK_V, 22, 0.6, 30, 6, 0.8)
@@ -220,6 +257,9 @@ else:
     make_gait('walk', WALK_V, 22, 0.6, 20, 4, 0.8)
 make_graze()
 make_death()
+make_hit()
+if kind == 'turkey':
+    make_attack()
 
 
 def relax_torn_skin(clip, limit=1.6, rings=2, passes=25):
@@ -266,7 +306,7 @@ def relax_torn_skin(clip, limit=1.6, rings=2, passes=25):
     print(clip, 'relaxed', len(bad), 'torn vertices')
 
 
-for clip in ['walk', 'walk', 'run' if kind == 'turkey' else 'graze', 'death']:
+for clip in ['walk', 'walk', 'run' if kind == 'turkey' else 'graze', 'death', 'hit'] + (['attack'] if kind == 'turkey' else []):
     relax_torn_skin(clip)
 
 arm.animation_data_create()

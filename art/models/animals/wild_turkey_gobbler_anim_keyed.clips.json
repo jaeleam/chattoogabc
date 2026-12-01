@@ -31,6 +31,20 @@
    "loop": false,
    "frames": 42,
    "note": "holds the last frame as the carcass"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 16,
+   "note": "flinch and skip sideways; recovers to stand"
+  },
+  "attack": {
+   "loop": false,
+   "frames": 30,
+   "hit_frame": [
+    12,
+    22
+   ],
+   "note": "spur jump then a peck; root moves forward and returns"
   }
  },
  "missing": [
