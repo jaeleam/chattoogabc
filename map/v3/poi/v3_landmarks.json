@@ -1,0 +1,31 @@
+{
+ "coord_note": "v3 frame",
+ "landmarks": [
+  {
+   "name": "Old Shell (glyptodont carapace)",
+   "kind": "shelter",
+   "pos_xyz": [
+    3726.0,
+    5.81,
+    7922.0
+   ],
+   "size_m": [
+    3.2,
+    2.2,
+    1.5
+   ],
+   "note": "a half-buried glyptodont carapace, enterable; rest and respawn point like the rock shelters; in sight of the live herd"
+  },
+  {
+   "name": "Glyptodont grazing ground",
+   "kind": "set_piece_area",
+   "pos_xyz": [
+    3804.0,
+    9.3,
+    7422.0
+   ],
+   "radius_m": 90,
+   "note": "the live glyptodont set piece (watch it, don't crowd it); creature design spawns here"
+  }
+ ]
+}

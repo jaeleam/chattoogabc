@@ -1,0 +1,16 @@
+{
+ "coord_note": "Godot X east, Z south, metres; v3 map frame (8 x 10 km, NW-corner origin); this test patch covers Z 2600-10000 (its first row is Z = 2600)",
+ "springs": [
+  {
+   "name": "the waking spring (Juniper Springs analog)",
+   "center_xz": [
+    3500.0,
+    8550.0
+   ],
+   "water_y": 6.91,
+   "radius_m": 13,
+   "max_depth_m": 3.85,
+   "feeds": "Waking Spring Run (to the sea)"
+  }
+ ]
+}

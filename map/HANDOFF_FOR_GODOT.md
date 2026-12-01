@@ -345,3 +345,27 @@ Modern lakes and reservoirs are left out (they're not in the terrain).
 
 ## map/concept/ — do not pull
 Concept sketches only (Map v3 five-band idea, Nov 30). Not game data; skip this folder when merging.
+
+## Dec 1: water depth for swimming (Map v2), plus the v3 layer contract
+- **New: water rasters rebuilt from the final terrain,** so the surface, the depth and `chattooga_streams.json` always
+  agree:
+  - `water/chattooga_water_surface_meters.exr`: surface Y per cell; −10 = dry.
+  - **`water/chattooga_water_depth_mm.png`:** uint16, depth in mm; 0 = dry.
+  - `water/chattooga_water_depth.json`: wade < 0.5 m, chest 0.5–1.2 m, swim > 1.2 m.
+- **Where you can swim:**
+  - **Creeks:** wading depth, 0.3–0.6 m.
+  - **The Chattooga River:** 1–2 m, up to ~3.4 m in pools. This is where to test swimming and the breath meter on v2.
+- **Swamps changed:** they are now mud, with shallow pools in their low parts (up to 1 m, ~9 ha in all).
+  - The pools are held in and never spill. Each swamp's `water_y` in `chattooga_swamps.json` is its pool level now, not the
+    old flat plane, which floated up to a metre above parts of some swamps.
+  - Draw the swamp water from the depth raster or from `water_y`.
+- **Fixed:** stream water is never below its own bed (it was in a few points at the map edges).
+- **Lookout textures and bluffs** (asked again): already in, since **1a296bd**. Lichen is on the bluff faces, a 12 m brow
+  band and outcrops only (2.2% of the map). The wall-kit lines are in `terrain/chattooga_bluff_faces.json`. Both come in with
+  c423ab6.
+- **v3:** `map/v3/` is **do not pull**. `map/v3/V3_LAYERS_AND_PLACEMENTS.md` is the contract for v3's water, creature,
+  material, tutorial, region and cache layers.
+
+## Dec 1: Map v3 test patch v0 (DO NOT PULL, for review)
+`map/v3/` holds the first v3 test patch (coast → Great Swamp → Beech Heart). It's real terrain, stitched, with one
+drainage running to the sea. See `map/v3/README.md`. It isn't for the build yet. Map v2 is unchanged.
