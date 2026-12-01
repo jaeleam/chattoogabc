@@ -232,6 +232,36 @@
    "unlock": "first_mark_seen",
    "title": "Sage marks",
    "text": "Ochre marks show where an earlier sage passed. Each one points to the next."
+  },
+  {
+   "id": "forage",
+   "unlock": "first_forage",
+   "title": "Foraging",
+   "text": "Nuts keep forever. Fruit doesn't. Roast what you can: it fills more."
+  },
+  {
+   "id": "bitter",
+   "unlock": "first_bitter",
+   "title": "Bitter acorns",
+   "text": "Acorns are bitter until they've soaked in running water. Make a leaching bag and leave them in a creek."
+  },
+  {
+   "id": "poison",
+   "unlock": "first_unknown_berry",
+   "title": "Poison",
+   "text": "If you don't know a berry's name, don't eat it."
+  },
+  {
+   "id": "frost",
+   "unlock": "first_persimmon",
+   "title": "Frost",
+   "text": "Persimmons pucker your mouth until the first frost. Then they're the sweetest thing in the valley."
+  },
+  {
+   "id": "mast",
+   "unlock": "first_mast_drop",
+   "title": "Mast",
+   "text": "When the beeches drop, everything comes to eat. So should you; so do bears."
   }
  ],
  "first_mark_reward": {

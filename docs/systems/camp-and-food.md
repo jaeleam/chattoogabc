@@ -16,8 +16,7 @@ Data: the `camp_and_food` block and new recipes in [`data/tier1.json`](data/tier
 | Raw meat | 5 | 30 min | butchering |
 | Roasted meat | 18 | 90 min | fire pit, 20 s |
 | Burnt meat | 8 | never | left on too long |
-| Beechnuts | 2 | never | under beeches (pickup; respawn 20 min) |
-| Roasted beechnuts | 4 | never | fire pit, 8 s |
+| Beechnuts and the other forage foods | see forage-tier1.md | | |
 | Spit-cooked meat (tier 2) | 20 | 90 min | cooking spit |
 | Dried meat (tier 2) | 15 | never | drying rack |
 

@@ -63,21 +63,6 @@
       "scent": false,
       "desc": "A lined pit under a stone cap. Food keeps twice as long, and scavengers can't smell it."
     },
-    "beechnuts": {
-      "name": "Beechnuts",
-      "type": "food",
-      "stack": 40,
-      "food": 2,
-      "spoils_min": null,
-      "desc": "Three-sided nuts from the beech mast. A handful is a mouthful."
-    },
-    "beechnuts_roasted": {
-      "name": "Roasted Beechnuts",
-      "type": "food",
-      "stack": 40,
-      "food": 4,
-      "spoils_min": null
-    },
     "meat_roasted": {
       "name": "Roasted Meat",
       "type": "food",
@@ -538,16 +523,6 @@
         "soft_iron": 1
       },
       "regrow_min": null
-    },
-    {
-      "id": "beechnuts_ground",
-      "kind": "pickup",
-      "gather": "hand",
-      "yield": {
-        "beechnuts": 3
-      },
-      "regrow_min": 20,
-      "where": "under beech trees; more under hero beeches and the Great Beech"
     }
   ],
   "_gatherable_notes": "regrow 'per_charge': one charge comes back every regrow_min. Otherwise the node refills completely after regrow_min. regrow_min null = never. charges -1 = unlimited. work: per charge, see tools.power.",
@@ -624,10 +599,10 @@
       "beechnut_slots": 10,
       "burn_after_done_s": 60,
       "makes": {
-        "meat": "meat_roasted",
-        "beechnuts": "beechnuts_roasted"
+        "meat": "meat_roasted"
       },
-      "burnt": "meat_burnt"
+      "burnt": "meat_burnt",
+      "_forage": "nuts, seeds and tubers: forage_tier1.json processing.roast"
     },
     "raw_meat": {
       "food": 5,
@@ -662,8 +637,7 @@
         "grass": 80,
         "cordage": 40,
         "sapling": 15,
-        "meat": 20,
-        "beechnuts": 40
+        "meat": 20
       },
       "hide_backpack_slots": 12
     },
