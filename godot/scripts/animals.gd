@@ -55,6 +55,8 @@ var _rng := RandomNumberGenerator.new()
 var _spawn_t := 0.0
 var _sight_t := 0.0
 var _by_body := {}
+var _clips := {}                       # model path -> clips.json clips
+var _warm: Array = []                  # [species, model path] still to load and measure in the background
 var _hz := {}                           # creature design hit_zones
 
 # Director state (seconds of play)
@@ -127,6 +129,13 @@ func setup(map_name: String, player: TestWalker, t: Terrain3D, poly: PackedVecto
 		_vw = int(round((world.x + 2.0) / 16.0))
 		_vh = _veg.size() / maxi(_vw, 1)
 	_make_flock()
+	# Joe's few-second stall flying over a wolf pack: each species' model loaded and measured the first time
+	# it spawned, on the main thread. Load every model in the background now, then measure one per frame.
+	for sid in _species:
+		for path in _species[sid].paths:
+			if not _warm.has([sid, path]):
+				_warm.append([sid, path])
+				ResourceLoader.load_threaded_request(path)
 	print("Animals: %d species with models, %d anchor types" % [_species.size(), _anchors.size()])
 
 
@@ -155,6 +164,7 @@ func _region_id(p: Vector3) -> String:
 func _process(delta: float) -> void:
 	if not target:
 		return
+	_tick_warm()
 	# A new game or a loaded save winds the clock back; keep the sighting times behind it (Joe saw a
 	# negative "seconds since last sighting").
 	if last_sighting > GS.play_time:
@@ -586,9 +596,29 @@ func _spawn_group(s: Dictionary, at: Vector2, activity: String) -> Dictionary:
 	return group
 
 
+## One background-loaded model a frame: take it, and measure it once (the fit is cached by path).
+func _tick_warm() -> void:
+	if _warm.is_empty():
+		return
+	var w: Array = _warm[0]
+	var path: String = w[1]
+	if _scenes.has(path) and _fit.has(path):
+		_warm.pop_front()
+		return
+	if not _scenes.has(path):
+		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+		_scenes[path] = ResourceLoader.load_threaded_get(path)
+		return
+	var probe := _make(String(w[0]), path)
+	probe.free()
+	_warm.pop_front()
+
+
 func _make(id: String, path: String) -> Node3D:
 	if not _scenes.has(path):
-		_scenes[path] = load(path)
+		var st := ResourceLoader.load_threaded_get_status(path)
+		_scenes[path] = ResourceLoader.load_threaded_get(path) if st != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE else load(path)
 	var inst: Node3D = (_scenes[path] as PackedScene).instantiate()
 	var holder := Node3D.new()
 	holder.name = id
@@ -615,11 +645,14 @@ func _make(id: String, path: String) -> Node3D:
 			if ap.has_animation(nm):
 				ap.get_animation(nm).loop_mode = Animation.LOOP_LINEAR
 		holder.set_meta("ap", ap)
-	var cj := path.get_basename() + ".clips.json"
-	if FileAccess.file_exists(cj):
-		var data = JSON.parse_string(FileAccess.get_file_as_string(cj))
-		if typeof(data) == TYPE_DICTIONARY:
-			holder.set_meta("clips", data.get("clips", {}))
+	if not _clips.has(path):
+		_clips[path] = {}
+		var cj := path.get_basename() + ".clips.json"
+		if FileAccess.file_exists(cj):
+			var data = JSON.parse_string(FileAccess.get_file_as_string(cj))
+			if typeof(data) == TYPE_DICTIONARY:
+				_clips[path] = data.get("clips", {})
+	holder.set_meta("clips", _clips[path])
 	for mi in inst.find_children("*", "MeshInstance3D", true, false):
 		(mi as GeometryInstance3D).visibility_range_end = 520.0
 	return holder

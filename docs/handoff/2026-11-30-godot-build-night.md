@@ -95,8 +95,9 @@ superseded `tier1_wooden_spear_stuck*`/`_broken` props were left out. The early 
     - Attacks check height.
     - While you're flying or hovering, animals don't notice you, predators drop their stalk or charge, and no new
       groups are staged.
-  - NEEDS JOE: did the game lock up completely, or hitch for a few seconds? And which fly speed (1, 2 or 3)? If it
-    happens again, that tells me whether it's loading or a hang.
+  - Joe: it was a stall of a few seconds. That's loading: each species' model was loaded and measured on the main
+    thread the first time it spawned. All animal models now load in the background at start and are measured one
+    per frame, and the clip data is cached.
 
 ## 5. World
 - **Tree bases:** the clean-up now also drops the flat, upward-facing litter inside the root-flare ring (the brown patch),
