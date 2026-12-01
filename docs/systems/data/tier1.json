@@ -1,31 +1,261 @@
 {
-  "_about": "Seven Sages tier 1 systems data (systems design chat, 2026-11-30). Spec: docs/systems/tier1-spec.md. Item ids match godot/scripts/items.gd. Times: craft in seconds; regrow in minutes of play. Numbers are first-pass.",
+  "_about": "Seven Sages tier 1 systems data (systems design chat, 2026-11-30). Spec: docs/systems/tier1-spec.md. Item ids match godot/scripts/items.gd. Times: craft in seconds; regrow in minutes of play. Numbers are first-pass. Rev 2 (Nov 30 night): wooden_spear shown as Wooden Pike; throwing_spear added.",
   "new_items": {
-    "cordage": {"name": "Cordage", "type": "res", "stack": 30, "desc": "Twisted fibre from bark, reeds or grass. The binding in almost everything."},
-    "grass": {"name": "Grass", "type": "res", "stack": 60, "desc": "Pulled grass and sedge. Cordage, sandals, bedding, and later pottery temper."},
-    "gourd": {"name": "Gourd", "type": "res", "stack": 5, "desc": "A ripe bottle gourd from a vine on wet ground. Open it for a water carrier."},
-    "pitch": {"name": "Pine Pitch", "type": "res", "stack": 20, "desc": "Sticky resin from white pine and hemlock. Glue for hafting stone (tier 2)."},
-    "fire_starter": {"name": "Fire Starter (Hand Drill)", "type": "tool", "stack": 1, "charges": 5, "does": ["light"],
-      "desc": "A drill stick and a hearth board. Spin it to light a fire pit or a torch. Wears out after 5 fires."}
+    "cordage": {
+      "name": "Cordage",
+      "type": "res",
+      "stack": 30,
+      "desc": "Twisted fibre from bark, reeds or grass. The binding in almost everything."
+    },
+    "grass": {
+      "name": "Grass",
+      "type": "res",
+      "stack": 60,
+      "desc": "Pulled grass and sedge. Cordage, sandals, bedding, and later pottery temper."
+    },
+    "gourd": {
+      "name": "Gourd",
+      "type": "res",
+      "stack": 5,
+      "desc": "A ripe bottle gourd from a vine on wet ground. Open it for a water carrier."
+    },
+    "pitch": {
+      "name": "Pine Pitch",
+      "type": "res",
+      "stack": 20,
+      "desc": "Sticky resin from white pine and hemlock. Glue for hafting stone (tier 2)."
+    },
+    "fire_starter": {
+      "name": "Fire Starter (Hand Drill)",
+      "type": "tool",
+      "stack": 1,
+      "charges": 5,
+      "does": [
+        "light"
+      ],
+      "desc": "A drill stick and a hearth board. Spin it to light a fire pit or a torch. Wears out after 5 fires."
+    },
+    "throwing_spear": {
+      "name": "Throwing Spear",
+      "type": "weapon",
+      "stack": 4,
+      "does": [
+        "throw",
+        "jab"
+      ],
+      "damage": 6.0,
+      "reach": 1.6,
+      "desc": "A short, light sapling spear with a fire-hardened point. Click to throw, hold to throw harder. Pick it up again where it lands."
+    }
   },
   "recipes": [
-    {"out": "hammerstone", "n": 1, "cost": {"stone": 1}, "tools": [], "station": null, "time_s": 1},
-    {"out": "cordage", "n": 1, "cost": {"bark_strip": 2}, "tools": [], "station": null, "time_s": 2},
-    {"out": "cordage", "n": 1, "cost": {"reed": 3}, "tools": [], "station": null, "time_s": 2},
-    {"out": "cordage", "n": 1, "cost": {"grass": 5}, "tools": [], "station": null, "time_s": 3},
-    {"out": "digging_stick", "n": 1, "cost": {"sapling": 1}, "tools": ["hammerstone|hafted_hammerstone"], "station": null, "time_s": 3},
-    {"out": "fire_starter", "n": 1, "cost": {"stick": 2, "bark_strip": 1}, "tools": [], "station": null, "time_s": 3},
-    {"out": "fire_pit", "n": 1, "cost": {"stone": 6, "stick": 4}, "tools": [], "station": null, "time_s": 4, "placed": true},
-    {"out": "torch", "n": 1, "cost": {"stick": 1, "bark_strip": 1, "reed": 2}, "tools": [], "station": null, "time_s": 2},
-    {"out": "wooden_spear", "n": 1, "cost": {"sapling": 1}, "tools": ["hammerstone|hafted_hammerstone"], "station": "fire_pit_lit", "time_s": 8},
-    {"out": "hafted_hammerstone", "n": 1, "cost": {"hammerstone": 1, "stick": 1, "cordage": 2}, "tools": [], "station": null, "time_s": 4},
-    {"out": "gourd_carrier", "n": 1, "cost": {"gourd": 1, "cordage": 1}, "tools": ["hammerstone|hafted_hammerstone"], "station": null, "time_s": 3},
-    {"out": "bark_kilt", "n": 1, "cost": {"bark_strip": 4, "cordage": 1}, "tools": [], "station": null, "time_s": 5},
-    {"out": "reed_cape", "n": 1, "cost": {"reed": 6, "bark_strip": 2, "cordage": 2}, "tools": [], "station": null, "time_s": 6},
-    {"out": "fibre_sandals", "n": 1, "cost": {"grass": 4, "cordage": 1}, "tools": [], "station": null, "time_s": 4},
-    {"out": "reed_bedroll", "n": 1, "cost": {"reed": 8, "cordage": 2}, "tools": [], "station": null, "time_s": 5},
-    {"out": "reed_bedroll", "n": 1, "cost": {"grass": 12, "cordage": 2}, "tools": [], "station": null, "time_s": 6},
-    {"out": "fibre_tent", "n": 1, "cost": {"sapling": 4, "reed": 10, "cordage": 4}, "tools": ["digging_stick"], "station": null, "time_s": 8, "placed": true}
+    {
+      "out": "hammerstone",
+      "n": 1,
+      "cost": {
+        "stone": 1
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 1
+    },
+    {
+      "out": "cordage",
+      "n": 1,
+      "cost": {
+        "bark_strip": 2
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 2
+    },
+    {
+      "out": "cordage",
+      "n": 1,
+      "cost": {
+        "reed": 3
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 2
+    },
+    {
+      "out": "cordage",
+      "n": 1,
+      "cost": {
+        "grass": 5
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 3
+    },
+    {
+      "out": "digging_stick",
+      "n": 1,
+      "cost": {
+        "sapling": 1
+      },
+      "tools": [
+        "hammerstone|hafted_hammerstone"
+      ],
+      "station": null,
+      "time_s": 3
+    },
+    {
+      "out": "fire_starter",
+      "n": 1,
+      "cost": {
+        "stick": 2,
+        "bark_strip": 1
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 3
+    },
+    {
+      "out": "fire_pit",
+      "n": 1,
+      "cost": {
+        "stone": 6,
+        "stick": 4
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 4,
+      "placed": true
+    },
+    {
+      "out": "torch",
+      "n": 1,
+      "cost": {
+        "stick": 1,
+        "bark_strip": 1,
+        "reed": 2
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 2
+    },
+    {
+      "out": "wooden_spear",
+      "n": 1,
+      "cost": {
+        "sapling": 1
+      },
+      "tools": [
+        "hammerstone|hafted_hammerstone"
+      ],
+      "station": "fire_pit_lit",
+      "time_s": 8
+    },
+    {
+      "out": "throwing_spear",
+      "n": 2,
+      "cost": {
+        "sapling": 1
+      },
+      "tools": [
+        "hammerstone|hafted_hammerstone"
+      ],
+      "station": "fire_pit_lit",
+      "time_s": 8
+    },
+    {
+      "out": "hafted_hammerstone",
+      "n": 1,
+      "cost": {
+        "hammerstone": 1,
+        "stick": 1,
+        "cordage": 2
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 4
+    },
+    {
+      "out": "gourd_carrier",
+      "n": 1,
+      "cost": {
+        "gourd": 1,
+        "cordage": 1
+      },
+      "tools": [
+        "hammerstone|hafted_hammerstone"
+      ],
+      "station": null,
+      "time_s": 3
+    },
+    {
+      "out": "bark_kilt",
+      "n": 1,
+      "cost": {
+        "bark_strip": 4,
+        "cordage": 1
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 5
+    },
+    {
+      "out": "reed_cape",
+      "n": 1,
+      "cost": {
+        "reed": 6,
+        "bark_strip": 2,
+        "cordage": 2
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 6
+    },
+    {
+      "out": "fibre_sandals",
+      "n": 1,
+      "cost": {
+        "grass": 4,
+        "cordage": 1
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 4
+    },
+    {
+      "out": "reed_bedroll",
+      "n": 1,
+      "cost": {
+        "reed": 8,
+        "cordage": 2
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 5
+    },
+    {
+      "out": "reed_bedroll",
+      "n": 1,
+      "cost": {
+        "grass": 12,
+        "cordage": 2
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 6
+    },
+    {
+      "out": "fibre_tent",
+      "n": 1,
+      "cost": {
+        "sapling": 4,
+        "reed": 10,
+        "cordage": 4
+      },
+      "tools": [
+        "digging_stick"
+      ],
+      "station": null,
+      "time_s": 8,
+      "placed": true
+    }
   ],
   "_recipe_notes": "tools: each entry must be in the inventory; 'a|b' means either. station: player within 3 m. placed: crafted as a camp piece, placed from the hotbar as now.",
   "fire": {
@@ -35,7 +265,10 @@
     "light_time_s": 3,
     "fire_starter_charges": 5,
     "torch_burn_min": 8,
-    "torch_light_from": ["fire_pit_lit", "fire_starter"],
+    "torch_light_from": [
+      "fire_pit_lit",
+      "fire_starter"
+    ],
     "torch_stowed_goes_out": true
   },
   "regrow_rules": {
@@ -47,33 +280,256 @@
     "overflow": "drop_at_feet"
   },
   "gatherables": [
-    {"id": "grass_tuft", "kind": "node", "gather": "hand", "hold_s": 0.6, "charges": 1, "yield": {"grass": 2}, "regrow_min": 20, "where": "every grass and sedge card in reach"},
-    {"id": "reed_clump", "kind": "node", "gather": "hand", "hold_s": 1.0, "charges": 3, "yield": {"reed": 2}, "regrow_min": 10, "regrow": "per_charge"},
-    {"id": "sapling_standing", "kind": "node", "gather": "chop", "work": 12, "charges": 1, "yield": {"sapling": 1, "stick": 2}, "regrow_min": 40},
-    {"id": "tree_bark", "kind": "node", "gather": "chop", "work": 6, "charges": 3, "yield": {"bark_strip": 1}, "regrow_min": 20, "regrow": "per_charge",
-      "trees": ["beech", "oak", "hophornbeam", "hemlock", "white_pine", "snag"]},
-    {"id": "log_bark", "kind": "node", "gather": "chop", "work": 6, "charges": 4, "yield": {"bark_strip": 1}, "regrow_min": null},
-    {"id": "log_sticks", "kind": "node", "gather": "hand", "hold_s": 1.0, "charges": 1, "yield": {"stick": 2}, "regrow_min": 30},
-    {"id": "conifer_pitch", "kind": "node", "gather": "chop", "work": 6, "charges": 2, "yield": {"pitch": 1}, "regrow_min": 30, "regrow": "per_charge",
-      "trees": ["white_pine", "hemlock"]},
-    {"id": "loose_stick", "kind": "pickup", "gather": "hand", "yield": {"stick": 1}, "regrow_min": 30},
-    {"id": "loose_stone", "kind": "pickup", "gather": "hand", "yield": {"stone": 1}, "regrow_min": null},
-    {"id": "gourd_vine", "kind": "node", "gather": "hand", "hold_s": 1.0, "charges": 2, "yield": {"gourd": 1}, "regrow_min": 45, "regrow": "per_charge"},
-    {"id": "chert_loose", "kind": "pickup", "gather": "hand", "yield": {"chert": 1}, "regrow_min": null},
-    {"id": "chert_creek", "kind": "pickup", "gather": "hand", "yield": {"chert": 1}, "regrow_min": 60, "where": "in stream channels"},
-    {"id": "chert_quarry", "kind": "node", "gather": "hammer", "work": 9, "charges": 6, "yield": {"chert": 1}, "regrow_min": 15, "regrow": "per_charge"},
-    {"id": "clay_loose", "kind": "pickup", "gather": "hand", "yield": {"clay": 1}, "regrow_min": null},
-    {"id": "clay_bed", "kind": "node", "gather": "dig", "work": 8, "charges": -1, "yield": {"clay": 1}, "tools_only": ["flint_digger"], "tier": 2},
-    {"id": "sky_iron_fragment", "kind": "pickup", "gather": "hand", "yield": {"soft_iron": 1}, "regrow_min": null}
+    {
+      "id": "grass_tuft",
+      "kind": "node",
+      "gather": "hand",
+      "hold_s": 0.6,
+      "charges": 1,
+      "yield": {
+        "grass": 2
+      },
+      "regrow_min": 20,
+      "where": "every grass and sedge card in reach"
+    },
+    {
+      "id": "reed_clump",
+      "kind": "node",
+      "gather": "hand",
+      "hold_s": 1.0,
+      "charges": 3,
+      "yield": {
+        "reed": 2
+      },
+      "regrow_min": 10,
+      "regrow": "per_charge"
+    },
+    {
+      "id": "sapling_standing",
+      "kind": "node",
+      "gather": "chop",
+      "work": 12,
+      "charges": 1,
+      "yield": {
+        "sapling": 1,
+        "stick": 2
+      },
+      "regrow_min": 40
+    },
+    {
+      "id": "tree_bark",
+      "kind": "node",
+      "gather": "chop",
+      "work": 6,
+      "charges": 3,
+      "yield": {
+        "bark_strip": 1
+      },
+      "regrow_min": 20,
+      "regrow": "per_charge",
+      "trees": [
+        "beech",
+        "oak",
+        "hophornbeam",
+        "hemlock",
+        "white_pine",
+        "snag"
+      ]
+    },
+    {
+      "id": "log_bark",
+      "kind": "node",
+      "gather": "chop",
+      "work": 6,
+      "charges": 4,
+      "yield": {
+        "bark_strip": 1
+      },
+      "regrow_min": null
+    },
+    {
+      "id": "log_sticks",
+      "kind": "node",
+      "gather": "hand",
+      "hold_s": 1.0,
+      "charges": 1,
+      "yield": {
+        "stick": 2
+      },
+      "regrow_min": 30
+    },
+    {
+      "id": "conifer_pitch",
+      "kind": "node",
+      "gather": "chop",
+      "work": 6,
+      "charges": 2,
+      "yield": {
+        "pitch": 1
+      },
+      "regrow_min": 30,
+      "regrow": "per_charge",
+      "trees": [
+        "white_pine",
+        "hemlock"
+      ]
+    },
+    {
+      "id": "loose_stick",
+      "kind": "pickup",
+      "gather": "hand",
+      "yield": {
+        "stick": 1
+      },
+      "regrow_min": 30
+    },
+    {
+      "id": "loose_stone",
+      "kind": "pickup",
+      "gather": "hand",
+      "yield": {
+        "stone": 1
+      },
+      "regrow_min": null
+    },
+    {
+      "id": "gourd_vine",
+      "kind": "node",
+      "gather": "hand",
+      "hold_s": 1.0,
+      "charges": 2,
+      "yield": {
+        "gourd": 1
+      },
+      "regrow_min": 45,
+      "regrow": "per_charge"
+    },
+    {
+      "id": "chert_loose",
+      "kind": "pickup",
+      "gather": "hand",
+      "yield": {
+        "chert": 1
+      },
+      "regrow_min": null
+    },
+    {
+      "id": "chert_creek",
+      "kind": "pickup",
+      "gather": "hand",
+      "yield": {
+        "chert": 1
+      },
+      "regrow_min": 60,
+      "where": "in stream channels"
+    },
+    {
+      "id": "chert_quarry",
+      "kind": "node",
+      "gather": "hammer",
+      "work": 9,
+      "charges": 6,
+      "yield": {
+        "chert": 1
+      },
+      "regrow_min": 15,
+      "regrow": "per_charge"
+    },
+    {
+      "id": "clay_loose",
+      "kind": "pickup",
+      "gather": "hand",
+      "yield": {
+        "clay": 1
+      },
+      "regrow_min": null
+    },
+    {
+      "id": "clay_bed",
+      "kind": "node",
+      "gather": "dig",
+      "work": 8,
+      "charges": -1,
+      "yield": {
+        "clay": 1
+      },
+      "tools_only": [
+        "flint_digger"
+      ],
+      "tier": 2
+    },
+    {
+      "id": "sky_iron_fragment",
+      "kind": "pickup",
+      "gather": "hand",
+      "yield": {
+        "soft_iron": 1
+      },
+      "regrow_min": null
+    }
   ],
   "_gatherable_notes": "regrow 'per_charge': one charge comes back every regrow_min. Otherwise the node refills completely after regrow_min. regrow_min null = never. charges -1 = unlimited. work: per charge, see tools.power.",
   "tools": {
-    "hands":              {"power": {}, "reach_m": 1.2, "stamina": 3, "damage": 2},
-    "hammerstone":        {"power": {"chop": 3, "hammer": 3}, "reach_m": 1.6, "stamina": 6, "damage": 6},
-    "hafted_hammerstone": {"power": {"chop": 6, "hammer": 6}, "reach_m": 2.0, "stamina": 8, "damage": 10},
-    "digging_stick":      {"power": {"dig": 3}, "reach_m": 1.8, "stamina": 4, "damage": 0, "aim": "ground"},
-    "wooden_spear":       {"power": {}, "reach_m": 2.6, "stamina": 10, "damage": 14},
-    "torch":              {"power": {}, "reach_m": 1.4, "stamina": 4, "damage": 3}
+    "hands": {
+      "power": {},
+      "reach_m": 1.2,
+      "stamina": 3,
+      "damage": 2
+    },
+    "hammerstone": {
+      "power": {
+        "chop": 3,
+        "hammer": 3
+      },
+      "reach_m": 1.6,
+      "stamina": 6,
+      "damage": 6
+    },
+    "hafted_hammerstone": {
+      "power": {
+        "chop": 6,
+        "hammer": 6
+      },
+      "reach_m": 2.0,
+      "stamina": 8,
+      "damage": 10
+    },
+    "digging_stick": {
+      "power": {
+        "dig": 3
+      },
+      "reach_m": 1.8,
+      "stamina": 4,
+      "damage": 0,
+      "aim": "ground"
+    },
+    "wooden_spear": {
+      "power": {},
+      "reach_m": 2.6,
+      "stamina": 10,
+      "damage": 14,
+      "_note": "Wooden Pike: melee only (hunting_tier1.json)"
+    },
+    "torch": {
+      "power": {},
+      "reach_m": 1.4,
+      "stamina": 4,
+      "damage": 3
+    },
+    "throwing_spear": {
+      "power": {},
+      "reach_m": 1.6,
+      "stamina": 5,
+      "damage": 6,
+      "_note": "jab only up close; throw in hunting_tier1.json"
+    }
   },
-  "wrong_tool_message": {"chop": "Needs something that chops.", "hammer": "Needs something to hammer with.", "dig": "Needs something to dig with."}
+  "wrong_tool_message": {
+    "chop": "Needs something that chops.",
+    "hammer": "Needs something to hammer with.",
+    "dig": "Needs something to dig with."
+  },
+  "renamed": {
+    "wooden_spear": "Wooden Pike"
+  }
 }

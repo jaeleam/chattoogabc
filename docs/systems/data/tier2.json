@@ -215,14 +215,41 @@
    "reach": 1.9
   },
   "chert_spear": {
-   "name": "Chert-Tipped Spear",
+   "name": "Chert-Tipped Pike",
    "type": "weapon",
    "stack": 1,
    "does": [
     "stab"
    ],
    "damage": 22,
-   "reach": 2.6
+   "power_damage": 36,
+   "reach": 2.6,
+   "thrown": false,
+   "block_fraction": 0.6
+  },
+  "chert_throwing_spear": {
+   "name": "Chert-Tipped Throwing Spear",
+   "type": "weapon",
+   "stack": 4,
+   "does": [
+    "throw",
+    "jab"
+   ],
+   "throw_damage": {
+    "base": 20,
+    "per_charge": 14
+   },
+   "jab_damage": 8,
+   "falloff": {
+    "full_to_m": 15,
+    "min_factor": 0.6,
+    "min_at_m": 30
+   },
+   "stamina": 8,
+   "break_chance": "as throwing_spear",
+   "broken_leaves": {
+    "throwing_spear": 1
+   }
   },
   "sewing_kit": {
    "name": "Sewing Kit",
@@ -535,6 +562,19 @@
    "cost": {
     "wooden_spear": 1,
     "spear_point": 1,
+    "sinew": 1,
+    "pitch": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "chert_throwing_spear",
+   "n": 2,
+   "cost": {
+    "throwing_spear": 2,
+    "arrowhead": 2,
     "sinew": 1,
     "pitch": 1
    },

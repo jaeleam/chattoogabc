@@ -4,7 +4,7 @@ Systems design chat, Nov 30, 2026 (rev. 2, night). **Status: DO NOT PULL. Draft 
 Data: [`data/tier2.json`](data/tier2.json). Gear list: Project doc `seven-sages-player-gear.md` (Joe's picks). Same rules as tier 1
 (cost consumed, tools kept, station within 3 m). Recipe keys starting with `#` mean "any item with that tag" (e.g. `#cured_fur_small`).
 
-**Rev. 2:** Joe's answers folded in (felling = flint axe only; hunger on with the cold; pottery cracking as a skill, see [skills.md](skills.md)).
+**Rev. 3 (Nov 30 night):** the spear split: chert-tipped pike (melee) and chert-tipped throwing spears. **Rev. 2:** Joe's answers folded in (felling = flint axe only; hunger on with the cold; pottery cracking as a skill, see [skills.md](skills.md)).
 Animal materials now use **creature design's item ids and drop tables** (branch `creature-design`, `creatures/hunting.md`), replacing my size-class table.
 
 ## 1. The way into tier 2
@@ -67,13 +67,16 @@ A **poor hide** (creature design: 3+ hits, or blunt kills) tans to half the leat
 | Large spear point | 2 chert | knapping kit | |
 | Arrowheads ×4 | 1 chert | knapping kit | Also used for darts. |
 | Flint axe | 3 chert + 1 sapling + 2 sinew + 1 pitch | knapping kit | Chop 12. **The only tool that fells trees** (Joe). 16 damage. |
-| Chert-tipped spear | 1 wooden spear + 1 large spear point + 1 sinew + 1 pitch | – | 22 damage; throws like the wooden spear with +8 damage. |
+| Chert-tipped pike | 1 wooden pike + 1 large spear point + 1 sinew + 1 pitch | – | **Stays a pike** (melee only): thrust 22, power thrust 36, block 60%. |
+| Chert-tipped throwing spears ×2 | 2 throwing spears + 2 arrowheads + 1 sinew + 1 pitch | – | Thrown like the wooden ones: 20 + 14 × charge (20–34), same range and falloff, stack 4. A break snaps the tip and leaves a plain throwing spear to re-tip. |
 
 ### Ranged
 | Item | Cost | Tools / station | Notes |
 |---|---|---|---|
 | Atlatl | 1 stick + 1 antler + 1 sinew | knife | Throws darts. |
 | Darts ×2 | 1 sapling + 2 arrowheads + 2 sinew + 2 feathers | knife | 28 damage, about 30 m. |
+
+**Range ladder:** hand-thrown spears (wooden or chert) are for 10–20 m; atlatl darts reach about 30 m; the bow about 40 m. Chert throwing spears join the darts rather than replacing them: hit harder, but at half the range.
 | Bow stave | 1 sapling | drying rack, 10 min | |
 | Bow | 1 bow stave + 3 sinew | knife | |
 | Arrows ×4 | 1 sapling + 4 arrowheads + 2 sinew + 4 feathers | knife | 24 damage, about 40 m, 0.8 s draw. |

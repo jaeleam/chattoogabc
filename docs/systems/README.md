@@ -6,7 +6,7 @@ The build chat merges this branch into `godot` itself. **Only build what's marke
 | Doc | Pull? | What's in it |
 |---|---|---|
 | [tier1-spec.md](tier1-spec.md) + [data/tier1.json](data/tier1.json) | **PULL** | Tier 1 recipes, fire, gatherables and regrowth, harvesting rules and tool powers |
-| [hunting-tier1.md](hunting-tier1.md) + [data/hunting_tier1.json](data/hunting_tier1.json) | **PULL** (once animals can be hit) | Spear thrust, power thrust and throw; thrown stones; hit zones; the deer and small-game check |
+| [hunting-tier1.md](hunting-tier1.md) + [data/hunting_tier1.json](data/hunting_tier1.json) | **PULL** | Rev 2: wooden pike (melee, block) and throwing spear (click to throw, hold to charge, stack 4); thrown stones; hit zones; the deer and small-game check |
 | [tier2-spec.md](tier2-spec.md) + [data/tier2.json](data/tier2.json) | **DO NOT PULL** | Tier 2 draft: chert, fur, bow, pottery, stations, clothing, camp, felling, hunger |
 | [skills.md](skills.md) | **DO NOT PULL** | Craft skills (pottery, knapping, hide-working, fire-making); data in tier2.json |
 
