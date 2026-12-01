@@ -1,6 +1,6 @@
 """Re-texture the hand-made wooden spear with tileable wood instead of the old stretched strip.
 
-Run:  python3 retex_spear.py <tier1_wooden_spear.glb> <out.glb> <texture_dir>
+Run:  python3 retex_spear.py <tier1_wooden_spear.glb> <out.glb> <texture_dir> [charred_tip_length_m=0.30]
 
 Makes two seamless 1024 px wood textures (plain ash shaft and the fire-hardened, charred tip), maps the shaft with a
 cylindrical UV that repeats every 25 cm along its length, and gives the last 30 cm before the point the charred
@@ -13,7 +13,7 @@ from PIL import Image
 src, dst, texdir = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(texdir, exist_ok=True)
 REPEAT = 0.25      # metres of shaft per texture repeat
-TIP_LEN = 0.30     # charred length at the point end
+TIP_LEN = float(sys.argv[4]) if len(sys.argv) > 4 else 0.30     # charred length at the point end
 
 
 def periodic_noise(n, scale, seed):
