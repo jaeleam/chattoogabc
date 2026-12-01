@@ -1,0 +1,42 @@
+{
+ "model": "giant_beaver_rigged.glb",
+ "preset": "beaver",
+ "fps": 30,
+ "in_place": true,
+ "true_scale": 1.925,
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": 120
+  },
+  "walk": {
+   "loop": true,
+   "frames": 12,
+   "authored_speed_mps": 1.02
+  },
+  "run": {
+   "loop": true,
+   "frames": 13,
+   "authored_speed_mps": 2.93
+  },
+  "death": {
+   "loop": false,
+   "frames": 54,
+   "note": "holds the last frame as the carcass (lying on its left side)"
+  },
+  "graze": {
+   "loop": true,
+   "frames": 90
+  },
+  "alert": {
+   "loop": false,
+   "frames": 60,
+   "note": "one-shot into a held pose (last frame)"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 18,
+   "note": "flinch: hunch, head up and away, skip sideways; recovers to stand"
+  }
+ }
+}

@@ -12,7 +12,6 @@ superseded work.
 | `art/**/explorations/` | rejected concept rounds |
 | `art/models/clothing/unfitted/` | raw garment builds before fitting; the fitted `tier1_*_average.glb` are the game files |
 | `art/models/animals/whitetail_doe_walk_test.glb` | Tripo's preset walk; superseded by `whitetail_doe_anim_keyed.glb` |
-| `art/models/animals/short_faced_bear_anim_keyed.glb` | an early pass on the old leg rules; wave 3 redoes it. Use the `_rigged.glb` until then |
 | `art/models/plants/felled/beech_mature_top.glb` | only if the build doesn't do the falling tree yet; it's otherwise fine |
 | Concept and spec sheets: `art/animals/`, `art/plants/`, `art/gear/`, `art/rugs/`, `art/characters/`, `art/scatter/`, `art/kit-sandstone/`, `art/kit-limestone/`, `art/vibe/` | source art the models were built from |
 | `art/models/gear/tier1_wooden_spear_stuck.glb`, `_stuck_ground.glb`, `_broken.glb` | the 2 m spear is now the pike (melee only); use the `tier1_throwing_spear_*` props |

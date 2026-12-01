@@ -51,6 +51,14 @@ PRESETS = {
     # elephants never leave the ground: the 'run' is a fast amble with all four feet keeping the walk's lateral order
     'mastodon': dict(walk=(48, 13, 12, 0.55), run=(30, 13, 8, 0.6, {'LH': 0.0, 'LF': 0.22, 'RH': 0.5, 'RF': 0.72}),
                  spine_flex=1.5, tail_lift=4, neck_alert=-14, alert_stamp=False, roll=-82, graze_neck=40),
+    'armadillo': dict(walk=(24, 16, 14, 0.7), run=(12, 24, 20, 0.7, {'LH': 0.0, 'RH': 0.5, 'LF': 0.5, 'RF': 0.0}),
+                 spine_flex=4, tail_lift=3, neck_alert=-8, alert_stamp=False, roll=-82, graze_neck=40, graze_head=30),
+    'jaguar': dict(walk=(32, 18, 16, 0.8), run=(14, 34, 38, 0.85, {'LH': 0.0, 'RH': 0.08, 'LF': 0.5, 'RF': 0.58}),
+                 spine_flex=14, tail_lift=8, neck_alert=-12, alert_stamp=False, roll=-82, attack_style='bite', graze_neck=60, graze_head=20),
+    'beaver': dict(walk=(22, 16, 14, 0.7), run=(12, 22, 20, 0.7, {'LH': 0.0, 'RH': 0.1, 'LF': 0.5, 'RF': 0.6}),
+                 spine_flex=5, tail_lift=4, neck_alert=-14, alert_stamp=False, roll=-82, graze_neck=30, graze_head=25),
+    'sloth': dict(walk=(48, 12, 12, 0.55), run=(30, 16, 14, 0.6, {'LH': 0.0, 'LF': 0.22, 'RH': 0.5, 'RF': 0.72}),
+                 spine_flex=2, tail_lift=2, neck_alert=-14, alert_stamp=False, roll=-80, graze_neck=30, graze_head=20),
     'bear': dict(walk=(44, 14, 14, 0.6), run=(22, 20, 22, 0.6, {'LH': 0.0, 'RH': 0.12, 'LF': 0.5, 'RF': 0.62}),
                  spine_flex=4, tail_lift=0, neck_alert=-14, alert_stamp=False, roll=-80, graze_neck=50, graze_head=35),
 }

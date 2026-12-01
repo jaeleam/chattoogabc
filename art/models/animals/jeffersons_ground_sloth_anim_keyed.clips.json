@@ -1,0 +1,51 @@
+{
+ "model": "jeffersons_ground_sloth_rigged.glb",
+ "preset": "sloth",
+ "fps": 30,
+ "in_place": true,
+ "true_scale": 2.871,
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": 120
+  },
+  "walk": {
+   "loop": true,
+   "frames": 19,
+   "authored_speed_mps": 0.9
+  },
+  "run": {
+   "loop": true,
+   "frames": 26,
+   "authored_speed_mps": 2.0
+  },
+  "death": {
+   "loop": false,
+   "frames": 54,
+   "note": "holds the last frame as the carcass (lying on its left side)"
+  },
+  "alert": {
+   "loop": false,
+   "frames": 60,
+   "note": "one-shot into a held pose (last frame)"
+  },
+  "attack": {
+   "loop": false,
+   "frames": 36,
+   "hit_frame": [
+    17,
+    25
+   ],
+   "note": "rears and strikes down twice with the front hooves"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 18,
+   "note": "flinch: hunch, head up and away, skip sideways; recovers to stand"
+  },
+  "graze": {
+   "loop": true,
+   "frames": 90
+  }
+ }
+}
