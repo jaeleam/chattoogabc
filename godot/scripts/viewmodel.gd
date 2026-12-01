@@ -19,11 +19,20 @@ const FIST := Vector3(0.035, 0.085, 0.0)       # centre of the closed fist, in t
 const HAND_BASIS := Basis(Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(0, -1, 0))
 const MX := Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
 const MZ := Basis(Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, -1))
-const SHOULDER_R := Vector3(0.3, -0.72, 0.12)
-const SHOULDER_L := Vector3(-0.3, -0.72, 0.12)
+const SHOULDER_R := Vector3(0.36, -0.62, 0.28)
+const SHOULDER_L := Vector3(-0.36, -0.62, 0.28)
+# The pike keeps the lower shoulders its two-handed hold was tuned on (Joe: the pike is the reference).
+const PIKE_SHOULDER_R := Vector3(0.3, -0.72, 0.12)
+const SPEARS := ["wooden_spear", "throwing_spear"]
+
+
+func _shoulder(left: bool) -> Vector3:
+	var r := PIKE_SHOULDER_R if _id in SPEARS else SHOULDER_R
+	return Vector3(-r.x, r.y, r.z) if left else r
 const BODY := "res://assets/models/characters/survivor_male_average_rigged.glb"
 const ARM_R := "res://assets/models/viewmodel/fp_arm_right.glb"
 const ARM_L := "res://assets/models/viewmodel/fp_arm_left.glb"
+const ARM_THIN := 0.82                        # forearm and upper arm girth (Joe: the forearm looked oversized)
 const CURL := 1.0                             # fingers close this much past art's grip poses (Joe: grips read as claws)
 const ARM_SCALE := 1.85                        # the body model is about 1 m tall
 const FP_FOREARM := 0.13                       # how much forearm the first-person hand model carries (scaled)
@@ -364,7 +373,7 @@ func _rigged_arm(n: Node3D) -> bool:
 ## Bends art's grafted arm for this frame: the hand stays where it holds; the forearm runs back from the
 ## wrist (or, on a long reach, straightens toward the shoulder); the upper arm reaches back to a shoulder
 ## below the view, stretched or shortened to fit, so its cut end never shows.
-func _bend_arm(n: Node3D, shoulder_cam: Vector3) -> void:
+func _bend_arm(n: Node3D, shoulder_cam: Vector3, straighten := false) -> void:
 	if not n or not n.visible:
 		return
 	var sks := n.find_children("*", "Skeleton3D", true, false)
@@ -387,27 +396,46 @@ func _bend_arm(n: Node3D, shoulder_cam: Vector3) -> void:
 	var fore_len := r_lo.origin.length()
 	var up_len := (r_lo.origin - r_up.origin).length()
 	var E := r_lo.origin
-	var k_a := (E - S).length() / maxf(up_len, 0.001)
-	if k_a > 1.4:
-		var straight := S + (hand - S) * (up_len / (up_len + fore_len))
-		E = E.lerp(straight, clampf((k_a - 1.4) / 0.6, 0.0, 1.0))
+	# The forearm stays in line with the back of the hand (Joe: broken wrists): the elbow is where the rest
+	# pose has it and only the upper arm stretches to the shoulder point. The spears (Joe's reference hold)
+	# keep their slight straightening on a long reach, limited to 15 degrees at the wrist.
+	# The upper arm always runs from the elbow away down, out and back, off the screen (so on a swing it
+	# can't sweep across the view): the shoulder point follows the elbow instead of staying put.
+	var side := signf(shoulder_cam.x) if absf(shoulder_cam.x) > 0.01 else 1.0
+	var e_cam := (cam_inv * sk.global_transform) * E
+	var away := Vector3(0.45 * side, -0.75, 0.45).normalized()
+	var s_cam := e_cam + away * up_len * (cam_inv * sk.global_transform).basis.get_scale().x * 1.3
+	if not straighten:
+		S = to_sk * s_cam
+	if straighten:
+		var k_a := (E - S).length() / maxf(up_len, 0.001)
+		if k_a > 1.4:
+			var straight := S + (hand - S) * (up_len / (up_len + fore_len))
+			var want := E.lerp(straight, clampf((k_a - 1.4) / 0.6, 0.0, 1.0))
+			var lim := deg_to_rad(15.0)
+			var a0 := E.normalized()
+			var a1 := want.normalized()
+			var ang := a0.angle_to(a1)
+			if ang > lim:
+				a1 = a0.slerp(a1, lim / ang)
+			E = a1 * fore_len
 	# Upper arm, shoulder to elbow.
 	var d1 := (E - S).normalized()
 	var q1 := Quaternion(r_up.basis.y.normalized(), d1)
-	var k1 := clampf((E - S).length() / maxf(up_len, 0.001), 0.4, 3.5)
+	var k1 := clampf((E - S).length() / maxf(up_len, 0.001), 0.3, 6.0)
 	var b1 := Basis(q1) * r_up.basis.orthonormalized()
 	if b_sh >= 0:
 		var r_sh := sk.get_bone_global_rest(b_sh)
 		sk.set_bone_global_pose(b_sh, Transform3D(Basis(q1) * r_sh.basis.orthonormalized(), S - d1 * (r_up.origin - r_sh.origin).length()))
-	sk.set_bone_global_pose(b_up, Transform3D(b1.scaled_local(Vector3(1, k1, 1)), S))
+	sk.set_bone_global_pose(b_up, Transform3D(b1.scaled_local(Vector3(ARM_THIN, k1, ARM_THIN)), S))
 	# Forearm, elbow to wrist (twist bone split as in the rest pose).
-	var d2 := (hand - E).normalized()
-	var q2 := Quaternion(r_lo.basis.y.normalized(), d2)
-	var k2 := (hand - E).length() / maxf(fore_len, 0.001)
-	sk.set_bone_global_pose(b_lo, Transform3D((Basis(q2) * r_lo.basis.orthonormalized()).scaled_local(Vector3(1, k2, 1)), E))
+	# Forearm at its rest line, a little slimmer (Joe: oversized), tapering back to full at the wrist.
+	var q2 := Quaternion(r_lo.basis.y.normalized(), (hand - E).normalized())
+	sk.set_bone_global_pose(b_lo, Transform3D((Basis(q2) * r_lo.basis.orthonormalized()).scaled_local(Vector3(ARM_THIN, 1, ARM_THIN)), E))
 	if b_fo >= 0:
 		var t := r_fo.origin.distance_to(r_lo.origin) / maxf(fore_len, 0.001)
-		sk.set_bone_global_pose(b_fo, Transform3D((Basis(q2) * r_fo.basis.orthonormalized()).scaled_local(Vector3(1, k2, 1)), E.lerp(hand, t)))
+		var mid := lerpf(ARM_THIN, 1.0, 0.5)
+		sk.set_bone_global_pose(b_fo, Transform3D((Basis(q2) * r_fo.basis.orthonormalized()).scaled_local(Vector3(mid, 1, mid)), E.lerp(hand, t)))
 	var b_h := sk.find_bone("hand")
 	if b_h >= 0:
 		sk.set_bone_global_pose(b_h, sk.get_bone_global_rest(b_h))
@@ -449,7 +477,9 @@ func _pose_of(table: Dictionary, id: String) -> Transform3D:
 	if not table.has(key):
 		return Transform3D.IDENTITY
 	var p: Array = table[key]
-	return aim(p[0], p[1], SHOULDER_R, float(p[2]), p.size() > 3 and bool(p[3]))
+	# The forearm leads (points straight at the shoulder) for everything but the pike, so the wrist stays
+	# straight and the item tilts instead (Joe: broken wrists).
+	return aim(p[0], p[1], _shoulder(false), float(p[2]), not key in SPEARS and key != "torch")
 
 
 static func conj(t: Transform3D) -> Transform3D:
@@ -838,8 +868,8 @@ func tick(delta: float) -> void:
 			_hand.transform = t * _right_local
 		_place_left(on, id, t, delta)
 	if _arm_r.is_empty():
-		_bend_arm(_hand, SHOULDER_R)
-		_bend_arm(_left, SHOULDER_L)
+		_bend_arm(_hand, _shoulder(false), _id in SPEARS)
+		_bend_arm(_left, _shoulder(true), _id in SPEARS)
 	else:
 		_pose_arm(_arm_r, _hand, on)
 		_pose_arm(_arm_l, _left, on and _left != null and _left.visible)
@@ -942,7 +972,8 @@ func _tick_swing(s: Swing, delta: float, rest: Transform3D) -> Transform3D:
 	if part == "rec":
 		head = (a[2] as Vector3).lerp(b[2], e)
 	var y := (head - hand).normalized()
-	var arm := SHOULDER_R - hand
+	# Swings aim the forearm at a point well below the view, so it never swings back across the camera.
+	var arm := Vector3(0.38, -0.95, 0.05) - hand
 	var z := arm - y * arm.dot(y)
 	if z.length() < 0.01:
 		z = Vector3.BACK
@@ -1001,7 +1032,7 @@ func _place_left(on: bool, id: String, t: Transform3D, delta: float) -> void:
 	if pike:
 		# Up the shaft from the right hand, wrapped round it from below, thumb toward the point.
 		var at := t.origin + t.basis.y.normalized() * SPEAR_LEFT
-		var lp := aim(at, t.basis.y, SHOULDER_L, -110.0)
+		var lp := aim(at, t.basis.y, _shoulder(true), -110.0)
 		_left.visible = on
 		_left.transform = lp * _left_local
 		_pose("grip_haft", _left_anim)

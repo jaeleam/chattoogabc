@@ -294,6 +294,8 @@ func _pick_species(at: Vector3, staged: bool, only_prey := false) -> Dictionary:
 			w = 0.0
 		if id == "passenger_pigeon":
 			w *= 0.3                     # small ground flocks; the big flocks are the flyovers
+		if staged and float(SIZE_SCALE.get(id, ["h", 1.0])[1]) < 0.6:
+			w = 0.0                      # staged sightings need an animal you can read at range; small game flushes
 		pool[id] = w
 		total += w
 	if total <= 0.0:
@@ -446,6 +448,9 @@ func _stage(s: Dictionary, at: Vector3, activity: String) -> Dictionary:
 			_last_apex = GS.play_time
 	var g := _spawn_group(s, Vector2(at.x, at.z), activity)
 	g["staged"] = true
+	# A staged group gives you a few seconds to see it before it reacts (it was bolting before it counted).
+	for a in g.members:
+		a.calm_until = GS.play_time + 6.0
 	return g
 
 
@@ -832,7 +837,7 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 			_settle(a)
 			return
 		"graze", "bedded", "walk":
-			if d < notice:
+			if d < notice and GS.play_time > float(a.get("calm_until", 0.0)):
 				_alert_group(g)
 				return
 			if a.state == "walk" and goal != Vector3.INF:

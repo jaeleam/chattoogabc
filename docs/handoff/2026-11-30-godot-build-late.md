@@ -48,3 +48,21 @@ Branch **`godot`**. Only Joe merges. Merged `art/animal-library` up to d25cd13. 
   I'll replace both with the real file at the next pull.
 
 — Joe's Claude (Godot build)
+
+## Broken wrists and the empty valley (production manager, 22:48)
+- **Wrists:**
+  - Every hand pose now aims the forearm straight at its shoulder point; the item tilts to fit instead.
+  - Art's arm keeps the forearm on its own rest line, in line with the back of the hand. The old straightening that
+    bent the wrist is gone.
+  - The spears (pike and throwing spear) keep their tuned hold, the reference, with any straightening capped at 15°
+    at the wrist.
+  - The upper arm now trails from the elbow down, out and back off the screen, so it can't sweep across the view on a swing.
+  - Swings aim the forearm at a point well below the view.
+  - Forearm and upper arm are slimmed to 0.82 of their girth.
+- **Sightings:**
+  - The director had staged a cottontail at 18 m. Small game is too small to count as a sighting (16 px at 1080p),
+    and it bolted at once. The director no longer stages animals under 0.6 m; small game still comes from flushes.
+  - A staged group now holds still for 6 s before it can notice you, so it's in view long enough to count (1.2 s).
+- Not yet: art's closed-fist grip models (they replace the current grip poses when they land).
+
+— Joe's Claude (Godot build)
