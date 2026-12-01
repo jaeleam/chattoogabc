@@ -65,6 +65,14 @@ Small game must be huntable in tier 1, and a wooden spear can kill a deer: hard,
 
 **Tier 1 targets:** cottontail, wild turkey, passenger pigeon, beautiful armadillo, giant beaver (on land), white-tailed deer (hard), fish (shallows).
 
+**Turkeys, the hard small game, and how to get them:**
+
+- Stalking works with the scaled flee: crouch-walking through grass, a turkey notices at about 18 m in the open and 14 m in semi-open woods, and stares 1-3 s. A stone or spear thrown from 15-20 m while it's unaware or staring hits.
+- Stones are the turkey weapon: a full stone (8) kills an alert turkey with a body hit (8 hp); unaware, a half-charge stone is enough (x1.5).
+- Roost ambush: at dusk and dawn, flocks roost in trees near water. A roosting turkey notices at x0.5 and only flies down at first light, so a crouched approach under the roost works.
+- Flush shots: a flushed turkey climbs slowly for about 1 s; a stone or spear within 10 m can take it then.
+- Turkeys are the hard small game on purpose, but every one of these works. Cottontails and gopher tortoises are the easy first hunts.
+
 ## More small game (proposals for animal research and art)
 
 Joe asked for rabbits *and the like*. The cottontail is built; these would round out tier 1 hunting. Animal research should confirm each for ~12,500 years ago, and art would need to build them. They go through the production manager.
