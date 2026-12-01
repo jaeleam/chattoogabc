@@ -1,0 +1,1739 @@
+{
+ "_about": "Seven Sages Map v3 systems data (systems design, 2026-11-30 night). DO NOT PULL except 'cold' (PULL for v3 prep). Specs: docs/systems/v3/*.md",
+ "pull": {
+  "cold": "PULL (v3 prep; can run on v2 with cold.v2)",
+  "everything_else": "DO NOT PULL until Joe switches to Map v3"
+ },
+ "regions": [
+  {
+   "id": "coast",
+   "act": 1,
+   "name": "Florida Coast",
+   "tier": "1 (coast)",
+   "cold_day": 0,
+   "cold_night": 5,
+   "danger": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "swamp",
+   "act": 2,
+   "name": "Great Swamp",
+   "tier": "1+",
+   "cold_day": 5,
+   "cold_night": 15,
+   "wet": true,
+   "danger": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "beech_heart",
+   "act": 3,
+   "name": "Beech Heart",
+   "tier": "2",
+   "cold_day": 10,
+   "cold_night": 20,
+   "danger": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "south_lookout",
+   "act": 4,
+   "name": "South Lookout",
+   "tier": "3",
+   "cold_day": 20,
+   "cold_night": 30
+  },
+  {
+   "id": "north_lookout",
+   "act": 4,
+   "name": "North Lookout",
+   "tier": "4",
+   "cold_day": 25,
+   "cold_night": 35
+  },
+  {
+   "id": "taylors",
+   "act": 4,
+   "name": "Taylor's flank",
+   "tier": "5",
+   "cold_day": 15,
+   "cold_night": 25
+  },
+  {
+   "id": "routes_north",
+   "act": 4,
+   "name": "Routes north",
+   "tier": "-",
+   "cold_day": [
+    25,
+    35
+   ],
+   "cold_night": [
+    35,
+    45
+   ]
+  },
+  {
+   "id": "frozen_north",
+   "act": 5,
+   "name": "The Frozen North",
+   "tier": "endgame cold gear",
+   "cold_day": [
+    40,
+    55
+   ],
+   "cold_night": [
+    55,
+    70
+   ],
+   "zones": {
+    "forest_tundra": [
+     40,
+     55
+    ],
+    "ice_front": [
+     55,
+     70
+    ]
+   }
+  }
+ ],
+ "region_materials": {
+  "only_here": {
+   "coast": [
+    "palmetto_frond",
+    "whelk_shell",
+    "quahog_shell",
+    "oyster_shell",
+    "quartz_sand",
+    "sea_salt"
+   ],
+   "swamp": [
+    "cane",
+    "swamp_clay",
+    "cedar_wood"
+   ],
+   "beech_heart": [
+    "chert",
+    "clay",
+    "antler",
+    "hickory staves",
+    "beechnuts",
+    "hickory_nut"
+   ],
+   "south_lookout": [
+    "malachite",
+    "flowstone"
+   ],
+   "north_lookout": [
+    "soft_iron",
+    "pine_nuts",
+    "cranberries"
+   ],
+   "taylors": [
+    "hematite",
+    "red_ochre"
+   ],
+   "frozen_north": [
+    "musk_ox_wool",
+    "mammoth_hide",
+    "tusk_ivory",
+    "cured_fur_caribou",
+    "lick_salt",
+    "spruce_gum",
+    "peat"
+   ]
+  },
+  "cross_region_needs": {
+   "tier3_smelter": [
+    "clay (Beech Heart)",
+    "charcoal",
+    "malachite"
+   ],
+   "tier4_glass": [
+    "quartz_sand (coast)",
+    "wood ash",
+    "forge"
+   ],
+   "tier5_bloomery": [
+    "hematite (Taylor's)",
+    "clay (Beech Heart)",
+    "limestone",
+    "charcoal"
+   ],
+   "north_cold_gear": [
+    "sewing_kit (tier 2)",
+    "North furs and wool"
+   ],
+   "trade": "shell_beads (coast) wanted in Beech Heart"
+  }
+ },
+ "new_items": {
+  "palmetto_frond": {
+   "name": "Palmetto Fronds",
+   "type": "res",
+   "stack": 60
+  },
+  "whelk_shell": {
+   "name": "Whelk Shell",
+   "type": "res",
+   "stack": 20
+  },
+  "quahog_shell": {
+   "name": "Quahog Shell",
+   "type": "res",
+   "stack": 20
+  },
+  "oyster_shell": {
+   "name": "Oyster Shell",
+   "type": "res",
+   "stack": 40
+  },
+  "quartz_sand": {
+   "name": "Quartz Sand",
+   "type": "res",
+   "stack": 40
+  },
+  "sea_salt": {
+   "name": "Sea Salt",
+   "type": "res",
+   "stack": 40
+  },
+  "limestone": {
+   "name": "Limestone",
+   "type": "res",
+   "stack": 40
+  },
+  "shell_beads": {
+   "name": "Shell Beads",
+   "type": "trade",
+   "stack": 50,
+   "value": 2,
+   "value_on_coast": 1
+  },
+  "whelk_hammer": {
+   "name": "Whelk Hammer",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "chop",
+    "hammer"
+   ],
+   "power": {
+    "chop": 6,
+    "hammer": 6
+   },
+   "damage": 10,
+   "reach": 2.0,
+   "stamina": 8
+  },
+  "shell_scraper": {
+   "name": "Shell Scraper",
+   "type": "tool",
+   "stack": 1,
+   "does": [
+    "scrape",
+    "cut"
+   ],
+   "power": {
+    "cut": 1
+   },
+   "damage": 3,
+   "skins": [
+    "small"
+   ],
+   "medium_hide": "poor"
+  },
+  "pitch_torch": {
+   "name": "Pitch Torch",
+   "type": "light",
+   "stack": 5,
+   "light_range": 14.0,
+   "burn_min": 12
+  },
+  "palmetto_skirt": {
+   "name": "Palmetto Skirt",
+   "type": "wear",
+   "slot": "legs",
+   "stack": 1,
+   "warmth": 4.0,
+   "protection": 1
+  },
+  "palmetto_cape": {
+   "name": "Palmetto Cape",
+   "type": "wear",
+   "slot": "chest",
+   "stack": 1,
+   "warmth": 8.0,
+   "protection": 1
+  },
+  "cane": {
+   "name": "River Cane",
+   "type": "res",
+   "stack": 40
+  },
+  "swamp_clay": {
+   "name": "Swamp Clay",
+   "type": "res",
+   "stack": 30
+  },
+  "cedar_wood": {
+   "name": "Atlantic White Cedar",
+   "type": "res",
+   "stack": 10
+  },
+  "cane_spear": {
+   "name": "Cane Spear",
+   "type": "weapon",
+   "stack": 6,
+   "does": [
+    "throw",
+    "jab"
+   ],
+   "throw": {
+    "damage": {
+     "base": 13,
+     "per_charge": 11
+    },
+    "launch_speed_mps": {
+     "base": 20,
+     "per_charge": 11
+    },
+    "falloff": "as throwing_spear",
+    "stamina": 7,
+    "break_chance": {
+     "default": 0.08,
+     "rock": 0.3
+    }
+   },
+   "jab_damage": 5
+  },
+  "fish_net": {
+   "name": "Fish Net",
+   "type": "camp",
+   "stack": 1,
+   "placement": "stream_or_channel",
+   "catch_every_min": 10,
+   "holds": 4
+  },
+  "crude_pot_unfired": {
+   "name": "Unfired Crude Pot",
+   "type": "res",
+   "stack": 3
+  },
+  "crude_pot": {
+   "name": "Crude Pot",
+   "type": "water",
+   "stack": 1,
+   "charges": 6,
+   "drink": 35.0,
+   "does": [
+    "boil",
+    "stew"
+   ]
+  },
+  "stew": {
+   "name": "Stew",
+   "type": "food",
+   "stack": 10,
+   "buff": "health",
+   "amount": 15,
+   "min": 15,
+   "also": {
+    "endurance": 15,
+    "warm": 10
+   },
+   "spoils_min": 60
+  },
+  "malachite": {
+   "name": "Malachite",
+   "type": "res",
+   "stack": 20
+  },
+  "copper_ingot": {
+   "name": "Copper Ingot",
+   "type": "res",
+   "stack": 10
+  },
+  "charcoal": {
+   "name": "Charcoal",
+   "type": "res",
+   "stack": 40
+  },
+  "flowstone": {
+   "name": "Flowstone Chips",
+   "type": "res",
+   "stack": 20
+  },
+  "pine_nuts": {
+   "name": "Jack Pine Nuts",
+   "type": "food",
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 6,
+   "min": 10
+  },
+  "cranberries": {
+   "name": "Cranberries",
+   "type": "food",
+   "stack": 40,
+   "buff": "recover",
+   "amount": 15,
+   "min": 10,
+   "water": 1
+  },
+  "hematite": {
+   "name": "Hematite Ore",
+   "type": "res",
+   "stack": 20
+  },
+  "red_ochre": {
+   "name": "Red Ochre",
+   "type": "res",
+   "stack": 40
+  },
+  "musk_ox_wool": {
+   "name": "Musk Ox Wool",
+   "type": "res",
+   "stack": 40
+  },
+  "mammoth_hide": {
+   "name": "Mammoth Hide",
+   "type": "res",
+   "stack": 5
+  },
+  "mammoth_hide_strip": {
+   "name": "Mammoth Hide Strip",
+   "type": "res",
+   "stack": 20
+  },
+  "lick_salt": {
+   "name": "Lick Salt",
+   "type": "res",
+   "stack": 40,
+   "preserves": true
+  },
+  "spruce_gum": {
+   "name": "Spruce Gum",
+   "type": "res",
+   "stack": 40
+  },
+  "peat": {
+   "name": "Peat",
+   "type": "res",
+   "stack": 30,
+   "burn_min": 6
+  },
+  "salted_meat": {
+   "name": "Salted Meat",
+   "type": "food",
+   "stack": 20,
+   "buff": "health",
+   "amount": 15,
+   "min": 30,
+   "also": {
+    "warm": 5
+   },
+   "spoils_min": null
+  },
+  "star_stone_coast": {
+   "name": "Star-Sign Stone (Coast)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_stone_swamp": {
+   "name": "Star-Sign Stone (Swamp)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_stone_beech_heart": {
+   "name": "Star-Sign Stone (Beech Heart)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_stone_south_lookout": {
+   "name": "Star-Sign Stone (South Lookout)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_stone_north_lookout": {
+   "name": "Star-Sign Stone (North Lookout)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_stone_taylors": {
+   "name": "Star-Sign Stone (Taylors)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_stone_routes_north": {
+   "name": "Star-Sign Stone (Routes North)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_stone_frozen_north": {
+   "name": "Star-Sign Stone (Frozen North)",
+   "type": "key",
+   "stack": 1
+  },
+  "star_ring": {
+   "name": "Star-Sign Ring",
+   "type": "camp",
+   "stack": 1,
+   "bonus_per_stone": {
+    "max_stamina": 5
+   }
+  },
+  "point_suwannee": {
+   "name": "Suwannee Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_simpson": {
+   "name": "Simpson Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_bolen": {
+   "name": "Bolen Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_clovis": {
+   "name": "Clovis Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_cumberland": {
+   "name": "Cumberland Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_quad": {
+   "name": "Quad Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_dalton": {
+   "name": "Dalton Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_beaver_lake": {
+   "name": "Beaver Lake Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_gainey": {
+   "name": "Gainey Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "point_crowfield": {
+   "name": "Crowfield Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10
+  },
+  "fur_hood": {
+   "name": "Fur Hood",
+   "type": "wear",
+   "slot": "head",
+   "stack": 1,
+   "warmth": 8,
+   "protection": 2
+  },
+  "caribou_parka": {
+   "name": "Caribou Parka",
+   "type": "wear",
+   "slot": "chest",
+   "stack": 1,
+   "warmth": 24,
+   "protection": 4
+  },
+  "fur_mittens": {
+   "name": "Fur Mittens",
+   "type": "wear",
+   "slot": "hands",
+   "stack": 1,
+   "warmth": 6,
+   "protection": 2
+  },
+  "fur_trousers": {
+   "name": "Fur Trousers",
+   "type": "wear",
+   "slot": "legs",
+   "stack": 1,
+   "warmth": 12,
+   "protection": 2
+  },
+  "mukluks": {
+   "name": "Mukluks",
+   "type": "wear",
+   "slot": "feet",
+   "stack": 1,
+   "warmth": 10,
+   "protection": 1
+  },
+  "wool_lining": {
+   "name": "Musk Ox Wool Lining",
+   "type": "upgrade",
+   "stack": 5,
+   "warmth": 2,
+   "applies_to": "any worn piece, once"
+  }
+ },
+ "recipes_v3": [
+  {
+   "out": "cordage",
+   "n": 1,
+   "cost": {
+    "palmetto_frond": 2
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 2
+  },
+  {
+   "out": "hammerstone",
+   "n": 1,
+   "cost": {
+    "whelk_shell": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 1
+  },
+  {
+   "out": "whelk_hammer",
+   "n": 1,
+   "cost": {
+    "whelk_shell": 1,
+    "stick": 1,
+    "cordage": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "shell_scraper",
+   "n": 1,
+   "cost": {
+    "quahog_shell": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 2
+  },
+  {
+   "out": "fire_starter",
+   "n": 1,
+   "cost": {
+    "stick": 2,
+    "palmetto_frond": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 3
+  },
+  {
+   "out": "pitch_torch",
+   "n": 1,
+   "cost": {
+    "stick": 1,
+    "pitch": 1,
+    "palmetto_frond": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 2
+  },
+  {
+   "out": "palmetto_skirt",
+   "n": 1,
+   "cost": {
+    "palmetto_frond": 4,
+    "cordage": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "palmetto_cape",
+   "n": 1,
+   "cost": {
+    "palmetto_frond": 6,
+    "cordage": 2
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 6
+  },
+  {
+   "out": "fibre_tent",
+   "n": 1,
+   "cost": {
+    "sapling": 4,
+    "palmetto_frond": 10,
+    "cordage": 4
+   },
+   "tools": [
+    "digging_stick"
+   ],
+   "station": null,
+   "time_s": 8,
+   "placed": true
+  },
+  {
+   "out": "shell_beads",
+   "n": 3,
+   "cost": {
+    "whelk_shell": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone|whelk_hammer"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "shell_beads",
+   "n": 3,
+   "cost": {
+    "quahog_shell": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone|whelk_hammer"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "cane_spear",
+   "n": 3,
+   "cost": {
+    "cane": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone|whelk_hammer"
+   ],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "fish_net",
+   "n": 1,
+   "cost": {
+    "cordage": 8,
+    "cane": 2,
+    "stone": 4
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 10,
+   "placed": true
+  },
+  {
+   "out": "crude_pot_unfired",
+   "n": 1,
+   "cost": {
+    "swamp_clay": 3,
+    "grass": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "crude_pot",
+   "n": 1,
+   "cost": {
+    "crude_pot_unfired": 1
+   },
+   "tools": [],
+   "station": "fire_pit_lit",
+   "time_s": 360,
+   "fuel_sticks": 2,
+   "skill": "pottery",
+   "fail_chance": {
+    "base": 0.6,
+    "per_level": -0.08,
+    "min": 0.15
+   },
+   "fail_gives": {
+    "potsherd": 1
+   }
+  },
+  {
+   "out": "stew",
+   "n": 2,
+   "cost": {
+    "meat": 1,
+    "arrowhead_tuber": 1,
+    "water_drinks": 2
+   },
+   "tools": [
+    "crude_pot|clay_pot"
+   ],
+   "station": "fire_pit_lit",
+   "time_s": 30
+  },
+  {
+   "out": "stew",
+   "n": 2,
+   "cost": {
+    "meat": 1,
+    "hickory_nutmeat": 2,
+    "water_drinks": 2
+   },
+   "tools": [
+    "crude_pot|clay_pot"
+   ],
+   "station": "fire_pit_lit",
+   "time_s": 30
+  },
+  {
+   "out": "clay",
+   "n": 1,
+   "cost": {
+    "swamp_clay": 2
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 2,
+   "note": "swamp clay counts as clay in the clay pit at 2:1"
+  },
+  {
+   "out": "salted_meat",
+   "n": 1,
+   "cost": {
+    "meat": 1,
+    "lick_salt": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 3
+  },
+  {
+   "out": "salted_meat",
+   "n": 1,
+   "cost": {
+    "meat": 1,
+    "sea_salt": 2
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 3
+  },
+  {
+   "out": "fur_hood",
+   "n": 1,
+   "cost": {
+    "cured_fur_caribou": 1,
+    "leather": 1,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 6
+  },
+  {
+   "out": "caribou_parka",
+   "n": 1,
+   "cost": {
+    "cured_fur_caribou": 3,
+    "leather": 2,
+    "sinew": 3
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 10
+  },
+  {
+   "out": "fur_mittens",
+   "n": 1,
+   "cost": {
+    "#cured_fur_any": 1,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "fur_trousers",
+   "n": 1,
+   "cost": {
+    "cured_fur_caribou": 2,
+    "leather": 1,
+    "sinew": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 8
+  },
+  {
+   "out": "mukluks",
+   "n": 1,
+   "cost": {
+    "mammoth_hide_strip": 1,
+    "#cured_fur_any": 1,
+    "sinew": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 6
+  },
+  {
+   "out": "mammoth_hide_strip",
+   "n": 4,
+   "cost": {
+    "mammoth_hide": 1
+   },
+   "tools": [
+    "butchering_knife"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "wool_lining",
+   "n": 1,
+   "cost": {
+    "musk_ox_wool": 2,
+    "sinew": 1
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 4
+  },
+  {
+   "out": "star_ring",
+   "n": 1,
+   "cost": {
+    "stone": 12
+   },
+   "tools": [
+    "digging_stick"
+   ],
+   "station": null,
+   "time_s": 8,
+   "placed": true
+  }
+ ],
+ "gatherables_v3": [
+  {
+   "id": "saw_palmetto",
+   "region": "coast",
+   "kind": "node",
+   "gather": "hand",
+   "charges": 3,
+   "yield": {
+    "palmetto_frond": 2
+   },
+   "regrow_min": 15,
+   "regrow": "per_charge"
+  },
+  {
+   "id": "shell_tideline",
+   "region": "coast",
+   "kind": "pickup",
+   "gather": "hand",
+   "yield_roll": {
+    "whelk_shell": 0.3,
+    "quahog_shell": 0.4,
+    "oyster_shell": 0.3
+   },
+   "regrow_min": 20,
+   "where": "tide line; respawn with the tide"
+  },
+  {
+   "id": "quartz_sand",
+   "region": "coast",
+   "kind": "node",
+   "gather": "dig",
+   "work": 3,
+   "charges": -1,
+   "yield": {
+    "quartz_sand": 2
+   },
+   "tools_only": [
+    "digging_stick",
+    "flint_digger"
+   ]
+  },
+  {
+   "id": "tide_pool_salt",
+   "region": "coast",
+   "kind": "node",
+   "gather": "hand",
+   "charges": 1,
+   "yield": {
+    "sea_salt": 1
+   },
+   "regrow_min": 60
+  },
+  {
+   "id": "limestone_cobble",
+   "region": "coast",
+   "kind": "pickup",
+   "gather": "hand",
+   "yield": {
+    "stone": 1
+   },
+   "regrow_min": null,
+   "where": "spring run and sinkholes only"
+  },
+  {
+   "id": "scrub_pine_pitch",
+   "region": "coast",
+   "kind": "node",
+   "gather": "chop",
+   "work": 6,
+   "charges": 2,
+   "yield": {
+    "pitch": 1
+   },
+   "regrow_min": 30,
+   "regrow": "per_charge"
+  },
+  {
+   "id": "cane_stand",
+   "region": "swamp",
+   "kind": "node",
+   "gather": "chop",
+   "work": 6,
+   "charges": 3,
+   "yield": {
+    "cane": 2
+   },
+   "regrow_min": 20,
+   "regrow": "per_charge"
+  },
+  {
+   "id": "swamp_clay_bank",
+   "region": "swamp",
+   "kind": "node",
+   "gather": "hand",
+   "hold_s": 1.5,
+   "charges": 3,
+   "yield": {
+    "swamp_clay": 1
+   },
+   "regrow_min": 30,
+   "regrow": "per_charge"
+  },
+  {
+   "id": "cedar",
+   "region": "swamp",
+   "kind": "node",
+   "gather": "chop",
+   "work": 30,
+   "charges": 1,
+   "yield": {
+    "cedar_wood": 2
+   },
+   "tools_only": [
+    "flint_axe"
+   ],
+   "regrow_min": null
+  },
+  {
+   "id": "malachite_vein",
+   "region": "south_lookout",
+   "kind": "node",
+   "gather": "hammer",
+   "work": 12,
+   "charges": 4,
+   "yield": {
+    "malachite": 1
+   },
+   "regrow_min": 30,
+   "tier": 3
+  },
+  {
+   "id": "jack_pine_cones",
+   "region": "north_lookout",
+   "kind": "pickup",
+   "gather": "hand",
+   "yield": {
+    "pine_nuts": 3
+   },
+   "regrow_min": 30,
+   "note": "roast cones by a fire to open (8 s)"
+  },
+  {
+   "id": "cranberry_bog",
+   "region": "north_lookout",
+   "kind": "node",
+   "gather": "hand",
+   "charges": 3,
+   "yield": {
+    "cranberries": 4
+   },
+   "regrow_min": 30,
+   "regrow": "per_charge"
+  },
+  {
+   "id": "hematite_bed",
+   "region": "taylors",
+   "kind": "node",
+   "gather": "hammer",
+   "work": 12,
+   "charges": 4,
+   "yield": {
+    "hematite": 1
+   },
+   "regrow_min": 30,
+   "tier": 5
+  },
+  {
+   "id": "ochre_seam",
+   "region": "taylors",
+   "kind": "node",
+   "gather": "dig",
+   "work": 3,
+   "charges": 3,
+   "yield": {
+    "red_ochre": 2
+   },
+   "regrow_min": 30
+  },
+  {
+   "id": "lick_salt",
+   "region": "frozen_north",
+   "kind": "node",
+   "gather": "dig",
+   "work": 3,
+   "charges": 3,
+   "yield": {
+    "lick_salt": 2
+   },
+   "regrow_min": 45
+  },
+  {
+   "id": "spruce_gum",
+   "region": "frozen_north",
+   "kind": "node",
+   "gather": "chop",
+   "work": 6,
+   "charges": 2,
+   "yield": {
+    "spruce_gum": 1
+   },
+   "regrow_min": 30
+  },
+  {
+   "id": "peat_cut",
+   "region": "frozen_north",
+   "kind": "node",
+   "gather": "dig",
+   "work": 6,
+   "charges": -1,
+   "yield": {
+    "peat": 1
+   }
+  }
+ ],
+ "trade": {
+  "values": {
+   "shell_beads": 2,
+   "cordage": 1,
+   "meat": 2,
+   "leather": 6,
+   "cured_fur_wolf": 12,
+   "antler": 8,
+   "chert": 3,
+   "spear_point": 8,
+   "clay": 2,
+   "copper_ingot": 20,
+   "codex_point": 10
+  },
+  "spec": "later"
+ },
+ "cold": {
+  "warmth_sources": {
+   "fire_pit": {
+    "warmth": 25,
+    "within_m": 4
+   },
+   "large_campfire": {
+    "warmth": 40,
+    "within_m": 6
+   },
+   "torch_in_hand": 5,
+   "tent": "its warmth",
+   "food_warm": 10,
+   "rested": 5,
+   "wet": -15,
+   "wet_after_min": 3
+  },
+  "sets": {
+   "none": 0,
+   "tier1": 14,
+   "tier2": 28,
+   "tier3": 32,
+   "tier4": 36,
+   "north": 60,
+   "north_lined": 70
+  },
+  "modifiers": {
+   "crest_wind": 5,
+   "cold_snap": 15,
+   "after_first_frost_nights": 5,
+   "caves_fixed": 10
+  },
+  "v2": {
+   "valley": [
+    10,
+    20
+   ],
+   "plateau": [
+    20,
+    30
+   ],
+   "taylors_crest": [
+    15,
+    25
+   ]
+  },
+  "body_heat": {
+   "max": 100,
+   "recover_per_s": 0.5,
+   "recover_by_fire_per_s": 2.0,
+   "drain_per_s_per_comfort": 0.02,
+   "states": [
+    {
+     "from": 75,
+     "name": "fine"
+    },
+    {
+     "from": 50,
+     "name": "chilled",
+     "stamina_regen_mult": 0.8
+    },
+    {
+     "from": 25,
+     "name": "cold",
+     "max_stamina_mult": 0.7,
+     "passive_heal": false,
+     "move_mult": 0.9
+    },
+    {
+     "from": 1,
+     "name": "freezing",
+     "hp_per_s": -0.5,
+     "no_sprint": true
+    },
+    {
+     "from": 0,
+     "name": "hypothermia",
+     "hp_per_s": -1.0
+    }
+   ]
+  },
+  "banner": {
+   "show_cold_vs_warmth_s": 5,
+   "snowflake_per_cold": 12
+  },
+  "sleep_blocked_if_comfort_below": 0,
+  "sleep_ok_in_tent_with_fire_within_m": 4,
+  "fuel": {
+   "stick_burn_min": 4,
+   "spruce_stick_burn_min": 2,
+   "peat_burn_min": 6
+  },
+  "water_drain_open_sand_day": 1.25
+ },
+ "coast_tutorial": {
+  "chapters": [
+   {
+    "n": 1,
+    "place": "blue spring",
+    "min": [
+     0,
+     10
+    ],
+    "goals": [
+     "drink",
+     "hammerstone",
+     "reeds",
+     "cordage"
+    ]
+   },
+   {
+    "n": 2,
+    "place": "scrub",
+    "min": [
+     10,
+     30
+    ],
+    "goals": [
+     "palmetto_frond",
+     "pitch",
+     "fire_starter",
+     "fire_pit_lit",
+     "pitch_torch"
+    ]
+   },
+   {
+    "n": 3,
+    "place": "tide line",
+    "min": [
+     30,
+     50
+    ],
+    "goals": [
+     "shells",
+     "whelk_hammer",
+     "shell_scraper",
+     "cook_and_eat",
+     "shell_beads"
+    ]
+   },
+   {
+    "n": 4,
+    "place": "prairie and tortoise burrows",
+    "min": [
+     50,
+     80
+    ],
+    "goals": [
+     "throwing_spear",
+     "hunt_small",
+     "butcher",
+     "glyptodont_watch",
+     "gourd_carrier_filled"
+    ]
+   },
+   {
+    "n": 5,
+    "place": "north edge",
+    "min": [
+     80,
+     110
+    ],
+    "goals": [
+     "reed_bedroll",
+     "fibre_tent",
+     "sleep",
+     "reach_trade_camp",
+     "trade_beads"
+    ],
+    "next": "Cross the Great Swamp"
+   }
+  ],
+  "grace": "whole coast act",
+  "skip": {
+   "leave_prompt": "Leave the coast? The guide stops here.",
+   "new_game_option": "Start at the base",
+   "base_kit": {
+    "hammerstone": 1,
+    "whelk_hammer": 1,
+    "throwing_spear": 4,
+    "fire_starter": 1,
+    "gourd_carrier": 1,
+    "reed_bedroll": 1,
+    "palmetto_skirt": 1,
+    "palmetto_cape": 1,
+    "shell_beads": 20
+   }
+  },
+  "arrival_at_base": {
+   "drop_goals": [
+    "hammerstone",
+    "reeds",
+    "cordage",
+    "fire",
+    "spears"
+   ],
+   "keep": [
+    "drink",
+    "camp",
+    "first_deer",
+    "chert_quarry",
+    "smoke",
+    "first_marker",
+    "gentle_wolves"
+   ]
+  }
+ },
+ "caches": {
+  "rules": {
+   "own_tier": 0.7,
+   "tier_below": 0.25,
+   "head_start_next_tier": 0.05,
+   "seeded": true,
+   "refill": false,
+   "scavenge_refill_min": 60,
+   "open_s": 1,
+   "buried_open_s": 3,
+   "buried_tool": "digging_stick"
+  },
+  "counts": {
+   "coast": [
+    1,
+    3,
+    2,
+    1,
+    4
+   ],
+   "swamp": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "beech_heart": [
+    2,
+    4,
+    3,
+    2,
+    4
+   ],
+   "south_lookout": [
+    1,
+    2,
+    2,
+    1,
+    3
+   ],
+   "north_lookout": [
+    1,
+    2,
+    1,
+    2,
+    2
+   ],
+   "taylors": [
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "routes_north": [
+    1,
+    3,
+    2,
+    1,
+    2
+   ],
+   "frozen_north": [
+    1,
+    3,
+    3,
+    2,
+    2
+   ]
+  },
+  "_counts_order": [
+   "sage",
+   "clan",
+   "ruin",
+   "kill_site",
+   "scavenge"
+  ],
+  "sage_fixed": {
+   "coast": {
+    "star_stone_coast": 1,
+    "whelk_hammer": 1,
+    "point_suwannee": 1
+   },
+   "swamp": {
+    "star_stone_swamp": 1,
+    "cane_spear": 6,
+    "point_bolen": 1
+   },
+   "beech_heart": {
+    "star_stone_beech_heart": 1,
+    "knapping_kit": 1,
+    "point_clovis|point_cumberland": 1
+   },
+   "south_lookout": {
+    "star_stone_south_lookout": 1,
+    "copper_awl": 1,
+    "point_quad": 1
+   },
+   "north_lookout": {
+    "star_stone_north_lookout": 1,
+    "sky_iron_awl": 1,
+    "point_dalton": 1
+   },
+   "taylors": {
+    "star_stone_taylors": 1,
+    "red_ochre": 10,
+    "point_beaver_lake": 1
+   },
+   "routes_north": {
+    "star_stone_routes_north": 1,
+    "fur_mittens": 1,
+    "point_gainey": 1
+   },
+   "frozen_north": {
+    "star_stone_frozen_north": 1,
+    "wool_lining": 1,
+    "point_crowfield": 1
+   }
+  },
+  "_note_ids": "copper_awl and sky_iron_awl get ids when tiers 3-4 are specced; tables below list ids where they exist",
+  "tables": {
+   "coast": {
+    "rare": {
+     "shell_beads": 10,
+     "shell_scraper": 1,
+     "throwing_spear": 4,
+     "gourd_carrier": 1
+    },
+    "supply": {
+     "cordage": 4,
+     "pitch": 2,
+     "meat_burnt": 2
+    },
+    "salvage": {
+     "palmetto_frond": 6,
+     "whelk_shell": 2,
+     "quahog_shell": 2,
+     "stick": 4
+    },
+    "hunting": {
+     "throwing_spear": 2,
+     "bone": 2,
+     "point_simpson": 1
+    },
+    "scavenge": {
+     "whelk_shell": 1,
+     "shell_beads": 2,
+     "pitch": 1,
+     "stone": 1
+    }
+   },
+   "swamp": {
+    "rare": {
+     "fish_net": 1,
+     "crude_pot": 1,
+     "sinew": 3,
+     "chert": 3
+    },
+    "supply": {
+     "arrowhead_tuber": 3,
+     "cordage": 4,
+     "swamp_clay": 4
+    },
+    "salvage": {
+     "cane": 6,
+     "cedar_wood": 1,
+     "potsherd": 2,
+     "wooden_spear": 1,
+     "cane_spear": 3
+    },
+    "hunting": {
+     "cane_spear": 3,
+     "bone": 2,
+     "point_bolen": 1
+    },
+    "scavenge": {
+     "cane": 2,
+     "swamp_clay": 1,
+     "whelk_shell": 1
+    }
+   },
+   "beech_heart": {
+    "rare": {
+     "butchering_knife": 1,
+     "sewing_kit": 1,
+     "cured_fur_wolf": 2,
+     "bow_stave": 1
+    },
+    "supply": {
+     "meat_dried": 3,
+     "hickory_nutmeat": 6,
+     "acorns_leached": 6,
+     "cordage": 4,
+     "leather": 2
+    },
+    "salvage": {
+     "chert": 3,
+     "leather": 2,
+     "antler": 1,
+     "potsherd": 2
+    },
+    "hunting": {
+     "spear_point": 1,
+     "arrowhead": 4,
+     "sinew": 2,
+     "antler": 1
+    },
+    "scavenge": {
+     "chert": 1,
+     "bone": 1,
+     "red_ochre": 1,
+     "shell_beads": 2
+    }
+   },
+   "south_lookout": {
+    "rare": {
+     "copper_ingot": 2,
+     "malachite": 3
+    },
+    "supply": {
+     "meat_dried": 3,
+     "pine_nuts": 6,
+     "charcoal": 6
+    },
+    "salvage": {
+     "malachite": 2,
+     "charcoal": 4,
+     "potsherd": 2
+    },
+    "hunting": {
+     "arrowhead": 4,
+     "sinew": 2
+    },
+    "scavenge": {
+     "charcoal": 2,
+     "flowstone": 1,
+     "bone": 1
+    }
+   },
+   "north_lookout": {
+    "rare": {
+     "soft_iron": 3,
+     "fur_sleeping_bag": 1
+    },
+    "supply": {
+     "pine_nuts": 6,
+     "cranberries": 6,
+     "meat_dried": 3,
+     "pitch": 2
+    },
+    "salvage": {
+     "soft_iron": 1,
+     "charcoal": 4,
+     "leather": 2
+    },
+    "hunting": {
+     "arrow": 4,
+     "sinew": 2
+    },
+    "scavenge": {
+     "soft_iron": 1,
+     "pitch": 1
+    }
+   },
+   "taylors": {
+    "rare": {
+     "hematite": 4,
+     "red_ochre": 10
+    },
+    "supply": {
+     "meat_dried": 3,
+     "hickory_nutmeat": 6,
+     "charcoal": 6
+    },
+    "salvage": {
+     "hematite": 2,
+     "limestone": 3,
+     "leather": 1
+    },
+    "hunting": {
+     "spear_point": 1,
+     "sinew": 2
+    },
+    "scavenge": {
+     "red_ochre": 2,
+     "hematite": 1
+    }
+   },
+   "routes_north": {
+    "rare": {
+     "cured_fur_caribou": 1,
+     "fur_hood": 1,
+     "lick_salt": 10
+    },
+    "supply": {
+     "stick": 20,
+     "meat_dried": 3,
+     "#cured_fur_any": 1
+    },
+    "salvage": {
+     "leather": 2,
+     "bone": 2,
+     "spruce_gum": 2
+    },
+    "hunting": {
+     "spear_point": 1,
+     "bone": 2
+    },
+    "scavenge": {
+     "spruce_gum": 1,
+     "stick": 4
+    }
+   },
+   "frozen_north": {
+    "rare": {
+     "tusk_ivory": 1,
+     "musk_ox_wool": 4,
+     "caribou_parka": 1
+    },
+    "supply": {
+     "salted_meat": 4,
+     "spruce_gum": 2,
+     "peat": 4
+    },
+    "salvage": {
+     "mammoth_hide": 1,
+     "tusk_ivory": 1,
+     "bone": 3
+    },
+    "hunting": {
+     "sinew": 2,
+     "point_crowfield": 1
+    },
+    "scavenge": {
+     "bone": 1,
+     "musk_ox_wool": 1,
+     "peat": 1
+    }
+   }
+  },
+  "star_ring": {
+   "bonus_per_stone": {
+    "max_stamina": 5
+   },
+   "stones": 9,
+   "beech_heart_has_two_halves": true
+  }
+ }
+}

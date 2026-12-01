@@ -17,3 +17,5 @@ Item ids match `godot/scripts/items.gd` (branch `godot`) and creature design's i
 and output in the data is checked against those plus the new items listed in each data file.
 
 **Units:** craft times in seconds; regrowth, burn and spoil times in minutes of play until day and night exist.
+
+**Map v3:** see [v3/README.md](v3/README.md) (only the cold system is PULL, for v3 prep).
