@@ -1,5 +1,5 @@
 {
- "model": "pec_fixed.glb",
+ "model": "flat_headed_peccary_rigged.glb",
  "preset": "peccary",
  "fps": 30,
  "in_place": true,
@@ -40,7 +40,8 @@
   },
   "hit": {
    "loop": false,
-   "frames": 14
+   "frames": 18,
+   "note": "flinch: hunch, head up and away, skip sideways; recovers to stand"
   },
   "bedded": {
    "loop": true,

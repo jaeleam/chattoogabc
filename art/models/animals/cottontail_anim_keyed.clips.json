@@ -17,7 +17,7 @@
   "run": {
    "loop": true,
    "frames": 10,
-   "authored_speed_mps": 2.11
+   "authored_speed_mps": 2.1
   },
   "death": {
    "loop": false,
@@ -32,6 +32,11 @@
    "loop": false,
    "frames": 45,
    "note": "one-shot into a held pose"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 18,
+   "note": "flinch: hunch, head up and away, skip sideways; recovers to stand"
   }
  }
 }

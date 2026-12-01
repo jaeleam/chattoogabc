@@ -24,7 +24,9 @@ from mathutils.kdtree import KDTree
 
 src, dst, preset = sys.argv[1], sys.argv[2], sys.argv[3]
 # optional: true shoulder height (m), walk and run speeds (m/s) from creature design, and which extra clips to make
-TRUE_SHOULDER = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
+_s = sys.argv[4] if len(sys.argv) > 4 else '0'
+FORCE_SCALE = float(_s[1:]) if _s.startswith('x') else None   # 'x1.342' = reuse a scale from an earlier clips.json
+TRUE_SHOULDER = 0.0 if FORCE_SCALE else float(_s)
 WALK_V = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
 RUN_V = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
 EXTRA = sys.argv[7].split(',') if len(sys.argv) > 7 and sys.argv[7] else []
@@ -320,7 +322,9 @@ def make_idle():
 
 CLIPINFO = {}
 MODEL_SHOULDER = max(head[LEGS['LF'][0]].z, head[LEGS['RF'][0]].z) - ground
-if TRUE_SHOULDER > 0:
+if FORCE_SCALE:
+    SCALE = FORCE_SCALE
+elif TRUE_SHOULDER > 0:
     SCALE = TRUE_SHOULDER / MODEL_SHOULDER
 elif TRUE_SHOULDER < 0:                       # a negative value means true body length instead
     SCALE = -TRUE_SHOULDER / length
@@ -427,22 +431,29 @@ def make_graze():
 
 
 def make_hit():
+    """Hit reaction, readable from any side: a sharp hunch and buckle on the impact, the head jerks up and away,
+    a skip sideways (away from a blow on the right side), then recovers to stand."""
     act = new_action('hit')
-    n = 14
+    n = 18
     for f in range(0, n + 1):
         t = f / n
         pose = Pose()
-        j = math.sin(math.pi * min(1.0, t / 0.35)) * (1 - ease((t - 0.35) / 0.65))
-        pose.root_extra = Quaternion(axis_local(root, (1, 0, 0)), math.radians(8 * j))
-        pose.loc = Vector((0, 0.04 * HIND_LEN * j, -0.03 * HIND_LEN * j))
-        head_neck(pose, neck_pitch=-10 * j, yaw=-14 * j)
-        ears(pose, -25 * j)
+        j = math.sin(0.5 * math.pi * min(1.0, t / 0.3)) * (1 - ease((t - 0.3) / 0.7))
+        snap = math.sin(math.pi * min(1.0, t / 0.18)) if t < 0.18 else 0.0
+        pose.root_extra = Quaternion(axis_local(root, (1, 0, 0)), math.radians(14 * j)) @ \
+            Quaternion(axis_local(root, (0, 1, 0)), math.radians(5 * snap))
+        pose.loc = Vector((-0.06 * HIND_LEN * j, 0.12 * HIND_LEN * j, -0.07 * HIND_LEN * j))
+        head_neck(pose, neck_pitch=-26 * j + 10 * snap, head_pitch=-10 * j, yaw=-24 * j)
+        back_flex(pose, 10 * snap + 4 * j)
+        ears(pose, -40 * j)
         for k in ('LH', 'RH'):
-            leg(pose, k, -4 * j, 0.25 * j)
-        tail(pose, PR['tail_lift'] * j)
+            leg(pose, k, -6 * j, 0.5 * j)
+        for k in ('LF', 'RF'):
+            leg(pose, k, 6 * j, 0.3 * snap)
+        tail(pose, PR['tail_lift'] * 1.5 * j)
         key(pose, f)
     finish(act)
-    CLIPINFO['hit'] = dict(loop=False, frames=n)
+    CLIPINFO['hit'] = dict(loop=False, frames=n, note='flinch: hunch, head up and away, skip sideways; recovers to stand')
 
 
 def make_bedded():
@@ -520,12 +531,13 @@ def make_attack_bite():
         lunge = math.sin(math.pi * max(0.0, min(1.0, (t - 0.25) / 0.4)))
         snap = math.sin(math.pi * max(0.0, min(1.0, (t - 0.45) / 0.12)))
         for k in ('LH', 'RH'):
-            leg(pose, k, -6 * lunge + 4 * crouch, 0.45 * crouch)
+            leg(pose, k, -14 * lunge + 6 * crouch, 0.6 * crouch)
         for k in ('LF', 'RF'):
-            leg(pose, k, 14 * lunge, 0.5 * lunge + 0.2 * crouch)
-        head_neck(pose, neck_pitch=10 * crouch - 18 * lunge, head_pitch=-10 * lunge + 12 * snap)
-        back_flex(pose, -8 * lunge)
-        pose.loc = Vector((0.18 * HIND_LEN * lunge, 0, -0.08 * HIND_LEN * crouch + 0.04 * HIND_LEN * lunge))
+            leg(pose, k, 28 * lunge, 0.7 * lunge + 0.25 * crouch)
+        head_neck(pose, neck_pitch=14 * crouch - 30 * lunge, head_pitch=-14 * lunge + 22 * snap)
+        back_flex(pose, -14 * lunge + 6 * crouch)
+        pose.root_extra = Quaternion(axis_local(root, (0, 1, 0)), math.radians(4 * crouch - 10 * lunge))
+        pose.loc = Vector((0.4 * HIND_LEN * lunge, 0, -0.14 * HIND_LEN * crouch + 0.12 * HIND_LEN * lunge))
         ears(pose, -30 * (crouch + lunge))
         tail(pose, 6 * lunge)
         key(pose, f)
@@ -533,9 +545,38 @@ def make_attack_bite():
     CLIPINFO['attack'] = dict(loop=False, frames=n, hit_frame=12, note='root moves forward during the lunge and returns')
 
 
+def make_attack_strike():
+    """Hoof strike (does, cows, anything without antlers): ears pinned, rears up off the forelegs and
+    strikes down twice with the front hooves, then drops back to stand."""
+    act = new_action('attack')
+    n = 36
+    for f in range(0, n + 1):
+        t = f / n
+        pose = Pose()
+        rear = ease(t / 0.3) * (1 - ease((t - 0.72) / 0.22))
+        strike = max(0.0, math.sin(2 * math.pi * 2 * max(0.0, t - 0.3) / 0.45)) if 0.3 < t < 0.75 else 0.0
+        for k in ('LH', 'RH'):
+            leg(pose, k, 10 * rear, 0.25 * rear)
+        for i, k in enumerate(('LF', 'RF')):
+            lag = 0.06 * i
+            st = max(0.0, math.sin(2 * math.pi * 2 * max(0.0, t - 0.3 - lag) / 0.45)) if 0.3 + lag < t < 0.75 else 0.0
+            leg(pose, k, 22 * rear - 30 * st, (0.85 - 0.6 * st) * rear)
+        head_neck(pose, neck_pitch=-18 * rear + 8 * strike, head_pitch=-6 * rear)
+        back_flex(pose, -4 * rear)
+        pose.root_extra = Quaternion(axis_local(root, (0, 1, 0)), math.radians(-22 * rear + 6 * strike))
+        pose.loc = Vector((0.04 * HIND_LEN * strike, 0, 0.18 * HIND_LEN * rear))
+        ears(pose, -35 * rear)
+        tail(pose, PR['tail_lift'] * rear)
+        key(pose, f)
+    finish(act)
+    CLIPINFO['attack'] = dict(loop=False, frames=n, hit_frame=[17, 25], note='rears and strikes down twice with the front hooves')
+
+
 def make_attack():
     if PR.get('attack_style') == 'bite':
         return make_attack_bite()
+    if 'strike' in EXTRA:
+        return make_attack_strike()
     """Antlered or horned charge: head drops, a driving lunge from the hind legs, a toss, back to stand."""
     act = new_action('attack')
     n = 36
@@ -747,9 +788,12 @@ def relax_torn_skin(clip, limit=1.7, rings=2, passes=25):
 fix_tail_weights(r_tail=0.045 * length / 0.9)
 smooth_rump()
 make_idle(); make_walk(); make_run(); make_death()
+make_strike = make_attack_strike          # 'strike' in the extras list = attack clip as a hoof strike
 for extra in EXTRA:
     globals()['make_' + extra]()
-torn = ['run', 'run', 'hop' if PR.get('hop') else 'walk', 'death'] + [c for c in ('bedded', 'graze', 'attack') if c in EXTRA]
+torn = ['run', 'run', 'hop' if PR.get('hop') else 'walk', 'death'] + [c for c in ('bedded', 'graze', 'attack', 'hit') if c in EXTRA]
+if 'strike' in EXTRA:
+    torn.append('attack')
 for clip in torn:
     relax_torn_skin(clip)
 import json

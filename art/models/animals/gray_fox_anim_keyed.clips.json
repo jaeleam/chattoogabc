@@ -31,7 +31,8 @@
   },
   "hit": {
    "loop": false,
-   "frames": 14
+   "frames": 18,
+   "note": "flinch: hunch, head up and away, skip sideways; recovers to stand"
   },
   "attack": {
    "loop": false,
