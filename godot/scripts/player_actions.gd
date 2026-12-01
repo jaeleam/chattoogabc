@@ -102,6 +102,7 @@ func _process(delta: float) -> void:
 		vm.tick(delta)
 		if _hud:
 			_hud.show_charge(vm.charge())
+			_hud.show_breath(player.breath / player.BREATH_MAX)
 	# The torch's light comes from its flames now (fire.gd); this one only lights the way in third person.
 	_torch.visible = GS.active_item().get("type") == "light" and player.third_person
 

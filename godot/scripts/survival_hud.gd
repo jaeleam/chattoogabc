@@ -9,6 +9,9 @@ var _hot := []
 var _prompt: Label
 var _msgs: VBoxContainer
 var _hurt: ColorRect
+var _breath: ProgressBar
+var _banner: Label
+var _banner_tw: Tween
 var _marker: Label
 var _charge: ProgressBar
 var _hurt_tw: Tween
@@ -106,6 +109,28 @@ func _ready() -> void:
 	_charge.visible = false
 	add_child(_charge)
 	GS.hurt_taken.connect(_on_hurt)
+	_breath = ProgressBar.new()
+	_breath.show_percentage = false
+	_breath.set_anchors_preset(Control.PRESET_CENTER)
+	_breath.offset_left = -60
+	_breath.offset_right = 60
+	_breath.offset_top = 40
+	_breath.offset_bottom = 48
+	_breath.max_value = 1.0
+	_breath.modulate = Color(0.6, 0.85, 1.0)
+	_breath.visible = false
+	add_child(_breath)
+	_banner = Label.new()
+	_banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_banner.offset_left = -400
+	_banner.offset_right = 400
+	_banner.offset_top = 90
+	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.add_theme_font_size_override("font_size", 34)
+	_banner.add_theme_color_override("font_outline_color", Color.BLACK)
+	_banner.add_theme_constant_override("outline_size", 6)
+	_banner.modulate.a = 0.0
+	add_child(_banner)
 	GS.hit_landed.connect(_on_hit)
 	var cross := Label.new()
 	cross.text = "·"
@@ -278,6 +303,27 @@ func _on_hit(kill: bool) -> void:
 	_hit_tw = create_tween()
 	_hit_tw.tween_interval(0.12)
 	_hit_tw.tween_property(_marker, "modulate:a", 0.0, 0.25)
+
+
+## Breath under water (0..1); hidden when full.
+func show_breath(k: float) -> void:
+	_breath.visible = k < 0.999
+	_breath.value = k
+
+
+## A region threshold: its name across the top for a few seconds (Map v3: the act and danger under it).
+func region_banner(r: Dictionary) -> void:
+	if _banner_tw:
+		_banner_tw.kill()
+	var sub := ""
+	if int(r.get("act", 0)) > 0:
+		sub = "\nAct %d · danger %d" % [int(r.act), int(r.get("danger", 0))]
+	_banner.text = String(r.get("name", "")) + sub
+	_banner.modulate.a = 0.0
+	_banner_tw = create_tween()
+	_banner_tw.tween_property(_banner, "modulate:a", 1.0, 0.6)
+	_banner_tw.tween_interval(2.8)
+	_banner_tw.tween_property(_banner, "modulate:a", 0.0, 1.2)
 
 
 ## The spear charge (0..1), or -1 to hide it.

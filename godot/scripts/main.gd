@@ -130,6 +130,13 @@ func _setup_play() -> void:
 	sh.name = "SurvivalHUD"
 	sh.actions = actions
 	actions._hud = sh
+	# Map v3 prep: regions (thresholds on the HUD, act and cold), swimming against the map's water.
+	var rg := Regions.new()
+	rg.name = "Regions"
+	add_child(rg)
+	rg.setup(map_name, player, places)
+	rg.entered.connect(sh.region_banner)
+	player.water_y = places.water_surface
 	hud.add_child(sh)
 	actions.sleep_started.connect(sh.sleep_fade)
 	inventory = InventoryUI.new()
@@ -164,6 +171,11 @@ func _die() -> void:
 	if GS.bed.size() == 3:
 		player.place_at(Vector2(GS.bed[0], GS.bed[2]), rad_to_deg(player.rotation.y))
 		GS.say("You wake at your bedroll.")
+	elif has_node("Regions") and (get_node("Regions") as Regions).start_of(GS.act) != Vector3.INF:
+		# Map v3: each act has its own start point; you wake at the one for the act you're in.
+		var st := (get_node("Regions") as Regions).start_of(GS.act)
+		player.place_at(Vector2(st.x, st.z), rad_to_deg(player.rotation.y))
+		GS.say("You wake where this part of the journey began.")
 	elif start.has_start():
 		_go_to_start()
 	else:

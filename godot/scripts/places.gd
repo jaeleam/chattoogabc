@@ -106,6 +106,28 @@ func water_at(pos: Vector3, reach: float = 3.0) -> String:
 	return ""
 
 
+## The water surface height under a point (springs, swamps, streams), or -INF where there's none. For
+## swimming: the player is in deep water when the feet are well under this.
+func water_surface(pos: Vector3) -> float:
+	var p := Vector2(pos.x, pos.z)
+	for sp in _springs:
+		if p.distance_to(Vector2(sp.x, sp.z)) < 6.0 and absf(pos.y - sp.y) < 4.0:
+			return sp.y
+	for sw in _swamps:
+		if absf(pos.y - sw.y) < 4.0 and Geometry2D.is_point_in_polygon(p, sw.poly):
+			return sw.y
+	for st in _streams:
+		var pts: Array = st.points
+		for i in range(0, pts.size() - 1):
+			var a := Vector2(pts[i][0], pts[i][2])
+			if absf(a.x - p.x) > 60.0 or absf(a.y - p.y) > 60.0:
+				continue
+			var b := Vector2(pts[i + 1][0], pts[i + 1][2])
+			if p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)) < float(st.half) and absf(pos.y - float(pts[i][1])) < 4.0:
+				return float(pts[i][1])
+	return -INF
+
+
 ## Nearest landmark within max_dist: {name, dist, dir} or {}.
 func nearest_landmark(pos: Vector3, max_dist: float) -> Dictionary:
 	var best := {}

@@ -31,6 +31,9 @@ const STAMINA_REGEN := 25.0                      # per second
 var slots: Array = []          # each: {} or {"id": String, "n": int, "charges": int (gourds)}
 var active := 0                # hotbar slot in hand
 var equip := {}                # slot name -> item id
+var region_cold := 0.0         # the region's cold rating (regions.gd); Map v3's warmth ladder
+var act := 0                   # the act of the region you're in (Map v3: 1 coast .. 5 the north; 0 = no acts on this map)
+var acts := {}                 # act number -> true once reached (each act's start point unlocks)
 var health := MAX_HEALTH
 var stamina := MAX_STAMINA
 var thirst := MAX_THIRST
@@ -289,7 +292,7 @@ func tick(delta: float, shelter_warmth: float, altitude: float) -> void:
 		health = minf(MAX_HEALTH, health + 0.15 * delta)  # slowly heal when watered
 	if COLD_ENABLED:
 		# Colder with height (the plateau) and at night; clothing and shelter push back.
-		var chill := 0.02 + maxf(0.0, altitude - 150.0) * 0.0004
+		var chill := 0.02 + maxf(0.0, altitude - 150.0) * 0.0004 + region_cold * 0.01
 		var guard := clothing_warmth() * 0.002 + shelter_warmth * 0.004
 		warmth = clampf(warmth + (guard - chill) * 60.0 * delta, 0.0, 100.0)
 		if warmth <= 0.0:
@@ -323,7 +326,7 @@ func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
 func save_game(player_pos: Vector3, yaw: float) -> void:
 	var d := {"version": SAVE_VERSION, "slots": slots, "active": active, "equip": equip, "health": health,
 		"stamina": stamina, "thirst": thirst, "warmth": warmth, "placed": placed, "picked": picked.keys(),
-		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "gather": gather, "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
+		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "gather": gather, "act": act, "acts": acts.keys(), "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
@@ -360,6 +363,10 @@ func load_game() -> Dictionary:
 		picked[k] = true
 	bed = d.get("bed", [])
 	play_time = float(d.get("play_time", 0.0))
+	act = int(d.get("act", 0))
+	acts = {}
+	for k in d.get("acts", []):
+		acts[int(k)] = true
 	goals_done = {}
 	for k in d.get("goals_done", []):
 		goals_done[k] = true

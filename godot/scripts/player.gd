@@ -18,7 +18,25 @@ var crouching := false           # C: lower and slower; animals notice you at ha
 var stagger := 0.0               # seconds left of a hit's stagger: slowed, view knocked
 var down := 0.0                  # seconds left knocked down (a bear or a mastodon): no moving
 var guard_broken := 0.0          # Driftwright: 1.2 s at 60% speed, no blocking
-var shake := 0.0                 # Driftwright's camera shake: offset rand(+-1) x shake^2 x 0.07, decays 3.5/s
+var shake := 0.0
+# Swimming, breath, step-up and mantling: Iron & Gold's player.gd (try_step_up, free_at, swim, climb's pull-up),
+# ready for Map v3's coast, swamp and river.
+const STEP_H := 0.5
+const SWIM := 2.6
+const SWIM_FAST := 3.8
+const BREATH_MAX := 14.0
+const EYE := 1.65
+var water_y: Callable            # set by main: the water surface under a point, or -INF
+var swimming := false
+var underwater := false
+var breath := BREATH_MAX
+var _breath_hurt := 0.0
+var _drown_note := 0.0
+var _step_cd := 0.0
+var mantling := false
+var _wy := -INF
+var _wy_t := 0.0
+var _wy_at := Vector3.INF                 # Driftwright's camera shake: offset rand(+-1) x shake^2 x 0.07, decays 3.5/s
 var _head_y := 0.0
 var third_person := false
 var _tp_arm: SpringArm3D
@@ -91,7 +109,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C and not flying:
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C and not flying and not swimming:
 		crouching = not crouching
 		create_tween().tween_property(head, "position:y", _head_y - (0.55 if crouching else 0.0), 0.18)
 	elif event.is_action_pressed("toggle_hover"):
@@ -159,6 +177,11 @@ func _physics_process(delta: float) -> void:
 			p.z = clampf(p.z, bounds.position.y, bounds.end.y)
 		global_position = p
 		return
+	if mantling:
+		return
+	if not hovering and _water(input, delta):
+		_keep_in_bounds()
+		return
 	if hovering:
 		# Straight-line test: constant ground speed, glued a few meters above the surface.
 		global_position += dir * speed * delta
@@ -167,10 +190,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		if not is_on_floor():
 			velocity.y -= _gravity * delta
+		if Input.is_action_just_pressed("jump") and down <= 0.0 and _try_mantle():
+			return
 		if Input.is_action_just_pressed("jump") and is_on_floor() and down <= 0.0:
 			velocity.y = jump_velocity
 		velocity.x = dir.x * speed
 		velocity.z = dir.z * speed
+		_try_step_up(delta)
 		move_and_slide()
 		_fall_check()
 
@@ -293,3 +319,144 @@ func _keep_in_bounds() -> void:
 		p.y = ground_height(p) + 1.5
 		velocity = Vector3.ZERO
 	global_position = p
+
+
+# --- Water, steps and ledges (Iron & Gold) ------------------------------------------------
+
+## Deep water: swim (look to dive, Space up, C down, Shift fast), breath runs out under the surface, and you
+## pull yourself out onto a bank by pushing into it. Returns true when it moved the player.
+func _water(input: Vector2, delta: float) -> bool:
+	# The surface lookup walks every stream, so ask at most 5 times a second, or after moving a metre.
+	_wy_t -= delta
+	if _wy_t <= 0.0 or global_position.distance_to(_wy_at) > 1.0:
+		_wy_t = 0.2
+		_wy_at = global_position
+		_wy = water_y.call(global_position + Vector3(0, 1.0, 0)) if water_y.is_valid() else -INF
+	var wy := _wy
+	var in_water := wy > -1e8
+	if in_water and not swimming and global_position.y < wy - 0.95:
+		swimming = true
+		crouching = false
+	elif swimming and (not in_water or global_position.y > wy - 0.7):
+		swimming = false
+	underwater = in_water and global_position.y + EYE < wy - 0.05
+	if underwater:
+		breath = maxf(0.0, breath - delta)
+		if breath <= 0.0:
+			_breath_hurt += delta
+			if _breath_hurt > 0.5:
+				_breath_hurt = 0.0
+				GS.hurt(7.0)
+				var now := Time.get_ticks_msec() * 0.001
+				if now - _drown_note > 3.0:
+					_drown_note = now
+					GS.say("No air! Up to the surface!", Color(0.55, 0.75, 0.95))
+	else:
+		breath = minf(BREATH_MAX, breath + delta * 5.0)
+	if not swimming:
+		return false
+	var look := -camera.global_transform.basis.z
+	var mv := transform.basis * Vector3(input.x, 0, input.y)
+	if mv.length() > 1.0:
+		mv = mv.normalized()
+	if input.y < -0.3 and absf(look.y) > 0.3:
+		mv.y = look.y * -input.y          # swimming forward follows your eyes: look down to dive
+	var fast := Input.is_action_pressed("sprint") and GS.stamina > 2.0
+	var sp := SWIM_FAST if fast else SWIM
+	if fast and mv.length() > 0.1:
+		GS.drain_stamina(7.0, delta)
+	var vy := mv.y * sp
+	if Input.is_action_pressed("jump"):
+		vy = 2.4
+	elif Input.is_key_pressed(KEY_C):
+		vy = -2.4
+	elif absf(mv.y) < 0.05:
+		vy = clampf((wy - 1.1 - global_position.y) * 2.5, -1.2, 1.6)   # float with the head just out
+	velocity.x = lerpf(velocity.x, mv.x * sp, minf(1.0, 4.0 * delta))
+	velocity.z = lerpf(velocity.z, mv.z * sp, minf(1.0, 4.0 * delta))
+	velocity.y = lerpf(velocity.y, vy, minf(1.0, 4.0 * delta))
+	move_and_slide()
+	_fall_peak = global_position.y        # no fall damage out of the water
+	if input.y < -0.5 and global_position.y > wy - 1.4:
+		_try_mantle(2.4, wy - 0.6)        # out onto a bank or a stone
+	return true
+
+
+## Walk up a step of up to half a metre instead of stopping dead (only a real riser; slopes are the floor's).
+func _try_step_up(delta: float) -> void:
+	_step_cd = maxf(0.0, _step_cd - delta)
+	if _step_cd > 0.0 or not is_on_floor() or swimming:
+		return
+	var hv := Vector3(velocity.x, 0, velocity.z)
+	if hv.length() < 0.3:
+		return
+	var motion := hv.normalized() * 0.32
+	var t := global_transform
+	var hit := KinematicCollision3D.new()
+	if not test_move(t, motion, hit):
+		return
+	if hit.get_normal().y > 0.45:
+		return
+	var up := Vector3(0, STEP_H, 0)
+	if test_move(t, up):
+		return
+	var t2 := t.translated(up)
+	if test_move(t2, motion):
+		return
+	var col := KinematicCollision3D.new()
+	if test_move(t2.translated(motion), -up, col) and col.get_normal().y > 0.7:
+		var rise := STEP_H + col.get_travel().y
+		if rise > 0.1:
+			global_position += Vector3(motion.x * 0.35, rise + 0.01, motion.z * 0.35)
+			_step_cd = 0.1
+
+
+## Space at a ledge up to `reach` high (chest height on land): pull yourself up over it, if there's room to
+## stand on top (Iron & Gold's free_at check, so a bad ledge never puts you in the rock).
+func _try_mantle(reach := 1.6, min_top := -INF) -> bool:
+	var fwd := -transform.basis.z
+	fwd.y = 0
+	fwd = fwd.normalized()
+	var space := get_world_3d().direct_space_state
+	var wall := false
+	for h in [0.35, 1.05]:
+		var a := global_position + Vector3(0, h, 0)
+		var q := PhysicsRayQueryParameters3D.create(a, a + fwd * 0.8, 1)
+		q.exclude = [get_rid()]
+		var r := space.intersect_ray(q)
+		if not r.is_empty() and (r.normal as Vector3).y < 0.6:
+			wall = true
+	if not wall:
+		return false
+	var top := global_position + fwd * 0.7 + Vector3(0, reach, 0)
+	var q2 := PhysicsRayQueryParameters3D.create(top, top - Vector3(0, reach, 0), 1)
+	q2.exclude = [get_rid()]
+	var g := space.intersect_ray(q2)
+	if g.is_empty() or (g.normal as Vector3).y < 0.55 or (g.position as Vector3).y < min_top:
+		return false
+	var rise: float = (g.position as Vector3).y - global_position.y
+	if rise < 0.45 or rise > reach:
+		return false
+	var tp: Vector3 = g.position + Vector3(0, 0.05, 0)
+	if not _free_at(tp + fwd * 0.3):
+		return false
+	if not GS.spend_stamina(6.0):
+		return false
+	mantling = true
+	swimming = false
+	velocity = Vector3.ZERO
+	var tw := create_tween()
+	tw.tween_property(self, "global_position", Vector3(global_position.x, tp.y + 0.1, global_position.z), 0.25)
+	tw.tween_property(self, "global_position", tp + fwd * 0.3, 0.18)
+	tw.tween_callback(func(): mantling = false; _fall_peak = global_position.y)
+	return true
+
+
+func _free_at(p: Vector3) -> bool:
+	var cs := $CollisionShape3D as CollisionShape3D
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = cs.shape
+	q.transform = Transform3D(Basis.IDENTITY, p + cs.position + Vector3(0, 0.3, 0))
+	q.collision_mask = 1
+	q.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()
