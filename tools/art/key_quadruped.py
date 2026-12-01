@@ -52,7 +52,7 @@ PRESETS = {
     'mastodon': dict(walk=(48, 13, 12, 0.55), run=(30, 13, 8, 0.6, {'LH': 0.0, 'LF': 0.22, 'RH': 0.5, 'RF': 0.72}),
                  spine_flex=1.5, tail_lift=4, neck_alert=-14, alert_stamp=False, roll=-82, graze_neck=40),
     'bear': dict(walk=(44, 14, 14, 0.6), run=(22, 20, 22, 0.6, {'LH': 0.0, 'RH': 0.12, 'LF': 0.5, 'RF': 0.62}),
-                 spine_flex=4, tail_lift=0, neck_alert=-14, alert_stamp=False, roll=-80),
+                 spine_flex=4, tail_lift=0, neck_alert=-14, alert_stamp=False, roll=-80, graze_neck=50, graze_head=35),
 }
 PR = PRESETS[preset]
 
