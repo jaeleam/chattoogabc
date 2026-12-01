@@ -182,7 +182,74 @@ The start is off to one side, so the first trip is diagonal.
 LESS REAL: the mesas lie east-west, against the real north-south
 grain of Lookout and Pigeon Mountain."""
 
+
+# ======================= RECOMMENDED: C+ "The Long Walk North" =======================
+coast2 = [(0, 9.4), (1.2, 9.6), (2.5, 9.3), (3.6, 9.7), (5.0, 9.45), (6.2, 9.75), (7.2, 9.5), (8, 9.6), (8, 10), (0, 10)]
+CP = [
+ ('coast', [[(0, 6.9), (2.0, 7.2), (4.0, 6.8), (6.0, 7.3), (8, 7.0), (8, 9.7), (0, 9.7)]]),
+ ('swamp', [[(0, 5.4), (1.6, 5.7), (3.3, 5.3), (5.0, 5.8), (6.8, 5.4), (8, 5.6), (8, 7.1), (6.0, 7.4), (4.0, 6.95), (2.0, 7.3), (0, 7.0)]]),
+ ('heart', [[(1.9, 2.8), (4.0, 2.6), (6.2, 2.9), (6.5, 4.4), (6.2, 5.6), (3.5, 5.5), (2.1, 5.7), (1.7, 4.4)]]),
+ ('valley', [[(4.6, 0.9), (6.9, 0.9), (7.0, 3.1), (6.0, 3.0), (5.0, 2.7)]]),
+ ('mesa', [[(0, 3.5), (1.9, 3.7), (2.0, 5.2), (1.6, 6.6), (0, 6.4)],
+           [(0, 1.0), (2.1, 1.1), (2.3, 2.6), (1.8, 3.2), (0, 3.05)],
+           [(2.7, 1.2), (4.4, 1.15), (4.6, 2.15), (3.9, 2.65), (2.8, 2.5)]]),
+ ('pass', [[(0, 3.05), (1.8, 3.2), (1.95, 3.7), (0, 3.5)], [(2.25, 1.2), (2.75, 1.2), (2.85, 2.6), (2.3, 2.5)]]),
+ ('taylor', [[(7.0, 0.8), (8, 0.8), (8, 7.0), (7.2, 7.2), (6.9, 5.8), (7.0, 3.1)]]),
+ ('north', [[(0, 0.25), (8, 0.25), (8, 1.05), (6.9, 0.95), (4.5, 1.0), (2.2, 1.1), (0, 1.0)]]),
+ ('ice', [[(0, 0), (8, 0), (8, 0.28), (0, 0.28)]]),
+ ('coast', [blob(1.5, 6.3, 0.3, 0.18, seed=41), blob(2.9, 6.1, 0.25, 0.2, seed=42), blob(5.3, 6.4, 0.35, 0.2, seed=43), blob(6.6, 6.2, 0.25, 0.18, seed=44), blob(4.2, 5.9, 0.2, 0.15, seed=45)]),
+ ('swamp', [blob(4.8, 4.6, 0.3, 0.2, seed=1), blob(5.7, 3.6, 0.25, 0.18, seed=2), blob(2.9, 3.8, 0.2, 0.25, seed=3), blob(6.6, 8.2, 0.35, 0.25, seed=5), blob(1.3, 8.0, 0.3, 0.2, seed=6), blob(5.5, 1.9, 0.2, 0.15, seed=7)]),
+ ('sea', [coast2]),
+]
+CP_routes = [
+ ([(4.6, 9.3), (4.3, 8.3), (3.9, 7.2), (3.6, 6.3), (3.7, 5.3)], '#c9a227', 3, '-', 'swamp crossings: 2 causeways + a river ford'),
+ ([(6.6, 9.3), (6.4, 7.6), (6.7, 6.6), (5.9, 5.4)], '#c9a227', 2, '--', None),
+ ([(1.4, 9.2), (1.1, 7.6), (1.9, 6.6), (2.6, 5.6)], '#c9a227', 2, '--', None),
+ ([(3.6, 4.4), (2.0, 4.1), (1.2, 3.8), (1.0, 3.2), (1.2, 2.3), (1.4, 1.0), (1.8, 0.6)], '#d2691e', 3, '-', 'west pass over both Lookout mesas'),
+ ([(3.9, 3.3), (3.2, 2.9), (2.55, 2.3), (2.6, 1.3), (3.2, 0.7)], '#b22222', 3, '-', 'gorge pass (short, deadly)'),
+ ([(4.6, 3.7), (5.6, 2.9), (6.0, 2.0), (5.8, 1.0), (5.0, 0.6)], '#1f6fb2', 3, '-', 'overland route: the Long Valley'),
+]
+CP_marks = [(4.6, 9.3, 'START: shore + blue spring', '*', 'gold', 17), (3.9, 4.2, 'Great Beech: the base', 'P', '#4a7a2a', 12),
+            (3.6, 6.6, 'drowned village (swamp boss camp)', 's', '#7a2a2a', 8), (1.0, 5.2, 'copper deep caves (T3)', 'v', '#b87333', 9),
+            (1.1, 2.1, 'Sky-Iron Crater (T4)', 'X', '#555', 9), (7.5, 4.6, 'hematite + smelter (T5)', 'h', '#a33', 9),
+            (2.0, 0.6, 'salt lick', 'o', 'w', 8), (5.1, 2.0, 'Mastodon Lick', 'o', 'w', 8), (4.2, 4.9, 'chert quarry + clay (T2)', 'D', '#888', 7)]
+CP_labels = [(3.8, 8.2, 'FLORIDA COAST\ntutorial, 1 hr+ (T1)'), (1.3, 6.95, 'THE GREAT SWAMP\nfirst real test'), (4.3, 3.6, 'BEECH HEART\nthe base (T2)'),
+             (0.9, 4.6, 'SOUTH\nLOOKOUT'), (1.0, 2.0, 'NORTH\nLOOKOUT'), (3.6, 1.85, 'PIGEON\nMESA'), (6.0, 1.55, 'LONG\nVALLEY'),
+             (7.55, 3.0, "TAYLOR'S\n(wall)"), (4.0, 0.6, 'FROZEN NORTH (endgame)')]
+CP_notes = """RECOMMENDED: C+ "THE LONG WALK NORTH"
+~75 km² of land, 8 × 10 km, real north kept, ridges on the real grain.
+
+ACT 1 · FLORIDA COAST (~20 km², 1 hr+, danger 1-2, tier 1)
+  Wake at the shore by a blue spring. Water, shells, stone, fibre,
+  fire, the gourd carrier, shell and stone tools, first hunts
+  (tortoise, deer, birds). Thirst and heat teach the survival
+  loop. Dunes, springs and sinkholes; small swamps at the edge.
+  Ends when the player has the kit to cross the swamp.
+
+ACT 2 · THE GREAT SWAMP (~9 km², the first real test, danger 3)
+  A band across the map: 2 sand-ridge causeways + a river ford,
+  dry islands, maze-like stretches. Gators, fog, a drowned village
+  of hostiles (the first boss camp). Unlocks: torches and
+  firebrands, cordage nets, cane spears, swamp clay -> first pots.
+
+ACT 3 · BEECH HEART (~13 km², the base, danger 1-2, tier 2)
+  The Great Beech: set up a serious base. Chert quarry, clay,
+  furs, bow, pottery; settled camps, trade. The Mastodon Lick.
+  Small swamps and sloughs scattered through it.
+  Every later trip leaves from here and comes back:
+
+ACT 4 · EXPEDITIONS FROM THE BASE
+  West/up  South Lookout: copper deep caves (tier 3)
+  North    North Lookout: Sky-Iron Crater, soft iron (tier 4)
+  East     Taylor's flank: hematite + smelter (tier 5)
+  Three ways north: the west pass (long, high), the gorge pass
+  (short, deadly), the overland Long Valley (slow, wolves).
+
+ACT 5 · FROZEN NORTH under the ice wall: the endgame.
+  Needs tier 4-5 cold gear; musk ox, mammoth, the salt lick, and
+  the end of the Sages' story."""
 for spec, rt, mk, lb, title, notes, out in [
+    (CP, CP_routes, CP_marks, CP_labels, 'Recommended: C+ "The Long Walk North"  ·  8 × 10 km', CP_notes, 'map_v3_recommended.png'),
     (C, C_routes, C_marks, C_labels, 'Variant C: "The Long Walk North"  ·  8 × 10 km', C_notes, 'map_v3c_long_walk.png'),
     (D, D_routes, D_marks, D_labels, 'Variant D: "The Delta and the Three Mesas"  ·  8 × 10 km', D_notes, 'map_v3d_delta_mesas.png')]:
     areas, land = render(spec, rt, mk, lb, title, notes, '/home/claude/v3/' + out)
