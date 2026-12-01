@@ -1,0 +1,22 @@
+{
+ "coord_note": "Godot X east, Z south, metres; v3 map frame (8 x 10 km, NW-corner origin); this test patch covers Z 2600-10000 (its first row is Z = 2600)",
+ "depth_classes_m": {
+  "wade": [
+   0,
+   0.5
+  ],
+  "chest": [
+   0.5,
+   1.2
+  ],
+  "swim": [
+   1.2,
+   99
+  ]
+ },
+ "px": {
+  "wade": 720239,
+  "chest": 429013,
+  "swim": 1335578
+ }
+}

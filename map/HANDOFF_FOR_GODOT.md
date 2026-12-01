@@ -365,3 +365,7 @@ Concept sketches only (Map v3 five-band idea, Nov 30). Not game data; skip this 
   c423ab6.
 - **v3:** `map/v3/` is **do not pull**. `map/v3/V3_LAYERS_AND_PLACEMENTS.md` is the contract for v3's water, creature,
   material, tutorial, region and cache layers.
+
+## Dec 1: Map v3 test patch v0 (DO NOT PULL, for review)
+`map/v3/` holds the first v3 test patch (coast → Great Swamp → Beech Heart). It's real terrain, stitched, with one
+drainage running to the sea. See `map/v3/README.md`. It isn't for the build yet. Map v2 is unchanged.
