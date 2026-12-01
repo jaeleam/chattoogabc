@@ -8,6 +8,11 @@ var _bars := {}
 var _hot := []
 var _prompt: Label
 var _msgs: VBoxContainer
+var _hurt: ColorRect
+var _marker: Label
+var _charge: ProgressBar
+var _hurt_tw: Tween
+var _hit_tw: Tween
 var _card: PanelContainer
 var _card_icon: TextureRect
 var _card_name: Label
@@ -75,6 +80,33 @@ func _ready() -> void:
 		hot.add_child(p)
 		_hot.append({"panel": p, "tex": tex, "n": n})
 
+	_hurt = ColorRect.new()
+	_hurt.color = Color(0.7, 0.0, 0.0, 0.0)
+	_hurt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hurt.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_hurt)
+	_marker = Label.new()
+	_marker.text = "✕"
+	_marker.add_theme_font_size_override("font_size", 30)
+	_marker.add_theme_color_override("font_outline_color", Color.BLACK)
+	_marker.add_theme_constant_override("outline_size", 4)
+	_marker.set_anchors_preset(Control.PRESET_CENTER)
+	_marker.offset_left = -10
+	_marker.offset_top = -22
+	_marker.modulate.a = 0.0
+	add_child(_marker)
+	_charge = ProgressBar.new()
+	_charge.show_percentage = false
+	_charge.set_anchors_preset(Control.PRESET_CENTER)
+	_charge.offset_left = -40
+	_charge.offset_right = 40
+	_charge.offset_top = 14
+	_charge.offset_bottom = 20
+	_charge.max_value = 1.0
+	_charge.visible = false
+	add_child(_charge)
+	GS.hurt_taken.connect(_on_hurt)
+	GS.hit_landed.connect(_on_hit)
 	var cross := Label.new()
 	cross.text = "·"
 	cross.add_theme_font_size_override("font_size", 28)
@@ -227,17 +259,57 @@ func sleep_fade() -> void:
 	tw.tween_property(_fade, "color:a", 0.0, 1.2)
 
 
+## Red flash at the edges when you're hurt (Driftwright's hurt_flash).
+func _on_hurt(n: float) -> void:
+	if _hurt_tw:
+		_hurt_tw.kill()
+	_hurt.color.a = clampf(0.18 + n / 60.0, 0.2, 0.55)
+	_hurt_tw = create_tween()
+	_hurt_tw.tween_property(_hurt, "color:a", 0.0, 0.5)
+
+
+## The hit marker: a white cross on the crosshair, red for a kill.
+func _on_hit(kill: bool) -> void:
+	if _hit_tw:
+		_hit_tw.kill()
+	_marker.add_theme_color_override("font_color", Color(1, 0.25, 0.2) if kill else Color(1, 1, 1))
+	_marker.modulate.a = 1.0
+	_marker.scale = Vector2.ONE * (1.4 if kill else 1.0)
+	_hit_tw = create_tween()
+	_hit_tw.tween_interval(0.12)
+	_hit_tw.tween_property(_marker, "modulate:a", 0.0, 0.25)
+
+
+## The spear charge (0..1), or -1 to hide it.
+func show_charge(k: float) -> void:
+	_charge.visible = k >= 0.0
+	if k >= 0.0:
+		_charge.value = k
+
+
 func _on_message(text: String, col: Color) -> void:
+	# "In hand: X" replaces the last one instead of stacking (Joe).
+	if text.begins_with("In hand:"):
+		for c in _msgs.get_children():
+			if c.has_meta("in_hand"):
+				c.free()
 	var l := Label.new()
+	if text.begins_with("In hand:"):
+		l.set_meta("in_hand", true)
 	l.text = text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override("font_color", col)
 	l.add_theme_color_override("font_outline_color", Color.BLACK)
 	l.add_theme_constant_override("outline_size", 4)
 	_msgs.add_child(l)
-	while _msgs.get_child_count() > 4:
+	# Driftwright's log: never more than 5 lines (the oldest goes), each 8 s then a 1.2 s fade. Repeats of
+	# the same line replace it.
+	for c in _msgs.get_children():
+		if c != l and c is Label and (c as Label).text == text:
+			c.free()
+	while _msgs.get_child_count() > 5:
 		_msgs.get_child(0).free()
 	var tw := create_tween()
-	tw.tween_interval(3.5)
-	tw.tween_property(l, "modulate:a", 0.0, 1.0)
+	tw.tween_interval(8.0 if not text.begins_with("In hand:") else 3.0)
+	tw.tween_property(l, "modulate:a", 0.0, 1.2)
 	tw.tween_callback(l.queue_free)

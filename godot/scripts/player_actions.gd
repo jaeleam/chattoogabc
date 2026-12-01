@@ -70,13 +70,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			_pack_up()
 		elif k == KEY_F9:
 			GS.give_all()
+		elif k == KEY_F7 and hunt:
+			hunt.toggle_zones()
 	elif event is InputEventMouseButton and not event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT and vm:
-			vm.release()
+			var power: bool = vm.charge() >= 1.0
+			var r: String = vm.release()
+			if r == "spear":
+				Sfx.play("swing", -4.0, 0.8)
+				_swing_landed(GS.active_id(), "spear_power" if power else "spear")
 		elif event.button_index == MOUSE_BUTTON_RIGHT and vm:
 			vm.blocking = false
 	elif event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_RIGHT and vm and vm.can_block() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if event.button_index == MOUSE_BUTTON_RIGHT and vm and vm.can_block() and player.guard_broken <= 0.0 and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			vm.blocking = true
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			GS.set_active(GS.active - 1)
@@ -94,13 +100,18 @@ func _process(delta: float) -> void:
 	_update_prompt()
 	if vm:
 		vm.tick(delta)
+		if _hud:
+			_hud.show_charge(vm.charge())
 	# The torch's light comes from its flames now (fire.gd); this one only lights the way in third person.
 	_torch.visible = GS.active_item().get("type") == "light" and player.third_person
 
 
 # --- Held item: the hands, arms and swings live in viewmodel.gd ---------------------
 
+const MELEE_FEEL := {"fist": [0.25, 0.035], "sword": [0.25, 0.035], "stone": [0.5, 0.06], "dig": [0.3, 0.04],
+	"hammer": [1.0, 0.11], "spear": [0.5, 0.06], "spear_power": [0.7, 0.096]}
 var vm: Viewmodel
+var _hud: Node            # SurvivalHUD (the charge bar)
 
 
 func _refresh_held() -> void:
@@ -109,6 +120,7 @@ func _refresh_held() -> void:
 		vm.name = "Viewmodel"
 		add_child(vm)
 		vm.setup(player.camera, player)
+		vm.thrown.connect(_throw_spear)
 	var id := GS.active_id()
 	if id != _held_id:
 		# Joe: say what's in hand when it changes.
@@ -154,8 +166,9 @@ func _aabb(n: Node3D) -> AABB:
 func _use() -> void:
 	var s := GS.active_slot()
 	if s.is_empty():
-		if vm:
-			vm.press()        # bare fists
+		if vm and vm.press() != "":        # bare fists
+			Sfx.play("swing", -8.0, 1.3)
+			_swing_landed("", "fist")
 		return
 	var it := Items.get_item(s.id)
 	match String(it.get("type")):
@@ -167,8 +180,12 @@ func _use() -> void:
 				s["charges"] = int(it.charges)
 				GS.say("Filled the gourd at %s" % w, Color(0.6, 0.85, 1.0))
 			elif int(s.get("charges", 0)) > 0:
+				if vm and vm.busy():
+					return
 				s["charges"] = int(s.charges) - 1
 				GS.drink(float(it.drink))
+				if vm:
+					vm.drink()          # up to the mouth (Joe: no drink animation in first person)
 				GS.say("You drink from the gourd (%d left)" % s.charges, Color(0.6, 0.85, 1.0))
 			else:
 				GS.say("The gourd is empty. Fill it at water.", Color(1, 0.6, 0.4))
@@ -184,20 +201,56 @@ func _use() -> void:
 			if vm:
 				var kind := vm.press()
 				if kind != "":
+					Sfx.play("swing", -6.0, 1.15 if kind in ["fist", "sword"] else 0.9)
 					_swing_landed(s.id, kind)
 		_:
 			pass
+
+
+## The throwing spear leaves the hand (viewmodel's release frame): it flies from the eye along the view,
+## and the hotbar loses one.
+func _throw_spear(k: float) -> void:
+	var cam := player.camera
+	var dir := -cam.global_transform.basis.z
+	var sp := Thrown.spec()
+	if GS.stamina < float(sp.get("tired_below_stamina", 25)):
+		var wob := deg_to_rad(float(sp.get("tired_spread_deg", 3)))
+		dir = dir.rotated(cam.global_transform.basis.x, randf_range(-wob, wob)).rotated(Vector3.UP, randf_range(-wob, wob))
+	Sfx.play("swing", -2.0, 0.75)
+	Thrown.launch(get_tree().current_scene, cam.global_position + dir * 0.4 + cam.global_transform.basis.x * 0.15, dir, k, hunt, [player.get_rid()])
+	GS.remove("throwing_spear", 1)
 
 
 ## A swing reaches its target: harvest a gatherable (spec tool powers), or hit an animal (hunting).
 func _swing_landed(held: String, kind: String) -> void:
 	var stats := Items.tool_stats(held)
 	var reach := float(stats.get("reach_m", 1.2)) + 0.75      # from the eye
-	await get_tree().create_timer(0.18 if kind in ["fist", "sword"] else 0.3).timeout
+	if held == "":
+		reach = 1.6
+	var wait := {"fist": 0.12, "sword": 0.18, "spear": 0.2, "spear_power": 0.1}.get(kind, 0.3) as float
+	await get_tree().create_timer(wait).timeout
 	var hit := _look_hit(reach, 1 | PICKUP_LAYER | 16)
 	if not hit.is_empty() and hit.collider.has_meta("animal"):
 		if hunt:
-			hunt.hit_animal(hit.collider, held, hit.position)
+			var dmg := -1.0
+			var ht: Dictionary = Items.HUNT.get("wooden_spear", {})
+			if kind == "spear":
+				dmg = float(ht.get("thrust", {}).get("damage", 14))
+			elif kind == "spear_power":
+				dmg = float(ht.get("power_thrust", {}).get("damage", 24))
+			elif held == "":
+				dmg = 3.0
+			var r: Dictionary = hunt.hit_animal(hit.collider, held if held != "" else "fists", hit.position, dmg, player.camera.global_position)
+			if not r.is_empty():
+				# Driftwright's MELEE_FEEL: [shake, hitstop s] per blow (sword / axe / hammer rows).
+				var feel: Array = MELEE_FEEL.get(kind, [0.4, 0.05])
+				player.add_shake(float(feel[0]))
+				Sfx.hitstop(float(feel[1]))
+		return
+	if not hit.is_empty() and kind in ["stone", "hammer", "sword", "fist"]:
+		# Wood and stone answer back.
+		Sfx.at("block", hit.position, -10.0, 0.7 if kind in ["stone", "hammer"] else 1.0)
+	if held == "":
 		return
 	if kind == "dig":
 		var g := _ground_hit(reach)
@@ -259,6 +312,18 @@ func _interact() -> void:
 	var hit := _look_target()
 	if not hit.is_empty():
 		var c: Object = hit.collider
+		if c.has_meta("thrown"):
+			# A thrown spear lying where it landed (or its two broken halves).
+			var what: String = c.get_meta("thrown")
+			var id2 := "stick" if what == "broken" else "throwing_spear"
+			var n2 := 2 if what == "broken" else 1
+			if GS.add_item(id2, n2) == 0:
+				GS.picked_up(id2, n2)
+				Thrown.marks.erase(c)
+				c.queue_free()
+			else:
+				GS.say("No room in your pack", Color(1, 0.6, 0.4))
+			return
 		if c.has_meta("pickup"):
 			var id: String = c.get_meta("pickup")
 			var left := GS.add_item(id, int(c.get_meta("n")))

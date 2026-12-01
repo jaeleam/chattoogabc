@@ -79,19 +79,30 @@ Then `build_places.py` and `build_minimap.py` as below, and copy the changed `ma
 ## Animals (creature design's spec, `spec/chattooga_creatures.json`)
 - **Encounters:** groups spawn 60–320 m out, mostly ahead, out of view, 70% at places animals use; an encounter director stages a sighting after 75 s without one and forces a crossing at 140 s; small game flushes as you walk; pigeon flocks fly over forest every 3–6 minutes. Region densities and predator rules are the spec's. The readout shows seconds since the last sighting.
 - **Behaviour:** notice range by your speed and the cover, an alert pause (they stare), then flee and look back (prey), hold ground and charge if crowded (mastodon, sloth, peccary, rut elk), or stalk and attack (dire wolf packs of 4+, the short-faced bear inside 15 m, the jaguar from behind). Wolves keep off a lit torch or fire. Blocking halves damage.
-- **Animation:** the art chat's keyed clips (idle, walk, run, alert, death) on the doe, buck, bull elk, dire wolf and short-faced bear; the others glide until theirs land. Bodies sit on the ground under the front and back feet, pitched to the slope.
+- **Animation:** the art chat's keyed clips, waves 1 and 2: doe, buck, elk cow and bull, cottontail, turkey, pigeon, dire wolf, peccary, gray fox, mastodons. Walk and run play at game speed ÷ each clip's authored speed (`*.clips.json`). Hit, attack and death play through. Bodies sit on the ground under the front and back feet, pitched to the slope.
+- **Hunting** (systems design `spec/hunting_tier1.json`, creature design's hit zones):
+  - Damage is the weapon's, times the zone: vitals ×2, head and neck ×1.5 (mastodon ×0.5), body ×1, legs ×0.6 plus a limp.
+  - Unaware animals take ×1.5.
+  - Wounds bleed for 20 s.
+  - **F7** draws the zones.
+- **Attacks** land on the clip's hit frame, and only if you're in reach at the animal's height. A block facing the animal takes half and costs stamina; with no stamina the guard breaks.
+- **Hit feel** (Driftwright's): sounds (`assets/sfx/`, via `scripts/sfx.gd`), blood, a hit marker, hitstop, the animal squashes and is shoved. When you're hit: a red flash, the view snaps, a stagger.
+- **Springs:** map data's 8 (7 GNIS plus Beech Spring). At most 2 groups within 250 m of one, only one of them a large herd.
 
 ## Survival controls
 | Key | |
 |---|---|
 | 1–8, mouse wheel | pick a hotbar slot (while flying, 1–3 still set fly speed) |
-| Left click | use what's in hand (`scripts/viewmodel.gd`): punch (bare fists, both raised); smash with the hammerstone (lifted high, brought down); swing the hafted hammerstone wide from the side; dig with the digging stick; quick cuts with the torch, sticks and saplings; thrust the spear (two hands; hold the click for a power thrust); place a camp piece; fill the gourd at water or drink from it (brought to your mouth) |
-| Right mouse (hold) | block: bare fists, the torch, the hafted hammerstone |
+| Left click | use what's in hand (`scripts/viewmodel.gd`): punch (bare fists, both raised); smash with the hammerstone (lifted high, brought down); swing the hafted hammerstone wide from the side; dig with the digging stick; quick cuts with the torch, sticks and saplings; thrust the pike (two hands; hold the click for a power thrust, the bar under the crosshair fills); throw the throwing spear (hold to throw harder; walk over and press E to take it back, a white mark shows it on the minimap; it can break into 2 sticks); place a camp piece; fill the gourd at water or drink from it (brought to your mouth) |
+| Right mouse (hold) | block: bare fists (both come up), the torch, the hafted hammerstone, the pike |
+| C | crouch: lower and slower, and animals notice you at half range |
+| F7 | debug: draw every animal's hit zones |
 | H | swap the torch to the other hand |
 | E | pick up the stick, stone, reeds, bark, sapling or chert you're looking at (aim at it or just next to it; the prompt shows when it's in reach, about 3.5 m); drink with your hands at a stream, spring or swamp; sleep on a placed bedroll or lie down in a placed tent (saves, and you wake there; a bedroll laid inside the tent is the best night's sleep) |
 | R | turn the camp piece you're placing |
 | X | pack up the camp piece you're looking at |
 | I | inventory (Driftwright-style handling): click to pick up / put down / swap, or drag between slots; right-click takes half a stack or drops one; Shift-click moves hotbar ⇄ pack; 1–8 over a slot moves it to that hotbar slot; E over clothing (or drop it on the doll) wears it, right-click a worn piece to take it off; Sort tidies the pack. The doll is your survivor in your clothing, holding what's in hand: drag to turn, wheel to zoom |
+| M | survey labels and markers (off in play) |
 | F5 | third-person view over the shoulder: the survivor idles, walks, runs and jumps with the art chat's clips (root motion stripped); aiming still uses the crosshair |
 | F9 | debug: one of every item |
 | F10 | new game (deletes the save) |

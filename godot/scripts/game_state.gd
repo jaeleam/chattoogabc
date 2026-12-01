@@ -7,6 +7,8 @@ extends Node
 signal changed            # inventory or equipment changed
 signal message(text: String, color: Color)
 signal discovered(id: String)
+signal hurt_taken(n: float)          # for the red flash and the flinch
+signal hit_landed(kill: bool)        # a blow landed on an animal: the hit marker
 signal dropped(id: String, n: int)   # no room: the game drops these at the player's feet  # the first time you pick up a kind of item
 
 const SAVE_PATH := "user://chattooga_save.json"
@@ -233,7 +235,7 @@ func craft(r: Dictionary) -> bool:
 func give_all() -> void:
 	for id in Items.ITEMS:
 		if count(id) == 0 and not equip.values().has(id):
-			add_item(id, 1 if Items.ITEMS[id].stack == 1 else 10)
+			add_item(id, 1 if Items.ITEMS[id].stack == 1 else mini(10, int(Items.ITEMS[id].stack)))
 	for s in slots:
 		if not s.is_empty() and Items.get_item(s.id).get("type") == "water":
 			s["charges"] = int(Items.get_item(s.id).charges)
@@ -257,6 +259,8 @@ func drain_stamina(per_sec: float, delta: float) -> void:
 
 func hurt(n: float, why: String = "") -> void:
 	health = maxf(0.0, health - n)
+	if n > 0.0:
+		hurt_taken.emit(n)
 	if why != "":
 		say(why, Color(1, 0.45, 0.35))
 

@@ -84,6 +84,10 @@ func _test_run() -> bool:
 ## The survival layer: collision for trees and boulders, loose sticks and stones, the player's
 ## hands, animals, the inventory screen and the survival HUD.
 func _setup_play() -> void:
+	# Survey labels (the floating "Great Beech" Joe saw by the start) stay off in play; M shows them.
+	var mk := get_node_or_null("MapLayers/Markers") as Node3D
+	if mk:
+		mk.visible = false
 	var col := ScatterCollision.new()
 	col.name = "ScatterCollision"
 	add_child(col)
@@ -125,6 +129,7 @@ func _setup_play() -> void:
 	var sh := SurvivalHUD.new()
 	sh.name = "SurvivalHUD"
 	sh.actions = actions
+	actions._hud = sh
 	hud.add_child(sh)
 	actions.sleep_started.connect(sh.sleep_fade)
 	inventory = InventoryUI.new()

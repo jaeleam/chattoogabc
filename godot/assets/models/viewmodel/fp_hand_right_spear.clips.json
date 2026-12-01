@@ -1,0 +1,30 @@
+{
+ "fps": 30,
+ "clips": {
+  "spear_ready": {
+   "loop": false,
+   "frames": 10,
+   "note": "wind-up: hand up by the head and pulled back, wrist cocked; hold"
+  },
+  "spear_throw": {
+   "loop": false,
+   "frames": 30,
+   "release_frame": 9,
+   "note": "whip forward, fingers open at frame 9, follow through down and across, back to rest"
+  },
+  "spear_cancel": {
+   "loop": false,
+   "frames": 12
+  },
+  "grip_haft": {
+   "note": "existing pose"
+  },
+  "grip_stone": {
+   "note": "existing pose"
+  },
+  "open": {
+   "note": "existing pose"
+  }
+ },
+ "hand_axes": "hand rig +Z forward on screen, +Y up, +X left (viewmodel.gd HAND_BASIS)"
+}

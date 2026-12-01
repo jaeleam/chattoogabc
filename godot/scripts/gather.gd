@@ -64,6 +64,13 @@ func setup(map_name: String, p: TestWalker, t: Terrain3D, sc: ScatterCollision, 
 			for i in (sp[k] as Array).size():
 				var q: Array = sp[k][i]
 				_fixed.append([kind, Vector3(q[0], q[1], q[2]), "start:%s:%d" % [k, i]])
+	# Gourd vines: map-data's 49 (cfa33d0), on wet ground near creeks, springs and swamp edges, one at Beech Spring.
+	var gp := dir + "/layers/chattooga_gourds.json"
+	if FileAccess.file_exists(gp):
+		var gj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(gp))
+		for v in gj.get("vines", []):
+			_fixed.append(["gourd_vine", Vector3(v.pos_xyz[0], v.pos_xyz[1], v.pos_xyz[2]), "gourd:%d,%d" % [int(v.pos_xyz[0]), int(v.pos_xyz[2])]])
+	elif start and not start.data.is_empty():
 		var spring: Array = start.data.get("spring", {}).get("pos_xyz", [])
 		if spring.size() == 3:
 			_fixed.append(["gourd_vine", Vector3(spring[0] + 3.0, spring[1], spring[2] + 2.0), "start:vine"])
@@ -183,15 +190,13 @@ func _build(c: Vector2i) -> Node3D:
 				continue
 			var o := (mr * _mw + mc) * 3
 			var bank := _map[o] > 0
-			var wet := _map[o + 1] > 0
 			var sap := float(_map[o + 2]) / 255.0
 			var x := (mc + rng.randf()) * 8.0
 			var z := (mr + rng.randf()) * 8.0
 			if bank and rng.randf() < 0.35:
 				_spawn(node, "reed_clump", Vector3(x, 0, z), "reed:%d,%d,%d" % [c.x, c.y, idx])
-			elif wet and rng.randf() < 0.06:
-				_spawn(node, "gourd_vine", Vector3(x, 0, z), "vine:%d,%d,%d" % [c.x, c.y, idx])
-			elif rng.randf() < sap * 0.05:
+			elif rng.randf() < minf(1.0, sap * 255.0 * 0.064) * 0.04:
+				# map-data's sapling layer: B x 0.1 per 100 m2; one in 25 of them is a cuttable node here.
 				_spawn(node, "sapling_standing", Vector3(x, 0, z), "sap:%d,%d,%d" % [c.x, c.y, idx])
 			idx += 1
 	return node

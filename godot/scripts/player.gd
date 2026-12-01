@@ -1,7 +1,7 @@
 class_name TestWalker
 extends CharacterBody3D
 ## First-person test walker for checking scale and crossing times.
-##   WASD jog (3.25 m/s) · Ctrl walk (1.4) · Shift sprint (6) · Space jump · F hover (fixed height, ignores slopes)
+##   WASD jog (3.25 m/s) · Ctrl walk (1.4) · C crouch · Shift sprint (6) · Space jump · F hover (fixed height, ignores slopes)
 ##   V fly (free flight; 1/2/3 = 10/20/50 m/s; Space up, C down; goes past the edge walls)
 ##   F5 third person · T start/stop crossing timer · F1 jump to the next survey point · Esc frees the mouse
 
@@ -14,6 +14,12 @@ signal teleported
 @export var mouse_sensitivity := 0.0025
 
 var hovering := false
+var crouching := false           # C: lower and slower; animals notice you at half range (creature design)
+var stagger := 0.0               # seconds left of a hit's stagger: slowed, view knocked
+var down := 0.0                  # seconds left knocked down (a bear or a mastodon): no moving
+var guard_broken := 0.0          # Driftwright: 1.2 s at 60% speed, no blocking
+var shake := 0.0                 # Driftwright's camera shake: offset rand(+-1) x shake^2 x 0.07, decays 3.5/s
+var _head_y := 0.0
 var third_person := false
 var _tp_arm: SpringArm3D
 var _tp_cam: Camera3D
@@ -40,6 +46,38 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_head_y = head.position.y
+	GS.hurt_taken.connect(_flinch)
+
+
+func add_shake(v: float) -> void:
+	shake = maxf(shake, v)
+
+
+## A blow lands on you: the view snaps and shakes (Dregs: 0.2 + dmg / 35), a heavy one staggers you, and a
+## very heavy one (a bear, a mastodon) knocks you down: a timer and a camera tween, no animation (neither
+## Driftwright nor Dregs has a knockdown; art is making clips for third person).
+func _flinch(n: float) -> void:
+	if flying:
+		return
+	add_shake(0.2 + n / 35.0)
+	if n >= 35.0 and down <= 0.0:
+		down = 1.6
+		var td := create_tween()
+		td.tween_property(head, "position:y", _head_y - 1.1, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		td.parallel().tween_property(camera, "rotation:z", deg_to_rad(28.0), 0.25)
+		td.tween_interval(0.9)
+		td.tween_property(head, "position:y", _head_y - (0.55 if crouching else 0.0), 0.45).set_trans(Tween.TRANS_SINE)
+		td.parallel().tween_property(camera, "rotation:z", 0.0, 0.45)
+		GS.say("Knocked down!", Color(1, 0.45, 0.35))
+		return
+	var k := clampf(n / 30.0, 0.25, 1.0)
+	stagger = maxf(stagger, 0.25 + 0.5 * k)
+	var tw := create_tween()
+	tw.tween_property(camera, "rotation:x", deg_to_rad(4.0 + 6.0 * k), 0.05)
+	tw.parallel().tween_property(camera, "rotation:z", deg_to_rad(randf_range(-5.0, 5.0) * k), 0.05)
+	tw.tween_property(camera, "rotation:x", 0.0, 0.3).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(camera, "rotation:z", 0.0, 0.3).set_trans(Tween.TRANS_SINE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -53,6 +91,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C and not flying:
+		crouching = not crouching
+		create_tween().tween_property(head, "position:y", _head_y - (0.55 if crouching else 0.0), 0.18)
 	elif event.is_action_pressed("toggle_hover"):
 		hovering = not hovering
 		flying = false
@@ -85,6 +126,18 @@ func _physics_process(delta: float) -> void:
 		if sprinting:
 			GS.drain_stamina(SPRINT_STAMINA, delta)
 	var speed := sprint_speed if sprinting else (walk_speed if Input.is_action_pressed("walk_slow") else jog_speed)
+	if crouching and not flying and not hovering:
+		speed = minf(speed, walk_speed * 0.9)
+		sprinting = false
+	if stagger > 0.0:
+		stagger -= delta
+		speed *= 0.45
+	if guard_broken > 0.0:
+		guard_broken -= delta
+		speed *= 0.6
+	if down > 0.0:
+		down -= delta
+		speed = 0.0
 	if hovering:
 		speed = MapConfig.HOVER_SPEED * (1.6 if Input.is_action_pressed("sprint") else 1.0)
 
@@ -114,7 +167,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if not is_on_floor():
 			velocity.y -= _gravity * delta
-		if Input.is_action_just_pressed("jump") and is_on_floor():
+		if Input.is_action_just_pressed("jump") and is_on_floor() and down <= 0.0:
 			velocity.y = jump_velocity
 		velocity.x = dir.x * speed
 		velocity.z = dir.z * speed
@@ -160,6 +213,13 @@ func toggle_third_person() -> void:
 
 
 func _process(_delta: float) -> void:
+	if shake > 0.0:
+		shake = maxf(0.0, shake - 3.5 * _delta)
+		camera.h_offset = randf_range(-1.0, 1.0) * shake * shake * 0.07
+		camera.v_offset = randf_range(-1.0, 1.0) * shake * shake * 0.07
+	elif camera.h_offset != 0.0:
+		camera.h_offset = 0.0
+		camera.v_offset = 0.0
 	if third_person and _tp_body:
 		_tp_body.hold(GS.active_id())
 		var hs := Vector2(velocity.x, velocity.z).length()

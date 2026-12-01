@@ -62,6 +62,14 @@ func _draw() -> void:
 	var s := 11.0 if _big else 8.0
 	var side := dir.orthogonal()
 	var pts := PackedVector2Array([at + dir * s, at - dir * s * 0.6 + side * s * 0.6, at - dir * s * 0.3, at - dir * s * 0.6 - side * s * 0.6])
+	# Thrown spears waiting to be picked up (systems design: a small spear marker).
+	for m in Thrown.marks:
+		if is_instance_valid(m):
+			var mp: Vector3 = (m as Node3D).global_position
+			var ma := r.position + Vector2(mp.x / _world.x, mp.z / _world.y) * r.size
+			draw_line(ma + Vector2(-4, 4), ma + Vector2(4, -4), Color.BLACK, 4.0)
+			draw_line(ma + Vector2(-4, 4), ma + Vector2(4, -4), Color(1, 1, 1), 2.0)
+			draw_colored_polygon(PackedVector2Array([ma + Vector2(4, -4), ma + Vector2(1, -5), ma + Vector2(5, -1)]), Color(1, 1, 1))
 	draw_colored_polygon(pts, Color(1, 0.25, 0.2))
 	draw_polyline(pts + PackedVector2Array([pts[0]]), Color.BLACK, 1.5)
 	if _big:

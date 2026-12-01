@@ -11,14 +11,17 @@ extends RefCounted
 const ITEMS := {
 	# --- Tier 1 tools (start of the game: plants, wood, stone) ---
 	"hammerstone": {"name": "Hammerstone", "type": "tool", "stack": 1, "does": ["chop", "knap", "hammer"],
-		"damage": 6.0, "model": "res://assets/models/gear/tier1_hammerstone.glb", "hold": 0.11, "size": 0.12,
+		"damage": 6.0, "model": "res://assets/models/gear/tier1_hammerstone.glb", "hold": 0.13, "size": 0.12,
 		"desc": "A fist-sized river cobble. The first tool: it chops, cracks and knaps chert into blades."},
 	"hafted_hammerstone": {"name": "Hafted Hammerstone", "type": "tool", "stack": 1, "does": ["chop", "knap", "hammer"],
 		"damage": 10.0, "model": "res://assets/models/gear/tier1_hafted_hammerstone.glb", "hold": 0.42, "size": 0.5,
 		"desc": "A hammerstone lashed to a stick with reed wrappings. More reach and more force."},
-	"wooden_spear": {"name": "Wooden Spear", "type": "weapon", "stack": 1, "does": ["stab"],
-		"damage": 14.0, "reach": 2.6, "model": "res://assets/models/gear/tier1_wooden_spear.glb", "hold": 2.2, "size": 2.0,
-		"desc": "A straight sapling with a fire-hardened point. No stone tip yet."},
+	"wooden_spear": {"name": "Pike", "type": "weapon", "stack": 1, "does": ["stab"],
+		"damage": 14.0, "reach": 2.6, "model": "res://assets/models/gear/tier1_pike.glb", "hold": 2.2, "size": 2.0,
+		"desc": "A 2 m sapling with a fire-hardened point. Melee only: click to thrust, hold for a power thrust, right-click to block."},
+	"throwing_spear": {"name": "Throwing Spear", "type": "weapon", "stack": 4, "does": ["throw"],
+		"damage": 16.0, "reach": 1.4, "model": "res://assets/models/gear/tier1_throwing_spear.glb", "hold": 1.6, "size": 1.3,
+		"desc": "A light 1.3 m spear. Click to throw, hold to throw harder. Walk over and press E to take it back; it can break."},
 	"digging_stick": {"name": "Digging Stick", "type": "tool", "stack": 1, "does": ["dig"],
 		"damage": 4.0, "model": "res://assets/models/gear/tier1_digging_stick.glb", "hold": 0.5, "size": 0.9,
 		"desc": "A pointed hardwood stick for roots, tubers and soft ground."},
@@ -115,11 +118,25 @@ static func _load_recipes() -> Array:
 	if typeof(d) != TYPE_DICTIONARY:
 		push_warning("Items: spec/tier1.json missing; no recipes")
 		return []
-	return d.get("recipes", [])
+	var r: Array = d.get("recipes", [])
+	# Placeholder until systems design sends the throwing spear's recipe: the pike's, making two.
+	if not r.any(func(x): return x.get("out") == "throwing_spear"):
+		r.append({"out": "throwing_spear", "n": 2, "cost": {"sapling": 1}, "tools": ["hammerstone|hafted_hammerstone"],
+			"station": "fire_pit_lit", "time_s": 8, "placeholder": true})
+	return r
 
 
 ## The tier 1 spec's other tables (fire, gatherables, tools), read once.
 static var SPEC: Dictionary = _load_spec()
+## Systems design's tier 1 hunting numbers (spec/hunting_tier1.json): thrusts, the throw, stones, zones.
+static var HUNT: Dictionary = _load_json("res://spec/hunting_tier1.json")
+
+
+static func _load_json(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if typeof(d) == TYPE_DICTIONARY else {}
 
 
 static func _load_spec() -> Dictionary:

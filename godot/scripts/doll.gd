@@ -46,6 +46,13 @@ func _ready() -> void:
 	_body = SurvivorBody.new()
 	_pivot.add_child(_body)
 	_body.setup(-PI * 0.5)        # face the camera
+	# Joe: no idle on the doll; its shoulder lift pulled the cape off. Stand in the rest pose the clothing
+	# was fitted to.
+	if _body.anim:
+		_body.anim.stop()
+		_body.anim.active = false
+	if _body.skeleton:
+		_body.skeleton.reset_bone_poses()
 	GS.changed.connect(func(): _body.hold(GS.active_id()))
 	_body.hold(GS.active_id())
 	_place_camera()

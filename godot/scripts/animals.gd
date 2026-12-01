@@ -55,6 +55,7 @@ var _rng := RandomNumberGenerator.new()
 var _spawn_t := 0.0
 var _sight_t := 0.0
 var _by_body := {}
+var _hz := {}                           # creature design hit_zones
 
 # Director state (seconds of play)
 var last_sighting := 0.0
@@ -84,6 +85,9 @@ func setup(map_name: String, player: TestWalker, t: Terrain3D, poly: PackedVecto
 	var f: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "/layers/chattooga_fauna.json"))
 	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://spec/chattooga_creatures.json"))
 	_enc = spec.get("encounters", {})
+	_hz = spec.get("hit_zones", {})
+	if OS.get_environment("SHOW_ZONES") == "1":
+		show_zones = true
 	_regions = spec.get("regions", {})
 	for zn in f.zone_ids:
 		_zone_names[int(f.zone_ids[zn])] = zn
@@ -151,6 +155,11 @@ func _region_id(p: Vector3) -> String:
 func _process(delta: float) -> void:
 	if not target:
 		return
+	# A new game or a loaded save winds the clock back; keep the sighting times behind it (Joe saw a
+	# negative "seconds since last sighting").
+	if last_sighting > GS.play_time:
+		last_sighting = GS.play_time
+		sightings = sightings.filter(func(t): return float(t) <= GS.play_time)
 	_track_player()
 	_spawn_t -= delta
 	if _spawn_t <= 0.0:
@@ -316,6 +325,27 @@ func _spawn_ok(s: Dictionary, at: Vector3) -> bool:
 		return false
 	if places and s.id != "giant_beaver" and places.water_at(Vector3(at.x, _ground(at.x, at.z), at.z), 1.0) != "":
 		return false
+	# Spring rules (creature design a418fa8): at most 2 groups within 250 m of a spring, only one a large herd.
+	# Springs under 800 m apart share one cap (Gamble + Hair, Blowing + Beech).
+	for sp in _anchors.get("spring", []):
+		var spv: Vector3 = sp
+		if Vector2(spv.x - at.x, spv.z - at.z).length() > 250.0:
+			continue
+		var n := 0
+		var big := 0
+		for g in _groups:
+			var gp: Vector3 = (g.node as Node3D).global_position
+			var near := Vector2(spv.x - gp.x, spv.z - gp.z).length() < 250.0
+			for sp2 in _anchors.get("spring", []):
+				var s2: Vector3 = sp2
+				if s2 != spv and Vector2(spv.x - s2.x, spv.z - s2.z).length() < 800.0 and Vector2(s2.x - gp.x, s2.z - gp.z).length() < 250.0:
+					near = true
+			if near:
+				n += 1
+				if String(g.species) in ["elk", "mastodon"]:
+					big += 1
+		if n >= 2 or (big >= 1 and s.id in ["elk", "mastodon"]):
+			return false
 	return true
 
 
@@ -543,7 +573,9 @@ func _spawn_group(s: Dictionary, at: Vector2, activity: String) -> Dictionary:
 			hp = float(hp_tab.get("doe", hp_tab.get("cow", hp)))
 		var a := {"node": holder, "id": s.id, "s": s, "state": "walk" if activity == "cross" else activity, "t": _rng.randf_range(0, 6),
 			"goal": Vector3.INF, "hp": hp, "max_hp": hp, "bleed": 0.0, "atk_t": 0.0, "h": float(holder.get_meta("h", 1.0)),
-			"len": float(holder.get_meta("len", 1.0)), "ap": holder.get_meta("ap", null), "male": male, "group": group}
+			"len": float(holder.get_meta("len", 1.0)), "ap": holder.get_meta("ap", null), "male": male, "group": group,
+			"clips": holder.get_meta("clips", {}), "lock_t": 0.0, "bleed_t": 0.0, "aware_t": -1000.0, "wounded": false,
+			"limp": false, "spears": []}
 		members.append(a)
 		_hitbox(holder, a)
 		_play(a, "idle")
@@ -580,6 +612,11 @@ func _make(id: String, path: String) -> Node3D:
 			if ap.has_animation(nm):
 				ap.get_animation(nm).loop_mode = Animation.LOOP_LINEAR
 		holder.set_meta("ap", ap)
+	var cj := path.get_basename() + ".clips.json"
+	if FileAccess.file_exists(cj):
+		var data = JSON.parse_string(FileAccess.get_file_as_string(cj))
+		if typeof(data) == TYPE_DICTIONARY:
+			holder.set_meta("clips", data.get("clips", {}))
 	for mi in inst.find_children("*", "MeshInstance3D", true, false):
 		(mi as GeometryInstance3D).visibility_range_end = 520.0
 	return holder
@@ -591,15 +628,35 @@ func _hitbox(holder: Node3D, a: Dictionary) -> void:
 	body.collision_layer = ANIMAL_LAYER
 	body.collision_mask = 0
 	body.set_meta("animal", true)
+	var z := _zones(a)
+	var bb: AABB = z.body
 	var cs := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(maxf(float(a.len) * 0.35, 0.3), maxf(float(a.h) * 0.8, 0.25), maxf(float(a.len) * 0.9, 0.3))
+	box.size = Vector3(maxf(bb.size.x, 0.25), maxf(bb.size.y, 0.2), maxf(bb.size.z, 0.3))
 	cs.shape = box
-	cs.position = Vector3(0, float(a.h) * 0.5, 0)
+	cs.position = bb.get_center()
 	body.add_child(cs)
-	holder.add_child(body)
+	var caps: Array = [z.head]
+	if z.has("legs"):
+		caps.append_array(z.legs)
+	for seg in caps:
+		var p0: Vector3 = seg[0]
+		var p1: Vector3 = seg[1]
+		var c2 := CollisionShape3D.new()
+		var cap := CapsuleShape3D.new()
+		cap.radius = float(seg[2])
+		cap.height = p0.distance_to(p1) + float(seg[2]) * 2.0
+		c2.shape = cap
+		var y := (p1 - p0).normalized()
+		var x := y.cross(Vector3.FORWARD if absf(y.z) < 0.9 else Vector3.RIGHT).normalized()
+		c2.transform = Transform3D(Basis(x, y, x.cross(y)), (p0 + p1) * 0.5)
+		body.add_child(c2)
+	var pivot := holder.get_node_or_null("Pivot") as Node3D
+	(pivot if pivot else holder).add_child(body)
 	a["body"] = body
 	_by_body[body.get_instance_id()] = a
+	if show_zones:
+		_draw_zones(a)
 
 
 func _play(a: Dictionary, nm: String, speed := 1.0) -> void:
@@ -607,10 +664,26 @@ func _play(a: Dictionary, nm: String, speed := 1.0) -> void:
 	if ap == null or not is_instance_valid(ap):
 		return
 	var p := ap as AnimationPlayer
+	# Hit, attack and death play through; the behaviour's idle and walk wait for them.
+	if float(a.get("lock_t", 0.0)) > GS.play_time and not nm in ["hit", "attack", "death"]:
+		return
 	if not p.has_animation(nm):
-		nm = {"graze": "idle", "bedded": "idle", "alert": "idle", "hide": "idle", "hit": "", "attack": "run"}.get(nm, "idle")
+		# Art's names that differ: the cottontail hops to walk and freezes for alert; wolves sneak to stalk.
+		nm = {"walk": "hop", "alert": "freeze", "hide": "freeze", "stalk": "sneak"}.get(nm, nm) if p.has_animation({"walk": "hop", "alert": "freeze", "hide": "freeze", "stalk": "sneak"}.get(nm, "")) else nm
+	if not p.has_animation(nm):
+		nm = {"graze": "idle", "bedded": "idle", "alert": "idle", "hide": "idle", "hit": "", "attack": "run", "sneak": "walk", "hop": "walk"}.get(nm, "idle")
 		if nm == "" or not p.has_animation(nm):
 			return
+	# clips.json: play walk and run at game speed / authored speed (art's wave 1 notes).
+	var cl: Dictionary = a.get("clips", {}).get(nm, {})
+	if cl.has("authored_speed_mps") and nm in ["walk", "run", "hop", "sneak"] and a.has("v"):
+		speed = clampf(float(a.v) / maxf(float(cl.authored_speed_mps), 0.1), 0.4, 2.5)
+	if nm in ["hit", "attack"]:
+		a.lock_t = GS.play_time + p.get_animation(nm).length
+		p.speed_scale = 1.0
+		p.play(nm, 0.08)
+		p.seek(0.0, true)
+		return
 	p.speed_scale = speed
 	if p.current_animation != nm:
 		p.play(nm, 0.2)
@@ -628,6 +701,11 @@ func _alive_member(g: Dictionary):
 func _noise() -> float:
 	var nm: Dictionary = _enc.get("noise", {}).get("player_speed_multiplier", {})
 	var hs := Vector2(target.velocity.x, target.velocity.z).length()
+	var crouch := float(_enc.get("noise", {}).get("crouch_if_added", 0.5)) if target.crouching else 1.0
+	return _noise_by_speed(nm, hs) * crouch
+
+
+func _noise_by_speed(nm: Dictionary, hs: float) -> float:
 	if hs < 0.3:
 		return float(nm.get("still", 0.6))
 	if hs < 2.0:
@@ -653,6 +731,7 @@ func _alert_group(g: Dictionary, quick := false) -> void:
 		if b.state in ["dead", "flee", "charge"]:
 			continue
 		var hold: Array = b.s.get("alert_hold_s", [1, 2])
+		b.aware_t = GS.play_time
 		b.state = "alert"
 		b.t = _rng.randf_range(float(hold[0]), float(hold[1])) * (0.2 if quick else 1.0) + _rng.randf() * 0.5
 
@@ -661,7 +740,9 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 	if not is_instance_valid(a.node) or a.state == "dead":
 		return
 	var n: Node3D = a.node
-	if float(a.bleed) > 0.0:       # wounds bleed: 1 hp/s for every 10 damage
+	if float(a.bleed) > 0.0 and float(a.bleed_t) > 0.0:   # wounds bleed 1 hp/s per 10 damage, for 20 s
+		if (a.spears as Array).is_empty():
+			a.bleed_t = float(a.bleed_t) - delta
 		a.hp = float(a.hp) - float(a.bleed) * delta
 		if float(a.hp) <= 0.0:
 			_die(a)
@@ -669,7 +750,9 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 	var s: Dictionary = a.s
 	var sp: Dictionary = s.get("speeds", {})
 	var walk_v := float(sp.get("walk", 1.3))
-	var run_v := float(sp.get("run", 8.0))
+	var run_v := float(sp.get("run", 8.0)) * (0.6 if a.get("limp", false) else 1.0)
+	if not (a.spears as Array).is_empty() and String(s.get("size_class", "medium")) == "medium":
+		run_v *= 0.85
 	var p := n.position
 	var to_p := Vector3(pp.x - p.x, 0, pp.z - p.z)
 	var d := to_p.length()
@@ -800,6 +883,7 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 		return
 	n.position.x = np.x
 	n.position.z = np.y
+	a.v = speed
 	n.rotation.y = lerp_angle(n.rotation.y, atan2(-dir.x, -dir.y), clampf(delta * 5.0, 0, 1))
 	if speed > walk_v * 1.8:
 		_play(a, "run", clampf(speed / maxf(run_v, 1.0), 0.6, 1.6))
@@ -843,32 +927,180 @@ func _attack_player(a: Dictionary) -> void:
 	if a.id == "mastodon" and a.male:
 		dmg = 60.0
 	a.atk_t = float(atk.get("cooldown_s", 2.0))
-	var blocking: bool = actions != null and actions.vm != null and actions.vm.blocking
-	GS.hurt(dmg * (0.5 if blocking else 1.0), "The %s hits you%s" % [String(a.s.get("name", a.id)).to_lower(), " (you block half)" if blocking else ""])
 	_play(a, "attack")
+	# The blow lands on the clip's hit frame (clips.json), and only if you're still there: in reach on the
+	# ground and at its height (Joe: wolves hit him while he hovered 38 m up).
+	var cl: Dictionary = a.get("clips", {}).get("attack", {})
+	var delay := float(cl.get("hit_frame", 10)) / 30.0
+	await get_tree().create_timer(delay).timeout
+	if a.state == "dead" or not is_instance_valid(a.node) or not is_instance_valid(target):
+		return
+	var n: Node3D = a.node
+	# Dregs enemy.gd _strike(): decide the hit when the blow LANDS: horizontal reach, height (1.8 m; a bear
+	# on its hind legs 2.5 m) and the player in front of it (75 deg). Never at the wind-up.
+	var dp := target.global_position - n.global_position
+	var reach := maxf(float(a.len) * 0.6, 1.6) + 0.5
+	var hmax := 2.5 if a.id in ["short_faced_bear", "black_bear", "mastodon", "ground_sloth"] else 1.8
+	var fwd := -n.global_transform.basis.z
+	var flat := Vector2(dp.x, dp.z)
+	if flat.length() > reach or absf(dp.y) > hmax or target.flying or target.hovering:
+		return
+	if flat.length() > 0.3 and absf(Vector2(fwd.x, fwd.z).normalized().angle_to(flat.normalized())) > deg_to_rad(75.0):
+		return
+	var name_s := String(a.s.get("name", a.id)).to_lower()
+	var vm = actions.vm if actions != null else null
+	if vm != null and vm.blocking and target.guard_broken <= 0.0:
+		# Driftwright's guard (hurt_from): only blows from in front (dot > 0.35, about +-70 deg).
+		var look := -target.camera.global_transform.basis.z
+		var from := n.global_position - target.global_position
+		from.y = 0
+		look.y = 0
+		if look.normalized().dot(from.normalized()) > 0.35:
+			if vm.parrying():
+				# Parry: the guard went up inside 0.22 s. Costs nothing and staggers the animal for 1.4 s.
+				Sfx.play("block", 0.0, 1.35)
+				GS.say("Parried!", Color(1, 0.85, 0.3))
+				a.atk_t = maxf(float(a.atk_t), 1.4)
+				a.lock_t = GS.play_time + 1.4
+				_play(a, "hit")
+				var pivot := n.get_node_or_null("Pivot") as Node3D
+				if pivot:
+					var tw := pivot.create_tween()
+					tw.tween_property(pivot, "rotation:x", pivot.rotation.x + 0.4, 0.12)
+					tw.tween_property(pivot, "rotation:x", pivot.rotation.x, 0.35)
+				return
+			var g: Array = vm.guard()
+			var cost := dmg * (1.0 - float(g[1])) * float(g[0])
+			if GS.stamina >= cost:
+				GS.spend_stamina(cost)
+				Sfx.play("block", -2.0)
+				target.add_shake(0.25)
+				GS.hurt(dmg * float(g[1]), "You block the %s" % name_s if float(g[1]) * dmg >= 1.0 else "")
+				return
+			# Not enough stamina: the guard breaks and the rest leaks through. 1.2 s at 60%, no blocking.
+			var held := GS.stamina / maxf(float(g[0]), 0.01)
+			GS.spend_stamina(GS.stamina)
+			GS.say("GUARD BROKEN", Color(1, 0.5, 0.3))
+			vm.blocking = false
+			target.guard_broken = 1.2
+			Sfx.at("hit_flesh", target.global_position + Vector3(0, 1.2, 0), -3.0, 0.8)
+			GS.hurt(maxf(dmg - held, dmg * float(g[1])), "The %s breaks your guard" % name_s)
+			return
+	Sfx.at("hit_flesh", target.global_position + Vector3(0, 1.2, 0), -3.0, 0.8)
+	GS.hurt(dmg, "The %s hits you" % name_s)
 
 
 # --- Hunting ---------------------------------------------------------------------------------
 
-## A swing landed on an animal (spec tool damage; the digging stick does none).
-func hit_animal(body: Object, held: String, _at: Vector3) -> void:
+const ZONE_MULT := {"vitals": 2.0, "head": 1.5, "body": 1.0, "legs": 0.6}
+const FAMILY := {"whitetail_deer": "cervid", "elk": "cervid", "caribou": "cervid", "flat_headed_peccary": "suid",
+	"vero_tapir": "suid", "gray_wolf": "canid", "wolf": "canid", "dire_wolf": "canid", "gray_fox": "canid",
+	"jaguar": "felid", "short_faced_bear": "ursid", "black_bear": "ursid", "mastodon": "proboscidean",
+	"ground_sloth": "sloth", "giant_beaver": "rodent", "beautiful_armadillo": "armadillo"}
+static var show_zones := false             # F7: draw every animal's hit zones
+
+
+## Hit zones (creature design hit-zones.md), in the animal's own space (it faces -Z): shapes in body units,
+## H = shoulder height, L = torso length. Spheres [centre, r]; capsules [a, b, r]; the body is a box.
+func _zones(a: Dictionary) -> Dictionary:
+	var h := float(a.h)
+	var length := float(a.len)
+	var H := h * 0.85
+	var L := length * 0.62
+	var fam: Dictionary = a.s.get("_radii", {})
+	var radii: Dictionary = _radii_for(a.id)
+	var front := -L * 0.5
+	var w := maxf(H * 0.5, 0.12)
+	var z := {}
+	z["body"] = AABB(Vector3(-w * 0.5, H * 0.5, front), Vector3(w, H * 0.55, L))
+	z["head"] = [Vector3(0, H * 0.9, front), Vector3(0, h * 0.85, -length * 0.5), float(radii.head) * H + 0.03]
+	if float(a.max_hp) >= 10.0:
+		z["vitals"] = [Vector3(0, H * 0.65, front + 0.3 * L), float(radii.vitals) * H + 0.02]
+		var legs := []
+		for sx in [-1.0, 1.0]:
+			for sz in [front + L * 0.12, front + L * 0.88]:
+				legs.append([Vector3(sx * w * 0.35, H * 0.5, sz), Vector3(sx * w * 0.35, 0.02, sz), float(radii.legs) * H + 0.02])
+		z["legs"] = legs
+	return z
+
+
+func _radii_for(id: String) -> Dictionary:
+	var r: Dictionary = _hz.get("radii_in_H", {}).get(FAMILY.get(id, "cervid"), {"vitals": 0.13, "head_neck": 0.1, "legs": 0.06})
+	return {"vitals": float(r.get("vitals", 0.13)), "head": float(r.get("head_neck", 0.1)), "legs": float(r.get("legs", 0.06))}
+
+
+static func _seg_dist(p: Vector3, a: Vector3, b: Vector3) -> float:
+	var ab := b - a
+	var t := clampf((p - a).dot(ab) / maxf(ab.length_squared(), 1e-6), 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+
+## Which zone a point (world) is in: vitals, then head and neck, then legs, then body (the spec's order).
+func zone_at(a: Dictionary, world: Vector3) -> String:
+	var pivot := (a.node as Node3D).get_node_or_null("Pivot") as Node3D
+	var local := (pivot if pivot else a.node as Node3D).global_transform.affine_inverse() * world
+	var z := _zones(a)
+	var tol := 0.07
+	if z.has("vitals") and local.distance_to(z.vitals[0]) < float(z.vitals[1]) + tol:
+		return "vitals"
+	if _seg_dist(local, z.head[0], z.head[1]) < float(z.head[2]) + tol:
+		return "head"
+	if z.has("legs"):
+		for l in z.legs:
+			if local.y < float(a.h) * 0.85 * 0.5 and _seg_dist(local, l[0], l[1]) < float(l[2]) + tol:
+				return "legs"
+	return "body"
+
+
+## Unaware animals take x1.5 (creature design's list): resting, grazing, wandering; not alert, fleeing,
+## stalking, charging, wounded, or alarmed in the last 60 s.
+func _unaware(a: Dictionary) -> bool:
+	if a.get("wounded", false) or GS.play_time - float(a.get("aware_t", -1000.0)) < 60.0:
+		return false
+	return String(a.state) in ["graze", "bedded", "walk", "hide"]
+
+
+## A blow or a thrown spear landed on an animal. `dmg` is the weapon's damage after charge and range; the
+## zone and the unaware bonus are applied here. `from` is where the blow came from (for knockback).
+func hit_animal(body: Object, held: String, at: Vector3, dmg := -1.0, from := Vector3.INF) -> Dictionary:
 	var a: Dictionary = _by_body.get(body.get_instance_id(), {})
 	if a.is_empty() or a.state == "dead":
-		return
-	var dmg := float(Items.tool_stats(held).get("damage", 2))
+		return {}
+	if dmg < 0.0:
+		dmg = float(Items.tool_stats(held).get("damage", 2))
 	if held == "digging_stick" or dmg <= 0.0:
 		GS.say("The digging stick isn't a weapon", Color(1, 0.6, 0.4))
-		return
-	if a.id == "beautiful_armadillo":
-		dmg *= 0.4               # its shell takes 60% of hits on the back
-	a.hp = float(a.hp) - dmg
-	a.bleed = float(a.bleed) + dmg / 10.0
-	_play(a, "hit")
-	if float(a.hp) <= 0.0:
+		return {}
+	var zone := zone_at(a, at)
+	var mult := float(ZONE_MULT.get(zone, 1.0))
+	if a.id == "mastodon" and zone == "head":
+		mult = 0.5                 # thick skull and tusks
+	var unaware := _unaware(a)
+	if unaware:
+		mult *= 1.5
+	if a.id == "beautiful_armadillo" and zone in ["body", "vitals"] and at.y > (a.node as Node3D).global_position.y + float(a.h) * 0.5 \
+			and not held in ["hammerstone", "hafted_hammerstone"]:
+		mult *= 0.6                # the shell, unless clubbed
+	var total := dmg * mult
+	if float(a.max_hp) < 10.0 and (a.id == "passenger_pigeon" or held == "stone"):
+		total = float(a.hp)        # any hit kills a pigeon; a stone kills a cottontail
+	a.hp = float(a.hp) - total
+	a.bleed = float(a.bleed) + total / 10.0
+	a.bleed_t = 20.0
+	a.wounded = true
+	a.aware_t = GS.play_time
+	if zone == "legs":
+		a.limp = true
+	var kill := float(a.hp) <= 0.0
+	_hit_feel(a, at, from, total, kill)
+	if kill:
 		_die(a)
 		GS.say("You brought down the %s" % String(a.s.get("name", a.id)).to_lower(), Color(0.95, 0.85, 0.5))
-		return
+		return {"zone": zone, "kill": true, "a": a}
+	_play(a, "hit")
 	var g: Dictionary = a.group
+	for b in g.members:
+		b.aware_t = GS.play_time
 	var role := String(a.s.get("role", "prey"))
 	if a.id in PREDATORS or a.id in GIANTS or role.begins_with("defensive") or (a.id == "elk" and a.male):
 		a.state = "charge"
@@ -878,6 +1110,88 @@ func hit_animal(body: Object, held: String, _at: Vector3) -> void:
 			if b.state != "dead":
 				b.state = "flee"
 				b.t = _rng.randf_range(10, 16)
+	return {"zone": zone, "kill": false, "a": a}
+
+
+## Hits you can feel (Driftwright): the sound, blood, a squash and a shove on the animal, the hit marker,
+## and a hitstop that grows with the blow.
+func _hit_feel(a: Dictionary, at: Vector3, from: Vector3, dmg: float, kill: bool) -> void:
+	var n: Node3D = a.node
+	Sfx.at("hit_flesh", at, 0.0, 1.0 if dmg < 20.0 else 0.8)
+	var dir := (at - from) if from != Vector3.INF else (at - target.global_position)
+	dir.y = 0.0
+	dir = dir.normalized() if dir.length() > 0.01 else Vector3.FORWARD
+	Sfx.blood(at, -dir + Vector3(0, 0.6, 0), clampf(dmg / 15.0, 0.6, 2.0))
+	GS.hit_landed.emit(kill)
+	var pivot := n.get_node_or_null("Pivot") as Node3D
+	if pivot:
+		var tw := pivot.create_tween()
+		tw.tween_property(pivot, "scale", Vector3(1.08, 0.92, 1.08), 0.05)
+		tw.tween_property(pivot, "scale", Vector3.ONE, 0.15)
+	if not kill and float(a.len) < 3.0:
+		var shove := dir * clampf(dmg / 40.0, 0.1, 0.45)
+		var tw2 := n.create_tween()
+		tw2.tween_property(n, "position", n.position + shove, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+## F7: show or hide every animal's hit zones.
+func toggle_zones() -> void:
+	show_zones = not show_zones
+	for g in _groups:
+		for a in g.members:
+			_draw_zones(a)
+	GS.say("Hit zones %s (F7)" % ("shown" if show_zones else "hidden"), Color(0.85, 0.9, 1.0))
+
+
+func _draw_zones(a: Dictionary) -> void:
+	if not is_instance_valid(a.node):
+		return
+	var pivot := (a.node as Node3D).get_node_or_null("Pivot") as Node3D
+	var old := pivot.get_node_or_null("Zones")
+	if old:
+		old.free()
+	if not show_zones:
+		return
+	var root := Node3D.new()
+	root.name = "Zones"
+	pivot.add_child(root)
+	var z := _zones(a)
+	var col := {"vitals": Color(1, 0.1, 0.1, 0.45), "head": Color(1, 0.6, 0.1, 0.45), "legs": Color(0.2, 0.5, 1, 0.4), "body": Color(0.3, 1, 0.3, 0.25)}
+	var add := func(mesh: Mesh, xf: Transform3D, c: Color):
+		var mi := MeshInstance3D.new()
+		mi.mesh = mesh
+		var m := StandardMaterial3D.new()
+		m.albedo_color = c
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.no_depth_test = true
+		mi.material_override = m
+		mi.transform = xf
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(mi)
+	var bx := BoxMesh.new()
+	var bb: AABB = z.body
+	bx.size = bb.size
+	add.call(bx, Transform3D(Basis.IDENTITY, bb.get_center()), col.body)
+	var caps := [[z.head, col.head]]
+	if z.has("legs"):
+		for l in z.legs:
+			caps.append([l, col.legs])
+	for c in caps:
+		var seg: Array = c[0]
+		var p0: Vector3 = seg[0]
+		var p1: Vector3 = seg[1]
+		var cm := CapsuleMesh.new()
+		cm.radius = float(seg[2])
+		cm.height = p0.distance_to(p1) + float(seg[2]) * 2.0
+		var y := (p1 - p0).normalized()
+		var x := y.cross(Vector3.FORWARD if absf(y.z) < 0.9 else Vector3.RIGHT).normalized()
+		add.call(cm, Transform3D(Basis(x, y, x.cross(y)), (p0 + p1) * 0.5), c[1])
+	if z.has("vitals"):
+		var sm := SphereMesh.new()
+		sm.radius = float(z.vitals[1])
+		sm.height = sm.radius * 2.0
+		add.call(sm, Transform3D(Basis.IDENTITY, z.vitals[0]), col.vitals)
 
 
 func _die(a: Dictionary) -> void:
@@ -917,6 +1231,13 @@ func butcher(body: Object, player: TestWalker) -> void:
 	if player.global_position.distance_to(from) > 1.0:
 		GS.say("Butchering stopped", Color(1, 0.6, 0.4))
 		return
+	# Spears stuck in it come out first (creature design).
+	var ns := (a.spears as Array).size()
+	if ns > 0:
+		var left0 := GS.add_item("throwing_spear", ns)
+		if left0 > 0:
+			GS.dropped.emit("throwing_spear", left0)
+		GS.say("+%d Throwing Spear (pulled from the carcass)" % ns, Color(0.8, 0.95, 0.75))
 	var drops: Dictionary = a.s.get("drops", {})
 	var small := size == "small"
 	for id in drops:

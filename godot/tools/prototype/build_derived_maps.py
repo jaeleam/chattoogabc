@@ -64,7 +64,11 @@ def main():
     tb = cv2.blur(t8, (9, 9))
     # Saplings come up at edges and in openings: some trees nearby, but not a closed canopy.
     edge = np.clip(1.0 - np.abs(tb - 35.0) / 35.0, 0, 1) * (tb > 3)
-    r8, w8b, s8 = pool8(bank.astype(np.uint8)), pool8(wet.astype(np.uint8)), (edge * 255).astype(np.uint8)
+    # Standing saplings: map-data's own layer now (cfa33d0): pickups B channel x 0.1 = saplings per 100 m2, 4 m grid.
+    # Stored as the raw B value averaged over each 8 m cell.
+    ph, pw = p.shape[0] // 2, p.shape[1] // 2
+    s8 = p[: ph * 2, : pw * 2, 0].reshape(ph, 2, pw, 2).mean(axis=(1, 3)).round().astype(np.uint8)
+    r8, w8b = pool8(bank.astype(np.uint8)), pool8(wet.astype(np.uint8))
     hh = min(r8.shape[0], s8.shape[0]); ww = min(r8.shape[1], s8.shape[1])
     np.stack([r8[:hh, :ww], w8b[:hh, :ww], s8[:hh, :ww]], axis=-1).astype(np.uint8).tofile(f"{out}/gather_8m.bin")
     json.dump({"gather_8m": [ww, hh], "no_grass_2m": [kc.shape[1], kc.shape[0]], "keep_clear_4m": [w4, h4], "pickups_8m": [w8, h8],

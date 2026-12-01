@@ -50,7 +50,28 @@
    "anchor_snap_chance": 0.7,
    "anchor_snap_radius_m": 120,
    "spawn_tick_s": 2.0,
-   "empty_pool_fallback": "if the zone gives no species, use the region's list instead of skipping the attempt"
+   "empty_pool_fallback": "if the zone gives no species, use the region's list instead of skipping the attempt",
+   "unbuilt_species": "caribou, gray wolf, black bear and tapir stay out of spawns until their real models are rigged (Joe: no stand-ins)"
+  },
+  "water": {
+   "springs": "read every feature of type 'spring' from chattooga_fauna.json (map-data cfa33d0: the 7 real GNIS springs plus Beech Spring, each named). Don't hard-code positions",
+   "spring_hub_radius_m": 200,
+   "spring_hub_weight": {
+    "grazers_and_browsers_dawn_dusk": 1.3,
+    "jaguar_night": 1.3
+   },
+   "hub_applies_to": "the ambient layer only; the director ignores hubs and places by the player's heading",
+   "cap_per_spring": "at most 2 groups within 250 m of a spring (its resident plus one), and only one of them a large herd (elk or mastodons)",
+   "paired_springs": "springs closer than 800 m share one hub and one cap: Gamble + Hair (621 m) and Blowing + Beech (627 m). One resident between them, at one spring at dawn and the other at dusk",
+   "residents": "one resident group per hub, 6 in all: Blowing/Beech (deer; no herd or mastodons in the first 20 minutes, safe start), Gamble/Hair (elk), Hemphill (deer), Knox (mastodon family: lick 350 m away), Perennial (deer or elk), Marble (elk). A player who goes back finds animals there",
+   "drink_anywhere": "drinking also uses any stream, ford (8 now) or slough within 150 m, so animals aren't pulled to the 8 springs to drink",
+   "anchor_one_group": "each anchor (spring, ford, lick, grazing ground, den) hosts one group at a time; a second spawn snaps to the next-nearest anchor or stays where it rolled",
+   "start_spring": "Beech Spring keeps the safe-start rule: prey only for the first 20 minutes",
+   "licks": "mineral licks stay anchors wherever map-data puts them (the Blowing Spring lick is 184 m from the spring and counts toward its cap)"
+  },
+  "spacing": {
+   "min_between_groups_m": 120,
+   "director_no_repeat": "don't stage within 150 m of an existing group, or within 150 m of the last staged spot in the past 3 minutes"
   },
   "director": {
    "nudge_after_s": 75,
@@ -392,6 +413,290 @@
    "why": "once built"
   }
  ],
+ "hunting": {
+  "hit_zones": {
+   "vital": {
+    "where": "heart and lungs, just behind the front leg",
+    "damage_x": 2.0
+   },
+   "head_neck": {
+    "damage_x": 1.5
+   },
+   "body": {
+    "damage_x": 1.0
+   },
+   "leg": {
+    "damage_x": 0.6,
+    "effect": "limps: run speed x0.6 for the rest of its life (systems design's rule, adopted)"
+   }
+  },
+  "bleed": {
+   "per_10_damage_hp_s": 1.0,
+   "lasts_s": 20,
+   "stuck_spear": "the 20 s clock is paused while a spear is stuck in the wound: it keeps the wound open",
+   "trail": "a blood decal every 3 m while bleeding; wounded prey run 150-250 m, then stop and stand or bed down"
+  },
+  "deer_with_a_tier1_spear": [
+   "A doe has 45 hp; a wooden spear does 14 (thrown damage is systems design's number; these use 14).",
+   "Vital hit: 28 damage, then 2.8 hp/s for 20 s = dead in about 6 s, 50-80 m away. One good throw from cover, then a short track.",
+   "Body hit: 14 damage, then 1.4 hp/s for 20 s = 42 total. The doe survives on 3 hp and beds down after 150-250 m. Follow the blood and finish it.",
+   "Leg hit: 8 damage and it limps for good (x0.6 speed): you can catch it in thick cover.",
+   "What makes it hard: getting inside throwing range (deer notice you at 60 m and run at 30 m), and the alert pause is your only window. Approach from cover, walk don't jog, and catch them grazing or bedded.",
+   "Bucks have 55 hp: a vital hit still kills, a body hit needs two."
+  ],
+  "tier1_methods": {
+   "thrown_spear": "every animal; the main tier 1 hunting weapon once throwing is in (systems design)",
+   "thrown_stone": "any stone pickup, 6 damage, short range: kills cottontails and pigeons, stuns turkeys for 2 s",
+   "proposed_rabbit_stick": "for systems design: a curved throwing stick (tier 1, 1 sapling or branch). Spins flat, 8 damage, wide hit; the classic small-game tool",
+   "proposed_deadfall": "for systems design: a figure-4 deadfall (sticks and a flat stone), no cordage needed. Set on a game trail, it catches a cottontail or armadillo overnight. The tier 2 snare replaces it",
+   "by_hand": "armadillos can be grabbed if you reach one before it bolts; fish in shallow spring runs can be grabbed or pinned"
+  },
+  "tier1_targets": [
+   "cottontail",
+   "wild turkey",
+   "passenger pigeon",
+   "beautiful armadillo",
+   "giant beaver (on land)",
+   "white-tailed deer (hard)",
+   "fish (shallows)"
+  ]
+ },
+ "hit_zones": {
+  "quadruped": {
+   "vitals": "sphere; centre x 0.30 (just behind the front leg), y 0.65; radius per family below",
+   "head_neck": "capsule from the top front of the chest (x 0, y 0.9) along the neck to the nose; radius per family",
+   "body": "box over the torso: x 0 to 1, y 0.5 to 1.0, full width",
+   "legs": "4 capsules from the body's underside (y 0.5) to the feet; radius per family"
+  },
+  "radii_in_H": {
+   "cervid": {
+    "vitals": 0.13,
+    "head_neck": 0.09,
+    "legs": 0.05
+   },
+   "suid": {
+    "vitals": 0.15,
+    "head_neck": 0.14,
+    "legs": 0.07
+   },
+   "canid": {
+    "vitals": 0.12,
+    "head_neck": 0.12,
+    "legs": 0.06
+   },
+   "felid": {
+    "vitals": 0.12,
+    "head_neck": 0.13,
+    "legs": 0.07
+   },
+   "ursid": {
+    "vitals": 0.14,
+    "head_neck": 0.14,
+    "legs": 0.09
+   },
+   "proboscidean": {
+    "vitals": 0.1,
+    "head_neck": 0.2,
+    "legs": 0.12
+   },
+   "sloth": {
+    "vitals": 0.12,
+    "head_neck": 0.12,
+    "legs": 0.09
+   },
+   "rodent": {
+    "vitals": 0.16,
+    "head_neck": 0.16,
+    "legs": 0.08
+   },
+   "armadillo": {
+    "vitals": 0.16,
+    "head_neck": 0.14,
+    "legs": 0.07
+   }
+  },
+  "bird_large": "turkey: head sphere (radius 0.06 H at the head) x1.5; vitals sphere at the breast (radius 0.12 H) x2; body ellipsoid x1; legs capsules x0.6",
+  "tiny": "animals under 10 hp (cottontail, pigeon): head and body only, no legs or vitals. Any hit kills a pigeon; a stone at any charge kills a cottontail",
+  "priority": "where shapes overlap, the hit counts as vitals, then head and neck, then legs, then body",
+  "attach": "at import, parent each shape to the skeleton bone nearest its centre in the rest pose (BoneAttachment3D), so it follows the animation. Don't go by bone names: Tripo's names differ between animals (limb chains are numbered differently, and many bones are just 'bone_21')",
+  "debug": "a debug toggle that draws the shapes, so Joe and the build can check them on each model",
+  "overrides": {
+   "mastodon": "head x0.5, not x1.5: a thick skull and tusks. Vitals stay x2",
+   "beautiful_armadillo": "a shell zone over the top half of the body: x0.6 from spears and stones; blunt melee (hammerstone, hafted hammerstone) does full damage, so clubbing works",
+   "ground_sloth": "H is hip height; the shapes follow the bones when it browses upright, so the vitals face the player when it rears"
+  }
+ },
+ "awareness": {
+  "fits": "Yes, the unaware x1.5 rule fits, with these states counted as unaware",
+  "unaware": [
+   "rest and bedded (until it flushes)",
+   "graze, forage, drink",
+   "wander and travel",
+   "the armadillo inside its short sight range until it notices"
+  ],
+  "aware": [
+   "alert (the stare-and-stamp pause; this is when most throws happen, so they get x1.0)",
+   "flee and look-back",
+   "defend, display, charge, attack",
+   "predators stalking or shadowing the player (they're hunting you)",
+   "the cottontail's freeze (its alert)",
+   "wounded animals, for the rest of their life",
+   "any animal for 60 s after it last fled or was alarmed"
+  ],
+  "herd": "shared alarm: once one member is aware, the whole group is within 0.5 s",
+  "timing": "use the target's state at the moment the projectile hits, not at release",
+  "one_hit": "the bonus applies only to the hit that lands while unaware; that hit makes the animal aware"
+ },
+ "stuck_spear": {
+  "attach": "parent the spear to the bone nearest the hit point (the same nearest-bone rule as the hit zones), keeping the hit position and angle; 25-35% of its length buried",
+  "effects": [
+   "while stuck, the bleed clock is paused (the wound stays open)",
+   "medium animals run at x0.85 while dragging a spear; large and megafauna don't slow",
+   "the stuck spear marks which animal in a herd is wounded"
+  ],
+  "falling_out": "each 50 m a medium or large animal runs through brush or forest, 25% chance the spear falls out: it lies on the blood trail as a clue, and the bleed clock resumes. Small game is pinned and dies anyway",
+  "max": "up to 3 spears per animal",
+  "persistence": "an animal carrying the player's spear doesn't despawn while the player is within 800 m, and its blood decals last 10 minutes. If it leaves the simulation alive anyway, the spear drops at its last position (systems design's rule)",
+  "death": "the spear stays in the carcass and comes out as the first butchering step (or lies by it, per systems design)"
+ },
+ "field_skinning": {
+  "confirmed": "Yes: the hide scraper is the field skinning edge for small and medium kills",
+  "speed": "butchering a medium kill with the scraper takes x1.25 the time (25 s for a deer); the knife is x1.0",
+  "large": "large needs the knife, megafauna the knife and flint axe, as systems design's table says. Systems design: please rename 'huge' to 'megafauna' to match this spec"
+ },
+ "small_game_candidates": [
+  {
+   "id": "gray_squirrel",
+   "name": "Gray squirrel",
+   "where": "beech and oak forest (parkland, hardwood groves)",
+   "tier1": "thrown stone or rabbit stick",
+   "drops": "meat 1, small pelt",
+   "why": "the most common small game in a beech-oak forest; constant movement helps sightings"
+  },
+  {
+   "id": "ruffed_grouse",
+   "name": "Ruffed grouse",
+   "where": "closed and mixed forest, plateau",
+   "tier1": "thrown stick or stone at a flush",
+   "drops": "meat 1, feathers 4",
+   "why": "a loud flush underfoot; plateau forests"
+  },
+  {
+   "id": "raccoon",
+   "name": "Raccoon",
+   "where": "creeks, bottomland, sloughs",
+   "tier1": "spear; trees itself when chased",
+   "drops": "meat 2, pelt (ringed tail)",
+   "why": "night camp raider; fur for hats and trim"
+  },
+  {
+   "id": "muskrat",
+   "name": "Muskrat",
+   "where": "marsh, sloughs, Summerville Bottoms",
+   "tier1": "spear at the bank; deadfall",
+   "drops": "meat 1, small dense pelt",
+   "why": "small fur source in the swamp region"
+  },
+  {
+   "id": "box_turtle",
+   "name": "Eastern box turtle",
+   "where": "forest floor and edges",
+   "tier1": "pick up by hand",
+   "drops": "meat 1, shell (bowl, rattle)",
+   "why": "the easiest food in the game; a shell container"
+  },
+  {
+   "id": "waterfowl",
+   "name": "Waterfowl (wood duck, mallard, Canada goose)",
+   "where": "marsh, sloughs, the river (map-data already lists waterfowl for the Bottoms)",
+   "tier1": "thrown stick at a take-off; tier 2 arrows",
+   "drops": "meat 1-3, feathers 6-10, down",
+   "why": "map-data's Summerville Bottoms plan already includes them"
+  }
+ ],
+ "fish": {
+  "rules": {
+   "where": "fish spawn in water from map-data's streams (by stream order), swamps and sloughs; most around fords, spring runs, pools below falls (Pour-off Falls) and sloughs",
+   "behaviour": "visible as shapes in clear creeks; scatter if the player comes within 5 m at a jog or 3 m at a walk, then settle back after 10-20 s. Bottom fish (catfish, bullhead, eel) are only out at night or in murky water",
+   "drops": "meat 1-3 portions, small bones (gorge hooks, needles); gar also gives scales",
+   "art": "simple swim-loop and flop clips; fish can be vertex-animated (no rig)"
+  },
+  "species": [
+   {
+    "id": "brook_trout",
+    "name": "Brook trout",
+    "water": "cold plateau creeks and spring runs (order 1-2); late-glacial cold water",
+    "size_m": 0.25,
+    "meat": 1,
+    "tier1": "grab or pin in shallow runs",
+    "tier2": "pole and gorge hook"
+   },
+   {
+    "id": "redhorse",
+    "name": "Redhorse sucker",
+    "water": "river and creek runs; schools at springs and fords",
+    "size_m": 0.5,
+    "meat": 2,
+    "tier1": "spear in riffles at fords",
+    "tier2": "pole, weir"
+   },
+   {
+    "id": "redeye_bass",
+    "name": "Redeye (Coosa) bass",
+    "water": "rocky creek pools",
+    "size_m": 0.3,
+    "meat": 1,
+    "tier1": "spear in pools",
+    "tier2": "pole and gorge hook"
+   },
+   {
+    "id": "redbreast_sunfish",
+    "name": "Redbreast sunfish",
+    "water": "creeks, slow pools",
+    "size_m": 0.18,
+    "meat": 1,
+    "tier1": "grab in shallows",
+    "tier2": "pole"
+   },
+   {
+    "id": "channel_catfish",
+    "name": "Channel catfish",
+    "water": "the river's deep pools and backwaters",
+    "size_m": 0.6,
+    "meat": 3,
+    "tier1": "no (deep water)",
+    "tier2": "pole with bait at night"
+   },
+   {
+    "id": "bullhead",
+    "name": "Brown bullhead",
+    "water": "sloughs and marsh",
+    "size_m": 0.3,
+    "meat": 1,
+    "tier1": "grab in the mud at low water",
+    "tier2": "pole"
+   },
+   {
+    "id": "longnose_gar",
+    "name": "Longnose gar",
+    "water": "sloughs and river backwaters (Summerville Bottoms)",
+    "size_m": 1.0,
+    "meat": 3,
+    "tier1": "spear when it basks at the surface",
+    "tier2": "pole",
+    "extra": "hard diamond scales: arrow points and ornaments"
+   },
+   {
+    "id": "american_eel",
+    "name": "American eel",
+    "water": "the river and larger creeks, under rocks",
+    "size_m": 0.8,
+    "meat": 3,
+    "tier1": "grab under rocks at night",
+    "tier2": "pole, eel pot"
+   }
+  ]
+ },
  "items": {
   "meat": "raw meat portion (~0.5 kg); spoils; cook, dry or smoke",
   "fat": "fat/tallow portion; torches, waterproofing, cooking",
@@ -475,6 +780,13 @@
     ]
    },
    "size_class": "medium",
+   "materials": {
+    "covering": "hide",
+    "antler": "bucks",
+    "feathers": false,
+    "key": "sinew, bone, bladder: the tier 2 workhorse"
+   },
+   "hit_zone_family": "cervid",
    "drops": {
     "meat": [
      8,
@@ -570,6 +882,13 @@
     ]
    },
    "size_class": "large",
+   "materials": {
+    "covering": "hide",
+    "antler": "bulls",
+    "feathers": false,
+    "key": "big hide for tents; canine ivories"
+   },
+   "hit_zone_family": "cervid",
    "drops": {
     "meat": [
      20,
@@ -658,6 +977,13 @@
    },
    "not_built": true,
    "size_class": "large",
+   "materials": {
+    "covering": "pelt",
+    "antler": "both sexes",
+    "feathers": false,
+    "key": "warmest sleeping fur"
+   },
+   "hit_zone_family": "cervid",
    "drops": {
     "meat": [
      14,
@@ -751,7 +1077,14 @@
      "dust (throw dirt over back)"
     ]
    },
-   "size_class": "huge",
+   "size_class": "megafauna",
+   "materials": {
+    "covering": "hide",
+    "antler": false,
+    "feathers": false,
+    "key": "thick hide, tusk ivory, a lot of meat and fat"
+   },
+   "hit_zone_family": "proboscidean",
    "drops": {
     "meat": [
      80,
@@ -843,6 +1176,13 @@
     ]
    },
    "size_class": "medium",
+   "materials": {
+    "covering": "hide",
+    "antler": false,
+    "feathers": false,
+    "key": "tusks"
+   },
+   "hit_zone_family": "suid",
    "drops": {
     "meat": [
      5,
@@ -928,6 +1268,13 @@
    },
    "not_built": true,
    "size_class": "large",
+   "materials": {
+    "covering": "hide",
+    "antler": false,
+    "feathers": false,
+    "key": "thick hide"
+   },
+   "hit_zone_family": "suid",
    "drops": {
     "meat": [
      14,
@@ -1013,7 +1360,14 @@
      "sit_feed"
     ]
    },
-   "size_class": "huge",
+   "size_class": "megafauna",
+   "materials": {
+    "covering": "hide",
+    "antler": false,
+    "feathers": false,
+    "key": "great claws"
+   },
+   "hit_zone_family": "sloth",
    "drops": {
     "meat": [
      40,
@@ -1103,6 +1457,13 @@
     ]
    },
    "size_class": "medium",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "incisors (chisels), fat"
+   },
+   "hit_zone_family": "rodent",
    "drops": {
     "meat": [
      6,
@@ -1188,6 +1549,13 @@
    },
    "not_built": true,
    "size_class": "medium",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "wolf fur (hat)"
+   },
+   "hit_zone_family": "canid",
    "drops": {
     "meat": [
      4,
@@ -1270,6 +1638,13 @@
     ]
    },
    "size_class": "medium",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "wolf fur (hat)"
+   },
+   "hit_zone_family": "canid",
    "drops": {
     "meat": [
      5,
@@ -1356,6 +1731,13 @@
    },
    "glimpse": "director may stage a jaguar only as a glimpse: slinking away at 30-45 m, never as an attack",
    "size_class": "medium",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "prize pelt"
+   },
+   "hit_zone_family": "felid",
    "drops": {
     "meat": [
      6,
@@ -1436,7 +1818,14 @@
      "bite (attack 2)"
     ]
    },
-   "size_class": "huge",
+   "size_class": "megafauna",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "bear fur (mantle), claws, fat"
+   },
+   "hit_zone_family": "ursid",
    "drops": {
     "meat": [
      40,
@@ -1531,6 +1920,13 @@
    },
    "not_built": true,
    "size_class": "large",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "bear fur (mantle), fat"
+   },
+   "hit_zone_family": "ursid",
    "drops": {
     "meat": [
      16,
@@ -1617,6 +2013,13 @@
     ]
    },
    "size_class": "small",
+   "materials": {
+    "covering": "feathers",
+    "antler": false,
+    "feathers": true,
+    "key": "fletching"
+   },
+   "hit_zone_family": "bird_large",
    "drops": {
     "meat": [
      3,
@@ -1684,6 +2087,13 @@
    },
    "render_note": "flocks as MultiMesh or particles with vertex-animated flapping; one rigged bird only for close-ups and kills",
    "size_class": "small",
+   "materials": {
+    "covering": "feathers",
+    "antler": false,
+    "feathers": true,
+    "key": "food in bulk"
+   },
+   "hit_zone_family": "tiny",
    "drops": {
     "meat": [
      1,
@@ -1755,6 +2165,13 @@
     ]
    },
    "size_class": "small",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "trim fur"
+   },
+   "hit_zone_family": "canid",
    "drops": {
     "meat": [
      1,
@@ -1822,6 +2239,13 @@
    },
    "snare": "the tier 2 snare on game trails catches cottontails",
    "size_class": "small",
+   "materials": {
+    "covering": "pelt",
+    "antler": false,
+    "feathers": false,
+    "key": "rabbit skins (blanket strips)"
+   },
+   "hit_zone_family": "tiny",
    "drops": {
     "meat": [
      1,
@@ -1890,6 +2314,13 @@
     ]
    },
    "size_class": "small",
+   "materials": {
+    "covering": "shell",
+    "antler": false,
+    "feathers": false,
+    "key": "shell bowl"
+   },
+   "hit_zone_family": "armadillo",
    "drops": {
     "meat": [
      3,

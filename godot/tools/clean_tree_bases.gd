@@ -71,11 +71,25 @@ func _clean(n: String) -> void:
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
 			for f in mdt.get_face_count():
 				var drop := true
+				var pts := []
 				for k in 3:
-					var w := xf * mdt.get_vertex(mdt.get_face_vertex(f, k))
+					pts.append(xf * mdt.get_vertex(mdt.get_face_vertex(f, k)))
+				for w in pts:
 					if w.y > cut_y or Vector2(w.x - cx, w.z - cz).length() < cut_r:
 						drop = false
 						break
+				if not drop:
+					# Joe: a flat brown patch showed where the disc was cut. Inside the flare ring, drop the flat,
+					# upward-facing litter too; keep the trunk and the sloped root flare.
+					var nrm: Vector3 = (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized()
+					var low := true
+					var out_trunk := true
+					for w in pts:
+						if w.y > cut_y:
+							low = false
+						if Vector2(w.x - cx, w.z - cz).length() < trunk_r * 1.08:
+							out_trunk = false
+					drop = low and out_trunk and absf(nrm.y) > 0.75
 				if drop:
 					removed += 1
 					continue

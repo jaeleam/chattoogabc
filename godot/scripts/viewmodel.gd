@@ -1,43 +1,82 @@
 class_name Viewmodel
 extends Node3D
-## First-person hands, arms and what they hold (rework, Nov 30: Joe failed the first pass).
+## First-person hands, arms and what they hold (second rework, Nov 30 night, from Joe's playtest).
 ##
-## How it's built (the fix for "the arm moves but the tool doesn't follow"):
-##   * One pivot, _vm, in camera space. The held item is a child of the pivot itself, its length along the
-##     pivot's +Y with the grip at the pivot's origin, so it can only ever move with the hand.
-##   * The art's right hand sits on the pivot, its closed fist round the origin.
-##   * Arms (upper arm and forearm, with a bending elbow) are drawn every frame from shoulders just off the
-##     bottom corners of the view to each wrist, so there's always arm in view (Conan Exiles, Vermintide).
-##   * Swings use Driftwright's keyframed movesets (wind-up, strike, follow-through, recovery), with moves of
-##     our own per tool: the hammerstone lifts and smashes down; the hafted hammerstone swings wide from the
-##     side with the elbow bent; the digging stick digs; the spear thrusts (hold for a power thrust).
-##   * Bare hands idle as two raised fists. Right mouse blocks (fists, torch, hafted hammerstone).
-##   * The torch can go in either hand (H).
+## How it's built:
+##   * The ARMS are the survivor's own arms: the upper arm and forearm cut out of the third-person body mesh
+##     (same skin, same texture), on its own skeleton, posed every frame so the forearm runs straight out of
+##     each first-person hand's wrist and the upper arm reaches back to a shoulder below the view.
+##   * The HANDS are art's rigged first-person hands, tinted to the body's skin. The right hand is the right
+##     model and the left hand the left model (no mirrored right hand any more).
+##   * Every hand pose is "aimed": a grip point, the direction the thumb points along the haft, and the
+##     forearm toward its shoulder; so the back of the hand faces out and the wrist never bends wrong.
+##   * The held item is a child of the right-hand pivot (_vm), its haft along the pivot's +Y through the fist.
+##   * Swings use Driftwright's keyframed movesets; fists alternate hands; right mouse blocks.
 
 const HAND_SCALE := 1.25
 const FIST := Vector3(0.035, 0.085, 0.0)       # centre of the closed fist, in the hand model's space
-const WRIST := Vector3(0.0, 0.0, 0.0)          # the hand model's wrist
-# The hand in pivot space: fingers ahead (-Z), palm left, thumb up (+Y), so a haft held in the fist runs
-# along the pivot's +Y.
+# The right hand in pivot space: fingers ahead (-Z), palm toward -X, thumb up the haft (+Y), forearm +Z.
 const HAND_BASIS := Basis(Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(0, -1, 0))
-const MIRROR := Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
-const SHOULDER_R := Vector3(0.34, -0.62, 0.12)
-const SHOULDER_L := Vector3(-0.34, -0.62, 0.12)
-const UPPER := 0.33
-const FORE := 0.30
-const SKIN := Color(0.58, 0.42, 0.31)
+const MX := Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
+const MZ := Basis(Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, -1))
+const SHOULDER_R := Vector3(0.32, -0.6, 0.1)
+const SHOULDER_L := Vector3(-0.32, -0.6, 0.1)
+const BODY := "res://assets/models/characters/survivor_male_average_rigged.glb"
+const ARM_SCALE := 1.85                        # the body model is about 1 m tall
+const FP_FOREARM := 0.13                       # how much forearm the first-person hand model carries (scaled)
 
-const HAFT := ["wooden_spear", "hafted_hammerstone", "digging_stick", "torch", "stick", "sapling"]
-const THIN_HEAD := ["wooden_spear"]          # the working end is the thin, pointed one
-const GRIP_AT := {"wooden_spear": 0.3, "hafted_hammerstone": 0.15, "digging_stick": 0.35, "torch": 0.2, "stick": 0.3, "sapling": 0.3}
-const SPEAR_LEFT := 0.55                        # metres up the shaft from the right hand to the left
+const HAFT := ["wooden_spear", "throwing_spear", "hafted_hammerstone", "digging_stick", "torch", "stick", "sapling"]
+const THIN_HEAD := ["wooden_spear", "throwing_spear", "digging_stick"]   # the working end is the thin, pointed one
+const GRIP_AT := {"wooden_spear": 0.3, "throwing_spear": 0.45, "hafted_hammerstone": 0.1, "digging_stick": 0.18,
+	"torch": 0.2, "stick": 0.3, "sapling": 0.3}
+const REVERSE := ["digging_stick"]             # held point-down: the working end comes out of the little-finger side
+const SPEAR_LEFT := 0.6                        # metres up the pike from the right hand to the left
+
+# Rest and block poses: [grip point, thumb direction along the haft, roll in degrees about that direction].
+# Camera space: x right, y up, -z ahead. All in right-hand space (the left hand is the mirror).
+const REST := {
+	"": [Vector3(0.16, -0.16, -0.4), Vector3(-0.6, 0.5, -0.6), 0.0, true],
+	"wooden_spear": [Vector3(0.18, -0.2, -0.38), Vector3(-0.14, 0.12, -1.0), 70.0],
+	"throwing_spear": [Vector3(0.26, -0.16, -0.42), Vector3(-0.08, 0.12, -1.0), -80.0],
+	"digging_stick": [Vector3(0.2, -0.16, -0.42), Vector3(0.3, 0.9, 0.3), 0.0],
+	"hafted_hammerstone": [Vector3(0.22, -0.2, -0.44), Vector3(-0.25, 0.9, -0.35), 30.0],
+	"hammerstone": [Vector3(0.2, -0.18, -0.42), Vector3(-0.35, 0.85, -0.3), 25.0],
+	"torch": [Vector3(0.24, -0.3, -0.46), Vector3(-0.15, 0.95, -0.2), 0.0],
+	"gourd_carrier": [Vector3(0.2, -0.17, -0.4), Vector3(-0.3, 0.9, -0.2), 10.0],
+	"_haft": [Vector3(0.24, -0.28, -0.46), Vector3(-0.15, 0.95, -0.2), 0.0],
+	"_small": [Vector3(0.22, -0.24, -0.44), Vector3(-0.3, 0.9, -0.25), 15.0],
+}
+const BLOCK := {
+	"": [Vector3(0.085, -0.06, -0.33), Vector3(-0.6, 0.65, -0.4), 0.0, true],
+	"torch": [Vector3(0.16, -0.2, -0.4), Vector3(-0.75, 0.6, -0.15), 0.0],
+	"hafted_hammerstone": [Vector3(0.2, -0.24, -0.38), Vector3(-0.8, 0.55, -0.2), 0.0],
+	"wooden_spear": [Vector3(0.2, -0.2, -0.3), Vector3(-0.85, 0.45, -0.25), 70.0],
+}
 
 var camera: Camera3D
 var player: TestWalker
 var torch_left := false                          # H swaps the torch to the other hand
-var blocking := false
+var blocking := false:
+	set(v):
+		if v and not blocking:
+			block_since = Time.get_ticks_msec() / 1000.0
+		blocking = v
+var block_since := -100.0                        # when the guard went up (the 0.22 s parry window)
 
-var _vm: Node3D
+## Driftwright's guard table (game_state.gd block_stam_mult / block_chip): [stamina per point blocked,
+## share of the blow that still gets through].
+const GUARD := {"": [2.4, 0.35], "torch": [1.9, 0.15], "hafted_hammerstone": [1.9, 0.15], "wooden_spear": [1.6, 0.1]}
+
+
+func guard() -> Array:
+	var id := _id if _id != "?" else ""
+	return GUARD.get(id, GUARD[""])
+
+
+func parrying() -> bool:
+	return blocking and Time.get_ticks_msec() / 1000.0 - block_since < 0.22
+
+var _vm: Node3D                                    # the right hand's pivot; the held item hangs off it
 var _hand: Node3D
 var _hand_anim: AnimationPlayer
 var _left: Node3D
@@ -45,12 +84,12 @@ var _left_anim: AnimationPlayer
 var _held: Node3D
 var _id := "?"
 var _rest := Transform3D.IDENTITY
-var _left_rest := Transform3D.IDENTITY           # the left fist's own rest (camera space) when it isn't on a shaft
 var _arm_r := {}
 var _arm_l := {}
 var _block_k := 0.0
-var _mirror := false
-var _torch_fire: Node3D                             # the whole right-hand rig drawn mirrored (torch in the left hand)
+var _torch_fire: Node3D
+var _right_local := Transform3D.IDENTITY          # right hand model -> right pivot
+var _left_local := Transform3D.IDENTITY           # left hand model -> left pivot
 
 
 func setup(cam: Camera3D, p: TestWalker) -> void:
@@ -58,18 +97,20 @@ func setup(cam: Camera3D, p: TestWalker) -> void:
 	player = p
 	_vm = Node3D.new()
 	camera.add_child(_vm)
-	_hand = _load_hand("res://assets/models/viewmodel/fp_hand_right.glb")
+	var hb := HAND_BASIS.scaled(Vector3.ONE * HAND_SCALE)
+	_right_local = Transform3D(hb, -(hb * FIST))
+	_left_local = Transform3D(MX, Vector3.ZERO) * _right_local * Transform3D(MZ, Vector3.ZERO)
+	var tint := _skin_tint()
+	_hand = _load_hand("res://assets/models/viewmodel/fp_hand_right.glb", tint)
 	if _hand:
-		var b := HAND_BASIS.scaled(Vector3.ONE * HAND_SCALE)
-		_hand.transform = Transform3D(b, -(b * FIST))
-		_vm.add_child(_hand)
+		camera.add_child(_hand)
 		_hand_anim = _anim_of(_hand)
-	_left = _load_hand("res://assets/models/viewmodel/fp_hand_left.glb")
+	_left = _load_hand("res://assets/models/viewmodel/fp_hand_left.glb", tint)
 	if _left:
 		camera.add_child(_left)
 		_left_anim = _anim_of(_left)
-	_arm_r = _make_arm()
-	_arm_l = _make_arm()
+	_arm_r = _make_arm(false)
+	_arm_l = _make_arm(true)
 
 
 func _anim_of(n: Node) -> AnimationPlayer:
@@ -77,7 +118,7 @@ func _anim_of(n: Node) -> AnimationPlayer:
 	return aps[0] if not aps.is_empty() else null
 
 
-func _load_hand(path: String) -> Node3D:
+func _load_hand(path: String, tint: Color) -> Node3D:
 	var scene := load(path) as PackedScene
 	if not scene:
 		return null
@@ -89,71 +130,260 @@ func _load_hand(path: String) -> Node3D:
 			var mat := m.mesh.surface_get_material(si)
 			if mat is StandardMaterial3D:
 				var t := (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
-				t.albedo_color = t.albedo_color * Color(0.86, 0.76, 0.66)   # art note: toward the body's olive-tan
+				t.albedo_color = tint
 				t.roughness = maxf(t.roughness, 0.72)
-				t.cull_mode = BaseMaterial3D.CULL_DISABLED
 				m.set_surface_override_material(si, t)
 	return h
 
 
-## Upper arm and forearm: two tapered cylinders, skin coloured, joined at an elbow that bends.
-func _make_arm() -> Dictionary:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = SKIN
-	mat.roughness = 0.8
-	var parts := {}
-	for nm in ["upper", "fore"]:
-		var mi := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.034 if nm == "fore" else 0.048
-		cm.bottom_radius = 0.045 if nm == "fore" else 0.058
-		cm.height = 1.0
-		cm.radial_segments = 14
-		mi.mesh = cm
-		mi.material_override = mat
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		camera.add_child(mi)
-		parts[nm] = mi
-	var elbow := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.05
-	sm.height = 0.1
-	elbow.mesh = sm
-	elbow.material_override = mat
-	elbow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	camera.add_child(elbow)
-	parts["elbow"] = elbow
-	return parts
+static var _tint_cache := Color(0, 0, 0, 0)
+
+## The colour that takes the first-person hands' skin to the body's skin (Joe: the arms didn't match).
+func _skin_tint() -> Color:
+	if _tint_cache.a > 0.0:
+		return _tint_cache
+	var body := _avg_albedo(BODY)
+	var hand := _avg_albedo("res://assets/models/viewmodel/fp_hand_right.glb")
+	var c := Color(0.86, 0.76, 0.66)
+	if body.a > 0.0 and hand.a > 0.0:
+		c = Color(clampf(body.r / hand.r, 0.4, 1.6), clampf(body.g / hand.g, 0.4, 1.6), clampf(body.b / hand.b, 0.4, 1.6))
+	_tint_cache = c
+	return c
 
 
-func _pose(anim: String, ap: AnimationPlayer) -> void:
-	if ap and ap.has_animation(anim):
-		ap.play(anim)
-		ap.seek(ap.get_animation(anim).length, true)
-		ap.pause()
+func _avg_albedo(path: String) -> Color:
+	var n: Node = (load(path) as PackedScene).instantiate()
+	var out := Color(0, 0, 0, 0)
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var mat := (mi as MeshInstance3D).mesh.surface_get_material(0)
+		if mat is StandardMaterial3D and (mat as StandardMaterial3D).albedo_texture:
+			var img := (mat as StandardMaterial3D).albedo_texture.get_image()
+			if img:
+				if img.is_compressed():
+					img.decompress()
+				img.resize(16, 16, Image.INTERPOLATE_BILINEAR)
+				# The skin only: skip near-black background texels.
+				var sum := Vector3.ZERO
+				var cnt := 0
+				for y in 16:
+					for x in 16:
+						var px := img.get_pixel(x, y)
+						if px.r + px.g + px.b > 0.35:
+							sum += Vector3(px.r, px.g, px.b)
+							cnt += 1
+				if cnt > 0:
+					sum /= cnt
+					out = Color(sum.x, sum.y, sum.z, 1.0)
+			break
+	n.free()
+	return out
+
+
+# --- The arms: cut from the survivor's body ----------------------------------------------
+
+## The upper arm and forearm of the survivor body, skinned to its own skeleton, hung under the camera so
+## the shoulder joint sits at SHOULDER_R / SHOULDER_L.
+func _make_arm(left: bool) -> Dictionary:
+	var scene := load(BODY) as PackedScene
+	if not scene:
+		return {}
+	var holder := Node3D.new()
+	camera.add_child(holder)
+	var n: Node3D = scene.instantiate()
+	holder.add_child(n)
+	var sks := n.find_children("*", "Skeleton3D", true, false)
+	var mis := n.find_children("*", "MeshInstance3D", true, false)
+	if sks.is_empty() or mis.is_empty():
+		holder.queue_free()
+		return {}
+	var sk: Skeleton3D = sks[0]
+	var mi: MeshInstance3D = mis[0]
+	var side := "Left" if left else "Right"
+	var b_arm := sk.find_bone("mixamorig_%sArm" % side)
+	var b_fore := sk.find_bone("mixamorig_%sForeArm" % side)
+	var b_hand := sk.find_bone("mixamorig_%sHand" % side)
+	mi.mesh = _arm_mesh(mi, sk, [b_arm, b_fore])
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for c in n.find_children("*", "MeshInstance3D", true, false):
+		if c != mi:
+			(c as Node3D).visible = false
+	# The body faces +X with its right side at +Z; turn it to face the view's -Z with its right at +X.
+	var hb := Basis(Vector3.UP, PI * 0.5).scaled(Vector3.ONE * ARM_SCALE)
+	var sk_in := _local_xf(n, sk)
+	var shoulder_rest := sk_in * sk.get_bone_global_rest(b_arm).origin
+	holder.transform = Transform3D(hb, (SHOULDER_L if left else SHOULDER_R) - hb * shoulder_rest)
+	var r_arm := sk.get_bone_global_rest(b_arm)
+	var r_fore := sk.get_bone_global_rest(b_fore)
+	var r_hand := sk.get_bone_global_rest(b_hand)
+	return {"holder": holder, "sk": sk, "arm": b_arm, "fore": b_fore, "hand": b_hand,
+		"r_arm": r_arm, "r_fore": r_fore, "r_hand": r_hand,
+		"up_len": (r_fore.origin - r_arm.origin).length(), "fore_len": (r_hand.origin - r_fore.origin).length()}
+
+
+## A copy of the body mesh keeping only the triangles skinned (mostly) to the given bones.
+func _arm_mesh(mi: MeshInstance3D, sk: Skeleton3D, bones: Array) -> ArrayMesh:
+	var src := mi.mesh
+	var bind_ok := {}
+	var skin := mi.skin
+	if skin:
+		for i in skin.get_bind_count():
+			var bi := skin.get_bind_bone(i)
+			if bi < 0:
+				bi = sk.find_bone(skin.get_bind_name(i))
+			if bi in bones:
+				bind_ok[i] = true
+	else:
+		for b in bones:
+			bind_ok[b] = true
+	var out := ArrayMesh.new()
+	for si in src.get_surface_count():
+		var arr := src.surface_get_arrays(si)
+		var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var bi: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+		var bw: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+		var nv := verts.size()
+		if nv == 0 or bi.is_empty():
+			continue
+		var per := bi.size() / nv
+		var keep := PackedByteArray()
+		keep.resize(nv)
+		for v in nv:
+			var w := 0.0
+			for k in per:
+				if bind_ok.has(bi[v * per + k]):
+					w += bw[v * per + k]
+			keep[v] = 1 if w >= 0.5 else 0
+		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		if idx.is_empty():
+			idx.resize(nv)
+			for v in nv:
+				idx[v] = v
+		var kept := PackedInt32Array()
+		for t in range(0, idx.size() - 2, 3):
+			if keep[idx[t]] and keep[idx[t + 1]] and keep[idx[t + 2]]:
+				kept.append(idx[t])
+				kept.append(idx[t + 1])
+				kept.append(idx[t + 2])
+		# Keep only the vertices the arm uses (the body's other ~95% would still be skinned every frame).
+		var remap := PackedInt32Array()
+		remap.resize(nv)
+		remap.fill(-1)
+		var used := PackedInt32Array()
+		for i in kept.size():
+			var v := kept[i]
+			if remap[v] < 0:
+				remap[v] = used.size()
+				used.append(v)
+			kept[i] = remap[v]
+		for ai in Mesh.ARRAY_MAX:
+			if ai == Mesh.ARRAY_INDEX or arr[ai] == null:
+				continue
+			var src_a = arr[ai]
+			var per_v: int = src_a.size() / nv
+			var dst = src_a.duplicate()
+			dst.resize(used.size() * per_v)
+			for j in used.size():
+				for q in per_v:
+					dst[j * per_v + q] = src_a[used[j] * per_v + q]
+			arr[ai] = dst
+		arr[Mesh.ARRAY_INDEX] = kept
+		var flags := Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, flags)
+		out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(si))
+	return out
+
+
+## Poses one arm: the forearm straight out of the hand's wrist (so the wrist never looks broken), the upper
+## arm from the shoulder to the elbow, stretched or shortened to fit.
+func _pose_arm(arm: Dictionary, hand: Node3D, on: bool) -> void:
+	if arm.is_empty():
+		return
+	var holder: Node3D = arm.holder
+	holder.visible = on and hand != null and hand.visible
+	if not holder.visible:
+		return
+	var sk: Skeleton3D = arm.sk
+	var cam_inv := camera.global_transform.affine_inverse()
+	var hx := cam_inv * hand.global_transform
+	var wrist := hx.origin
+	var back := hx.basis.y.normalized() * -1.0               # down the hand model's forearm
+	var to_sk := (cam_inv * sk.global_transform).affine_inverse()
+	var s := ARM_SCALE
+	var r_arm: Transform3D = arm.r_arm
+	var r_fore: Transform3D = arm.r_fore
+	var r_hand: Transform3D = arm.r_hand
+	var fore_len := float(arm.fore_len) * s
+	var up_len := float(arm.up_len) * s
+	var shoulder := (cam_inv * sk.global_transform) * r_arm.origin
+	# The forearm straight out of the wrist, unless that would leave the upper arm far too long (a punch or
+	# a reach): then the arm straightens along the line from shoulder to wrist, both parts stretched alike.
+	var elbow := wrist + back * (fore_len + FP_FOREARM * 0.2)
+	var k_a := (elbow - shoulder).length() / maxf(up_len, 0.001)
+	if k_a > 1.3:
+		var straight := shoulder + (wrist - shoulder) * (up_len / (up_len + fore_len))
+		straight += Vector3(0, -0.04, 0) * clampf((wrist - shoulder).length() / (up_len + fore_len), 0.0, 1.0)
+		elbow = elbow.lerp(straight, clampf((k_a - 1.3) / 0.5, 0.0, 1.0))
+	# Upper arm.
+	var d1 := (to_sk.basis * (elbow - shoulder)).normalized()
+	var want1 := (to_sk * elbow - r_arm.origin).length()
+	var k1 := clampf(want1 / maxf(float(arm.up_len), 0.001), 0.5, 3.0)
+	var y1 := r_arm.basis.y.normalized()
+	var q1 := Quaternion(y1, d1)
+	var b1 := (Basis(q1) * r_arm.basis.orthonormalized())
+	sk.set_bone_global_pose(int(arm.arm), Transform3D(b1.scaled_local(Vector3(1.0, k1, 1.0)), r_arm.origin))
+	# Forearm, from the elbow to the wrist.
+	var e_sk := to_sk * elbow
+	var w_sk := to_sk * wrist
+	var base := Basis(q1) * r_fore.basis.orthonormalized()
+	var d2 := (w_sk - e_sk).normalized()
+	var q2 := Quaternion(base.y.normalized(), d2)
+	var b2 := Basis(q2) * base
+	var k2 := (w_sk - e_sk).length() / maxf(float(arm.fore_len), 0.001)
+	sk.set_bone_global_pose(int(arm.fore), Transform3D(b2.scaled_local(Vector3(1.0, k2, 1.0)), e_sk))
+	sk.set_bone_global_pose(int(arm.hand), Transform3D(Basis(q2) * Basis(q1) * r_hand.basis.orthonormalized(), w_sk))
 
 
 # --- What's in hand ------------------------------------------------------------------
 
-## Rest poses in camera space.
-func _rest_for(id: String) -> Transform3D:
-	var r := func(x: float, y: float, z: float, p: Vector3) -> Transform3D:
-		return Transform3D(Basis.from_euler(Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z))), p)
-	match id:
-		"wooden_spear":
-			# Two hands, low: right hand at the rear by your hip, left up the shaft, point straight ahead.
-			return r.call(-86.0, 0.0, 6.0, Vector3(0.2, -0.3, -0.3))
-		"digging_stick":
-			# Point down and ahead, ready to dig.
-			return r.call(-150.0, 0.0, -8.0, Vector3(0.24, -0.12, -0.42))
-		"hafted_hammerstone":
-			return r.call(-20.0, 0.0, 14.0, Vector3(0.26, -0.3, -0.48))
-		"":
-			# Bare hands: the right fist up at guard height, knuckles ahead (the left mirrors it).
-			return r.call(50.0, 0.0, 12.0, Vector3(0.2, -0.13, -0.4))
-	if id in HAFT:
-		return r.call(-16.0, 0.0, 10.0, Vector3(0.24, -0.27, -0.48))
-	return r.call(-12.0, 0.0, 8.0, Vector3(0.22, -0.22, -0.44))
+## A hand pivot: the fist at `pos`, the thumb pointing along `haft`, the forearm back toward `shoulder`,
+## turned `roll` degrees about the haft.
+## With `fore_first` the forearm points exactly at the shoulder and the thumb direction gives way instead.
+static func aim(pos: Vector3, haft: Vector3, shoulder: Vector3, roll := 0.0, fore_first := false) -> Transform3D:
+	var y := haft.normalized()
+	var to := shoulder - pos
+	var z := to - y * to.dot(y)
+	if fore_first:
+		z = to.normalized()
+		y = (haft - z * haft.dot(z)).normalized()
+	if z.length() < 0.01:
+		z = Vector3.BACK
+	z = z.normalized()
+	var x := y.cross(z).normalized()
+	var b := Basis(x, y, x.cross(y).normalized())
+	if roll != 0.0:
+		# Turning the wrist: about the forearm when it leads, otherwise about the haft.
+		b = Basis(b.z if fore_first else y, deg_to_rad(roll)) * b
+	return Transform3D(b, pos)
+
+
+static var tune := {}            # pose overrides for the preview tool: "rest:<id>" -> [pos, haft, roll, fore_first]
+
+func _pose_of(table: Dictionary, id: String) -> Transform3D:
+	var key := id
+	var tk := ("rest:" if table == REST else "block:") + id
+	if tune.has(tk):
+		var q: Array = tune[tk]
+		return aim(q[0], q[1], SHOULDER_R, float(q[2]), q.size() > 3 and bool(q[3]))
+	if not table.has(key):
+		key = "_haft" if id in HAFT else "_small"
+	if not table.has(key):
+		return Transform3D.IDENTITY
+	var p: Array = table[key]
+	return aim(p[0], p[1], SHOULDER_R, float(p[2]), p.size() > 3 and bool(p[3]))
+
+
+static func conj(t: Transform3D) -> Transform3D:
+	return Transform3D(MX * t.basis * MX, MX * t.origin)
 
 
 func set_item(id: String) -> void:
@@ -161,8 +391,10 @@ func set_item(id: String) -> void:
 		return
 	_id = id
 	_thrust_t = -1.0
-	sw_t = -1.0
+	sw.t = -1.0
+	lsw.t = -1.0
 	_charge = -1.0
+	_throw_t = -1.0
 	if _held:
 		_held.queue_free()
 		_held = null
@@ -170,32 +402,30 @@ func set_item(id: String) -> void:
 	var wear: bool = not it.is_empty() and it.get("type") == "wear"
 	if wear:
 		id = ""
-	_rest = _rest_for(id)
-	_mirror = id == "torch" and torch_left
-	_vm.transform = _shown(_rest)
-	_left_rest = Transform3D(MIRROR * _rest_for("").basis * MIRROR, MIRROR * _rest_for("").origin)
-	if _hand:
-		var hb := HAND_BASIS.scaled(Vector3.ONE * HAND_SCALE)
-		_hand.transform = Transform3D(hb, -(hb * FIST))
+	_rest = _pose_of(REST, id)
+	_vm.transform = _rest
 	if id == "":
-		_pose("grip_haft", _hand_anim)          # a closed fist
+		_pose("grip_haft", _hand_anim)
 		return
 	var model := _fitted(String(it.model), float(it.hold))
 	if id in HAFT:
 		_pose("grip_haft", _hand_anim)
-		model.transform = _haft_transform(model, float(GRIP_AT.get(id, 0.3)), id in THIN_HEAD)
+		var xf := _haft_transform(model, float(GRIP_AT.get(id, 0.3)), id in THIN_HEAD)
+		if id in REVERSE:
+			xf = Transform3D(Basis(Vector3.RIGHT, PI), Vector3.ZERO) * xf
+		model.transform = xf
 	else:
 		_pose("grip_stone", _hand_anim)
-		# Small things sit in the cupped palm, in front of the fist.
+		# Small things sit in the palm, the fingers wrapped round them: centred a little toward the palm
+		# side (-X in pivot space) and ahead of the fist.
 		var aabb := _aabb(model)
-		model.position = Vector3(0.0, 0.02, -0.035) - Vector3(aabb.get_center().x, aabb.position.y * 0.3, aabb.get_center().z)
+		var r := maxf(aabb.size.x, maxf(aabb.size.y, aabb.size.z)) * 0.5
+		model.position = Vector3(-r * 0.35, r * 0.15, -r * 0.25) - aabb.get_center()
 		if id == "gourd_carrier":
-			model.rotation_degrees = Vector3(-25, 0, 0)       # tipped toward you, so its mouth shows
+			model.rotation_degrees = Vector3(-15, 0, 0)
 	_held = Node3D.new()
 	_held.add_child(model)
 	if id == "torch":
-		# Flames at the head (Joe: the torch had none), shown while it's lit (tier 1 spec: light it at a
-		# lit fire pit). The head is up the haft from the grip.
 		var f := Fire.make(0.14, 12.0)
 		f.name = "TorchFire"
 		_torch_fire = f
@@ -206,11 +436,13 @@ func set_item(id: String) -> void:
 	_vm.add_child(_held)
 
 
-## The torch in the left hand: the whole right-hand rig drawn mirrored across the view.
-func _shown(t: Transform3D) -> Transform3D:
-	if not _mirror:
-		return t
-	return Transform3D(MIRROR * t.basis, MIRROR * t.origin)
+func _pose(anim: String, ap: AnimationPlayer) -> void:
+	if ap and ap.has_animation(anim):
+		if ap.current_animation == anim and not ap.is_playing():
+			return
+		ap.play(anim)
+		ap.seek(ap.get_animation(anim).length, true)
+		ap.pause()
 
 
 func toggle_torch_hand() -> void:
@@ -294,8 +526,9 @@ func _aabb(n: Node3D) -> AABB:
 
 
 # --- Moves -----------------------------------------------------------------------------
-# A key: [seconds, HAND position, HEAD position, part], camera space (x right, y up, -z ahead). Each frame
-# the pivot is aimed from hand to head, its back (+Z) toward the shoulder. Driftwright's system (v027).
+# A key: [seconds, HAND position, HEAD position, part], camera space (x right, y up, -z ahead), right-hand
+# space. Each frame the pivot is aimed from hand to head, its back (+Z) toward the shoulder. Driftwright's
+# system (v027). Left-hand moves are the same keys drawn mirrored.
 const W_ := "wind"
 const S_ := "strike"
 const F_ := "follow"
@@ -318,34 +551,48 @@ const MOVES := {
 		[[0.09, Vector3(-0.12, -0.1, -0.62), Vector3(-0.5, 0.42, -1.07), W_], [0.07, Vector3(0.12, -0.3, -0.6), Vector3(0.55, 0.0, -0.9), S_], [0.07, Vector3(0.32, -0.4, -0.55), Vector3(0.85, -0.3, -0.75), F_]],
 		[[0.1, Vector3(0.3, -0.3, -0.62), Vector3(0.2, -0.2, -1.34), W_], [0.06, Vector3(0.12, -0.22, -0.72), Vector3(-0.02, -0.1, -1.5), S_], [0.05, Vector3(0.12, -0.22, -0.78), Vector3(-0.02, -0.1, -1.55), F_]],
 	],
-	# The digging stick: lift, then drive the point down into the ground ahead, and lever it back.
+	# The digging stick, held point down: lift, then drive the point into the ground ahead, lever it back.
+	# (Keys give the hand and the BUTT end here, so the point is driven down.)
 	"dig": [
-		[[0.18, Vector3(0.24, 0.05, -0.36), Vector3(0.2, -0.3, -0.75), W_], [0.1, Vector3(0.18, -0.32, -0.55), Vector3(0.12, -1.3, -0.95), S_], [0.16, Vector3(0.24, -0.2, -0.45), Vector3(0.14, -1.25, -1.1), F_]],
+		[[0.18, Vector3(0.2, 0.02, -0.36), Vector3(0.24, 0.45, -0.1), W_], [0.1, Vector3(0.12, -0.3, -0.62), Vector3(0.16, 0.05, -0.5), S_], [0.16, Vector3(0.14, -0.26, -0.56), Vector3(0.22, 0.08, -0.38), F_]],
 	],
-	# Bare fists: a jab, a hook, a jab.
+	# Bare fists: a straight jab (either hand; the left is drawn mirrored) and a hook.
 	"fist": [
-		[[0.06, Vector3(0.22, -0.18, -0.36), Vector3(0.22, 0.1, -0.42), W_], [0.06, Vector3(0.1, -0.08, -0.78), Vector3(0.1, 0.2, -0.86), S_], [0.05, Vector3(0.1, -0.08, -0.8), Vector3(0.1, 0.2, -0.88), F_]],
-		[[0.07, Vector3(0.3, -0.16, -0.34), Vector3(0.42, 0.1, -0.38), W_], [0.07, Vector3(0.02, -0.12, -0.7), Vector3(-0.22, 0.1, -0.78), S_], [0.06, Vector3(-0.08, -0.16, -0.62), Vector3(-0.34, 0.04, -0.62), F_]],
-		[[0.06, Vector3(0.22, -0.18, -0.36), Vector3(0.22, 0.1, -0.42), W_], [0.06, Vector3(0.1, -0.08, -0.78), Vector3(0.1, 0.2, -0.86), S_], [0.05, Vector3(0.1, -0.08, -0.8), Vector3(0.1, 0.2, -0.88), F_]],
+		[[0.06, Vector3(0.17, -0.18, -0.34), Vector3(0.05, 0.12, -0.42), W_], [0.06, Vector3(0.08, -0.1, -0.74), Vector3(-0.05, 0.2, -0.8), S_], [0.05, Vector3(0.08, -0.1, -0.76), Vector3(-0.05, 0.2, -0.82), F_]],
+		[[0.07, Vector3(0.28, -0.16, -0.32), Vector3(0.3, 0.14, -0.36), W_], [0.07, Vector3(0.02, -0.12, -0.66), Vector3(-0.2, 0.12, -0.68), S_], [0.06, Vector3(-0.08, -0.16, -0.6), Vector3(-0.32, 0.06, -0.56), F_]],
 	],
 }
 const RECOVER := {"stone": 0.26, "hammer": 0.3, "sword": 0.16, "dig": 0.3, "fist": 0.14}
-const COST := {"stone": 9.0, "hammer": 11.0, "sword": 6.0, "dig": 5.0, "fist": 4.0, "spear": 8.0, "spear_power": 18.0}
+const COST := {"stone": 9.0, "hammer": 11.0, "sword": 6.0, "dig": 5.0, "fist": 4.0, "spear": 8.0, "spear_power": 18.0, "throw": 10.0}
 
-var sw_keys: Array = []
-var sw_t := -1.0
+
+## One hand's swing in progress.
+class Swing:
+	var keys: Array = []
+	var t := -1.0
+
+var sw := Swing.new()           # the right hand (and anything held)
+var lsw := Swing.new()          # the left fist
+var sw_keys: Array:
+	get: return sw.keys
+var sw_t: float:
+	get: return sw.t
 var _combo := 0
 var _cd := 0.0
 var _thrust_t := -1.0
 var _thrust_power := false
 var _charge := -1.0
+var _throw_t := -1.0
 var _drink_t := -1.0
+var _left_last := false          # the last punch was the left hand's
+signal thrown(power: float)      # the throwing spear left the hand (0..1 charge)
 
 
 func move_kind(id: String) -> String:
 	match id:
 		"": return "fist"
 		"wooden_spear": return "spear"
+		"throwing_spear": return "throw"
 		"hammerstone": return "stone"
 		"hafted_hammerstone": return "hammer"
 		"digging_stick": return "dig"
@@ -356,38 +603,76 @@ func move_kind(id: String) -> String:
 
 
 func busy() -> bool:
-	return _cd > 0.0 or sw_t >= 0.0 or _thrust_t >= 0.0 or _drink_t >= 0.0
+	return _cd > 0.0 or sw.t >= 0.0 or lsw.t >= 0.0 or _thrust_t >= 0.0 or _drink_t >= 0.0 or _throw_t >= 0.0
 
 
-## Left mouse pressed. The spear starts charging (a held click is a power thrust); everything else swings.
+## True while the last punch thrown was the left fist's (for the hit check).
+func last_punch_left() -> bool:
+	return _left_last
+
+
+## Left mouse pressed. Spears start charging (a held click is a power thrust or a longer throw); everything
+## else swings.
 func press() -> String:
 	var kind := move_kind(_id if _id != "?" else "")
 	if kind == "" or busy() or blocking:
 		return ""
-	if kind == "spear":
+	if kind == "spear" or kind == "throw":
 		_charge = 0.0
 		return ""
 	if not GS.spend_stamina(float(COST.get(kind, 6.0))):
 		GS.say("Too tired", Color(1, 0.6, 0.4))
 		return ""
-	var hit := _swing(kind, _combo)
-	_combo = (_combo + 1) % 3
+	var hit := 0.0
+	if kind == "fist":
+		# Alternate: right jab, left jab, right hook, left hook.
+		var left := _combo % 2 == 1
+		var step := (_combo / 2) % 2
+		_left_last = left
+		hit = _swing(lsw if left else sw, kind, step, left)
+		_combo = (_combo + 1) % 4
+	else:
+		hit = _swing(sw, kind, _combo, false)
+		_combo = (_combo + 1) % 3
 	_cd = hit + float(RECOVER.get(kind, 0.2)) + 0.05
 	return kind
 
 
-## Left mouse released: let the spear go.
-func release() -> void:
+## Left mouse released: thrust the pike, or throw the throwing spear.
+func release() -> String:
 	if _charge < 0.0:
-		return
-	var power := _charge > 0.35
+		return ""
+	var kind := move_kind(_id if _id != "?" else "")
+	var held := _charge
 	_charge = -1.0
+	if kind == "throw":
+		if not GS.spend_stamina(float(COST["throw"])):
+			GS.say("Too tired", Color(1, 0.6, 0.4))
+			return ""
+		_throw_t = 0.0
+		_throw_power = clampf(held / 1.2, 0.0, 1.0)
+		_thrown_sent = false
+		_cd = 0.6
+		return "throw"
+	var power := held > 0.35
 	if not GS.spend_stamina(float(COST["spear_power" if power else "spear"])):
 		GS.say("Too tired", Color(1, 0.6, 0.4))
-		return
+		return ""
 	_thrust_power = power
 	_thrust_t = 0.0
 	_cd = 0.85 if power else 0.55
+	return "spear"
+
+
+## How far into a charge (0..1) the held click is, for the HUD.
+func charge() -> float:
+	if _charge < 0.0:
+		return -1.0
+	return clampf(_charge / (1.2 if move_kind(_id) == "throw" else 0.35), 0.0, 1.0)
+
+
+func cancel_charge() -> void:
+	_charge = -1.0
 
 
 func drink() -> void:
@@ -396,32 +681,30 @@ func drink() -> void:
 	_drink_t = 0.0
 
 
-func _swing(kind: String, step: int) -> float:
+func _swing(s: Swing, kind: String, step: int, left: bool) -> float:
 	var moves: Array = MOVES[kind]
 	var keys: Array = moves[step % moves.size()]
 	var L := 0.6
-	var cur := _unshown(_vm.transform)
-	sw_keys = [[0.0, cur.origin, cur.origin + cur.basis.y.normalized() * L, "rest"]]
+	var rest := _rest if not left else _pose_of(REST, "")
+	var cur := rest if s.t < 0.0 else rest
+	s.keys = [[0.0, cur.origin, cur.origin + cur.basis.y.normalized() * L, "rest"]]
 	var acc := 0.0
 	var t_hit := 0.0
 	var side := 0.0
 	for k in keys:
 		acc += float(k[0])
-		sw_keys.append([acc, k[1], k[2], k[3]])
+		s.keys.append([acc, k[1], k[2], k[3]])
 		if k[3] == S_:
 			t_hit = acc
 			side = signf((k[2] as Vector3).x - (keys[0][2] as Vector3).x)
-	sw_keys.append([acc + float(RECOVER.get(kind, 0.2)), _rest.origin, _rest.origin + _rest.basis.y.normalized() * L, "rec"])
-	sw_t = 0.0
+	s.keys.append([acc + float(RECOVER.get(kind, 0.2)), rest.origin, rest.origin + rest.basis.y.normalized() * L, "rec"])
+	s.t = 0.0
+	var mirrored := left != (_id == "torch" and torch_left)
 	var lean := create_tween()
 	lean.tween_interval(maxf(0.0, t_hit - 0.06))
-	lean.tween_property(camera, "rotation:z", -side * (0.05 if kind in ["stone", "hammer"] else 0.03) * (-1.0 if _mirror else 1.0), 0.08)
+	lean.tween_property(camera, "rotation:z", -side * (0.05 if kind in ["stone", "hammer"] else 0.03) * (-1.0 if mirrored else 1.0), 0.08)
 	lean.tween_property(camera, "rotation:z", 0.0, 0.22).set_trans(Tween.TRANS_SINE)
 	return t_hit
-
-
-func _unshown(t: Transform3D) -> Transform3D:
-	return _shown(t)    # mirroring is its own inverse
 
 
 func tick(delta: float) -> void:
@@ -436,73 +719,128 @@ func tick(delta: float) -> void:
 		_charge += delta
 	_block_k = move_toward(_block_k, 1.0 if blocking else 0.0, delta * 7.0)
 	var t := _tick_moves(delta)
-	_vm.transform = _shown(t)
-	_place_left(on)
-	_draw_arm(_arm_r, SHOULDER_R if not _mirror else SHOULDER_L, _hand, on and _hand != null)
+	var id := _id if _id != "?" else ""
+	var it := Items.get_item(id)
+	if not it.is_empty() and it.get("type") == "wear":
+		id = ""
+	var torch_l := id == "torch" and torch_left
+	# The right-hand pivot (or, with the torch in the left hand, the left-hand pivot) carries the item.
+	_vm.transform = conj(t) if torch_l else t
+	if _hand:
+		_hand.visible = on
+	if _left:
+		_left.visible = false
+	if torch_l:
+		if _left:
+			_left.visible = on
+			_left.transform = _vm.transform * _left_local
+		if _hand:
+			_hand.transform = _idle_fist(delta) * _right_local
+			_pose("grip_haft", _hand_anim)
+	else:
+		if _hand:
+			_hand.transform = t * _right_local
+		_place_left(on, id, t, delta)
+	_pose_arm(_arm_r, _hand, on)
+	_pose_arm(_arm_l, _left, on and _left != null and _left.visible)
 
 
-## Where the pivot is this frame (before mirroring).
+## The right fist when the torch has gone to the left hand: down by your side, out of the way.
+func _idle_fist(_delta: float) -> Transform3D:
+	return aim(Vector3(0.26, -0.36, -0.36), Vector3(-0.3, 0.9, -0.3), SHOULDER_R, 15.0)
+
+
+## Where the right pivot is this frame (right-hand space).
 func _tick_moves(delta: float) -> Transform3D:
 	if _drink_t >= 0.0:
 		_drink_t += delta
-		var u := _drink_t / 1.1
+		var u := _drink_t / 1.4
 		if u >= 1.0:
 			_drink_t = -1.0
 			return _rest
-		var k := sin(minf(u * 1.6, 1.0) * PI * 0.5) * (1.0 - smoothstep(0.75, 1.0, u))
-		var mouth := Transform3D(Basis.from_euler(Vector3(deg_to_rad(55), 0, deg_to_rad(-10))), Vector3(0.04, -0.12, -0.2))
+		# Up to the mouth, tipped back so it pours, held a moment, then down.
+		var k := smoothstep(0.0, 0.3, u) * (1.0 - smoothstep(0.75, 1.0, u))
+		var mouth := aim(Vector3(0.04, -0.1, -0.2), Vector3(0.15, 0.35, 0.9), SHOULDER_R, -10.0)
 		return _rest.interpolate_with(mouth, k)
+	if _throw_t >= 0.0:
+		return _tick_throw(delta)
 	if _thrust_t >= 0.0:
 		return _tick_thrust(delta)
 	if _charge >= 0.0:
-		# Drawing the spear back for a power thrust.
-		var k := clampf(_charge / 0.35, 0.0, 1.0)
-		return Transform3D(_rest.basis, _rest.origin - _rest.basis.y.normalized() * 0.16 * k + Vector3(0, 0.02 * k, 0))
-	if sw_t >= 0.0:
-		return _tick_swing(delta)
-	var bt := _block_pose()
+		if move_kind(_id) == "throw":
+			# Drawn back over the shoulder, further the longer it's held.
+			var k := clampf(_charge / 0.25, 0.0, 1.0)
+			var kk := clampf(_charge / 1.2, 0.0, 1.0)
+			var back := aim(Vector3(0.3, 0.02 + 0.04 * kk, 0.0 + 0.08 * kk), Vector3(-0.1, 0.2, -1.0), SHOULDER_R, -80.0)
+			return _rest.interpolate_with(back, k)
+		# Drawing the pike back for a power thrust.
+		var k2 := clampf(_charge / 0.35, 0.0, 1.0)
+		return Transform3D(_rest.basis, _rest.origin - _rest.basis.y.normalized() * 0.16 * k2 + Vector3(0, 0.02 * k2, 0))
+	if sw.t >= 0.0:
+		return _tick_swing(sw, delta, _rest)
+	var bt := _pose_of(BLOCK, _id if _id != "?" else "")
 	var sway := Vector3(0, sin(Time.get_ticks_msec() * 0.008) * 0.006, 0) * clampf(Vector2(player.velocity.x, player.velocity.z).length() / 3.0, 0.0, 1.0)
 	var rest := Transform3D(_rest.basis, _rest.origin + sway)
-	return rest.interpolate_with(bt, _block_k) if bt != Transform3D.IDENTITY else rest
+	if bt == Transform3D.IDENTITY or _id in ["digging_stick", "throwing_spear"]:
+		return rest
+	return rest.interpolate_with(bt, _block_k)
 
 
-## Blocking: fists up before the face, the torch held across, the hafted hammerstone's haft across.
-func _block_pose() -> Transform3D:
-	var e := func(x: float, y: float, z: float, p: Vector3) -> Transform3D:
-		return Transform3D(Basis.from_euler(Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z))), p)
-	match _id:
-		"", "?":
-			return e.call(5.0, 0.0, 10.0, Vector3(0.1, -0.06, -0.3))
-		"torch":
-			return e.call(-10.0, 0.0, 70.0, Vector3(0.14, -0.1, -0.42))
-		"hafted_hammerstone":
-			return e.call(-10.0, 0.0, 80.0, Vector3(0.16, -0.12, -0.4))
-	return Transform3D.IDENTITY
+var _throw_power := 0.0
+var _thrown_sent := false
+
+## Overhand throw: whip forward, let go at 0.12 s (the item vanishes from the hand), follow through, then a
+## fresh spear comes up from the bundle.
+func _tick_throw(delta: float) -> Transform3D:
+	_throw_t += delta
+	var t := _throw_t
+	var back := aim(Vector3(0.3, 0.06, 0.08), Vector3(-0.1, 0.2, -1.0), SHOULDER_R, -80.0)
+	var fwd := aim(Vector3(0.1, -0.02, -0.62), Vector3(-0.1, -0.1, -1.0), SHOULDER_R, -80.0)
+	var low := aim(Vector3(-0.02, -0.36, -0.5), Vector3(-0.3, -0.5, -0.8), SHOULDER_R, -60.0)
+	if t >= 0.12 and not _thrown_sent:
+		_thrown_sent = true
+		if _held:
+			_held.visible = false
+		_pose("open", _hand_anim)
+		thrown.emit(_throw_power)
+	if t < 0.12:
+		var u := t / 0.12
+		return back.interpolate_with(fwd, u * u)
+	if t < 0.3:
+		return fwd.interpolate_with(low, sin((t - 0.12) / 0.18 * PI * 0.5))
+	if t < 0.6:
+		return low.interpolate_with(_rest, (1.0 - cos((t - 0.3) / 0.3 * PI)) * 0.5)
+	_throw_t = -1.0
+	if _held:
+		_held.visible = GS.active_slot().get("id", "") == "throwing_spear"
+	_pose("grip_haft", _hand_anim)
+	return _rest
 
 
 func can_block() -> bool:
-	return _id in ["", "?", "torch", "hafted_hammerstone"] or move_kind(_id) == "fist"
+	var id := _id if _id != "?" else ""
+	return id in ["", "torch", "hafted_hammerstone", "wooden_spear"] or move_kind(id) == "fist"
 
 
-func _tick_swing(delta: float) -> Transform3D:
-	sw_t += delta
-	var last: Array = sw_keys[sw_keys.size() - 1]
-	if sw_t >= float(last[0]):
-		sw_t = -1.0
-		return _rest
+func _tick_swing(s: Swing, delta: float, rest: Transform3D) -> Transform3D:
+	s.t += delta
+	var last: Array = s.keys[s.keys.size() - 1]
+	if s.t >= float(last[0]):
+		s.t = -1.0
+		return rest
 	var i := 1
-	while i < sw_keys.size() - 1 and sw_t > float(sw_keys[i][0]):
+	while i < s.keys.size() - 1 and s.t > float(s.keys[i][0]):
 		i += 1
-	var a: Array = sw_keys[i - 1]
-	var b: Array = sw_keys[i]
-	var u := clampf((sw_t - float(a[0])) / maxf(0.001, float(b[0]) - float(a[0])), 0.0, 1.0)
+	var a: Array = s.keys[i - 1]
+	var b: Array = s.keys[i]
+	var u := clampf((s.t - float(a[0])) / maxf(0.001, float(b[0]) - float(a[0])), 0.0, 1.0)
 	var part: String = b[3]
 	var e := u * u * u if part == S_ else (sin(u * PI * 0.5) if part != "rec" else (1.0 - cos(u * PI)) * 0.5)
-	if part == "rec":
-		return _unshown(_vm.transform).interpolate_with(_rest, minf(1.0, e + delta * 6.0))
 	var hand: Vector3 = (a[1] as Vector3).lerp(b[1], e)
 	var bow: Vector3 = ((a[2] as Vector3) + (b[2] as Vector3)) * 0.5 + Vector3(0, 0, -0.3)
 	var head: Vector3 = (a[2] as Vector3).lerp(bow, e).lerp(bow.lerp(b[2], e), e)
+	if part == "rec":
+		head = (a[2] as Vector3).lerp(b[2], e)
 	var y := (head - hand).normalized()
 	var arm := SHOULDER_R - hand
 	var z := arm - y * arm.dot(y)
@@ -511,10 +849,14 @@ func _tick_swing(delta: float) -> Transform3D:
 	z = z.normalized()
 	var x := y.cross(z).normalized()
 	z = x.cross(y).normalized()
-	return Transform3D(Basis(x, y, z), hand)
+	var out := Transform3D(Basis(x, y, z), hand)
+	if part == "rec":
+		# Settle into the rest pose's exact turn as it arrives.
+		out = Transform3D(out.basis.slerp(rest.basis, e), hand)
+	return out
 
 
-## The spear: draw back, drive it straight along the shaft, hold, recover. A power thrust lunges further.
+## The pike: draw back, drive it straight along the shaft, hold, recover. A power thrust lunges further.
 func _tick_thrust(delta: float) -> Transform3D:
 	_thrust_t += delta
 	var t := _thrust_t
@@ -542,83 +884,39 @@ func _tick_thrust(delta: float) -> Transform3D:
 		else:
 			_thrust_t = -1.0
 			return _rest
-	if _thrust_power and t < 0.12:
+	if _thrust_power and t < 0.12 and t + delta >= 0.0 and _thrust_t - delta <= 0.0:
 		var tw := create_tween()
 		tw.tween_property(camera, "position:z", -0.08, 0.08)
 		tw.tween_property(camera, "position:z", 0.0, 0.3)
 	return Transform3D(_rest.basis, _rest.origin + _rest.basis.y.normalized() * d + Vector3(0, -0.03 * absf(d), 0))
 
 
-# --- The left hand and the arms ----------------------------------------------------------
+# --- The left hand ------------------------------------------------------------------------
 
-func _place_left(on: bool) -> void:
+func _place_left(on: bool, id: String, t: Transform3D, delta: float) -> void:
 	if not _left:
 		return
-	var id := _id if _id != "?" else ""
 	var bare := move_kind(id) == "fist"
-	var spear := id == "wooden_spear"
-	var torch_other := id == "torch" and _mirror
-	_left.visible = on and (bare or spear or torch_other or (blocking and id == "hafted_hammerstone"))
-	if not _left.visible:
-		_draw_arm(_arm_l, SHOULDER_L, null, false)
-		return
-	var b := HAND_BASIS.scaled(Vector3.ONE * HAND_SCALE)
-	var right_hand := Transform3D(b, -(b * FIST))
-	var as_left := Transform3D(MIRROR * right_hand.basis * MIRROR, MIRROR * right_hand.origin)
-	if spear or (blocking and id == "hafted_hammerstone"):
-		# On the shaft, up from the right hand, wrapped from below for the spear.
-		var along := SPEAR_LEFT if spear else 0.3
-		var roll := Basis(Vector3.UP, PI) if spear else Basis.IDENTITY
-		_left.transform = _vm.transform * Transform3D(roll, Vector3(0, along, 0)) * as_left
+	var pike := id == "wooden_spear"
+	if pike:
+		# Up the shaft from the right hand, wrapped round it from below, thumb toward the point.
+		var at := t.origin + t.basis.y.normalized() * SPEAR_LEFT
+		var lp := aim(at, t.basis.y, SHOULDER_L, -110.0)
+		_left.visible = on
+		_left.transform = lp * _left_local
 		_pose("grip_haft", _left_anim)
-		if spear:
-			_hand.transform = Transform3D(roll, Vector3.ZERO) * right_hand
+		return
+	if not bare:
+		return
+	# The other fist: its own rest, swing and block, drawn as the mirror of a right-hand pose.
+	var rest := _pose_of(REST, "")
+	var lt := rest
+	if lsw.t >= 0.0:
+		lt = _tick_swing(lsw, delta, rest)
 	else:
-		# The other fist, up at guard (punching with it is the mirrored jab).
-		var guard := _left_rest
-		if blocking:
-			guard = Transform3D(MIRROR * _block_pose().basis * MIRROR, MIRROR * _block_pose().origin)
-		var t := guard * as_left
-		if torch_other:
-			# The torch is in the left hand (the right rig drawn mirrored), so this one shows as the right fist.
-			t = Transform3D(MIRROR * t.basis, MIRROR * t.origin)
-		_left.transform = t
-		_pose("grip_haft", _left_anim)
-		if _hand and not spear:
-			_hand.transform = right_hand
-	_draw_arm(_arm_l, SHOULDER_L if not torch_other else SHOULDER_R, _left, true)
-
-
-## Shoulder to wrist with a bending elbow (two-bone reach; the elbow drops down and out).
-func _draw_arm(arm: Dictionary, shoulder: Vector3, hand: Node3D, on: bool) -> void:
-	for k in arm:
-		(arm[k] as Node3D).visible = on
-	if not on or not hand or not hand.visible:
-		for k in arm:
-			(arm[k] as Node3D).visible = false
-		return
-	var cam_inv := camera.global_transform.affine_inverse()
-	var wrist: Vector3 = cam_inv * hand.global_transform * WRIST
-	var to := wrist - shoulder
-	var d := clampf(to.length(), 0.05, UPPER + FORE - 0.001)
-	var dir := to.normalized()
-	# Law of cosines for the upper arm's angle; the elbow bends toward down-and-outward.
-	var cos_a := (UPPER * UPPER + d * d - FORE * FORE) / (2.0 * UPPER * d)
-	var a := acos(clampf(cos_a, -1.0, 1.0))
-	var pole := (Vector3(signf(shoulder.x) * 0.6, -1.0, 0.2)).normalized()
-	var bend := (pole - dir * pole.dot(dir)).normalized()
-	var elbow := shoulder + (dir * cos(a) + bend * sin(a)) * UPPER
-	_segment(arm.upper, shoulder, elbow)
-	_segment(arm.fore, elbow, wrist + (elbow - wrist).normalized() * 0.03)
-	(arm.elbow as Node3D).position = elbow
-
-
-func _segment(mi: MeshInstance3D, a: Vector3, b: Vector3) -> void:
-	var v := b - a
-	var len := v.length()
-	if len < 0.001:
-		return
-	var y := v / len
-	var x := y.cross(Vector3.FORWARD if absf(y.dot(Vector3.FORWARD)) < 0.95 else Vector3.RIGHT).normalized()
-	var z := x.cross(y)
-	mi.transform = Transform3D(Basis(x, y * len, z), (a + b) * 0.5)
+		var bt := _pose_of(BLOCK, "")
+		var sway := Vector3(0, sin(Time.get_ticks_msec() * 0.008 + 1.6) * 0.006, 0) * clampf(Vector2(player.velocity.x, player.velocity.z).length() / 3.0, 0.0, 1.0)
+		lt = Transform3D(rest.basis, rest.origin + sway).interpolate_with(bt, _block_k)
+	_left.visible = on
+	_left.transform = conj(lt) * _left_local
+	_pose("grip_haft", _left_anim)

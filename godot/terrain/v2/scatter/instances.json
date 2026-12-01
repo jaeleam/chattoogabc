@@ -5,28 +5,28 @@
    "name": "beech_young",
    "glb": "res://assets/models/clean/beech_young.scn",
    "range": 1200,
-   "count": 1358
+   "count": 1384
   },
   {
    "id": 1,
    "name": "beech_mid",
    "glb": "res://assets/models/clean/beech_mid.scn",
    "range": 1200,
-   "count": 40670
+   "count": 40246
   },
   {
    "id": 2,
    "name": "beech_mature",
    "glb": "res://assets/models/clean/beech_mature.scn",
    "range": 1200,
-   "count": 51104
+   "count": 50908
   },
   {
    "id": 3,
    "name": "beech_snag",
    "glb": "res://assets/models/clean/beech_snag.scn",
    "range": 1200,
-   "count": 139
+   "count": 137
   },
   {
    "id": 4,
@@ -40,203 +40,203 @@
    "name": "hemlock_mid",
    "glb": "res://assets/models/clean/hemlock_mid.scn",
    "range": 1200,
-   "count": 5932
+   "count": 6102
   },
   {
    "id": 6,
    "name": "hemlock_mature",
    "glb": "res://assets/models/clean/hemlock_mature.scn",
    "range": 1200,
-   "count": 11566
+   "count": 11720
   },
   {
    "id": 7,
    "name": "white_pine_young",
    "glb": "res://assets/models/clean/white_pine_young.scn",
    "range": 1200,
-   "count": 1587
+   "count": 1718
   },
   {
    "id": 8,
    "name": "white_pine_mid",
    "glb": "res://assets/models/clean/white_pine_mid.scn",
    "range": 1200,
-   "count": 8619
+   "count": 8464
   },
   {
    "id": 9,
    "name": "white_pine_mature",
    "glb": "res://assets/models/clean/white_pine_mature.scn",
    "range": 1200,
-   "count": 11719
+   "count": 11834
   },
   {
    "id": 10,
    "name": "jp_corkscrew",
    "glb": "res://assets/models/plants/jack_pine_brow_corkscrew.glb",
    "range": 1200,
-   "count": 278
+   "count": 317
   },
   {
    "id": 11,
    "name": "jp_dwarf",
    "glb": "res://assets/models/plants/jack_pine_brow_dwarf.glb",
    "range": 1200,
-   "count": 259
+   "count": 298
   },
   {
    "id": 12,
    "name": "jp_s_curve",
    "glb": "res://assets/models/plants/jack_pine_brow_s_curve.glb",
    "range": 1200,
-   "count": 294
+   "count": 303
   },
   {
    "id": 13,
    "name": "jp_creeping",
    "glb": "res://assets/models/plants/jack_pine_brow_creeping.glb",
    "range": 1200,
-   "count": 318
+   "count": 305
   },
   {
    "id": 14,
    "name": "jp_split",
    "glb": "res://assets/models/plants/jack_pine_brow_split_trunk.glb",
    "range": 1200,
-   "count": 304
+   "count": 294
   },
   {
    "id": 15,
    "name": "jp_half_dead",
    "glb": "res://assets/models/plants/jack_pine_brow_half_dead.glb",
    "range": 1200,
-   "count": 292
+   "count": 301
   },
   {
    "id": 16,
    "name": "jp_snag_standing",
    "glb": "res://assets/models/clean/jack_pine_snag_standing.scn",
    "range": 1200,
-   "count": 131
+   "count": 155
   },
   {
    "id": 17,
    "name": "jp_snag_broken",
    "glb": "res://assets/models/clean/jack_pine_snag_broken_top.scn",
    "range": 1200,
-   "count": 134
+   "count": 131
   },
   {
    "id": 18,
    "name": "oak_mid",
    "glb": "res://assets/models/clean/oak_mid.scn",
    "range": 1200,
-   "count": 3334
+   "count": 3350
   },
   {
    "id": 19,
    "name": "oak_mature",
    "glb": "res://assets/models/clean/oak_mature.scn",
    "range": 1200,
-   "count": 16224
+   "count": 16214
   },
   {
    "id": 20,
    "name": "hophornbeam_young",
    "glb": "res://assets/models/clean/hophornbeam_young.scn",
    "range": 1200,
-   "count": 6927
+   "count": 6915
   },
   {
    "id": 21,
    "name": "hophornbeam_mature",
    "glb": "res://assets/models/clean/hophornbeam_mature.scn",
    "range": 1200,
-   "count": 9641
+   "count": 9616
   },
   {
    "id": 22,
    "name": "boulder_giant_upright",
    "glb": "res://assets/models/rocks/sandstone_boulder_giant_upright.glb",
    "range": 3000,
-   "count": 565
+   "count": 543
   },
   {
    "id": 23,
    "name": "boulder_giant_wedge",
    "glb": "res://assets/models/rocks/sandstone_boulder_giant_wedge.glb",
    "range": 3000,
-   "count": 600
+   "count": 555
   },
   {
    "id": 24,
    "name": "boulder_large_tumbled",
    "glb": "res://assets/models/rocks/sandstone_boulder_large_tumbled.glb",
    "range": 1500,
-   "count": 3466
+   "count": 3678
   },
   {
    "id": 25,
    "name": "boulder_large_split",
    "glb": "res://assets/models/rocks/sandstone_boulder_large_split.glb",
    "range": 1500,
-   "count": 3497
+   "count": 3431
   },
   {
    "id": 26,
    "name": "boulder_medium_cube",
    "glb": "res://assets/models/rocks/sandstone_boulder_medium_cube.glb",
    "range": 500,
-   "count": 12934
+   "count": 12998
   },
   {
    "id": 27,
    "name": "boulder_medium_pillar",
    "glb": "res://assets/models/rocks/sandstone_boulder_medium_pillar.glb",
    "range": 500,
-   "count": 12980
+   "count": 13017
   },
   {
    "id": 28,
    "name": "boulder_small_block",
    "glb": "res://assets/models/rocks/sandstone_boulder_small_block.glb",
    "range": 200,
-   "count": 22688
+   "count": 22616
   },
   {
    "id": 29,
    "name": "boulder_small_wedge",
    "glb": "res://assets/models/rocks/sandstone_boulder_small_wedge.glb",
    "range": 200,
-   "count": 22654
+   "count": 22591
   },
   {
    "id": 30,
    "name": "boulder_giant",
    "glb": "res://assets/models/rocks/sandstone_boulder_giant.glb",
    "range": 3000,
-   "count": 407
+   "count": 365
   },
   {
    "id": 31,
    "name": "boulder_large",
    "glb": "res://assets/models/rocks/sandstone_boulder_large.glb",
    "range": 1500,
-   "count": 16991
+   "count": 17256
   },
   {
    "id": 32,
    "name": "boulder_medium",
    "glb": "res://assets/models/rocks/sandstone_boulder_medium.glb",
    "range": 500,
-   "count": 23216
+   "count": 23052
   },
   {
    "id": 33,
    "name": "boulder_small",
    "glb": "res://assets/models/rocks/sandstone_boulder_small.glb",
    "range": 200,
-   "count": 17861
+   "count": 17843
   },
   {
    "id": 34,
@@ -250,14 +250,14 @@
    "name": "mossy_log",
    "glb": "res://assets/models/scatter/mossy_log.glb",
    "range": 300,
-   "count": 46020
+   "count": 45971
   },
   {
    "id": 36,
    "name": "chert_decor",
    "glb": "res://assets/models/scatter/chert_nodule.glb",
    "range": 60,
-   "count": 497
+   "count": 489
   },
   {
    "id": 37,
@@ -270,15 +270,15 @@
  "tree_density": 0.25,
  "rock_density": 0.15,
  "counts": {
-  "trees": 170719,
-  "hero_trees": 114,
-  "boulders": 137859,
+  "trees": 170599,
+  "hero_trees": 116,
+  "boulders": 137945,
   "rock_shelters": 12,
-  "mossy_log": 46020,
-  "small_rock": 89201,
-  "chert_decor": 497
+  "mossy_log": 45971,
+  "small_rock": 89424,
+  "chert_decor": 489
  },
- "colliders": 289764,
+ "colliders": 289763,
  "record_floats": 8,
  "collider_floats": 7
 }

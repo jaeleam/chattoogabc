@@ -156,6 +156,8 @@ def main():
         sc = h / ext
         # Art note: the trees stand on a small leaf-litter disc or ground plate; sink it out of sight.
         sink = 0.3 if name in BROW else 0.3 + 0.01 * h   # the ground plates are cut off (clean_tree_bases.gd)
+        # On a slope the downhill side of the trunk base floats: sink by the rise across the trunk (Joe, Nov 30).
+        sink += min(1.0, float(slope(x[i], z[i])) * (0.35 + 0.035 * h))
         recs.append((mid[name], x[i], y[i] - sink + base * sc, z[i], rng.uniform(0, 6.283), 0.0, 0.0, sc))
         if name not in BROW:
             # For trees the last field carries the mesh id (which tree it is: bark and pitch need it).
