@@ -100,3 +100,66 @@ chooses a path. Gates are climate, gear or level, not just walls.
 3. Two roads north (high and low): yes?
 4. New regions as real analog terrain or stylized?
 5. Florida as a pocket on the south edge (recommended), or bigger?
+
+---
+
+## Variants C and D: Joe's direction (Nov 30, late)
+**Joe's brief:**
+- Regions with organic edges and transition areas, not squares (like Enshrouded's map).
+- **Start on the Florida coast**, by the water.
+- **A great swamp blocks the way north.** Swamps are scattered elsewhere too.
+- The **Beech Heart** is where players want to spend their time.
+- **Taylor's Ridge is only the east wall.**
+- The plateau is **narrower and broken into 2–3 pieces**, with **dangerous passes between them** as ways north, **plus an
+  overland route**.
+
+**Sketches:** `map/concept/map_v3c_long_walk.png` and `map/concept/map_v3d_delta_mesas.png`.
+- Both are 8 × 10 km, about 75 km² of land plus sea.
+- The coloured bands blur ~100 m into each other; those are the transition zones.
+
+### C: "The Long Walk North" (Joe's description, as drawn)
+- **Coast (start, danger 1–2):** a shore with a blue spring, dunes and scrub. Thirst and heat are the tutorial, as in Conan's
+  desert.
+- **The Great Swamp (2–3):** a band across the map. You cross it on **2 sand-ridge causeways or a river ford**. Gators, fog,
+  and a drowned village of hostiles.
+- **Beech Heart (home, about 14 km²):** the biggest region, with small swamps scattered through it.
+- **Three mesas:**
+  - South Lookout (3): copper caves.
+  - North Lookout (4): Sky-Iron Crater.
+  - Pigeon Mesa (4).
+- **Three ways north:**
+  - **The west pass**, over both Lookout mesas: long and high.
+  - **The gorge pass** between North Lookout and Pigeon Mesa: short and deadly.
+  - **The overland route**, up the Long Valley along Taylor's: slow, with wolves and cold snaps.
+- **Frozen North** under the ice wall.
+- **Reuse:** today's inner valley and ridges become the Beech Heart. Today's Lookout is cut in two, and real Pigeon Mountain
+  terrain is added. Today's Bottoms swamp moves south and widens. Taylor's stays as it is.
+- **Real-world fit:** good. Lookout and Pigeon Mountain really are separate pieces of plateau with valleys between them.
+
+### D: "The Delta and the Three Mesas"
+- **Coast start in the SW corner.**
+- **The swamp is a maze** across the south half: a delta of channels, with dry islands to hop between. There are many ways
+  through and one safe line, which you learn or trade for.
+- **Beech Heart** across the middle.
+- **Three mesas in a row across the north** (West 3, Middle 4, East 4) form a wall between home and the north.
+  - **Two gorge passes** cut between them.
+  - The **overland route** is the far-west rim road.
+  - The mesa tops are regions of their own: Sky-Iron Crater on the Middle Mesa, a lost sage ruin on the East Mesa.
+- **Less real:** the mesas lie east–west, against the real north–south grain of Lookout and Pigeon Mountain.
+
+### Map data's view
+- **Agreed:** the organic regions, the transitions, the Beech Heart as the place to live, Taylor's as only a wall, and the
+  broken plateau with dangerous passes plus a slower overland route. The broken plateau is real geology (Lookout and Pigeon
+  Mountain), and it gives three choices north instead of one.
+- **Agreed, with care:**
+  - **The coast start.** It's Conan's opening: thirst and the water's edge, then a pull inland. But it **replaces the
+    opening that's already built** (systems design b4369c4: the Great Beech, the spring, the first sage mark), and it rests
+    the first impression on the newest art (sand, palms, gators). Palms at that time also need research to sign off.
+    - **Suggestion:** keep the coast short (10–20 min). The existing Great Beech beats then become "arriving home" after
+      the swamp. The opening isn't wasted, just moved later.
+  - **The swamp as a blocker.** Give it 2–3 **readable** crossings, so it gates without frustrating.
+- **Watch:** from coast to ice, the big picture is still one long walk. The Beech Heart hub, three routes north and the side
+  pockets are what keep it from feeling like a corridor. **C does this better; D is more of a puzzle** (the swamp maze, a
+  wall of mesas).
+- **Recommendation:** C, with D's swamp idea borrowed: a band with some maze-like stretches and dry islands, crossed on the
+  causeways.
