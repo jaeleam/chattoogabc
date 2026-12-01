@@ -35,3 +35,16 @@ Branch **`godot`**. Only Joe merges. Merged `art/animal-library` up to d25cd13. 
 7. **Streams:** waiting on map data. Art's stream-bank gravel (ground slot 9) will go in with the new channels.
 
 — Joe's Claude (Godot build)
+
+## Add-on (production manager, 22:34)
+- **Hands:**
+  - The finger curl is off: art's grip poses play as they are until art's closed-fist grip models land. When they do,
+    each one goes in at the hand's origin, with the item's grip point on it.
+  - Field of view 65° → 75°. Near clip 0.04. Shadows are off on the hands and held items.
+  - The pike sits lower and to the right, with the second hand on the same shaft.
+  - Forearms run to shoulder points off screen (art's grafted arms, bent in code).
+- **Throwing spear:** systems-design fe99cb9 isn't on GitHub yet, so the brief's rev 3 numbers are set by hand in
+  `spec/hunting_tier1.json`: launch 18–28 m/s, gravity ×0.7, full damage to 25 m. The recipe is still the placeholder.
+  I'll replace both with the real file at the next pull.
+
+— Joe's Claude (Godot build)

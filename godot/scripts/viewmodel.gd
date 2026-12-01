@@ -24,7 +24,7 @@ const SHOULDER_L := Vector3(-0.3, -0.72, 0.12)
 const BODY := "res://assets/models/characters/survivor_male_average_rigged.glb"
 const ARM_R := "res://assets/models/viewmodel/fp_arm_right.glb"
 const ARM_L := "res://assets/models/viewmodel/fp_arm_left.glb"
-const CURL := 1.3                             # fingers close this much past art's grip poses (Joe: grips read as claws)
+const CURL := 1.0                             # fingers close this much past art's grip poses (Joe: grips read as claws)
 const ARM_SCALE := 1.85                        # the body model is about 1 m tall
 const FP_FOREARM := 0.13                       # how much forearm the first-person hand model carries (scaled)
 
@@ -39,7 +39,7 @@ const SPEAR_LEFT := 0.45                        # metres up the pike from the ri
 # Camera space: x right, y up, -z ahead. All in right-hand space (the left hand is the mirror).
 const REST := {
 	"": [Vector3(0.16, -0.16, -0.4), Vector3(-0.6, 0.5, -0.6), 0.0, true],
-	"wooden_spear": [Vector3(0.2, -0.25, -0.46), Vector3(-0.14, 0.12, -1.0), 70.0],
+	"wooden_spear": [Vector3(0.17, -0.32, -0.5), Vector3(-0.14, 0.12, -1.0), 70.0],
 	"throwing_spear": [Vector3(0.26, -0.16, -0.42), Vector3(-0.08, 0.12, -1.0), -80.0],
 	"digging_stick": [Vector3(0.2, -0.16, -0.42), Vector3(0.3, 0.9, 0.3), 0.0],
 	"hafted_hammerstone": [Vector3(0.22, -0.2, -0.44), Vector3(-0.25, 0.9, -0.35), 30.0],
@@ -536,7 +536,7 @@ func _pose(anim: String, ap: AnimationPlayer) -> void:
 			var d := rest_q.inverse() * q
 			var ang := d.get_angle()
 			if ang > 0.001:
-				d = Quaternion(d.get_axis().normalized(), ang * (CURL if not bn.begins_with("thumb") else 1.1))
+				d = Quaternion(d.get_axis().normalized(), ang * (CURL if not bn.begins_with("thumb") else 1.0))
 			q = rest_q * d
 		sk.set_bone_pose_rotation(bi, q)
 

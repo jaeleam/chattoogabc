@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		_land_ground(global_position, Vector3.UP, "ground")
 		return
 	var p0 := global_position + (-global_transform.basis.z) * 0.6   # the point leads
-	vel.y -= 9.8 * delta
+	vel.y -= 9.8 * float(spec().get("gravity_mult", 1.0)) * delta
 	var step := vel * delta
 	var q := PhysicsRayQueryParameters3D.create(p0, p0 + step, MASK)
 	q.exclude = exclude

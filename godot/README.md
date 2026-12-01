@@ -131,7 +131,7 @@ Then `build_places.py` and `build_minimap.py` as below, and copy the changed `ma
 | M | show or hide the markers |
 | Esc | free the mouse |
 
-Walker: eye height 1.65 m, capsule 1.8 × 0.35 m, `floor_max_angle` 50°, no step-up, field of view 65°. Map-data seals the escarpment at 50°, so keep it at or below that.
+Walker: eye height 1.65 m, capsule 1.8 × 0.35 m, `floor_max_angle` 50°, no step-up, field of view 75°. Map-data seals the escarpment at 50°, so keep it at or below that.
 
 The readout's real elevation uses v2's vertical factors: ÷1.15 on the Lookout side, ÷1.25 elsewhere. Towns are modern, for orientation only. Directions are map directions, with map north straight up. Real north is 32° to the left of that.
 
