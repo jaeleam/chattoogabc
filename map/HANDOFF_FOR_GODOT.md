@@ -258,3 +258,18 @@ From Joe's walk: the creeks read as flat painted strips with grass in them, and 
 - Hawk Ridge, plus anchors for Lookout Mountain and Taylor Ridge
 - streams and modern towns
 Modern lakes and reservoirs are left out (they're not in the terrain).
+
+## Nov 30 (night, PM brief): real springs, gourd vines, standing saplings
+- **Springs are now the 7 real GNIS springs** in the play area: Blowing, Gamble, Hair, Hemphill, Knox, Perennial and
+  Marble. Plus **Beech Spring** at the start (gameplay). Each spring has a `name` and `source` in
+  `fauna/chattooga_fauna.json`. The 12 inferred karst springs are gone, so there are 8 springs in all, down from 14.
+  Trails (now 40), camps, licks, gourds and POIs were rebuilt around them.
+- **Gourd vines:** `scatter/chattooga_gourds.json`, 49 vines on wet ground near creeks, springs and swamp edges, at least
+  350 m apart, 2 charges each. One is guaranteed at Beech Spring (3190, 70, 2900). This is for systems design's tier-1
+  gourd water carrier.
+- **Standing saplings:** `scatter/chattooga_pickups.png` **B channel** × 0.1 = straight saplings per 100 m², densest
+  at forest edges and gaps, with a supply near every settled camp (~740k in all). The start's 4 guaranteed saplings are
+  unchanged.
+- **Merging:** everything under `map/` on `map-data` is safe to pull. `map/pipeline/` is the generator (not needed in
+  Godot) and `map/work/` is git-ignored. Nothing is marked "do not pull" right now; any future item that is will say so
+  in this file.

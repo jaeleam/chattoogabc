@@ -31,30 +31,30 @@ features = []
 def add(kind, r, c, **kw): features.append({'type': kind, 'pos_xyz': pos(r, c), **kw})
 
 # ---------- springs ----------
+# PM brief Nov 30 (Joe: yes): the gameplay springs are the real named GNIS springs in the play area, plus Beech Spring at
+# the start (gameplay) and any USGS NHD-mapped spring not already covered. The inferred karst springs are gone.
 springs = []
+import glob as _glob, pandas as _pd
+_gf = _glob.glob(f'{SRC}/DomesticNames_GA*.txt')
+if _gf:
+    _df = _pd.read_csv(_gf[0], sep='|', dtype=str)
+    _df = _df[_df.feature_class == 'Spring']
+    for _, g in _df.iterrows():
+        lat, lon = float(g.prim_lat_dec), float(g.prim_long_dec)
+        r, c = M.lonlat_to_game_px(np.array([lon]), np.array([lat])); r, c = int(r[0]), int(c[0])
+        if 0 <= r < GH and 0 <= c < GW and inside(r, c) and far_enough(r, c, springs, 150):
+            springs.append((r, c)); add('spring', r, c, source='real spring (USGS GNIS)', name=g.feature_name)
+_sp = f'{WORK}/spring.json'
+if os.path.exists(_sp):
+    r, c = json.load(open(_sp))['spring_rc']
+    springs.append((r, c)); add('spring', r, c, source='gameplay spring at the starting area', name='Beech Spring')
 for f in [f'{SRC}/NHD_H_03150105_HU8_GPKG.gpkg', f'{SRC}/NHD_H_03150103_HU8_GPKG.gpkg']:
     p = gpd.read_file(f, layer='NHDPoint', bbox=(-85.65, 34.33, -85.12, 34.65))
     for _, s in p[p.ftype == 458].to_crs('EPSG:4326').iterrows():
         r, c = M.lonlat_to_game_px(s.geometry.x, s.geometry.y); r, c = int(r), int(c)
         if inside(r, c) and far_enough(r, c, springs, 150):
             springs.append((r, c)); add('spring', r, c, source='mapped (USGS NHD)', name=s.gnis_name if isinstance(s.gnis_name, str) else None)
-# karst springs: where creeks begin on Knox dolomite or limestone (stream heads)
-heads = []
-for f in [f'{SRC}/NHD_H_03150105_HU8_GPKG.gpkg', f'{SRC}/NHD_H_03150103_HU8_GPKG.gpkg']:
-    fl = gpd.read_file(f, layer='NHDFlowline', bbox=(-85.65, 34.33, -85.12, 34.65)).to_crs('EPSG:4326')
-    fl = fl[fl.ftype == 460].geometry.force_2d()
-    starts, ends = [], set()
-    for g in fl:
-        for ln in (g.geoms if g.geom_type == 'MultiLineString' else [g]):
-            cs = list(ln.coords); starts.append(cs[0]); ends.add((round(cs[-1][0], 5), round(cs[-1][1], 5)))
-    for x, y in starts:
-        if (round(x, 5), round(y, 5)) in ends: continue          # not a head: something flows into it
-        r, c = M.lonlat_to_game_px(x, y); r, c = int(r), int(c)
-        if inside(r, c) and rock[r, c] in (3, 4) and slope[r, c] < 15: heads.append((r, c))
-heads = [heads[i] for i in rng.permutation(len(heads))]
-for r, c in heads:
-    if far_enough(r, c, springs, 700): springs.append((r, c)); add('spring', r, c, source='karst spring at a creek head (inferred)', name=None)
-    if len(springs) >= 14: break
+print('springs', len(springs))
 
 # ---------- mineral licks (gamified; none are mapped) ----------
 licks = []
