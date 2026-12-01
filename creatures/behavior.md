@@ -121,7 +121,7 @@ Player speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wol
 - **When it notices you** (90 m at a walk, holds 2–4 s): stops and watches, then shadows the player at 60-100 m for up to 2 minutes, slipping in and out of view.
 - **Flight:** backs off 20 m if the player sprints at it; leaves when one wolf is under half health.
 - **Attack:** 8 damage, every 2.0 s: only with 3+ wolves and the player under 40% health, or at a carcass at night; at most 2 bite at once.
-- **Fire:** keeps 10 m from a lit torch and 15 m from a campfire.
+- **Fire:** keeps 12 m from a lit torch or a lit fire.
 - **Spawns at:** den, trail.
 
 ### Dire wolf
@@ -130,7 +130,7 @@ Player speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wol
 - **When it notices you** (100 m at a walk, holds 2–4 s): the pack drops low and stalks to 40 m.
 - **Flight:** backs off 60 m when one wolf takes 20+ damage in a hit or drops under 50% (comes back at most once); leaves when two are down or the lead wolf dies.
 - **Attack:** 10 damage, every 2.0 s: only after a 3 s+ warning (stalk, growl, bluff rush); a pack of 4+ in the open at dusk or night, or a weakened player; at most 2 bite at once, the rest circle.
-- **Fire:** won't close inside 8 m of a lit torch but waits in the dark; a campfire keeps them 15 m off.
+- **Fire:** keeps 12 m from a lit torch or a lit fire, and waits beyond it.
 - **Escape:** can't climb boulders taller than 1.5 m: a boulder top is safe.
 - **Spawns at:** grazing_ground, den.
 

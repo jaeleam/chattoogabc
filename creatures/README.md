@@ -26,6 +26,7 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 - New small game (squirrel, grouse, raccoon, muskrat, box turtle, waterfowl) and fish species: proposals in `hunting.md` for animal research to confirm and art to build.
 
 ## Change log
+- **Nov 30, late night:** agreed systems design's opening (b4369c4): timeline, the gentle wolf pair, first-hour valley limits, packs of 2–3 near the start, forced crossings prey only, butcher times 3/8/12/20 s, crouch, throw noise.
 - **Nov 30, later:** after Joe's playtest: the opening's animal side, threat phases, predator warning and attack tuning, balance fixes (valley too quiet, plateau too deadly), crouch numbers, combat clip list.
 - **Nov 30, late:** hit zones, awareness, stuck spears and field skinning for systems design (f4d0684); spring rules for map data's 8 springs (cfa33d0): smaller hubs, caps, shared hubs for close pairs.
 - **Nov 30, night:** Joe's answers; size classes (small, medium, large, megafauna) and materials per species for systems design; tier 1 hunting (hit zones, bleeding, deer with a spear, small-game methods); fish; small-game candidates; spring rules.

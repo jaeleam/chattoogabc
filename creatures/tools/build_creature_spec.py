@@ -46,21 +46,24 @@ ENCOUNTERS = {
         "dusk_species_daytime": "until day and night exist, dusk/night species count x0.6 (night-only x0.35)",
     },
     "threat_phases": {
-        "note": "the danger ramps up with play time so the first real threat arrives later and readably. Systems design may add gates (first fire, first shelter); until then it's by play time",
+        "note": "agreed with systems design's opening (b4369c4). The opening rules end at 35 min or the first sleep, whichever is later",
         "phases": [
-            {"name": "calm", "play_min": [0, 20], "rules": "no predator spawns anywhere; the director stages prey only and nudges after 60 s (not 75). Predators show only as signs: a distant howl, tracks and a fresh kill at a bone scatter"},
-            {"name": "introduction", "play_min": [20, 45], "rules": "predator spawns x0.5, at most 1 predator group near the player, dire wolf packs of 2-3, no jaguar, no short-faced bear. The first predator sighting is always staged as seen at 80-140 m, then moving off. Predators don't start a fight unless the player comes inside 15 m, hits one, or carries fresh meat. A first visit to the plateau stages a distant pack on the savanna (seen, not attacking)"},
-            {"name": "wild", "play_min": [45, 90], "rules": "the full behaviour rules, with the attack tuning below. Jaguar ambushes only at sloughs, fords and springs, and none within 1 km of the start spawn. The short-faced bear can appear from 60 min"},
-            {"name": "full", "play_min": [90, None], "rules": "everything as specced"},
+            {"name": "calm", "play_min": [0, 25], "rules": "no predators staged or spawned anywhere (systems design asked for none within 1,200 m; none at all is simpler and stricter). The director stages prey only and nudges after 60 s. Predators show only as signs: a fresh deer kill with tracks at a bone scatter, a gray fox on a ledge"},
+            {"name": "first wolves", "play_min": [25, 35], "rules": "the staged gentle pair (opening, minute 25-35). Nothing else predatory"},
+            {"name": "introduction", "play_min": [35, 60], "rules": "starts at 35 min or the first sleep, whichever is later. Predator spawns x0.5, at most 1 predator group near the player, no jaguar, no short-faced bear. Predators don't start a fight unless the player is under 40 health, sprinting away within 40 m of them, carrying fresh meat, or hits one"},
+            {"name": "wild", "play_min": [60, None], "rules": "the full behaviour rules with the attack tuning. Standing limits all game: dire wolf packs of 2-3 within 2 km of the Great Beech (4-8 only beyond); no jaguar ambush within 1 km of the spawn"},
         ],
+        "first_hour_valley": "for the first 60 min no dire wolf pack of 4+ and no short-faced bear in the Inner Valley, Ridge & Valley or Summerville Bottoms (regions 3-5): plateau, bluffs and far edges only",
+        "forced_crossings": "prey only, always",
     },
     "predator_attack_tuning": {
-        "telegraph": "every attack (except the jaguar's ambush) is preceded by at least 3 s of visible warning: stalk low, growl, then a bluff rush that stops 4-6 m short. Only then the first bite",
+        "telegraph": "every attack (except the jaguar's ambush) is preceded by at least 3 s of warning, a sound and a visible tell: wolves growl and bluff-rush (stopping 4-6 m short), bears huff and rear, peccaries clack, the jaguar lashes its tail and snarls when spotted, mastodons trumpet, the sloth rears",
         "attacker_cap": "at most 2 pack members bite at once; the rest circle at 8-12 m",
-        "standing_your_ground": "facing a pack with a weapon raised, a lit torch or within 15 m of a lit fire: they hold at 8-12 m and don't close",
+        "standing_your_ground": "facing a pack with a weapon raised, a lit torch, or within 12 m of a lit fire: they hold at 8-12 m and don't close",
         "break_off": "a pack backs off 60 m when one wolf takes 20+ damage in one hit or drops under 50%, and comes back at most once",
         "daytime": "until day and night exist (and by day once they do), dire wolves don't start an attack on a player over 50% health unless provoked or at a carcass or carrying fresh meat",
         "plateau": "the plateau's dire wolf boost is x1.0 until the wild phase (was x1.5)",
+        "first_wolves": "the opening pair (minute 25-35): two dire wolves, scaled to 0.85 (young), with gray-wolf rules (gray wolves aren't built; Joe said no stand-in models, and these are dire wolves). A howl from their side 20-40 s before they show. They show in the open, crossing broadside 60-90 m off, never behind the player: at 150-200 m a dire wolf is about 5 px tall and doesn't read. They follow at 40-60 m and leave if the player holds a lit torch or stays within 12 m of fire. They come in only if the player is under 40 health, sprints away within 40 m of them, carries fresh meat, or hits one; then one at a time, with a 3 s growl first, and both leave once one is hurt",
     },
     "ambient": {
         "ring_m": [60, 320],
@@ -143,7 +146,7 @@ ENCOUNTERS = {
         "cooldown_after_predator_s": 240,
         "apex_cooldown_s": 900,
         "apex_species": ["short_faced_bear"],
-        "no_apex_before_play_s": 600,
+        "no_apex_before_play_s": 3600,
         "safe_start": "keep map-data's rule: no predators within 700 m of the spawn for the first 20 minutes",
         "near_camps": "no predator spawns within 300 m of a people camp (chattooga_camps.json)",
         "crest_multiplier": {"within_m_of_ridgeline": 40, "predator_weight": 0.3, "deer_turkey_weight": 1.2},
@@ -153,6 +156,7 @@ ENCOUNTERS = {
         "crouch_cover": "crouched in tall grass, sedge, canebrake or brush (grass cards, canebrake POIs, deadfall), notice range x0.7 more",
         "crouch_examples": "a grazing doe (alert 60 m) notices a walking player at 60 m in beech forest; crouch-walking 30 m; crouch-walking through grass cover 21 m: inside throwing range (15-20 m) only by crouching through cover",
         "crouch_predators": "crouch cuts predators' notice range the same way (a dire wolf's 100 m becomes 50 m)",
+        "throw_noise": "a throw makes no noise of its own; where it lands does. A spear or stone landing within 10 m of an animal alerts it and its group (stones on rock: 15 m). A hit alerts the target's group at once",
         "sight_multiplier_by_class": {"open": 1.3, "semi": 1.0, "closed": 0.7},
         "detection": "an animal notices the player inside alert_m x speed multiplier x sight multiplier; wind and smell can come later",
     },
@@ -351,7 +355,7 @@ S["wolf"] = dict(
     defend="",
     attack={"damage": 8, "cooldown_s": 2.0, "who": "only with 3+ wolves and the player under 40% health, or at a carcass at night; at most 2 bite at once"},
     hp={"any": 45},
-    fire="keeps 10 m from a lit torch and 15 m from a campfire",
+    fire="keeps 12 m from a lit torch or a lit fire",
     bedded="",
     anchors=["den", "trail"],
     staged_max_m=45, flushable=False,
@@ -369,7 +373,7 @@ S["dire_wolf"] = dict(
     defend="",
     attack={"damage": 10, "cooldown_s": 2.0, "who": "only after a 3 s+ warning (stalk, growl, bluff rush); a pack of 4+ in the open at dusk or night, or a weakened player; at most 2 bite at once, the rest circle"},
     hp={"any": 70},
-    fire="won't close inside 8 m of a lit torch but waits in the dark; a campfire keeps them 15 m off",
+    fire="keeps 12 m from a lit torch or a lit fire, and waits beyond it",
     escape="can't climb boulders taller than 1.5 m: a boulder top is safe",
     bedded="",
     anchors=["grazing_ground", "den"],
@@ -565,10 +569,10 @@ SIZE_CLASS = {
     "megafauna": ["mastodon", "ground_sloth", "short_faced_bear"],
 }
 HARVEST = {
-    "small": {"tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones", "time_s": 6, "scent_m": 0},
-    "medium": {"tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide", "time_s": 20, "scent_m": 250},
-    "large": {"tool": "chert butchering knife; hide scraper later at camp", "time_s": 35, "scent_m": 400},
-    "megafauna": {"tool": "chert knife and axe; butcher in place in stages, take what you can carry", "time_s": 60, "scent_m": 600},
+    "small": {"tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones", "time_s": 3, "scent_m": 0},
+    "medium": {"tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide", "time_s": 8, "scent_m": 250},
+    "large": {"tool": "chert butchering knife; hide scraper later at camp", "time_s": 12, "scent_m": 400},
+    "megafauna": {"tool": "chert knife and axe; butcher in place in stages, take what you can carry", "time_s": 20, "scent_m": 600},
 }
 
 # --------------------------------------------------------------------------------------------
@@ -686,7 +690,7 @@ STUCK_SPEAR = {
 }
 SKINNING = {
     "confirmed": "Yes: the hide scraper is the field skinning edge for small and medium kills",
-    "speed": "butchering a medium kill with the scraper takes x1.25 the time (25 s for a deer); the knife is x1.0",
+    "speed": "butchering a medium kill with the scraper takes x1.25 the time (10 s for a deer); the knife is x1.0. Times are systems design's 3/8/12/20 s (b4369c4), adopted",
     "large": "large needs the knife, megafauna the knife and flint axe, as systems design's table says. Systems design: please rename 'huge' to 'megafauna' to match this spec",
 }
 
@@ -805,24 +809,24 @@ COMBAT_ORDER = [
 # 9. The first 30 minutes: the animal side (systems design leads the whole opening)
 # --------------------------------------------------------------------------------------------
 OPENING = [
-    {"min": "0:00-0:30", "player": "spawns at the Great Beech facing west, the bluff behind it",
-     "animals": "Two does graze unaware in the open between the beech and Beech Spring, 50-70 m ahead and in view: the first sighting within 30 s. A turkey flock (4-6) scratches beech mast at 35-45 m. They drift off slowly if approached; they don't despawn while in view"},
-    {"min": "0:30-5", "player": "picks up cobbles, reeds and sticks along Beech Spring Run",
-     "animals": "Working flushes: a cottontail bolts from the reeds while the player gathers. Prey-only director, nudging at 60 s in this phase (not 75)"},
-    {"min": "~3", "player": "",
-     "animals": "The first pigeon flyover passes over the beech: the sky is alive"},
-    {"min": "5-10", "player": "makes the first tools; picks up stones; the throwing spear (systems design)",
-     "animals": "The first hunt: once the player holds stones or a throwing spear, stage a cottontail grazing unaware 15-25 m ahead, in grass near the run. The tutorial prompt (systems design) says crouch and throw. If it escapes, another within 2 min. Three cottontail spots along Beech Spring Run stay stocked for the first 30 min"},
-    {"min": "10-20", "player": "fire, cooking the rabbit, first shelter",
-     "animals": "Calm. Deer at 60-100 m in the valley. Giants on the horizon: a mastodon family at the Blowing Spring lick, about 740 m north, readable from rising ground, pulling the player to explore. They're defensive, never hunting: a lesson in 'don't crowd it'"},
-    {"min": "~20", "player": "heads out (spring, rock shelter, chert quarry, a way up)",
-     "animals": "The first predator signs, no predator: a distant howl, then on the route a fresh deer carcass at a bone scatter with wolf tracks. A gray fox watches from a ledge (predator-shaped, harmless)"},
-    {"min": "20-30", "player": "explores",
-     "animals": "Introduction phase. The first predator sighting is staged: 2-3 dire wolves crossing an opening 80-140 m away, or at that carcass. They look, then move off. Climbing to the plateau the first time stages a distant pack on the savanna. Nothing attacks unless the player closes inside 15 m, hits one, or carries fresh meat"},
-    {"min": "30-45", "player": "",
-     "animals": "Still introduction: predators shadow and bluff. A pack that does fight warns for 3 s+ first, sends 2 at most, and breaks off when one is hurt"},
-    {"min": "45+", "player": "",
-     "animals": "The wild phase: full predator rules (tuned), jaguar ambush at water away from the start; the short-faced bear from 60 min"},
+    {"min": "0-1", "player": "spawns at the Great Beech facing west",
+     "animals": "A turkey flock (4-6) scratches beech mast 35-45 m off: life in view from the first second"},
+    {"min": "1-2", "player": "walks to Beech Spring (systems design's first goal)",
+     "animals": "Staged: a doe and a young deer (a doe scaled 0.6 until art makes a fawn) drinking at Beech Spring, unaware, 50-65 m off as the player arrives (a doe is 16 px tall at about 66 m, the readable limit; systems design's 60-80 m is too far at the far end). They lift their heads, stare, stamp and trot into the beech"},
+    {"min": "2-13", "player": "water, gathering, tools, fire",
+     "animals": "Prey-only director nudging at 60 s; working flushes while the player gathers; a pigeon flyover at about 3 min"},
+    {"min": "10-20", "player": "",
+     "animals": "A mastodon family at the Blowing Spring lick, about 740 m north, seen from rising ground: a reason to look past the valley (for systems design to point at if it wants)"},
+    {"min": "16-20", "player": "two throwing spears made at the fire; goal: hunt something small",
+     "animals": "Staged flush, if the player hasn't hunted yet: a cottontail (or turkey) bolts 15-25 m ahead within 150 m of the fire. If it gets away, another within 2 min, up to 3"},
+    {"min": "~20-25", "player": "",
+     "animals": "Predator signs only: a fresh deer kill with wolf tracks at a bone scatter on the route out; a gray fox watching from a ledge"},
+    {"min": "25-35", "player": "first danger, readable",
+     "animals": "The gentle wolf pair: two young dire wolves with gray-wolf rules. A howl 20-40 s first, then they cross open ground broadside 60-90 m off, follow at 40-60 m, and leave at a torch or fire. They come in only if the player is weak (under 40), sprints away from them, carries fresh meat or hits one: one at a time, with a 3 s growl"},
+    {"min": "35-60", "player": "",
+     "animals": "Introduction phase (from 35 min or the first sleep, whichever is later): predators x0.5, one group at most, no jaguar or short-faced bear"},
+    {"min": "60+", "player": "",
+     "animals": "The wild phase: full rules. Packs stay 2-3 within 2 km of the Great Beech; the valley floor gets packs of 4+ and the short-faced bear only after the first hour"},
 ]
 
 ANIM_PRIORITY = [
@@ -1083,17 +1087,19 @@ def write_docs(out):
     TP = out["encounters"]["threat_phases"]["phases"]
     PA = out["encounters"]["predator_attack_tuning"]
     L = [GEN, "# The first 30 minutes: the animal side\n\n",
-         "Joe's playtest: *\"I spawn in and don't know what to do, then animals pop up everywhere and kill me.\"* Systems design leads the opening (goals, tutorial, recipes); this is what the animals do. Times are play time.\n\n",
+         "Joe's playtest: *\"I spawn in and don't know what to do, then animals pop up everywhere and kill me.\"* Systems design leads the opening (`docs/systems/opening-30min.md`, systems-design b4369c4: goals, prompts, recipes). This is what the animals do, agreed with that spec. Times are play time in minutes.\n\n",
          "| Time | The player (systems design's plan leads) | The animals |\n|---|---|---|\n"]
     for o in out["opening_first_30_min"]:
         L.append(f"| {o['min']} | {o['player'] or '—'} | {o['animals']} |\n")
-    L.append("\n## Threat phases\n\nDanger ramps with play time. Systems design may swap times for gates (first fire, first shelter).\n\n| Phase | Play time | Rules |\n|---|---|---|\n")
+    L.append("\n## Threat phases\n\nDanger ramps with play time; the opening rules end at 35 min or the first sleep, whichever is later.\n\n| Phase | Play time | Rules |\n|---|---|---|\n")
     for ph in TP:
         a, b = ph["play_min"]
         L.append(f"| {ph['name']} | {a}{'–' + str(b) if b else '+'} min | {ph['rules']} |\n")
     L.append("\n## Predators that warn before they bite\n\n")
     for k, v in PA.items():
         L.append(f"- **{k.replace('_', ' ').capitalize()}:** {v[0].upper() + v[1:]}.\n")
+    TPD = out["encounters"]["threat_phases"]
+    L.append(f"- **First hour, valley floor:** {TPD['first_hour_valley'][0].upper() + TPD['first_hour_valley'][1:]}.\n- **Forced crossings:** {TPD['forced_crossings']}.\n")
     L.append("\nDire wolf bite is now 10 every 2 s (was 14 every 1.5 s), with at most 2 biting. Two wolves do about 10 damage a second, or 5 with a block: about 20 s to stop them, run for a boulder top or reach fire, instead of 2–3 s.\n")
     (ROOT / "opening.md").write_text("".join(L))
 

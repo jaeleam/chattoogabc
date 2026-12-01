@@ -74,7 +74,7 @@ Shapes are in body units, so they fit any model once it's scaled to true size. *
 
 ## 4. The hide scraper as the field skinning edge
 
-**Yes: the hide scraper is the field skinning edge for small and medium kills.** Butchering a medium kill with the scraper takes x1.25 the time (25 s for a deer); the knife is x1.0. Large needs the knife, megafauna the knife and flint axe, as systems design's table says. Systems design: please rename 'huge' to 'megafauna' to match this spec.
+**Yes: the hide scraper is the field skinning edge for small and medium kills.** Butchering a medium kill with the scraper takes x1.25 the time (10 s for a deer); the knife is x1.0. Times are systems design's 3/8/12/20 s (b4369c4), adopted. Large needs the knife, megafauna the knife and flint axe, as systems design's table says. Systems design: please rename 'huge' to 'megafauna' to match this spec.
 
 ## 5. One correction to systems design's deer table
 
