@@ -49,7 +49,25 @@ def main():
     v = cv2.imread(f"{M}/vegetation/chattooga_vegetation_index.png", cv2.IMREAD_UNCHANGED)
     v[4::8, 4::8].astype(np.uint8).tofile(f"{out}/vegetation_16m.bin")
 
-    json.dump({"no_grass_2m": [kc.shape[1], kc.shape[0]], "keep_clear_4m": [w4, h4], "pickups_8m": [w8, h8],
+    # Gatherable spots (tier 1 spec) at 8 m: [reed bank, wet ground for gourd vines, sapling density 0-255].
+    wm = cv2.imread(f"{M}/water/chattooga_water_masks.png", cv2.IMREAD_UNCHANGED)
+    water = ((wm[:, :, 2] > 0) | (wm[:, :, 1] > 0)).astype(np.uint8)           # 2 m: flowing water or swamp
+    near = cv2.dilate(water, np.ones((5, 5), np.uint8))                          # within ~4 m of it
+    bank = (near > 0) & (water == 0)
+    veg2 = v                                                                     # 2 m vegetation zones
+    wet = bank & np.isin(veg2, [5, 6, 3, 4])
+    def pool8(a):   # any-true over each 8 m cell
+        hh, ww = a.shape[0] // 4, a.shape[1] // 4
+        return a[: hh * 4, : ww * 4].reshape(hh, 4, ww, 4).max(axis=(1, 3))
+    T = cv2.imread(f"{M}/scatter/chattooga_trees.png", cv2.IMREAD_UNCHANGED)[:, :, 2].astype(np.float32)   # 4 m, trees/ha / 2
+    t8 = cv2.resize(T, (T.shape[1] // 2, T.shape[0] // 2), interpolation=cv2.INTER_AREA)
+    tb = cv2.blur(t8, (9, 9))
+    # Saplings come up at edges and in openings: some trees nearby, but not a closed canopy.
+    edge = np.clip(1.0 - np.abs(tb - 35.0) / 35.0, 0, 1) * (tb > 3)
+    r8, w8b, s8 = pool8(bank.astype(np.uint8)), pool8(wet.astype(np.uint8)), (edge * 255).astype(np.uint8)
+    hh = min(r8.shape[0], s8.shape[0]); ww = min(r8.shape[1], s8.shape[1])
+    np.stack([r8[:hh, :ww], w8b[:hh, :ww], s8[:hh, :ww]], axis=-1).astype(np.uint8).tofile(f"{out}/gather_8m.bin")
+    json.dump({"gather_8m": [ww, hh], "no_grass_2m": [kc.shape[1], kc.shape[0]], "keep_clear_4m": [w4, h4], "pickups_8m": [w8, h8],
                "pickups_scale": "value/10 = per 100 m2; channels sticks, stones"},
               open(f"{out}/player_maps.json", "w"))
     print(f"derived maps: control {c.shape[1]}x{c.shape[0]}, keep-clear {w4}x{h4}, pickups {w8}x{h8}, "

@@ -115,6 +115,7 @@ func _build(k: Vector2i) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(k) ^ 0x5eed
 	var per := {}                 # card id -> Array of Transform3D
+	var tufts := []               # [pos, card id, index in its MultiMesh, key]: gatherable grass
 	for id in _meshes:
 		per[id] = []
 	var px0 := int(k.x * CELL / 4.0)
@@ -152,12 +153,18 @@ func _build(k: Vector2i) -> void:
 					continue
 				var s := rng.randf_range(0.7, 1.3)
 				var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * s)
+				var tkey := "g:%d,%d" % [int(x * 4.0), int(z * 4.0)]
+				if _taken(tkey, Vector3(x, y, z)):
+					continue
 				per[id].append(Transform3D(b, Vector3(x, y - 0.08, z)))
+				tufts.append([Vector3(x, y, z), id, per[id].size() - 1, tkey])
+	var mms := {}
 	for id in per:
 		var xs: Array = per[id]
 		if xs.is_empty():
 			continue
 		var mm := MultiMesh.new()
+		mms[id] = mm
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = _meshes[id]
 		mm.instance_count = xs.size()
@@ -170,3 +177,68 @@ func _build(k: Vector2i) -> void:
 		mi.visibility_range_end_margin = 12.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		node.add_child(mi)
+	node.set_meta("tufts", tufts)
+	node.set_meta("mms", mms)
+
+
+
+# --- Gathering grass (tier 1 spec: every grass and sedge card is a tuft; E gives 2 grass, back in 20 min) --
+
+const REGROW_S := 20.0 * 60.0
+
+
+func _taken(key: String, at: Vector3) -> bool:
+	if not GS.gather.has(key):
+		return false
+	var t: float = (GS.gather[key].spent as Array).max()
+	if GS.play_time - t >= REGROW_S and (not target or at.distance_to(target.global_position) > 30.0):
+		GS.gather.erase(key)
+		return false
+	return true
+
+
+## The nearest live tuft within `r` of a point: [cell node, tuft index] or [].
+func tuft_near(p: Vector3, r: float) -> Array:
+	var c := Vector2i(floori(p.x / CELL), floori(p.z / CELL))
+	var best := []
+	var bd := r
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var node: Node3D = _cells.get(c + Vector2i(dx, dz))
+			if not node or not node.has_meta("tufts"):
+				continue
+			var tufts: Array = node.get_meta("tufts")
+			for i in tufts.size():
+				var t: Array = tufts[i]
+				if t.size() < 4:
+					continue
+				var d: float = Vector2(t[0].x - p.x, t[0].z - p.z).length()
+				if d < bd:
+					bd = d
+					best = [node, i]
+	return best
+
+
+## Pull a tuft: hide its card and remember when (it grows back in 20 minutes, out of sight).
+func take(found: Array) -> void:
+	var node: Node3D = found[0]
+	var t: Array = node.get_meta("tufts")[found[1]]
+	var mm: MultiMesh = node.get_meta("mms").get(t[1])
+	if mm:
+		mm.set_instance_transform(int(t[2]), Transform3D(Basis.from_scale(Vector3.ONE * 0.001), t[0] - Vector3(0, 1, 0)))
+	GS.gather[t[3]] = {"spent": [GS.play_time]}
+	node.get_meta("tufts")[found[1]] = []
+
+
+## A camp piece went down here: flatten the grass under it.
+func clear_area(p: Vector3, r: float) -> void:
+	while true:
+		var f := tuft_near(p, r)
+		if f.is_empty():
+			return
+		var node: Node3D = f[0]
+		var t: Array = node.get_meta("tufts")[f[1]]
+		var mm: MultiMesh = node.get_meta("mms").get(t[1])
+		if mm:
+			mm.set_instance_transform(int(t[2]), Transform3D(Basis.from_scale(Vector3.ONE * 0.001), t[0] - Vector3(0, 1, 0)))
+		node.get_meta("tufts")[f[1]] = []

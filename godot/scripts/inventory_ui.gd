@@ -27,6 +27,9 @@ var _doll: Doll
 var _cursor_icon: TextureRect
 var _cursor_label: Label
 var _slot_buttons := []
+var _crafting := {}            # the recipe being made, or {}
+var _craft_t := 0.0
+var _craft_bar: ProgressBar
 
 
 func _ready() -> void:
@@ -97,6 +100,11 @@ func _ready() -> void:
 	right.add_child(scroll)
 	_recipes = VBoxContainer.new()
 	scroll.add_child(_recipes)
+	_craft_bar = ProgressBar.new()
+	_craft_bar.custom_minimum_size = Vector2(320, 14)
+	_craft_bar.show_percentage = false
+	_craft_bar.visible = false
+	right.add_child(_craft_bar)
 
 	for i in GS.NSLOTS:
 		var b := _slot_button(i)
@@ -382,9 +390,34 @@ func _show_info(i: int) -> void:
 	_info.text = "%s%s\n%s" % [it.name, extra, it.get("desc", "")]
 
 
-func _process(_d: float) -> void:
-	if not visible:
+## Crafting takes a moment (spec time_s); closing the screen cancels it and nothing is lost.
+func _start_craft(r: Dictionary) -> void:
+	if not GS.can_craft(r):
+		GS.say(GS.craft_problem(r), Color(1, 0.6, 0.4))
 		return
+	_crafting = r
+	_craft_t = 0.0
+	_craft_bar.visible = true
+	_refresh()
+
+
+func _process(d: float) -> void:
+	if not visible:
+		if not _crafting.is_empty():
+			_crafting = {}
+			_craft_bar.visible = false
+		return
+	if not _crafting.is_empty():
+		_craft_t += d
+		var need := float(_crafting.get("time_s", 1))
+		_craft_bar.value = 100.0 * _craft_t / maxf(need, 0.01)
+		if _craft_t >= need:
+			var r := _crafting
+			_crafting = {}
+			_craft_bar.visible = false
+			if not GS.craft(r):
+				GS.say(GS.craft_problem(r), Color(1, 0.6, 0.4))
+			_refresh()
 	_cursor_icon.visible = not _cursor.is_empty()
 	if not _cursor.is_empty():
 		_cursor_icon.texture = Icons.icon(_cursor.id)
@@ -436,13 +469,20 @@ func _refresh() -> void:
 		var parts := PackedStringArray()
 		for id in r.cost:
 			parts.append("%d %s (%d)" % [r.cost[id], Items.item_name(id), GS.count(id)])
-		b.text = "%s  ←  %s" % [Items.item_name(r.out), ", ".join(parts)]
+		var extra := PackedStringArray()
+		for t in r.get("tools", []):
+			extra.append("uses " + " or ".join(Array(String(t).split("|")).map(func(x): return Items.item_name(x))))
+		if r.get("station") == "fire_pit_lit":
+			extra.append("at a lit fire")
+		extra.append("%ds" % int(r.get("time_s", 1)))
+		b.text = "%s%s  ←  %s\n   %s" % [Items.item_name(r.out), " ×%d" % int(r.n) if int(r.get("n", 1)) > 1 else "", ", ".join(parts), " · ".join(extra)]
+		b.tooltip_text = GS.craft_problem(r)
 		b.icon = Icons.icon(r.out)
 		b.expand_icon = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(320, 36)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.disabled = not GS.can_craft(r)
-		b.pressed.connect(func(): GS.craft(r))
+		b.disabled = not GS.can_craft(r) or not _crafting.is_empty()
+		b.pressed.connect(func(): _start_craft(r))
 		_recipes.add_child(b)

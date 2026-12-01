@@ -7,7 +7,7 @@ hero trees and rock shelters. Writes:
   OUT_DIR/instances.bin   float32 records: mesh_id, x, y, z, yaw, tilt_x, tilt_z, scale  (8 floats)
   OUT_DIR/instances.json  mesh table (id -> glb, base offset per unit scale, draw distance) + counts
   OUT_DIR/loose_stones.bin float32 records: x, y, z, yaw, size (5 floats): the small rocks, picked up as stones
-  OUT_DIR/colliders.bin   float32 records: kind(0 tree cylinder, 1 boulder, 2 log), x, y, z, radius, height, yaw (7 floats)
+  OUT_DIR/colliders.bin   float32 records: kind(0 tree cylinder, 1 boulder, 2 log), x, y, z, radius, height, yaw (7 floats; for trees the last is the mesh id)
 All positions in map-data's frame (X east, Z south, NW corner at the origin). Seeded, so reruns match.
 """
 import argparse, json, os
@@ -158,7 +158,8 @@ def main():
         sink = 0.3 if name in BROW else 0.3 + 0.01 * h   # the ground plates are cut off (clean_tree_bases.gd)
         recs.append((mid[name], x[i], y[i] - sink + base * sc, z[i], rng.uniform(0, 6.283), 0.0, 0.0, sc))
         if name not in BROW:
-            cols.append((0, x[i], y[i], z[i], float(np.clip(h / 45.0, 0.15, 0.7)), min(h, 8.0), 0.0))
+            # For trees the last field carries the mesh id (which tree it is: bark and pitch need it).
+            cols.append((0, x[i], y[i], z[i], float(np.clip(h / 45.0, 0.15, 0.7)), min(h, 8.0), float(mid[name])))
     n_trees = len(recs)
 
     # hero trees: full size, always in
@@ -169,7 +170,7 @@ def main():
         _, base, ext = MODELS[name]
         sc = h / ext
         recs.append((mid[name], px, py - 0.3 - 0.01 * h + base * sc, pz, rng.uniform(0, 6.283), 0.0, 0.0, sc))
-        cols.append((0, px, py, pz, float(np.clip(h / 35.0, 0.3, 1.2)), min(h, 10.0), 0.0))
+        cols.append((0, px, py, pz, float(np.clip(h / 35.0, 0.3, 1.2)), min(h, 10.0), float(mid[name])))
     n_hero = len(recs) - n_trees
 
     # --- boulders (2 m raster) ---

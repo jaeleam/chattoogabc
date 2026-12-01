@@ -54,6 +54,31 @@ var _loose_cells := {}       # Vector2i -> PackedInt32Array of record indices
 
 
 ## The map's small rocks (from the scatter build) are real stones you can pick up.
+## Picked already? Loose sticks (stored with the play time they were taken) come back after 30 minutes,
+## out of sight (the player 30 m+ away); everything else stays taken.
+func _taken(key: String, at: Vector3) -> bool:
+	if not GS.picked.has(key):
+		return false
+	var v = GS.picked[key]
+	if typeof(v) == TYPE_FLOAT and GS.play_time - float(v) >= 1800.0 and at.distance_to(target.global_position) > 30.0:
+		GS.picked.erase(key)
+		return false
+	return true
+
+
+## No room in the pack: the overflow lands at the player's feet as a pickup.
+func drop_at_feet(id: String, n: int) -> void:
+	if not _fixed_root:
+		_fixed_root = Node3D.new()
+		_fixed_root.name = "Fixed"
+		add_child(_fixed_root)
+	var p := target.global_position + Vector3(randf_range(-0.4, 0.4), 0, randf_range(-0.4, 0.4))
+	if not _meshes.has(id):
+		_meshes[id] = _fit_mesh(id)
+	_spawn(_fixed_root, id, p, randf() * TAU, "drop:%d" % Time.get_ticks_usec(), n)
+	GS.say("No room: dropped %d %s at your feet" % [n, Items.item_name(id)], Color(1, 0.75, 0.5))
+
+
 func _load_loose(path: String) -> void:
 	if not FileAccess.file_exists(path):
 		return
@@ -119,7 +144,7 @@ func _build(c: Vector2i) -> Node3D:
 			var z := c.y * CELL + rng.randf() * CELL
 			var key := "%d,%d,%d" % [c.x, c.y, idx]
 			idx += 1
-			if GS.picked.has(key) or kept_clear(x, z):
+			if _taken(key, Vector3(x, 0, z)) or kept_clear(x, z) or GS.blocked_by_camp(Vector3(x, 0, z), 0.3):
 				continue
 			_spawn(node, kind[0], Vector3(x, 0, z), rng.randf() * TAU, key, 1)
 	for i in _loose_cells.get(c, PackedInt32Array()):

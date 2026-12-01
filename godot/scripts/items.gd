@@ -57,6 +57,43 @@ const ITEMS := {
 		"tint": [0.28, 0.18, 0.12], "desc": "Heavy for its size, rust-brown crust, bright where scraped. Cold-hammer it into points and awls (tier 4)."},
 	"clay": {"name": "Clay", "type": "res", "stack": 20, "model": "res://assets/models/rocks/sandstone_boulder_small.glb", "hold": 0.14, "size": 0.2,
 		"tint": [0.55, 0.6, 0.66], "desc": "Grey-blue clay from a bank. Pots and, much later, a furnace (tier 2 and 5)."},
+	# --- Tier 1 spec additions (systems design, Nov 30: spec/tier1.json) ---
+	"cordage": {"name": "Cordage", "type": "res", "stack": 30, "model": "res://assets/models/made/reed_bundle.tscn", "hold": 0.25, "size": 0.25,
+		"tint": [0.72, 0.6, 0.42], "desc": "Twisted fibre from bark, reeds or grass. The binding in almost everything."},
+	"grass": {"name": "Grass", "type": "res", "stack": 60, "model": "res://assets/models/made/reed_bundle.tscn", "hold": 0.4, "size": 0.4,
+		"desc": "Pulled grass and sedge. Cordage, sandals, bedding, and later pottery temper."},
+	"gourd": {"name": "Gourd", "type": "res", "stack": 5, "model": "res://assets/models/gear/tier1_gourd_carrier.glb", "hold": 0.25, "size": 0.25,
+		"desc": "A ripe bottle gourd from a vine on wet ground. Open it for a water carrier."},
+	"pitch": {"name": "Pine Pitch", "type": "res", "stack": 20, "model": "res://assets/models/scatter/chert_nodule.glb", "hold": 0.1, "size": 0.1,
+		"tint": [0.62, 0.4, 0.12], "desc": "Sticky resin from white pine and hemlock. Glue for hafting stone (tier 2)."},
+	"fire_starter": {"name": "Fire Starter (Hand Drill)", "type": "tool", "stack": 1, "charges": 5, "does": ["light"],
+		"model": "res://assets/models/gear/tier1_digging_stick.glb", "hold": 0.35, "size": 0.4,
+		"desc": "A drill stick and a hearth board. Spin it to light a fire pit or a torch. Wears out after 5 fires."},
+	# --- From hunting (creature design's hunting.md; tier 1 keeps meat, fat, bone and sinew, and small game whole) ---
+	"meat": {"name": "Raw Meat", "type": "res", "stack": 20, "model": "res://assets/models/scatter/chert_nodule.glb", "hold": 0.16, "size": 0.16,
+		"tint": [0.62, 0.18, 0.15], "desc": "A raw portion, about half a kilo. Cook, dry or smoke it (cooking comes later)."},
+	"fat": {"name": "Fat", "type": "res", "stack": 20, "model": "res://assets/models/scatter/chert_nodule.glb", "hold": 0.12, "size": 0.12,
+		"tint": [0.92, 0.86, 0.68], "desc": "Fat and tallow. Torches, waterproofing, cooking."},
+	"bone": {"name": "Bone", "type": "res", "stack": 30, "model": "res://assets/models/scatter/mossy_log.glb", "hold": 0.2, "size": 0.2,
+		"tint": [0.92, 0.9, 0.82], "desc": "Bone pieces: needles, awls, gorge hooks (tier 2)."},
+	"long_bone": {"name": "Long Bone", "type": "res", "stack": 10, "model": "res://assets/models/scatter/mossy_log.glb", "hold": 0.4, "size": 0.4,
+		"tint": [0.92, 0.9, 0.82], "desc": "A long leg bone: marrow, fleshers, bigger tools."},
+	"sinew": {"name": "Sinew", "type": "res", "stack": 30, "model": "res://assets/models/made/reed_bundle.tscn", "hold": 0.2, "size": 0.2,
+		"tint": [0.86, 0.78, 0.62], "desc": "Backstrap and leg tendons: thread, bowstrings, hafting, snares."},
+	"antler": {"name": "Antler", "type": "res", "stack": 10, "model": "res://assets/models/scatter/mossy_log.glb", "hold": 0.35, "size": 0.4,
+		"tint": [0.7, 0.62, 0.5], "desc": "Antler: a knapping billet, pressure flaker, atlatl hook."},
+	"bladder": {"name": "Bladder", "type": "res", "stack": 5, "model": "res://assets/models/gear/tier1_gourd_carrier.glb", "hold": 0.15, "size": 0.15,
+		"tint": [0.8, 0.62, 0.55], "desc": "A bladder or stomach: the leather drink pouch (tier 2)."},
+	"feathers": {"name": "Feathers", "type": "res", "stack": 60, "model": "res://assets/models/made/reed_bundle.tscn", "hold": 0.2, "size": 0.2,
+		"tint": [0.5, 0.45, 0.4], "desc": "Flight feathers: arrow and dart fletching."},
+	"fur_rabbit": {"name": "Rabbit Skin", "type": "res", "stack": 20, "model": "res://assets/models/scatter/chert_nodule.glb", "hold": 0.2, "size": 0.2,
+		"tint": [0.6, 0.52, 0.42], "desc": "Rabbit skin: strips twisted into a rabbit-skin blanket."},
+	"fur_fox": {"name": "Fox Pelt", "type": "res", "stack": 10, "model": "res://assets/models/scatter/chert_nodule.glb", "hold": 0.25, "size": 0.25,
+		"tint": [0.55, 0.5, 0.48], "desc": "Fox pelt: trim, ear flaps, small mittens."},
+	"shell_plates": {"name": "Armadillo Shell", "type": "res", "stack": 5, "model": "res://assets/models/scatter/chert_nodule.glb", "hold": 0.2, "size": 0.25,
+		"tint": [0.55, 0.5, 0.42], "desc": "A shell: a bowl, or scutes for ornament."},
+	"teeth_claws": {"name": "Teeth and Claws", "type": "res", "stack": 40, "model": "res://assets/models/scatter/chert_nodule.glb", "hold": 0.08, "size": 0.08,
+		"tint": [0.9, 0.88, 0.8], "desc": "Teeth and claws: ornaments and trophies."},
 	"reed": {"name": "Reeds", "type": "res", "stack": 40, "model": "res://assets/models/made/reed_bundle.tscn", "hold": 0.7, "size": 0.9,
 		"desc": "A clump of reeds from a stream bank. Weave them into mats, capes and bedrolls."},
 	"bark_strip": {"name": "Bark Strips", "type": "res", "stack": 30, "model": "res://assets/models/scatter/mossy_log.glb", "hold": 0.4, "size": 0.45,
@@ -65,22 +102,36 @@ const ITEMS := {
 		"desc": "A straight young tree, cut and trimmed. A spear shaft, a digging stick, a tent frame."},
 }
 
-## What can be made from what you can pick up today. Reeds, bark strips and saplings come from the
-## starting area's fixed spots (map-data's start json) until the harvestables arrive; F9 (debug) gives
-## one of everything.
-const RECIPES := [
-	{"out": "hammerstone", "cost": {"stone": 1}},
-	{"out": "digging_stick", "cost": {"sapling": 1}},
-	{"out": "wooden_spear", "cost": {"sapling": 1}},
-	{"out": "torch", "cost": {"stick": 1}},
-	{"out": "hafted_hammerstone", "cost": {"stick": 1, "stone": 1}},
-	{"out": "fire_pit", "cost": {"stone": 8, "stick": 4}},
-	{"out": "bark_kilt", "cost": {"bark_strip": 3}},
-	{"out": "fibre_sandals", "cost": {"bark_strip": 2}},
-	{"out": "reed_cape", "cost": {"reed": 6, "bark_strip": 1}},
-	{"out": "reed_bedroll", "cost": {"reed": 8}},
-	{"out": "fibre_tent", "cost": {"reed": 12, "sapling": 2, "bark_strip": 2}},
-]
+## Recipes: systems design's tier 1 spec (spec/tier1.json, copied from docs/systems/data on the
+## systems-design branch). Each row: out, n, cost (consumed), tools (kept; "a|b" = either), station
+## ("fire_pit_lit" = within 3 m of a lit fire pit), time_s (a hold), placed. Several rows per output are
+## alternatives.
+static var RECIPES: Array = _load_recipes()
+
+
+static func _load_recipes() -> Array:
+	var f := FileAccess.get_file_as_string("res://spec/tier1.json")
+	var d = JSON.parse_string(f) if f != "" else null
+	if typeof(d) != TYPE_DICTIONARY:
+		push_warning("Items: spec/tier1.json missing; no recipes")
+		return []
+	return d.get("recipes", [])
+
+
+## The tier 1 spec's other tables (fire, gatherables, tools), read once.
+static var SPEC: Dictionary = _load_spec()
+
+
+static func _load_spec() -> Dictionary:
+	var f := FileAccess.get_file_as_string("res://spec/tier1.json")
+	var d = JSON.parse_string(f) if f != "" else null
+	return d if typeof(d) == TYPE_DICTIONARY else {}
+
+
+## A tool's numbers from the spec (power per action, reach, stamina, damage), "hands" when empty.
+static func tool_stats(id: String) -> Dictionary:
+	var t: Dictionary = SPEC.get("tools", {})
+	return t.get(id if t.has(id) else "hands", {})
 
 const HOTBAR := 8
 const PACK := 24

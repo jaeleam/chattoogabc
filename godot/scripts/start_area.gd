@@ -35,6 +35,9 @@ func spawn_pickups(pk: Pickups) -> void:
 	for k in sp:
 		if typeof(sp[k]) != TYPE_ARRAY:
 			continue
+		# Reeds, saplings and bark are gatherable nodes now (gather.gd, tier 1 spec), not pickups.
+		if "reed" in String(k) or "sapling" in String(k) or "bark" in String(k):
+			continue
 		var kind: Array = kinds.get(k, [])
 		if kind.is_empty():
 			# Unknown list name: guess from the words in it.

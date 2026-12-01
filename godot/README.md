@@ -70,6 +70,17 @@ godot --headless --path godot --script res://tools/build_scatter.gd             
 ```
 Then `build_places.py` and `build_minimap.py` as below, and copy the changed `map/**/*.json` layers into `godot/terrain/v2/layers/`.
 
+## Tier 1 systems (systems design's spec, `spec/tier1.json`)
+- **Recipes** come from the spec: costs, tools that aren't used up (`a|b` = either), stations (the wooden spear needs a lit fire pit within 3 m), and a craft time (a progress bar; closing the inventory cancels it). New items: cordage, grass, gourd, pitch, fire starter (5 uses).
+- **Fire:** a new fire pit holds 16 min of fuel (4 sticks), unlit. Click it with the fire starter in hand to light it (3 s, 1 use). E with sticks in hand adds 4 min each, up to 32. E with a torch in hand at a lit pit lights the torch: 8 min of burn while it's in hand; put it away and it goes out, keeping its time.
+- **Gathering** (`scripts/gather.gd`): reed clumps on stream banks (E, 3 charges), gourd vines on wet ground (E), standing saplings at forest edges (chop), bark on standing trees (chop; white pine and hemlock give pitch once stripped), fallen logs (chop for bark, E for sticks), chert quarries (hammer), and every grass and sedge card (E, 2 grass). Tool hits add the tool's power against the node's work (hammerstone 3, hafted 6); a wrong tool says what's needed. Things regrow on play time, only when you're 30 m+ away. Building over them hides them; packing up starts their regrowth. Loose sticks come back to the same spot after 30 minutes.
+- **Hunting** (`scripts/animals.gd`): swings hit animals for the spec's damage (spear 14, hafted hammerstone 10, hammerstone 6, fists 2; the digging stick none). Wounds bleed (1 hp/s per 10 damage). A doe (45 hp) takes about 3–4 spear hits. A kill leaves a carcass: E to butcher (6–60 s by size). Tier 1 gets small game whole, and meat, fat, bone, sinew and antler from bigger kills; hides need a chert edge (tier 2).
+
+## Animals (creature design's spec, `spec/chattooga_creatures.json`)
+- **Encounters:** groups spawn 60–320 m out, mostly ahead, out of view, 70% at places animals use; an encounter director stages a sighting after 75 s without one and forces a crossing at 140 s; small game flushes as you walk; pigeon flocks fly over forest every 3–6 minutes. Region densities and predator rules are the spec's. The readout shows seconds since the last sighting.
+- **Behaviour:** notice range by your speed and the cover, an alert pause (they stare), then flee and look back (prey), hold ground and charge if crowded (mastodon, sloth, peccary, rut elk), or stalk and attack (dire wolf packs of 4+, the short-faced bear inside 15 m, the jaguar from behind). Wolves keep off a lit torch or fire. Blocking halves damage.
+- **Animation:** the art chat's keyed clips (idle, walk, run, alert, death) on the doe, buck, bull elk, dire wolf and short-faced bear; the others glide until theirs land. Bodies sit on the ground under the front and back feet, pitched to the slope.
+
 ## Survival controls
 | Key | |
 |---|---|

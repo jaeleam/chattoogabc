@@ -6,7 +6,8 @@ extends Node
 
 signal changed            # inventory or equipment changed
 signal message(text: String, color: Color)
-signal discovered(id: String)  # the first time you pick up a kind of item
+signal discovered(id: String)
+signal dropped(id: String, n: int)   # no room: the game drops these at the player's feet  # the first time you pick up a kind of item
 
 const SAVE_PATH := "user://chattooga_save.json"
 const NSLOTS := Items.HOTBAR + Items.PACK
@@ -39,6 +40,7 @@ var ui_open := false
 var play_time := 0.0          # seconds played in this game (the safe start uses it)
 var goals_done := {}          # first goals reached: name -> true
 var seen := {}                # kinds of item you've picked up before: id -> true
+var gather := {}              # touched gatherables: key -> {"spent": [play times]} (tier 1 spec regrowth)
 var _stam_t := 0.0
 
 
@@ -62,6 +64,7 @@ func new_game() -> void:
 	play_time = 0.0
 	goals_done = {}
 	seen = {}
+	gather = {}
 	# The real start is empty-handed (the cobbles in Beech Spring Run are the first hammerstone);
 	# while testing, you start with one of everything.
 	if START_WITH_ALL:
@@ -93,6 +96,8 @@ func add_item(id: String, n: int = 1) -> int:
 			slots[i] = {"id": id, "n": k}
 			if it.type == "water":
 				slots[i]["charges"] = 0
+			elif it.has("charges"):
+				slots[i]["charges"] = int(it.charges)      # the fire starter's 5 uses
 			n -= k
 	changed.emit()
 	return n
@@ -180,11 +185,30 @@ func take_off(where: String) -> void:
 		changed.emit()
 
 
-func can_craft(r: Dictionary) -> bool:
+## Set by the game: is the player within 3 m of a lit fire pit? (recipe stations)
+var near_station := func(_station: String) -> bool: return false
+
+
+## What's missing for a recipe, or "" if it can be made now.
+func craft_problem(r: Dictionary) -> String:
 	for id in r.cost:
 		if count(id) < int(r.cost[id]):
-			return false
-	return true
+			return "Needs %d %s" % [int(r.cost[id]), Items.item_name(id)]
+	for t in r.get("tools", []):
+		var ok := false
+		for alt in String(t).split("|"):
+			if count(alt) > 0:
+				ok = true
+		if not ok:
+			return "Needs a %s" % " or ".join(Array(String(t).split("|")).map(func(x): return Items.item_name(x)))
+	var st = r.get("station")
+	if st != null and st != "" and not near_station.call(String(st)):
+		return "Make it beside a lit fire pit" if st == "fire_pit_lit" else "Needs a %s" % st
+	return ""
+
+
+func can_craft(r: Dictionary) -> bool:
+	return craft_problem(r) == ""
 
 
 func craft(r: Dictionary) -> bool:
@@ -192,8 +216,16 @@ func craft(r: Dictionary) -> bool:
 		return false
 	for id in r.cost:
 		remove(id, int(r.cost[id]))
-	add_item(r.out, 1)
-	say("Made a %s" % Items.item_name(r.out), Color(0.95, 0.8, 0.45))
+	var out: String = r.out
+	var left := add_item(out, int(r.get("n", 1)))
+	var it := Items.get_item(out)
+	if it.has("charges"):
+		for s in slots:
+			if not s.is_empty() and s.id == out and not s.has("charges"):
+				s["charges"] = int(it.charges)
+	if left > 0:
+		dropped.emit(out, left)
+	say("Made %s" % Items.item_name(out), Color(0.95, 0.8, 0.45))
 	return true
 
 
@@ -269,6 +301,15 @@ func picked_up(id: String, n: int) -> void:
 	say("Picked up %s%s" % [name, " ×%d" % n if n > 1 else ""])
 
 
+## Is this spot under a placed camp piece (its footprint plus a margin)? Building over hides gatherables.
+func blocked_by_camp(p: Vector3, margin: float) -> bool:
+	for d in placed:
+		var r := float(Items.get_item(d.id).get("size", 1.0)) * 0.5 + margin
+		if Vector2(p.x - float(d.pos[0]), p.z - float(d.pos[2])).length() < r:
+			return true
+	return false
+
+
 func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
 	message.emit(text, color)
 
@@ -278,7 +319,7 @@ func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
 func save_game(player_pos: Vector3, yaw: float) -> void:
 	var d := {"version": SAVE_VERSION, "slots": slots, "active": active, "equip": equip, "health": health,
 		"stamina": stamina, "thirst": thirst, "warmth": warmth, "placed": placed, "picked": picked.keys(),
-		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
+		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "gather": gather, "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
@@ -321,6 +362,7 @@ func load_game() -> Dictionary:
 	seen = {}
 	for k in d.get("seen", []):
 		seen[k] = true
+	gather = d.get("gather", {})
 	changed.emit()
 	var p: Array = d.get("pos", [])
 	return {"pos": Vector3(p[0], p[1], p[2]) if p.size() == 3 else Vector3.ZERO, "yaw": float(d.get("yaw", 0.0))}

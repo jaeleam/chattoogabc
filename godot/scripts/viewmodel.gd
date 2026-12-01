@@ -49,7 +49,8 @@ var _left_rest := Transform3D.IDENTITY           # the left fist's own rest (cam
 var _arm_r := {}
 var _arm_l := {}
 var _block_k := 0.0
-var _mirror := false                             # the whole right-hand rig drawn mirrored (torch in the left hand)
+var _mirror := false
+var _torch_fire: Node3D                             # the whole right-hand rig drawn mirrored (torch in the left hand)
 
 
 func setup(cam: Camera3D, p: TestWalker) -> void:
@@ -193,8 +194,11 @@ func set_item(id: String) -> void:
 	_held = Node3D.new()
 	_held.add_child(model)
 	if id == "torch":
-		# Flames at the head (Joe: the torch had none). The head is up the haft from the grip.
+		# Flames at the head (Joe: the torch had none), shown while it's lit (tier 1 spec: light it at a
+		# lit fire pit). The head is up the haft from the grip.
 		var f := Fire.make(0.14, 12.0)
+		f.name = "TorchFire"
+		_torch_fire = f
 		f.position = Vector3(0, float(it.hold) * (1.0 - float(GRIP_AT.get(id, 0.3))) - 0.04, 0)
 		_held.add_child(f)
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
@@ -423,6 +427,8 @@ func _unshown(t: Transform3D) -> Transform3D:
 func tick(delta: float) -> void:
 	if not _vm:
 		return
+	if is_instance_valid(_torch_fire):
+		_torch_fire.visible = bool(GS.active_slot().get("lit", false))
 	var on := not GS.ui_open and not player.flying and not player.third_person
 	_vm.visible = on
 	_cd = maxf(0.0, _cd - delta)

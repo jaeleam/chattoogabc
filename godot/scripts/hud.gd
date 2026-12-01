@@ -7,6 +7,7 @@ var places: Places
 var layers: MapLayers
 var can_switch := false
 var start: StartArea
+var animals: Animals
 var _goal := ""
 
 var _timing := false
@@ -65,6 +66,8 @@ func _process(delta: float) -> void:
 		p.x / 1000.0, size.x / 1000.0, p.z / 1000.0, size.y / 1000.0])
 	if _goal != "":
 		lines.append(_goal)
+	if animals:
+		lines.append(animals.debug_line())
 	if _timing or _elapsed > 0.0:
 		var straight := Vector2(p.x - _start.x, p.z - _start.z).length()
 		lines.append("%s %02d:%02d   straight %.2f km · walked %.2f km" % [

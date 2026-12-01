@@ -106,11 +106,22 @@ func _setup_play() -> void:
 	add_child(actions)
 	actions.setup(player, places, pk, bounds_polygon)
 	actions.grass = gr
+	var ga := Gather.new()
+	ga.name = "Gather"
+	add_child(ga)
+	ga.setup(map_name, player, terrain, col, gr, start)
+	actions.gather = ga
+	GS.dropped.connect(pk.drop_at_feet)
+	GS.near_station = actions.near_lit_fire
 	var an := Animals.new()
 	an.name = "Animals"
 	add_child(an)
 	an.setup(map_name, player, terrain, bounds_polygon)
 	an.start = start
+	an.places = places
+	an.actions = actions
+	actions.hunt = an
+	hud.animals = an
 	var sh := SurvivalHUD.new()
 	sh.name = "SurvivalHUD"
 	sh.actions = actions
@@ -264,6 +275,8 @@ func _views(spec: String) -> void:
 			var an := get_node("Animals") as Animals
 			var fwd := -player.global_transform.basis.z
 			an.spawn_test(OS.get_environment("ANIMAL_TEST"), Vector2(player.global_position.x + fwd.x * 9.0, player.global_position.z + fwd.z * 9.0))
+			if OS.get_environment("FREEZE") != "":
+				Engine.time_scale = 0.02
 			for f in 3:
 				await get_tree().process_frame
 		if OS.get_environment("PICKUP_TEST") != "":
