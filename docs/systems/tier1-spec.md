@@ -27,7 +27,8 @@ Time is **minutes of play** (the save's play clock) until day and night exist. W
 | **Fire starter (hand drill)** (new) | 2 sticks + 1 bark strip | – | – | 3 s | 5 uses, then it's gone. |
 | Fire pit | 6 stones + 4 sticks | – | placed | 4 s | Starts with those 4 sticks as fuel. |
 | Torch | 1 stick + 1 bark strip + 2 reeds | – | – | 2 s | Unlit when made. |
-| Wooden spear | 1 sapling | hammerstone | **lit fire pit** | 8 s | Shape the point, then fire-harden it. |
+| Wooden pike (id `wooden_spear`) | 1 sapling | hammerstone | **lit fire pit** | 8 s | Shape the point, then fire-harden it. Melee only. |
+| **Throwing spear** ×2 (new) | 1 sapling | hammerstone | **lit fire pit** | 8 s | Short and light; stacks 4. Thrown (hunting-tier1.md). |
 | Hafted hammerstone | 1 hammerstone + 1 stick + 2 cordage | – | – | 4 s | Consumes the bare hammerstone. |
 | Gourd water carrier | 1 gourd + 1 cordage | hammerstone | – | 3 s | The hammerstone opens the gourd. |
 | Shredded-bark kilt | 4 bark strips + 1 cordage | – | – | 5 s | |
@@ -37,10 +38,10 @@ Time is **minutes of play** (the save's play clock) until day and night exist. W
 | Reed bedroll | 12 grass + 2 cordage | – | – | 6 s | Same item; grass takes more. |
 | Fibre tent | 4 saplings + 10 reeds + 4 cordage | digging stick | placed | 8 s | The digging stick sets the frame. |
 
-**Changes from the placeholders in `items.gd`:** cordage, fire starter and gourd are new items; every recipe above replaces its placeholder.
+**Changes from the placeholders in `items.gd`:** cordage, fire starter, gourd and the throwing spear are new items; the wooden spear is renamed the Wooden Pike (same id); every recipe above replaces its placeholder.
 The fire pit drops from 8 stones to 6; the spear now needs the lit fire pit.
 
-**What a full kit costs** (one of each, cordage from reeds): 6 saplings, 8 stones, 8 sticks, 8 bark strips, 65 reeds (26 direct + 13 cordage), 4 grass, 1 gourd.
+**What a full kit costs** (one of each, cordage from reeds): 6 saplings (7 with a pair of throwing spears), 8 stones, 8 sticks, 8 bark strips, 65 reeds (26 direct + 13 cordage), 4 grass, 1 gourd.
 The starting area's 8 reed clumps give 48 reeds, so the player has to range out to streams or use grass and bark for cordage. That's 20–30 minutes of play for the whole kit, by design.
 
 ### Fire
@@ -111,7 +112,8 @@ one charge drops. Hits per charge = work ÷ power, rounded up.
 | Hammerstone | 3 | 3 | – | 1.6 m | 6 | 6 damage |
 | Hafted hammerstone | 6 | 6 | – | 2.0 m | 8 | 10 damage |
 | Digging stick | – | – | 3 | 1.8 m (to the ground) | 4 | **None.** It digs and hoes; it doesn't fight. |
-| Wooden spear | – | – | – | 2.6 m | 10 | 14 damage (thrust) |
+| Wooden pike | – | – | – | 2.6 m | 10 | 14 damage (thrust) |
+| Throwing spear | – | – | – | 1.6 m | 5 | 6 damage (jab); thrown in hunting-tier1.md |
 | Torch | – | – | – | 1.4 m | 4 | 3 damage (combat is for creature design) |
 
 | Node | Action | Work per charge | Hammerstone | Hafted |
@@ -137,7 +139,7 @@ one charge drops. Hits per charge = work ÷ power, rounded up.
 **Flint axe only** (tier 2). Tier 1 cuts saplings and strips bark; the hammerstones can't fell trees. Numbers are in tier2-spec.md.
 
 ### Throwing and hunting
-The spear throw, power thrust, thrown stones and hit zones are in [hunting-tier1.md](hunting-tier1.md).
+The pike, the throwing spear, thrown stones and hit zones are in [hunting-tier1.md](hunting-tier1.md).
 
 ## 5. Survival numbers (as built, unchanged)
 

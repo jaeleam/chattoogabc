@@ -1,0 +1,281 @@
+{
+ "_about": "Seven Sages opening: goal chain, tutorial prompts and survival tips (systems design, 2026-11-30). PULL. Spec: docs/systems/opening-30min.md.",
+ "rules": {
+  "no_predators_radius_m": 1200,
+  "no_predators_min": 25,
+  "first_predator_min": [
+   25,
+   35
+  ],
+  "opening_ends_min": 35,
+  "opening_ends_also_after_first_sleep": true,
+  "start_stats": {
+   "health": 100,
+   "stamina": 100,
+   "water": 60,
+   "food_slots": "empty (Hungry from minute 5, mild)"
+  },
+  "newcomer_grace_min": 35,
+  "prompt_repeat_if_idle_s": 90,
+  "no_hud_first_s": 4
+ },
+ "staged": [
+  {
+   "min": [
+    1,
+    2
+   ],
+   "what": "doe and fawn drinking at Beech Spring, unaware, 60-80 m; stand-in: a doe scaled 0.6 for the fawn (Joe OK)",
+   "owner": "creature design"
+  },
+  {
+   "min": [
+    16,
+    20
+   ],
+   "what": "small-game flush 15-25 m ahead within 150 m of the player's fire, if no hunt yet",
+   "owner": "creature design"
+  },
+  {
+   "min": [
+    24,
+    26
+   ],
+   "what": "smoke column over Chelsea settled camp; first sage mark on the minimap (rock shelter)",
+   "owner": "build + map data + lore",
+   "trigger": "first fire lit, or minute 26"
+  },
+  {
+   "min": [
+    25,
+    35
+   ],
+   "what": "gentle wolf pair: howl first, shown at 150-200 m in the open, follow, keep off fire; stand-in: young dire wolves with gray-wolf rules (Joe OK)",
+   "owner": "creature design"
+  }
+ ],
+ "thoughts": {
+  "start": "Thirsty. There's water close; I can hear it.",
+  "first_fire": "A fire. Somewhere to come back to.",
+  "first_meal": "Better.",
+  "first_mark": "Someone was here before me. Up there, under the cliff."
+ },
+ "goals": [
+  {
+   "id": "drink",
+   "goal": "Drink",
+   "target": "Beech Spring",
+   "done_when": "drank_from_water",
+   "prompt": "Find water. Press E at the water's edge to drink."
+  },
+  {
+   "id": "hammerstone",
+   "goal": "Make a hammerstone",
+   "done_when": "has:hammerstone",
+   "prompt": "Pick up a cobble from the spring run (E). Open your pack (I) and craft a Hammerstone."
+  },
+  {
+   "id": "reeds",
+   "goal": "Gather reeds",
+   "done_when": "has:reed>=6",
+   "prompt": "Pull reeds from the clumps along the run (E). Each clump gives three pulls."
+  },
+  {
+   "id": "cordage",
+   "goal": "Twist cordage",
+   "done_when": "has:cordage>=2",
+   "prompt": "Craft Cordage from reeds, bark or grass. Almost everything is tied with it."
+  },
+  {
+   "id": "fire",
+   "goal": "Make fire",
+   "done_when": "lit:fire_pit",
+   "prompt": "Craft a Fire Starter and a Fire Pit. Put the pit on the hotbar, click to place it, then click it with the fire starter."
+  },
+  {
+   "id": "spears",
+   "goal": "Make throwing spears",
+   "done_when": "has:throwing_spear",
+   "prompt": "Chop a sapling with the hammerstone (click it). Craft Throwing Spears standing by the lit fire."
+  },
+  {
+   "id": "hunt",
+   "goal": "Hunt something small",
+   "done_when": "killed:small",
+   "prompt": "Watch for rabbits and turkeys. Click to throw, hold to throw harder. Pick your spear up again (E)."
+  },
+  {
+   "id": "butcher",
+   "goal": "Butcher it",
+   "done_when": "butchered",
+   "prompt": "Hold E over the kill. Small game needs no tool."
+  },
+  {
+   "id": "cook",
+   "goal": "Cook and eat",
+   "done_when": "ate:cooked",
+   "prompt": "Hold the meat and press E on the lit fire. Take it off when it browns. Eat it (E) for a buff: food makes you tougher for a while."
+  },
+  {
+   "id": "bedroll",
+   "goal": "Make a bedroll",
+   "done_when": "placed:reed_bedroll",
+   "prompt": "Craft a Bedroll from reeds or grass and lay it by the fire. Sleep on it (E) to save and wake there."
+  },
+  {
+   "id": "explore",
+   "goal": "Find the smoke / Find the mark",
+   "done_when": "reached:chelsea_camp|reached:first_sage_mark",
+   "prompt": "Smoke to the northeast: people. An ochre mark under the cliff to the west: someone like you.",
+   "choice": true
+  },
+  {
+   "id": "tent",
+   "goal": "Build a tent",
+   "done_when": "placed:fibre_tent",
+   "prompt": "A tent with your bedroll inside is home: you heal fully and wake rested."
+  }
+ ],
+ "tips": [
+  {
+   "id": "water",
+   "unlock": "start",
+   "title": "Water",
+   "text": "Drink at any stream, spring or swamp with E. A gourd carrier holds 5 drinks for the road."
+  },
+  {
+   "id": "crafting",
+   "unlock": "first_craft",
+   "title": "Crafting",
+   "text": "Tools listed under a recipe are kept; materials are used up. Some recipes need you to stand by a lit fire."
+  },
+  {
+   "id": "cordage",
+   "unlock": "first_cordage",
+   "title": "Cordage",
+   "text": "Two bark strips, three reeds or five grass make one cordage. Reeds are quickest; grass grows everywhere."
+  },
+  {
+   "id": "fire",
+   "unlock": "first_fire",
+   "title": "Fire",
+   "text": "Each stick burns 4 minutes; a pit holds 8. Fire cooks, hardens spear points, lights torches and keeps wolves back."
+  },
+  {
+   "id": "harvest",
+   "unlock": "first_chop",
+   "title": "The right tool",
+   "text": "Hammerstones chop and hammer; the hafted one does it in half the swings. The digging stick digs; it won't fight."
+  },
+  {
+   "id": "regrow",
+   "unlock": "first_empty_node",
+   "title": "Things grow back",
+   "text": "Grass, reeds, bark and sticks come back with time. Stones and loose chert don't."
+  },
+  {
+   "id": "noticing",
+   "unlock": "first_sighting",
+   "title": "Being seen",
+   "text": "Animals notice movement. Walk or crouch (C) to get closer; sprinting is seen from far off. Open ground shows you, forest hides you."
+  },
+  {
+   "id": "throwing",
+   "unlock": "first_throw",
+   "title": "Throwing",
+   "text": "Click to throw, hold to throw harder. Aim just behind the shoulder. Spears don't vanish: walk over and pick them up."
+  },
+  {
+   "id": "tracking",
+   "unlock": "first_wound",
+   "title": "Tracking",
+   "text": "A wounded animal bleeds and leaves a trail. Follow it: it will lie down when it's weak."
+  },
+  {
+   "id": "butchering",
+   "unlock": "first_kill",
+   "title": "Butchering",
+   "text": "Hold E over a kill. Bigger animals need a sharp chert edge to save the hide. Butchering smells: scavengers come."
+  },
+  {
+   "id": "food",
+   "unlock": "first_meat",
+   "title": "Food",
+   "text": "Eating gives a buff for a while: meat toughens you, nuts give stamina, fruit speeds recovery, roots let you run longer. Three foods at once. Cooked lasts longer. Going hungry only slows you down."
+  },
+  {
+   "id": "sleep",
+   "unlock": "first_bedroll",
+   "title": "Sleep",
+   "text": "Sleeping on your bedroll saves and sets where you wake. Inside a tent you heal fully and wake rested."
+  },
+  {
+   "id": "predators",
+   "unlock": "first_predator",
+   "title": "Predators",
+   "text": "Wolves warn before they come in. Keep a lit torch or stay near fire. Don't run from them; most are faster than you."
+  },
+  {
+   "id": "block",
+   "unlock": "first_damage",
+   "title": "Blocking",
+   "text": "Hold right click to block with what's in your hand. A pike blocks best."
+  },
+  {
+   "id": "death",
+   "unlock": "first_death",
+   "title": "If you fall",
+   "text": "You wake at your bedroll. Your pack stays where you fell, marked on the map: go back for it."
+  },
+  {
+   "id": "marks",
+   "unlock": "first_mark_seen",
+   "title": "Sage marks",
+   "text": "Ochre marks show where an earlier sage passed. Each one points to the next."
+  },
+  {
+   "id": "forage",
+   "unlock": "first_forage",
+   "title": "Foraging",
+   "text": "Nuts keep forever. Fruit doesn't. Roast what you can: it's stronger and lasts longer."
+  },
+  {
+   "id": "bitter",
+   "unlock": "first_bitter",
+   "title": "Bitter acorns",
+   "text": "Acorns are bitter until they've soaked in running water. Make a leaching bag and leave them in a creek."
+  },
+  {
+   "id": "poison",
+   "unlock": "first_unknown_berry",
+   "title": "Poison",
+   "text": "If you don't know a berry's name, don't eat it."
+  },
+  {
+   "id": "frost",
+   "unlock": "first_persimmon",
+   "title": "Frost",
+   "text": "Persimmons pucker your mouth until the first frost. Then they're the sweetest thing in the valley."
+  },
+  {
+   "id": "mast",
+   "unlock": "first_mast_drop",
+   "title": "Mast",
+   "text": "When the beeches drop, everything comes to eat. So should you; so do bears."
+  }
+ ],
+ "first_mark_reward": {
+  "choose_one": [
+   {
+    "hafted_hammerstone": 1
+   },
+   {
+    "cordage": 6
+   },
+   {
+    "throwing_spear": 4
+   }
+  ],
+  "_note": "placement map data, text lore"
+ }
+}

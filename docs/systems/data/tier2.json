@@ -13,30 +13,35 @@
   "meat": {
    "name": "Raw Meat",
    "type": "food",
-   "stack": 10,
-   "food": 5,
-   "spoils_min": 30
-  },
-  "meat_roasted": {
-   "name": "Roasted Meat",
-   "type": "food",
-   "stack": 10,
-   "food": 18,
-   "spoils_min": 90
+   "stack": 20,
+   "spoils_min": 30,
+   "buff": "health",
+   "amount": 5,
+   "min": 5
   },
   "meat_cooked": {
    "name": "Spit-Cooked Meat",
    "type": "food",
-   "stack": 10,
-   "food": 20,
-   "spoils_min": 90
+   "stack": 20,
+   "spoils_min": 90,
+   "buff": "health",
+   "amount": 25,
+   "min": 25,
+   "also": {
+    "heal": 0.25
+   }
   },
   "meat_dried": {
    "name": "Dried Meat",
    "type": "food",
    "stack": 20,
-   "food": 15,
-   "spoils_min": null
+   "spoils_min": null,
+   "buff": "health",
+   "amount": 15,
+   "min": 30,
+   "also": {
+    "heal": 0.15
+   }
   },
   "leather": {
    "name": "Leather",
@@ -215,14 +220,38 @@
    "reach": 1.9
   },
   "chert_spear": {
-   "name": "Chert-Tipped Spear",
+   "name": "Chert-Tipped Pike",
    "type": "weapon",
    "stack": 1,
    "does": [
     "stab"
    ],
    "damage": 22,
-   "reach": 2.6
+   "power_damage": 36,
+   "reach": 2.6,
+   "thrown": false,
+   "block_fraction": 0.6
+  },
+  "chert_throwing_spear": {
+   "name": "Chert-Tipped Throwing Spear",
+   "type": "weapon",
+   "stack": 4,
+   "does": [
+    "throw",
+    "jab"
+   ],
+   "throw_damage": {
+    "base": 20,
+    "per_charge": 14
+   },
+   "jab_damage": 8,
+   "falloff": "as throwing_spear",
+   "launch": "as throwing_spear",
+   "stamina": 8,
+   "break_chance": "as throwing_spear",
+   "broken_leaves": {
+    "throwing_spear": 1
+   }
   },
   "sewing_kit": {
    "name": "Sewing Kit",
@@ -244,7 +273,7 @@
    "stack": 10,
    "stack_with_quiver": 40,
    "damage": 28,
-   "range_m": 30
+   "range_m": 50
   },
   "bow": {
    "name": "Bow",
@@ -259,7 +288,7 @@
    "stack": 10,
    "stack_with_quiver": 40,
    "damage": 24,
-   "range_m": 40
+   "range_m": 60
   },
   "quiver": {
    "name": "Quiver",
@@ -277,7 +306,7 @@
    "name": "Hide Backpack",
    "type": "gear",
    "stack": 1,
-   "pack_slots": 8
+   "pack_slots": 12
   },
   "fishing_pole": {
    "name": "Fishing Pole",
@@ -535,6 +564,19 @@
    "cost": {
     "wooden_spear": 1,
     "spear_point": 1,
+    "sinew": 1,
+    "pitch": 1
+   },
+   "tools": [],
+   "station": null,
+   "time_s": 5
+  },
+  {
+   "out": "chert_throwing_spear",
+   "n": 2,
+   "cost": {
+    "throwing_spear": 2,
+    "arrowhead": 2,
     "sinew": 1,
     "pitch": 1
    },
@@ -839,18 +881,6 @@
    "station": "tanning_station",
    "time_s": 240,
    "skill": "hide_working"
-  },
-  {
-   "out": "meat_roasted",
-   "n": 1,
-   "cost": {
-    "meat": 1
-   },
-   "tools": [],
-   "station": "fire_pit_lit|large_campfire_lit",
-   "time_s": 20,
-   "tier": 1,
-   "note": "hunger pass"
   },
   {
    "out": "meat_cooked",
@@ -1278,17 +1308,7 @@
   "on_fail": "inputs lost, tools kept; see fail_gives"
  },
  "hunger": {
-  "max": 100,
-  "drain_per_min": 1.6666666666666667,
-  "at_zero": {
-   "hp_per_s": -0.1,
-   "stamina_regen_mult": 0.5
-  },
-  "heal_needs": {
-   "water_above": 50,
-   "hunger_above": 50
-  },
-  "switch_on_with": "cold"
+  "moved_to": "tier1.json camp_and_food.hunger (Enshrouded-style food buffs)"
  },
  "felling": {
   "decided": "flint axe only",
