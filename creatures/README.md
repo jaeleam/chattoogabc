@@ -8,16 +8,23 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 | [`encounters.md`](encounters.md) | Why Joe saw no animals in 30 minutes, and spawn rules by zone and region to get a sighting every 2–3 minutes | build |
 | [`behavior.md`](behavior.md) | Behaviour sheet for all 18 species: herd or loner, role, when they notice and flee, attacks, day or night | build |
 | [`animations.md`](animations.md) | Clip list per animal, in priority order | art |
-| [`hunting.md`](hunting.md) | Drops, tools, butchering, and where tier 2 fur, hides, sinew, bone and antler come from | build, systems design |
+| [`hit-zones.md`](hit-zones.md) | Hit-zone shapes per species, which states count as unaware, spears stuck in fleeing animals, the hide scraper as the skinning edge | build, systems design |
+| [`hunting.md`](hunting.md) | Size class and materials per species, tier 1 hunting, fish, small game, drops, and where tier 2 materials come from | build, systems design |
 | [`chattooga_creatures.json`](chattooga_creatures.json) | All of the above as data | build |
 | `tools/build_creature_spec.py` | The source: edit it, run it, and it rewrites the JSON, `behavior.md`, `animations.md` and `hunting.md` | creature design |
 
 **Inputs:** map-data's `map/fauna/chattooga_fauna.json` (species ids, zone weights, group sizes, true sizes; this spec doesn't repeat them), `map/poi/chattooga_poi.json` (regions and danger ratings), the art handoffs on `art/animal-library`, and `godot/scripts/animals.gd` (the current spawner).
 
-## Open questions for Joe
-- **Animation route:** hand-keying in Blender or a bought animal pack (art is waiting on this). The clip list works for either.
-- **Stand-ins** for the four unbuilt animals (black bear from the short-faced bear, gray wolf from the dire wolf), or leave them out until built.
-- **Large-game hunting with tier 1:** right now a wooden spear kills a doe in about 4 hits. The spec assumes tier 1 is for small game, and deer only when you get lucky.
+## Joe's calls (Nov 30, night)
+- A tier 1 wooden spear **can** kill a deer: hard, not instant (a vital hit and a short track; see `hunting.md`). Spears will be throwable (systems design).
+- Small game must be huntable in tier 1.
+- **No stand-ins:** caribou, gray wolf, black bear and tapir wait for their real models.
+- Animal animation: art keys clips by script (it worked on the deer), wave by wave from `animations.md`.
+
+## Open
+- New small game (squirrel, grouse, raccoon, muskrat, box turtle, waterfowl) and fish species: proposals in `hunting.md` for animal research to confirm and art to build.
 
 ## Change log
+- **Nov 30, late:** hit zones, awareness, stuck spears and field skinning for systems design (f4d0684); spring rules for map data's 8 springs (cfa33d0): smaller hubs, caps, shared hubs for close pairs.
+- **Nov 30, night:** Joe's answers; size classes (small, medium, large, megafauna) and materials per species for systems design; tier 1 hunting (hit zones, bleeding, deer with a spear, small-game methods); fish; small-game candidates; spring rules.
 - **Nov 30:** first version: encounter rules, behaviour sheet, animation list, hunting and drops.

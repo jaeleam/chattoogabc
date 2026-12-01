@@ -49,6 +49,24 @@ ENCOUNTERS = {
         "anchor_snap_radius_m": 120,
         "spawn_tick_s": 2.0,
         "empty_pool_fallback": "if the zone gives no species, use the region's list instead of skipping the attempt",
+    "unbuilt_species": "caribou, gray wolf, black bear and tapir stay out of spawns until their real models are rigged (Joe: no stand-ins)",
+    },
+    "water": {
+        "springs": "read every feature of type 'spring' from chattooga_fauna.json (map-data cfa33d0: the 7 real GNIS springs plus Beech Spring, each named). Don't hard-code positions",
+        "spring_hub_radius_m": 200,
+        "spring_hub_weight": {"grazers_and_browsers_dawn_dusk": 1.3, "jaguar_night": 1.3},
+        "hub_applies_to": "the ambient layer only; the director ignores hubs and places by the player's heading",
+        "cap_per_spring": "at most 2 groups within 250 m of a spring (its resident plus one), and only one of them a large herd (elk or mastodons)",
+        "paired_springs": "springs closer than 800 m share one hub and one cap: Gamble + Hair (621 m) and Blowing + Beech (627 m). One resident between them, at one spring at dawn and the other at dusk",
+        "residents": "one resident group per hub, 6 in all: Blowing/Beech (deer; no herd or mastodons in the first 20 minutes, safe start), Gamble/Hair (elk), Hemphill (deer), Knox (mastodon family: lick 350 m away), Perennial (deer or elk), Marble (elk). A player who goes back finds animals there",
+        "drink_anywhere": "drinking also uses any stream, ford (8 now) or slough within 150 m, so animals aren't pulled to the 8 springs to drink",
+        "anchor_one_group": "each anchor (spring, ford, lick, grazing ground, den) hosts one group at a time; a second spawn snaps to the next-nearest anchor or stays where it rolled",
+        "start_spring": "Beech Spring keeps the safe-start rule: prey only for the first 20 minutes",
+        "licks": "mineral licks stay anchors wherever map-data puts them (the Blowing Spring lick is 184 m from the spring and counts toward its cap)",
+    },
+    "spacing": {
+        "min_between_groups_m": 120,
+        "director_no_repeat": "don't stage within 150 m of an existing group, or within 150 m of the last staged spot in the past 3 minutes",
     },
     "director": {
         "nudge_after_s": 75,
@@ -515,13 +533,161 @@ SIZE_CLASS = {
     "small": ["cottontail", "passenger_pigeon", "wild_turkey", "gray_fox", "beautiful_armadillo"],
     "medium": ["white_tailed_deer", "flat_headed_peccary", "giant_beaver", "wolf", "dire_wolf", "jaguar"],
     "large": ["elk", "caribou", "tapir", "black_bear"],
-    "huge": ["mastodon", "ground_sloth", "short_faced_bear"],
+    "megafauna": ["mastodon", "ground_sloth", "short_faced_bear"],
 }
 HARVEST = {
     "small": {"tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones", "time_s": 6, "scent_m": 0},
     "medium": {"tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide", "time_s": 20, "scent_m": 250},
     "large": {"tool": "chert butchering knife; hide scraper later at camp", "time_s": 35, "scent_m": 400},
-    "huge": {"tool": "chert knife and axe; butcher in place in stages, take what you can carry", "time_s": 60, "scent_m": 600},
+    "megafauna": {"tool": "chert knife and axe; butcher in place in stages, take what you can carry", "time_s": 60, "scent_m": 600},
+}
+
+# --------------------------------------------------------------------------------------------
+# 5. Materials per species (for systems design): what the carcass gives as a covering
+# --------------------------------------------------------------------------------------------
+# covering: pelt = kept with the hair on (fur); hide = de-haired into leather; shell; feathers
+MATERIALS = {
+    "white_tailed_deer": {"covering": "hide", "antler": "bucks", "feathers": False, "key": "sinew, bone, bladder: the tier 2 workhorse"},
+    "elk": {"covering": "hide", "antler": "bulls", "feathers": False, "key": "big hide for tents; canine ivories"},
+    "caribou": {"covering": "pelt", "antler": "both sexes", "feathers": False, "key": "warmest sleeping fur"},
+    "mastodon": {"covering": "hide", "antler": False, "feathers": False, "key": "thick hide, tusk ivory, a lot of meat and fat"},
+    "flat_headed_peccary": {"covering": "hide", "antler": False, "feathers": False, "key": "tusks"},
+    "tapir": {"covering": "hide", "antler": False, "feathers": False, "key": "thick hide"},
+    "ground_sloth": {"covering": "hide", "antler": False, "feathers": False, "key": "great claws"},
+    "giant_beaver": {"covering": "pelt", "antler": False, "feathers": False, "key": "incisors (chisels), fat"},
+    "wolf": {"covering": "pelt", "antler": False, "feathers": False, "key": "wolf fur (hat)"},
+    "dire_wolf": {"covering": "pelt", "antler": False, "feathers": False, "key": "wolf fur (hat)"},
+    "jaguar": {"covering": "pelt", "antler": False, "feathers": False, "key": "prize pelt"},
+    "short_faced_bear": {"covering": "pelt", "antler": False, "feathers": False, "key": "bear fur (mantle), claws, fat"},
+    "black_bear": {"covering": "pelt", "antler": False, "feathers": False, "key": "bear fur (mantle), fat"},
+    "wild_turkey": {"covering": "feathers", "antler": False, "feathers": True, "key": "fletching"},
+    "passenger_pigeon": {"covering": "feathers", "antler": False, "feathers": True, "key": "food in bulk"},
+    "gray_fox": {"covering": "pelt", "antler": False, "feathers": False, "key": "trim fur"},
+    "cottontail": {"covering": "pelt", "antler": False, "feathers": False, "key": "rabbit skins (blanket strips)"},
+    "beautiful_armadillo": {"covering": "shell", "antler": False, "feathers": False, "key": "shell bowl"},
+}
+
+# --------------------------------------------------------------------------------------------
+# 6. Hunting rules (Joe, Nov 30): a tier 1 spear can kill a deer, hard not instant; small game in tier 1
+# --------------------------------------------------------------------------------------------
+HUNTING = {
+    "hit_zones": {
+        "vital": {"where": "heart and lungs, just behind the front leg", "damage_x": 2.0},
+        "head_neck": {"damage_x": 1.5},
+        "body": {"damage_x": 1.0},
+        "leg": {"damage_x": 0.6, "effect": "limps: run speed x0.6 for the rest of its life (systems design's rule, adopted)"},
+    },
+    "bleed": {"per_10_damage_hp_s": 1.0, "lasts_s": 20, "stuck_spear": "the 20 s clock is paused while a spear is stuck in the wound: it keeps the wound open", "trail": "a blood decal every 3 m while bleeding; wounded prey run 150-250 m, then stop and stand or bed down"},
+    "deer_with_a_tier1_spear": [
+        "A doe has 45 hp; a wooden spear does 14 (thrown damage is systems design's number; these use 14).",
+        "Vital hit: 28 damage, then 2.8 hp/s for 20 s = dead in about 6 s, 50-80 m away. One good throw from cover, then a short track.",
+        "Body hit: 14 damage, then 1.4 hp/s for 20 s = 42 total. The doe survives on 3 hp and beds down after 150-250 m. Follow the blood and finish it.",
+        "Leg hit: 8 damage and it limps for good (x0.6 speed): you can catch it in thick cover.",
+        "What makes it hard: getting inside throwing range (deer notice you at 60 m and run at 30 m), and the alert pause is your only window. Approach from cover, walk don't jog, and catch them grazing or bedded.",
+        "Bucks have 55 hp: a vital hit still kills, a body hit needs two.",
+    ],
+    "tier1_methods": {
+        "thrown_spear": "every animal; the main tier 1 hunting weapon once throwing is in (systems design)",
+        "thrown_stone": "any stone pickup, 6 damage, short range: kills cottontails and pigeons, stuns turkeys for 2 s",
+        "proposed_rabbit_stick": "for systems design: a curved throwing stick (tier 1, 1 sapling or branch). Spins flat, 8 damage, wide hit; the classic small-game tool",
+        "proposed_deadfall": "for systems design: a figure-4 deadfall (sticks and a flat stone), no cordage needed. Set on a game trail, it catches a cottontail or armadillo overnight. The tier 2 snare replaces it",
+        "by_hand": "armadillos can be grabbed if you reach one before it bolts; fish in shallow spring runs can be grabbed or pinned",
+    },
+    "tier1_targets": ["cottontail", "wild turkey", "passenger pigeon", "beautiful armadillo", "giant beaver (on land)", "white-tailed deer (hard)", "fish (shallows)"],
+}
+
+# --------------------------------------------------------------------------------------------
+# 7. Hit zones, awareness, stuck spears, field skinning (answers to systems design f4d0684)
+# --------------------------------------------------------------------------------------------
+# Shapes are given in body units so they fit any model once it's scaled to true size:
+#   H = shoulder height (hips for the sloth; standing height for birds), L = torso length
+#   (front of chest to rump, no head or tail). x runs from the front of the chest (0) back to the
+#   rump (1); y is height above the ground in H.
+HIT_ZONE_FAMILIES = {
+    "quadruped": {
+        "vitals": "sphere; centre x 0.30 (just behind the front leg), y 0.65; radius per family below",
+        "head_neck": "capsule from the top front of the chest (x 0, y 0.9) along the neck to the nose; radius per family",
+        "body": "box over the torso: x 0 to 1, y 0.5 to 1.0, full width",
+        "legs": "4 capsules from the body's underside (y 0.5) to the feet; radius per family",
+    },
+    "radii_in_H": {
+        "cervid": {"vitals": 0.13, "head_neck": 0.09, "legs": 0.05},
+        "suid": {"vitals": 0.15, "head_neck": 0.14, "legs": 0.07},
+        "canid": {"vitals": 0.12, "head_neck": 0.12, "legs": 0.06},
+        "felid": {"vitals": 0.12, "head_neck": 0.13, "legs": 0.07},
+        "ursid": {"vitals": 0.14, "head_neck": 0.14, "legs": 0.09},
+        "proboscidean": {"vitals": 0.10, "head_neck": 0.20, "legs": 0.12},
+        "sloth": {"vitals": 0.12, "head_neck": 0.12, "legs": 0.09},
+        "rodent": {"vitals": 0.16, "head_neck": 0.16, "legs": 0.08},
+        "armadillo": {"vitals": 0.16, "head_neck": 0.14, "legs": 0.07},
+    },
+    "bird_large": "turkey: head sphere (radius 0.06 H at the head) x1.5; vitals sphere at the breast (radius 0.12 H) x2; body ellipsoid x1; legs capsules x0.6",
+    "tiny": "animals under 10 hp (cottontail, pigeon): head and body only, no legs or vitals. Any hit kills a pigeon; a stone at any charge kills a cottontail",
+    "priority": "where shapes overlap, the hit counts as vitals, then head and neck, then legs, then body",
+    "attach": "at import, parent each shape to the skeleton bone nearest its centre in the rest pose (BoneAttachment3D), so it follows the animation. Don't go by bone names: Tripo's names differ between animals (limb chains are numbered differently, and many bones are just 'bone_21')",
+    "debug": "a debug toggle that draws the shapes, so Joe and the build can check them on each model",
+    "overrides": {
+        "mastodon": "head x0.5, not x1.5: a thick skull and tusks. Vitals stay x2",
+        "beautiful_armadillo": "a shell zone over the top half of the body: x0.6 from spears and stones; blunt melee (hammerstone, hafted hammerstone) does full damage, so clubbing works",
+        "ground_sloth": "H is hip height; the shapes follow the bones when it browses upright, so the vitals face the player when it rears",
+    },
+}
+HIT_ZONE_FAMILY_OF = {
+    "white_tailed_deer": "cervid", "elk": "cervid", "caribou": "cervid", "mastodon": "proboscidean",
+    "flat_headed_peccary": "suid", "tapir": "suid", "ground_sloth": "sloth", "giant_beaver": "rodent",
+    "wolf": "canid", "dire_wolf": "canid", "gray_fox": "canid", "jaguar": "felid",
+    "short_faced_bear": "ursid", "black_bear": "ursid", "wild_turkey": "bird_large",
+    "passenger_pigeon": "tiny", "cottontail": "tiny", "beautiful_armadillo": "armadillo",
+}
+AWARENESS = {
+    "fits": "Yes, the unaware x1.5 rule fits, with these states counted as unaware",
+    "unaware": ["rest and bedded (until it flushes)", "graze, forage, drink", "wander and travel", "the armadillo inside its short sight range until it notices"],
+    "aware": ["alert (the stare-and-stamp pause; this is when most throws happen, so they get x1.0)", "flee and look-back", "defend, display, charge, attack", "predators stalking or shadowing the player (they're hunting you)", "the cottontail's freeze (its alert)", "wounded animals, for the rest of their life", "any animal for 60 s after it last fled or was alarmed"],
+    "herd": "shared alarm: once one member is aware, the whole group is within 0.5 s",
+    "timing": "use the target's state at the moment the projectile hits, not at release",
+    "one_hit": "the bonus applies only to the hit that lands while unaware; that hit makes the animal aware",
+}
+STUCK_SPEAR = {
+    "attach": "parent the spear to the bone nearest the hit point (the same nearest-bone rule as the hit zones), keeping the hit position and angle; 25-35% of its length buried",
+    "effects": ["while stuck, the bleed clock is paused (the wound stays open)", "medium animals run at x0.85 while dragging a spear; large and megafauna don't slow", "the stuck spear marks which animal in a herd is wounded"],
+    "falling_out": "each 50 m a medium or large animal runs through brush or forest, 25% chance the spear falls out: it lies on the blood trail as a clue, and the bleed clock resumes. Small game is pinned and dies anyway",
+    "max": "up to 3 spears per animal",
+    "persistence": "an animal carrying the player's spear doesn't despawn while the player is within 800 m, and its blood decals last 10 minutes. If it leaves the simulation alive anyway, the spear drops at its last position (systems design's rule)",
+    "death": "the spear stays in the carcass and comes out as the first butchering step (or lies by it, per systems design)",
+}
+SKINNING = {
+    "confirmed": "Yes: the hide scraper is the field skinning edge for small and medium kills",
+    "speed": "butchering a medium kill with the scraper takes x1.25 the time (25 s for a deer); the knife is x1.0",
+    "large": "large needs the knife, megafauna the knife and flint axe, as systems design's table says. Systems design: please rename 'huge' to 'megafauna' to match this spec",
+}
+
+# Small game asked for by Joe ("rabbits and the like"). New animals need animal research to confirm
+# and art to build: proposals only, routed through the production manager.
+SMALL_GAME_CANDIDATES = [
+    {"id": "gray_squirrel", "name": "Gray squirrel", "where": "beech and oak forest (parkland, hardwood groves)", "tier1": "thrown stone or rabbit stick", "drops": "meat 1, small pelt", "why": "the most common small game in a beech-oak forest; constant movement helps sightings"},
+    {"id": "ruffed_grouse", "name": "Ruffed grouse", "where": "closed and mixed forest, plateau", "tier1": "thrown stick or stone at a flush", "drops": "meat 1, feathers 4", "why": "a loud flush underfoot; plateau forests"},
+    {"id": "raccoon", "name": "Raccoon", "where": "creeks, bottomland, sloughs", "tier1": "spear; trees itself when chased", "drops": "meat 2, pelt (ringed tail)", "why": "night camp raider; fur for hats and trim"},
+    {"id": "muskrat", "name": "Muskrat", "where": "marsh, sloughs, Summerville Bottoms", "tier1": "spear at the bank; deadfall", "drops": "meat 1, small dense pelt", "why": "small fur source in the swamp region"},
+    {"id": "box_turtle", "name": "Eastern box turtle", "where": "forest floor and edges", "tier1": "pick up by hand", "drops": "meat 1, shell (bowl, rattle)", "why": "the easiest food in the game; a shell container"},
+    {"id": "waterfowl", "name": "Waterfowl (wood duck, mallard, Canada goose)", "where": "marsh, sloughs, the river (map-data already lists waterfowl for the Bottoms)", "tier1": "thrown stick at a take-off; tier 2 arrows", "drops": "meat 1-3, feathers 6-10, down", "why": "map-data's Summerville Bottoms plan already includes them"},
+]
+
+# Fish. Species are proposals from the upper Coosa drainage for animal research to confirm.
+FISH = [
+    {"id": "brook_trout", "name": "Brook trout", "water": "cold plateau creeks and spring runs (order 1-2); late-glacial cold water", "size_m": 0.25, "meat": 1, "tier1": "grab or pin in shallow runs", "tier2": "pole and gorge hook"},
+    {"id": "redhorse", "name": "Redhorse sucker", "water": "river and creek runs; schools at springs and fords", "size_m": 0.5, "meat": 2, "tier1": "spear in riffles at fords", "tier2": "pole, weir"},
+    {"id": "redeye_bass", "name": "Redeye (Coosa) bass", "water": "rocky creek pools", "size_m": 0.3, "meat": 1, "tier1": "spear in pools", "tier2": "pole and gorge hook"},
+    {"id": "redbreast_sunfish", "name": "Redbreast sunfish", "water": "creeks, slow pools", "size_m": 0.18, "meat": 1, "tier1": "grab in shallows", "tier2": "pole"},
+    {"id": "channel_catfish", "name": "Channel catfish", "water": "the river's deep pools and backwaters", "size_m": 0.6, "meat": 3, "tier1": "no (deep water)", "tier2": "pole with bait at night"},
+    {"id": "bullhead", "name": "Brown bullhead", "water": "sloughs and marsh", "size_m": 0.3, "meat": 1, "tier1": "grab in the mud at low water", "tier2": "pole"},
+    {"id": "longnose_gar", "name": "Longnose gar", "water": "sloughs and river backwaters (Summerville Bottoms)", "size_m": 1.0, "meat": 3, "tier1": "spear when it basks at the surface", "tier2": "pole", "extra": "hard diamond scales: arrow points and ornaments"},
+    {"id": "american_eel", "name": "American eel", "water": "the river and larger creeks, under rocks", "size_m": 0.8, "meat": 3, "tier1": "grab under rocks at night", "tier2": "pole, eel pot"},
+]
+FISH_RULES = {
+    "where": "fish spawn in water from map-data's streams (by stream order), swamps and sloughs; most around fords, spring runs, pools below falls (Pour-off Falls) and sloughs",
+    "behaviour": "visible as shapes in clear creeks; scatter if the player comes within 5 m at a jog or 3 m at a walk, then settle back after 10-20 s. Bottom fish (catfish, bullhead, eel) are only out at night or in murky water",
+    "drops": "meat 1-3 portions, small bones (gorge hooks, needles); gar also gives scales",
+    "art": "simple swim-loop and flop clips; fish can be vertex-animated (no rig)",
 }
 
 ANIM_PRIORITY = [
@@ -555,6 +721,7 @@ def build():
     ]
     assert set(S) == set(fauna_ids), set(S) ^ set(fauna_ids)
     assert set(DROPS) == set(fauna_ids)
+    assert set(MATERIALS) == set(fauna_ids)
     assert sorted(sum(SIZE_CLASS.values(), [])) == sorted(fauna_ids)
     assert sorted(s for _, s, _ in ANIM_PRIORITY) == sorted(fauna_ids)
     for d in DROPS.values():
@@ -566,6 +733,8 @@ def build():
     for sid in fauna_ids:
         rec = dict(S[sid])
         rec["size_class"] = size_of[sid]
+        rec["materials"] = MATERIALS[sid]
+        rec["hit_zone_family"] = HIT_ZONE_FAMILY_OF[sid]
         rec["drops"] = DROPS[sid]
         rec["harvest"] = HARVEST[size_of[sid]]
         rec["anim_wave"] = wave_of[sid]
@@ -578,6 +747,13 @@ def build():
         "regions": REGIONS,
         "clip_info": CLIP_INFO,
         "animation_priority": [{"wave": w, "species": s, "why": why} for w, s, why in ANIM_PRIORITY],
+        "hunting": HUNTING,
+        "hit_zones": HIT_ZONE_FAMILIES,
+        "awareness": AWARENESS,
+        "stuck_spear": STUCK_SPEAR,
+        "field_skinning": SKINNING,
+        "small_game_candidates": SMALL_GAME_CANDIDATES,
+        "fish": {"rules": FISH_RULES, "species": FISH},
         "items": ITEMS,
         "species": species,
     }
@@ -623,8 +799,9 @@ def write_docs(out):
          "- **The alert pause matters most for sightings.** Prey stop and stare for the listed seconds before they run. Right now they bolt the instant you're inside 30 m, so you rarely see them at all.\n",
          "- **Herds share alarm:** when one member goes on alert, the whole group follows within 0.5 s and flees together after its leader.\n",
          "- **Fire:** wolves and dire wolves keep off a lit torch and a campfire (see their rows). The jaguar and the short-faced bear ignore fire.\n",
-         "- **Wounds:** a hit animal bleeds 1 hp/s for every 10 damage taken, leaving a blood trail (a decal every 3 m). Prey hit but not killed run and can collapse later, so tracking pays.\n",
-         "- **Hit points** are on the build's weapon scale: wooden spear 14, hafted hammerstone 10, hammerstone 6. So a doe takes about 4 spear hits and an elk cow about 7, but hunting large game should really wait for tier 2 points, darts and arrows.\n\n",
+         "- **Hit zones:** vital (heart and lungs, behind the front leg) ×2, head and neck ×1.5, body ×1, leg ×0.5 and slowed.\n",
+         "- **Wounds:** a hit animal bleeds 1 hp/s for every 10 damage, for 20 s, leaving a blood trail (a decal every 3 m). Wounded prey run 150–250 m, then stop or bed down, so tracking pays. Details in `hunting.md`.\n",
+         "- **Hit points** are on the build's weapon scale: wooden spear 14, hafted hammerstone 10, hammerstone 6. Joe: a tier 1 spear **can** kill a deer, but it should be hard; a vital hit plus a short track does it. Elk and bigger should wait for tier 2 points, darts and arrows.\n\n",
          "## At a glance\n\n",
          "| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s | Danger to player | HP |\n|---|---|---|---|---|---|---|---|\n"]
     for sid, r in sp.items():
@@ -684,7 +861,34 @@ def write_docs(out):
          "3. **Choose what to carry.** A large carcass gives more than you can carry; what's left stays for 10 minutes, then is left to scavengers and becomes a bone scatter.\n",
          "4. **Process at camp.** Raw hides spoil in about a day of game time unless scraped (tier 2 chert scraper) and worked at the tanning station into leather, or kept as fur (hair on). Meat spoils unless cooked, dried or smoked on the rack.\n\n",
          "**Hide quality:** 1–2 hits leave a good hide; more hits, or a kill with blunt tools only, leave a poor one (fewer usable pieces). It rewards clean hunting with points and darts.\n\n",
-         "## Tools by carcass size\n\n| Size | Animals | Tool | Butcher time | Scent draws scavengers from |\n|---|---|---|---|---|\n"]
+         "## Size class and materials (for systems design)\n\n"
+         "**Pelt** = kept with the hair on (fur). **Hide** = hair scraped off and tanned into leather. Any pelt can also be scraped into leather.\n\n"
+         "| Animal | Size | Covering | Antler | Feathers | Key material |\n|---|---|---|---|---|---|\n"]
+    size_of = {x: c for c, ss in SIZE_CLASS.items() for x in ss}
+    for sid, r in sp.items():
+        m = r["materials"]
+        L.append(f"| {NAMES[sid]}{' *(not built)*' if r.get('not_built') else ''} | {size_of[sid]} | {m['covering']} | {m['antler'] or '—'} | {'yes' if m['feathers'] else '—'} | {m['key']} |\n")
+    H = out["hunting"]
+    L += ["\n## Tier 1 hunting (Joe, Nov 30)\n\n",
+          "Small game must be huntable in tier 1, and a wooden spear can kill a deer: hard, not instant. Spears will be throwable (systems design is speccing the throw).\n\n",
+          "**Hit zones:** " + "; ".join(f"{k.replace('_', ' and ')} ×{v['damage_x']}" + (f" ({v['effect']})" if v.get('effect') else "") for k, v in H["hit_zones"].items()) + ".\n\n",
+          f"**Bleeding:** {H['bleed']['per_10_damage_hp_s']} hp/s for every 10 damage, for {H['bleed']['lasts_s']} s. {H['bleed']['trail'][0].upper() + H['bleed']['trail'][1:]}.\n\n",
+          "**A deer with a tier 1 spear:**\n\n"] + [f"- {x}\n" for x in H["deer_with_a_tier1_spear"]] + [
+          "\n**Tier 1 methods:**\n\n"] + [f"- **{k.replace('_', ' ').replace('proposed ', 'proposed: ').capitalize()}:** {v}.\n" for k, v in H["tier1_methods"].items()] + [
+          "\n**Tier 1 targets:** " + ", ".join(t.replace('_', ' ') for t in H["tier1_targets"]) + ".\n\n",
+          "## More small game (proposals for animal research and art)\n\n",
+          "Joe asked for rabbits *and the like*. The cottontail is built; these would round out tier 1 hunting. Animal research should confirm each for ~12,500 years ago, and art would need to build them. They go through the production manager.\n\n",
+          "| Animal | Where | Tier 1 way to get it | Drops | Why |\n|---|---|---|---|---|\n"]
+    for c in out["small_game_candidates"]:
+        L.append(f"| {c['name']} | {c['where']} | {c['tier1']} | {c['drops']} | {c['why']} |\n")
+    F = out["fish"]
+    L += ["\n## Fish\n\n",
+          "Proposed species for the upper Coosa drainage (the Chattooga River and its creeks), for animal research to confirm. Fishing poles and gorge hooks are tier 2; tier 1 is grabbing and spearing in shallow water.\n\n",
+          f"- **Where:** {F['rules']['where']}.\n- **Behaviour:** {F['rules']['behaviour']}.\n- **Drops:** {F['rules']['drops']}.\n- **Art:** {F['rules']['art']}.\n\n",
+          "| Fish | Water | Length m | Meat | Tier 1 | Tier 2 |\n|---|---|---|---|---|---|\n"]
+    for f in F["species"]:
+        L.append(f"| {f['name']} | {f['water']}{'; ' + f['extra'] if f.get('extra') else ''} | {f['size_m']} | {f['meat']} | {f['tier1']} | {f['tier2']} |\n")
+    L += ["\n## Tools by carcass size\n\n| Size | Animals | Tool | Butcher time | Scent draws scavengers from |\n|---|---|---|---|---|\n"]
     for c, ss in SIZE_CLASS.items():
         h = HARVEST[c]
         tool = h.get("tool_tier1") or h.get("tool")
@@ -727,6 +931,47 @@ def write_docs(out):
     for k, v in out["items"].items():
         L.append(f"| `{k}` | {v} |\n")
     (ROOT / "hunting.md").write_text("".join(L))
+
+    # ---------------- hit-zones.md
+    Z = out["hit_zones"]
+    L = [GEN, "# Hit zones, awareness, stuck spears and field skinning\n\n",
+         "Answers to systems design's tier 1 hunting spec (`docs/systems/hunting-tier1.md`, systems-design f4d0684). "
+         "Its multipliers are adopted as-is: vitals ×2, head and neck ×1.5, body ×1, legs ×0.6 with a permanent limp, and unaware ×1.5.\n\n",
+         "## 1. Hit-zone shapes\n\n",
+         "Shapes are in body units, so they fit any model once it's scaled to true size. **H** = shoulder height (hips for the sloth), **L** = torso length (front of the chest to the rump, no head or tail). Along the body, x runs from the front of the chest (0) to the rump (1); y is height in H.\n\n",
+         "**Four-legged animals:**\n\n"]
+    for k, v in Z["quadruped"].items():
+        L.append(f"- **{k.replace('_', ' and ')}:** {v}.\n")
+    L.append("\n| Family | Animals | Vitals radius | Head and neck radius | Leg radius |\n|---|---|---|---|---|\n")
+    fam_members = {}
+    for sid, fam in HIT_ZONE_FAMILY_OF.items():
+        fam_members.setdefault(fam, []).append(NAMES[sid])
+    for fam, r in Z["radii_in_H"].items():
+        L.append(f"| {fam} | {', '.join(fam_members.get(fam, []))} | {r['vitals']} H | {r['head_neck']} H | {r['legs']} H |\n")
+    L.append(f"\n**Turkey:** {Z['bird_large'].split(': ', 1)[1]}.\n\n**Tiny animals:** {Z['tiny']}.\n\n**Overrides:**\n\n")
+    for sid, v in Z["overrides"].items():
+        L.append(f"- **{NAMES[sid]}:** {v}.\n")
+    L.append(f"\n**Overlaps:** {Z['priority']}.\n\n**Attaching:** {Z['attach']}.\n\n**Checking:** {Z['debug']}.\n\n")
+    A = out["awareness"]
+    L.append(f"## 2. The unaware ×1.5 rule\n\n**{A['fits']}:**\n\n")
+    L.append("| Unaware (×1.5) | Aware (×1.0) |\n|---|---|\n")
+    ua, aw = A["unaware"], A["aware"]
+    for i in range(max(len(ua), len(aw))):
+        L.append(f"| {ua[i] if i < len(ua) else ''} | {aw[i] if i < len(aw) else ''} |\n")
+    L.append(f"\n- **Herds:** {A['herd']}.\n- **Timing:** {A['timing']}.\n- **One hit:** {A['one_hit']}.\n\n")
+    T = out["stuck_spear"]
+    L.append("## 3. Spears stuck in fleeing animals\n\n")
+    L.append(f"- **Attach:** {T['attach']}.\n")
+    for e in T["effects"]:
+        L.append(f"- {e[0].upper() + e[1:]}.\n")
+    L.append(f"- **Falling out:** {T['falling_out']}.\n- **Most:** {T['max']}.\n- **Not losing it:** {T['persistence']}.\n- **On death:** {T['death']}.\n\n")
+    K = out["field_skinning"]
+    L.append(f"## 4. The hide scraper as the field skinning edge\n\n**{K['confirmed']}.** {K['speed'][0].upper() + K['speed'][1:]}. {K['large'][0].upper() + K['large'][1:]}.\n\n")
+    L.append("## 5. One correction to systems design's deer table\n\n"
+             "Bleeding lasts **20 s** in this spec, not until death. Every throw row in their table still works out the same: with the spear stuck, the clock pauses anyway. "
+             "The one that changes is **\"Thrust, alerted: dies in about 22 s\"**. A thrust doesn't leave a spear in, so the bleed stops at 20 s: 31 − 28 = **3 hp left**. "
+             "The doe beds down 150–250 m off, and you have to follow the blood and finish it. That fits \"hard, not instant\".\n")
+    (ROOT / "hit-zones.md").write_text("".join(L))
     print("wrote behavior.md, animations.md, hunting.md")
 
 
