@@ -1,0 +1,42 @@
+{
+ "model": "wild_turkey_gobbler_rigged.glb",
+ "fps": 30,
+ "in_place": true,
+ "true_scale": 1.321,
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": 120
+  },
+  "walk": {
+   "loop": true,
+   "frames": 19,
+   "authored_speed_mps": 0.99
+  },
+  "run": {
+   "loop": true,
+   "frames": 8,
+   "authored_speed_mps": 5.01
+  },
+  "alert": {
+   "loop": false,
+   "frames": 40,
+   "note": "one-shot into a held pose (last frame)"
+  },
+  "graze": {
+   "loop": true,
+   "frames": 72
+  },
+  "death": {
+   "loop": false,
+   "frames": 42,
+   "note": "holds the last frame as the carcass"
+  }
+ },
+ "missing": [
+  "fly",
+  "takeoff",
+  "land"
+ ],
+ "missing_why": "no wing bones in the Tripo rig; needs a spread-wing model"
+}
