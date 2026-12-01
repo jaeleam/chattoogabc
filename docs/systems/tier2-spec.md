@@ -89,7 +89,7 @@ Hit zones and the unaware bonus from the tier 1 hunting spec apply to every weap
 |---|---|---|---|
 | Sewing kit | 2 bone + 2 sinew | knife | |
 | Leather drink pouch | 1 bladder + 1 leather + 1 sinew | sewing kit | 8 drinks. |
-| Hide backpack | 4 leather + 2 sinew + 2 cordage | sewing kit | +8 pack slots. |
+| Hide backpack | 4 leather + 2 sinew + 2 cordage | sewing kit | +12 pack slots (pack 32 → 44). |
 | Fishing pole | 1 sapling + 3 cordage + 1 bone | knife | Fish are creature design's. |
 | Snare | 3 cordage + 1 stick | – | Placed; small game (creature design). |
 
@@ -129,22 +129,8 @@ Protection is percent damage reduction. Tier 1 gets it too: cape 1, kilt 1, sand
 Beech or oak: 60 chop work (axe: 5 hits) → 6 sticks + 4 bark strips + 1 log; the tree falls and leaves a stump (build/art task).
 Hammerstones can't fell trees.
 
-## 7. Hunger (Joe: yes, switched on with the cold)
-| | Value |
-|---|---|
-| Hunger | 100 max; empties in about 60 min of play from full |
-| At zero | lose 0.1 health/s; stamina comes back at half speed |
-| Healing | now needs **both** water and hunger above 50 (today it's water only) |
-
-| Food | Fills | Spoils after | Made |
-|---|---|---|---|
-| Raw meat | 5 | 30 min | butchering |
-| Roasted meat | 18 | 90 min | **tier 1:** E with raw meat at a lit fire pit, 20 s each |
-| Spit-cooked meat | 20 | 90 min | cooking spit, 3 at a time, 45 s |
-| Dried meat | 15 | never | drying rack |
-| Plant foods | – | – | from the plant research chat, later |
-
-Small game alone keeps you fed: a cottontail is 1–2 meat (creature design), so about one rabbit or two every hour; a deer (8–12) lasts most of a play session if you dry it.
+## 7. Hunger and cooking
+Moved to tier 1: [camp-and-food.md](camp-and-food.md) (roasting at the fire pit, beechnuts, hunger numbers). Tier 2 adds the cooking spit (3 at once, fills 20) and the drying rack (dried meat, never spoils).
 
 ## 8. Open for Joe
 - Any of the recipe numbers once he reviews.

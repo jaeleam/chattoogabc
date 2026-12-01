@@ -46,6 +46,51 @@
       "damage": 6.0,
       "reach": 1.6,
       "desc": "A short, light sapling spear with a fire-hardened point. Click to throw, hold to throw harder. Pick it up again where it lands."
+    },
+    "reed_basket": {
+      "name": "Reed Basket",
+      "type": "camp",
+      "stack": 1,
+      "storage_slots": 12,
+      "desc": "A coiled reed basket. Open storage for camp."
+    },
+    "buried_cache": {
+      "name": "Buried Cache",
+      "type": "camp",
+      "stack": 1,
+      "storage_slots": 20,
+      "food_spoil_mult": 0.5,
+      "scent": false,
+      "desc": "A lined pit under a stone cap. Food keeps twice as long, and scavengers can't smell it."
+    },
+    "beechnuts": {
+      "name": "Beechnuts",
+      "type": "food",
+      "stack": 40,
+      "food": 2,
+      "spoils_min": null,
+      "desc": "Three-sided nuts from the beech mast. A handful is a mouthful."
+    },
+    "beechnuts_roasted": {
+      "name": "Roasted Beechnuts",
+      "type": "food",
+      "stack": 40,
+      "food": 4,
+      "spoils_min": null
+    },
+    "meat_roasted": {
+      "name": "Roasted Meat",
+      "type": "food",
+      "stack": 20,
+      "food": 18,
+      "spoils_min": 90
+    },
+    "meat_burnt": {
+      "name": "Burnt Meat",
+      "type": "food",
+      "stack": 20,
+      "food": 8,
+      "spoils_min": null
     }
   },
   "recipes": [
@@ -254,6 +299,33 @@
       ],
       "station": null,
       "time_s": 8,
+      "placed": true
+    },
+    {
+      "out": "reed_basket",
+      "n": 1,
+      "cost": {
+        "reed": 10,
+        "cordage": 2
+      },
+      "tools": [],
+      "station": null,
+      "time_s": 5,
+      "placed": true
+    },
+    {
+      "out": "buried_cache",
+      "n": 1,
+      "cost": {
+        "reed_basket": 1,
+        "bark_strip": 4,
+        "stone": 6
+      },
+      "tools": [
+        "digging_stick"
+      ],
+      "station": null,
+      "time_s": 10,
       "placed": true
     }
   ],
@@ -466,6 +538,16 @@
         "soft_iron": 1
       },
       "regrow_min": null
+    },
+    {
+      "id": "beechnuts_ground",
+      "kind": "pickup",
+      "gather": "hand",
+      "yield": {
+        "beechnuts": 3
+      },
+      "regrow_min": 20,
+      "where": "under beech trees; more under hero beeches and the Great Beech"
     }
   ],
   "_gatherable_notes": "regrow 'per_charge': one charge comes back every regrow_min. Otherwise the node refills completely after regrow_min. regrow_min null = never. charges -1 = unlimited. work: per charge, see tools.power.",
@@ -531,5 +613,127 @@
   },
   "renamed": {
     "wooden_spear": "Wooden Pike"
+  },
+  "camp_and_food": {
+    "spec": "docs/systems/camp-and-food.md",
+    "roast": {
+      "on": "fire_pit_lit|large_campfire_lit",
+      "slots": 4,
+      "meat_s": 20,
+      "beechnuts_s": 8,
+      "beechnut_slots": 10,
+      "burn_after_done_s": 60,
+      "makes": {
+        "meat": "meat_roasted",
+        "beechnuts": "beechnuts_roasted"
+      },
+      "burnt": "meat_burnt"
+    },
+    "raw_meat": {
+      "food": 5,
+      "spoils_min": 30
+    },
+    "hunger": {
+      "needs_joe": "switch on now (recommended) or with the cold",
+      "max": 100,
+      "start": 70,
+      "empty_from_full_min": 75,
+      "at_zero": {
+        "hp_per_s": -0.1,
+        "stamina_regen_mult": 0.5
+      },
+      "heal_needs": {
+        "water_above": 50,
+        "hunger_above": 50
+      },
+      "well_fed": {
+        "above": 80,
+        "stamina_regen_mult": 1.2
+      }
+    },
+    "inventory": {
+      "hotbar": 8,
+      "pack": 32,
+      "stacks": {
+        "reed": 60,
+        "stick": 50,
+        "stone": 40,
+        "bark_strip": 40,
+        "grass": 80,
+        "cordage": 40,
+        "sapling": 15,
+        "meat": 20,
+        "beechnuts": 40
+      },
+      "hide_backpack_slots": 12
+    },
+    "sleep": {
+      "bedroll_open": {
+        "save": true,
+        "respawn": true,
+        "heal": 25,
+        "warmth": 5
+      },
+      "tent_only": {
+        "save": false,
+        "respawn": false,
+        "rest_heal": 10,
+        "warmth": 15
+      },
+      "bedroll_in_tent": {
+        "save": true,
+        "respawn": true,
+        "heal": "full",
+        "warmth": 20,
+        "rested": {
+          "min": 20,
+          "stamina_regen_mult": 1.25,
+          "hunger_thirst_drain_mult": 0.8
+        }
+      },
+      "blocked_if_predator_within_m": 150,
+      "tent_pack_s": 8
+    },
+    "crouch": {
+      "key": "C",
+      "toggle": true,
+      "speed_mps": 1.0,
+      "eye_height_m": 1.0,
+      "stamina": 0,
+      "ask_creature_design": {
+        "notice_factor_moving": 0.5,
+        "notice_factor_still": 0.35,
+        "cover_in_grass_brush": "closed"
+      }
+    },
+    "butchering": {
+      "hold": "E",
+      "crouch_view": true,
+      "cancel_on": [
+        "move",
+        "block",
+        "damage"
+      ],
+      "progress_kept_s": 30,
+      "fade_black_last_s": 0.8,
+      "time_s": {
+        "small": 3,
+        "medium": 8,
+        "large": 12,
+        "megafauna_per_stage": 20
+      },
+      "megafauna_stages": 3,
+      "hide_scraper_mult": 1.25,
+      "ask_creature_design": "adopt these times"
+    },
+    "death": {
+      "grace_min": 35,
+      "after_grace": "pack drops in a bundle (hotbar and clothing kept), minimap marker, never despawns",
+      "wake": {
+        "health": 50,
+        "water_min": 40,
+        "hunger_min": 40
+      }
+    }
   }
 }

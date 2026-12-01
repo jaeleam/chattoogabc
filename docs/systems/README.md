@@ -7,6 +7,8 @@ The build chat merges this branch into `godot` itself. **Only build what's marke
 |---|---|---|
 | [tier1-spec.md](tier1-spec.md) + [data/tier1.json](data/tier1.json) | **PULL** | Tier 1 recipes, fire, gatherables and regrowth, harvesting rules and tool powers |
 | [hunting-tier1.md](hunting-tier1.md) + [data/hunting_tier1.json](data/hunting_tier1.json) | **PULL** | Rev 2: wooden pike (melee, block) and throwing spear (click to throw, hold to charge, stack 4); thrown stones; hit zones; the deer and small-game check |
+| [opening-30min.md](opening-30min.md) + [data/opening.json](data/opening.json) | **PULL** | The first 30 minutes: rules, minute-by-minute plan, goal chain, tutorial prompts, survival tips, sage marks, asks to creature design |
+| [camp-and-food.md](camp-and-food.md) + `camp_and_food` in data/tier1.json | **PULL** (hunger: once Joe says on now) | Cooking at the fire pit, beechnuts, hunger, reed basket and buried cache, pack 32 and bigger stacks, tent vs bedroll, crouch, butchering flow, death |
 | [tier2-spec.md](tier2-spec.md) + [data/tier2.json](data/tier2.json) | **DO NOT PULL** | Tier 2 draft: chert, fur, bow, pottery, stations, clothing, camp, felling, hunger |
 | [skills.md](skills.md) | **DO NOT PULL** | Craft skills (pottery, knapping, hide-working, fire-making); data in tier2.json |
 

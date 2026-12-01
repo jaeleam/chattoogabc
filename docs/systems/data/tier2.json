@@ -17,13 +17,6 @@
    "food": 5,
    "spoils_min": 30
   },
-  "meat_roasted": {
-   "name": "Roasted Meat",
-   "type": "food",
-   "stack": 10,
-   "food": 18,
-   "spoils_min": 90
-  },
   "meat_cooked": {
    "name": "Spit-Cooked Meat",
    "type": "food",
@@ -304,7 +297,7 @@
    "name": "Hide Backpack",
    "type": "gear",
    "stack": 1,
-   "pack_slots": 8
+   "pack_slots": 12
   },
   "fishing_pole": {
    "name": "Fishing Pole",
@@ -881,18 +874,6 @@
    "skill": "hide_working"
   },
   {
-   "out": "meat_roasted",
-   "n": 1,
-   "cost": {
-    "meat": 1
-   },
-   "tools": [],
-   "station": "fire_pit_lit|large_campfire_lit",
-   "time_s": 20,
-   "tier": 1,
-   "note": "hunger pass"
-  },
-  {
    "out": "meat_cooked",
    "n": 3,
    "cost": {
@@ -1318,8 +1299,9 @@
   "on_fail": "inputs lost, tools kept; see fail_gives"
  },
  "hunger": {
+  "moved_to": "tier1.json camp_and_food.hunger",
   "max": 100,
-  "drain_per_min": 1.6666666666666667,
+  "drain_per_min": 1.3333333333333333,
   "at_zero": {
    "hp_per_s": -0.1,
    "stamina_regen_mult": 0.5
