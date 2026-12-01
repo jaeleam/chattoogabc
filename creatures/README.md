@@ -12,6 +12,7 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 | [`hit-zones.md`](hit-zones.md) | Hit-zone shapes per species, which states count as unaware, spears stuck in fleeing animals, the hide scraper as the skinning edge | build, systems design |
 | [`hunting.md`](hunting.md) | Size class and materials per species, tier 1 hunting, fish, small game, drops, and where tier 2 materials come from | build, systems design |
 | [`chattooga_creatures.json`](chattooga_creatures.json) | All of the above as data | build |
+| [`v3/`](v3/README.md) | **Map v3, do not pull yet:** coast and swamp species, danger by region and act, migration, swamp stealth |
 | `tools/build_creature_spec.py` | The source: edit it, run it, and it rewrites the JSON, `behavior.md`, `animations.md` and `hunting.md` | creature design |
 
 **Inputs:** map-data's `map/fauna/chattooga_fauna.json` (species ids, zone weights, group sizes, true sizes; this spec doesn't repeat them), `map/poi/chattooga_poi.json` (regions and danger ratings), the art handoffs on `art/animal-library`, and `godot/scripts/animals.gd` (the current spawner).
@@ -26,6 +27,7 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 - New small game (squirrel, grouse, raccoon, muskrat, box turtle, waterfowl) and fish species: proposals in `hunting.md` for animal research to confirm and art to build.
 
 ## Change log
+- **Nov 30, 23:xx:** Map v3 started in `creatures/v3/` (do not pull): coast and swamp species, danger by region and act, migration, stealth.
 - **Nov 30, night (2):** flee and charge acceleration per species (deer 0.6 s, as systems design asked in fe99cb9).
 - **Nov 30, late night:** agreed systems design's opening (b4369c4): timeline, the gentle wolf pair, first-hour valley limits, packs of 2–3 near the start, forced crossings prey only, butcher times 3/8/12/20 s, crouch, throw noise.
 - **Nov 30, later:** after Joe's playtest: the opening's animal side, threat phases, predator warning and attack tuning, balance fixes (valley too quiet, plateau too deadly), crouch numbers, combat clip list.
