@@ -1,0 +1,21 @@
+{
+ "fps": 30,
+ "clips": {
+  "spear_ready": {
+   "loop": false,
+   "frames": 10,
+   "note": "one-shot into a held pose; hold the last frame while charging"
+  },
+  "spear_throw": {
+   "loop": false,
+   "frames": 30,
+   "release_frame": 9,
+   "note": "detach the spear at the release frame"
+  },
+  "spear_cancel": {
+   "loop": false,
+   "frames": 12,
+   "note": "RMB released without throwing"
+  }
+ }
+}

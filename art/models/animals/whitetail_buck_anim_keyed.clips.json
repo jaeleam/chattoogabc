@@ -1,0 +1,50 @@
+{
+ "model": "whitetail_buck_rigged.glb",
+ "preset": "deer",
+ "fps": 30,
+ "in_place": true,
+ "true_scale": 1.68,
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": 120
+  },
+  "walk": {
+   "loop": true,
+   "frames": 23,
+   "authored_speed_mps": 1.31
+  },
+  "run": {
+   "loop": true,
+   "frames": 10,
+   "authored_speed_mps": 11.11
+  },
+  "death": {
+   "loop": false,
+   "frames": 54,
+   "note": "holds the last frame as the carcass (lying on its left side)"
+  },
+  "alert": {
+   "loop": false,
+   "frames": 60,
+   "note": "one-shot into a held pose (last frame)"
+  },
+  "graze": {
+   "loop": true,
+   "frames": 90
+  },
+  "hit": {
+   "loop": false,
+   "frames": 14
+  },
+  "bedded": {
+   "loop": true,
+   "frames": 120
+  },
+  "attack": {
+   "loop": false,
+   "frames": 36,
+   "note": "root moves forward during the lunge and returns"
+  }
+ }
+}
