@@ -370,6 +370,7 @@
    "note": "a crest highway: few predators, deer and turkey along the top"
   }
  },
+ "accel_note": "Flee and charge acceleration: run speed ramps linearly from 0 to top speed over accel_s (systems design's ask, fe99cb9). A deer bolting at 20 m covers about 9 m in the ~1.05 s a full throw (28 m/s) takes to reach it, so it's about 29 m off when the spear lands. Small game (cottontail 0.3 s, turkey 0.4 s, pigeons) stays hard to hit once it bolts, on purpose. The armadillo's 0.3 s starts after its 0.5 s startle jump. Big animals are slow to get going (elk 0.8 s, mastodon 1.5 s), which also gives a player a moment to dodge a charge. Applies from a standstill or a walk; an animal already running keeps its speed",
  "clip_info": {
   "idle": "loop; standing, breathing, ear and tail flicks",
   "walk": "loop, in place; authored at the species' walk speed",
@@ -1231,7 +1232,8 @@
    "render_cap": 6,
    "speeds": {
     "walk": 1.3,
-    "run": 12.0
+    "run": 12.0,
+    "accel_s": 0.6
    },
    "alert_m": 60,
    "flee_m": 30,
@@ -1333,7 +1335,8 @@
    "render_cap": 12,
    "speeds": {
     "walk": 1.4,
-    "run": 11.0
+    "run": 11.0,
+    "accel_s": 0.8
    },
    "alert_m": 80,
    "flee_m": 45,
@@ -1436,7 +1439,8 @@
    "render_cap": 15,
    "speeds": {
     "walk": 1.4,
-    "run": 11.0
+    "run": 11.0,
+    "accel_s": 0.8
    },
    "alert_m": 70,
    "flee_m": 25,
@@ -1529,7 +1533,8 @@
    "render_cap": 8,
    "speeds": {
     "walk": 1.6,
-    "run": 6.5
+    "run": 6.5,
+    "accel_s": 1.5
    },
    "alert_m": 60,
    "flee_m": 0,
@@ -1630,7 +1635,8 @@
    "render_cap": 12,
    "speeds": {
     "walk": 1.2,
-    "run": 7.0
+    "run": 7.0,
+    "accel_s": 0.5
    },
    "alert_m": 35,
    "flee_m": 15,
@@ -1721,7 +1727,8 @@
    "render_cap": 2,
    "speeds": {
     "walk": 1.2,
-    "run": 6.0
+    "run": 6.0,
+    "accel_s": 0.8
    },
    "alert_m": 50,
    "flee_m": 30,
@@ -1816,7 +1823,8 @@
    "render_cap": 1,
    "speeds": {
     "walk": 0.9,
-    "run": 2.0
+    "run": 2.0,
+    "accel_s": 1.0
    },
    "alert_m": 30,
    "flee_m": 0,
@@ -1911,7 +1919,8 @@
    "speeds": {
     "walk": 1.0,
     "run": 3.0,
-    "swim": 2.0
+    "swim": 2.0,
+    "accel_s": 0.6
    },
    "alert_m": 40,
    "flee_m": 25,
@@ -2001,7 +2010,8 @@
    "render_cap": 4,
    "speeds": {
     "walk": 1.5,
-    "run": 10.0
+    "run": 10.0,
+    "accel_s": 0.5
    },
    "alert_m": 90,
    "flee_m": 0,
@@ -2090,7 +2100,8 @@
    "render_cap": 8,
    "speeds": {
     "walk": 1.5,
-    "run": 9.0
+    "run": 9.0,
+    "accel_s": 0.5
    },
    "alert_m": 100,
    "flee_m": 0,
@@ -2181,7 +2192,8 @@
     "walk": 1.3,
     "run": 12.0,
     "run_burst_s": 3,
-    "run_after_burst": 6.0
+    "run_after_burst": 6.0,
+    "accel_s": 0.3
    },
    "alert_m": 60,
    "flee_m": 0,
@@ -2272,7 +2284,8 @@
    "render_cap": 1,
    "speeds": {
     "walk": 1.8,
-    "run": 9.0
+    "run": 9.0,
+    "accel_s": 0.8
    },
    "alert_m": 50,
    "flee_m": 0,
@@ -2372,7 +2385,8 @@
    "render_cap": 3,
    "speeds": {
     "walk": 1.4,
-    "run": 8.0
+    "run": 8.0,
+    "accel_s": 0.7
    },
    "alert_m": 50,
    "flee_m": 25,
@@ -2470,7 +2484,8 @@
    "speeds": {
     "walk": 1.0,
     "run": 7.0,
-    "fly": 12.0
+    "fly": 12.0,
+    "accel_s": 0.4
    },
    "alert_m": 40,
    "flee_m": 25,
@@ -2549,7 +2564,8 @@
    "render_cap": 300,
    "speeds": {
     "walk": 0.5,
-    "fly": 15.0
+    "fly": 15.0,
+    "accel_s": 0.3
    },
    "alert_m": 40,
    "flee_m": 30,
@@ -2619,7 +2635,8 @@
    "render_cap": 2,
    "speeds": {
     "walk": 1.2,
-    "run": 9.0
+    "run": 9.0,
+    "accel_s": 0.4
    },
    "alert_m": 45,
    "flee_m": 20,
@@ -2701,7 +2718,8 @@
    "render_cap": 3,
    "speeds": {
     "walk": 0.8,
-    "run": 8.0
+    "run": 8.0,
+    "accel_s": 0.3
    },
    "alert_m": 25,
    "flee_m": 6,
@@ -2775,7 +2793,8 @@
    "render_cap": 2,
    "speeds": {
     "walk": 0.6,
-    "run": 4.0
+    "run": 4.0,
+    "accel_s": 0.3
    },
    "alert_m": 25,
    "flee_m": 12,

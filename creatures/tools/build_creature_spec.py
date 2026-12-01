@@ -512,6 +512,19 @@ S["beautiful_armadillo"] = dict(
     anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (dig, nose down)", "startle_jump"], "P3": ["hit"]},
 )
 
+# Time from standing (or walking) to top run speed when an animal bolts or charges, linear.
+# Systems design asked for ~0.6 s on the deer (fe99cb9) so the first moment of a bolt is catchable.
+ACCEL_S = {
+    "white_tailed_deer": 0.6, "elk": 0.8, "caribou": 0.8, "mastodon": 1.5, "flat_headed_peccary": 0.5,
+    "tapir": 0.8, "ground_sloth": 1.0, "giant_beaver": 0.6, "wolf": 0.5, "dire_wolf": 0.5,
+    "jaguar": 0.3, "short_faced_bear": 0.8, "black_bear": 0.7, "wild_turkey": 0.4,
+    "passenger_pigeon": 0.3, "gray_fox": 0.4, "cottontail": 0.3, "beautiful_armadillo": 0.3,
+}
+ACCEL_NOTE = ("Flee and charge acceleration: run speed ramps linearly from 0 to top speed over accel_s (systems design's ask, fe99cb9). "
+              "A deer bolting at 20 m covers about 9 m in the ~1.05 s a full throw (28 m/s) takes to reach it, so it's about 29 m off when the spear lands. "
+              "Small game (cottontail 0.3 s, turkey 0.4 s, pigeons) stays hard to hit once it bolts, on purpose. The armadillo's 0.3 s starts after its 0.5 s startle jump. "
+              "Big animals are slow to get going (elk 0.8 s, mastodon 1.5 s), which also gives a player a moment to dodge a charge. Applies from a standstill or a walk; an animal already running keeps its speed")
+
 # --------------------------------------------------------------------------------------------
 # 4. Drops. Item ids are proposals for systems design; counts are per animal.
 # --------------------------------------------------------------------------------------------
@@ -861,6 +874,7 @@ def build():
     assert set(S) == set(fauna_ids), set(S) ^ set(fauna_ids)
     assert set(DROPS) == set(fauna_ids)
     assert set(MATERIALS) == set(fauna_ids)
+    assert set(ACCEL_S) == set(fauna_ids)
     assert sorted(sum(SIZE_CLASS.values(), [])) == sorted(fauna_ids)
     assert sorted(s for _, s, _ in ANIM_PRIORITY) == sorted(fauna_ids)
     assert set(COMBAT_CLIPS) == set(fauna_ids) and sorted(a for a, _ in COMBAT_ORDER) == sorted(fauna_ids)
@@ -873,6 +887,7 @@ def build():
     for sid in fauna_ids:
         rec = dict(S[sid])
         rec["size_class"] = size_of[sid]
+        rec["speeds"] = dict(rec["speeds"], accel_s=ACCEL_S[sid])
         rec["materials"] = MATERIALS[sid]
         rec["hit_zone_family"] = HIT_ZONE_FAMILY_OF[sid]
         rec["drops"] = DROPS[sid]
@@ -885,6 +900,7 @@ def build():
         "units": "metres, seconds, m/s; damage and hp on the build's weapon scale (spear 14, hafted hammerstone 10, hammerstone 6, digging stick 4; player health 100)",
         "encounters": ENCOUNTERS,
         "regions": REGIONS,
+        "accel_note": ACCEL_NOTE,
         "clip_info": CLIP_INFO,
         "animation_priority": [{"wave": w, "species": s, "why": why} for w, s, why in ANIM_PRIORITY],
         "opening_first_30_min": OPENING,
@@ -940,16 +956,17 @@ def write_docs(out):
          "- **States:** rest or bedded → graze or forage → wander → **alert** → flee, defend or attack → dead. Predators add stalk, and scavengers add feed.\n",
          "- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2; crouched still 0.35, crouch-walking 0.5, and ×0.7 more when crouched in grass, cane or brush. Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.\n",
          "- **The alert pause matters most for sightings.** Prey stop and stare for the listed seconds before they run. Right now they bolt the instant you're inside 30 m, so you rarely see them at all.\n",
+         "- **Acceleration:** " + out["accel_note"] + ".\n",
          "- **Herds share alarm:** when one member goes on alert, the whole group follows within 0.5 s and flees together after its leader.\n",
          "- **Fire:** wolves and dire wolves keep off a lit torch and a campfire (see their rows). The jaguar and the short-faced bear ignore fire.\n",
          "- **Hit zones:** vital (heart and lungs, behind the front leg) ×2, head and neck ×1.5, body ×1, leg ×0.5 and slowed.\n",
          "- **Wounds:** a hit animal bleeds 1 hp/s for every 10 damage, for 20 s, leaving a blood trail (a decal every 3 m). Wounded prey run 150–250 m, then stop or bed down, so tracking pays. Details in `hunting.md`.\n",
          "- **Hit points** are on the build's weapon scale: wooden spear 14, hafted hammerstone 10, hammerstone 6. Joe: a tier 1 spear **can** kill a deer, but it should be hard; a vital hit plus a short track does it. Elk and bigger should wait for tier 2 points, darts and arrows.\n\n",
          "## At a glance\n\n",
-         "| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s | Danger to player | HP |\n|---|---|---|---|---|---|---|---|\n"]
+         "| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s (0 → top in) | Danger to player | HP |\n|---|---|---|---|---|---|---|---|\n"]
     for sid, r in sp.items():
         fl = f"{r['flee_m']} m" if r["flee_m"] else "doesn't flee"
-        L.append(f"| {NAMES[sid]}{' *(not built)*' if r.get('not_built') else ''} | {r['social'].split(';')[0].split(' led by')[0].split(', following')[0]} | {r['role']} | {r['active'].split(';')[0]} | {r['alert_m']} m / {fl} | {r['speeds'].get('run', r['speeds'].get('fly', ''))} | {DANGER[sid]} | {_hp(r['hp'])} |\n")
+        L.append(f"| {NAMES[sid]}{' *(not built)*' if r.get('not_built') else ''} | {r['social'].split(';')[0].split(' led by')[0].split(', following')[0]} | {r['role']} | {r['active'].split(';')[0]} | {r['alert_m']} m / {fl} | {r['speeds'].get('run', r['speeds'].get('fly', ''))} ({r['speeds']['accel_s']} s) | {DANGER[sid]} | {_hp(r['hp'])} |\n")
     L.append("\nPlayer speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wolves, jaguars and bears are faster than a sprint, so the answer to a predator is cover, fire, a boulder top, or a fight, not running.\n\n## Each animal\n\n")
     for sid, r in sp.items():
         L.append(f"### {NAMES[sid]}{' (not built yet)' if r.get('not_built') else ''}\n")
