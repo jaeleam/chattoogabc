@@ -76,7 +76,9 @@ tail_ = {b.name: W @ b.tail_local for b in B}
 kids = {b.name: [c.name for c in b.children] for b in B}
 par = {b.name: (b.parent.name if b.parent else None) for b in B}
 leaves = [b.name for b in B if not b.children]
-root = [b.name for b in B if b.parent is None][0]
+def _desc(b):
+    return len(b.children_recursive)
+root = max((b for b in B if b.parent is None), key=_desc).name   # the real root, not a stray top-level helper bone
 
 Pm = np.array([(mesh.matrix_world @ v.co)[:] for v in mesh.data.vertices])
 ground = Pm[:, 2].min()
