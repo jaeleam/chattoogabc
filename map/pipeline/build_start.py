@@ -70,11 +70,22 @@ goals = [
     leg('Beech Spring', P(sr, scl), 'water; the run below it has cobbles and reeds'),
     leg('Chelsea settled camp', nearest([q['pos_xyz'] for q in camps if q['type'] == 'settled_camp']), 'people, first quest/trade, safety at night'),
     leg('Chert quarry', nearest([s_['pos_xyz'] for s_ in res if s_['type'] == 'chert_quarry']), 'Tier 2: chert to knap with the hammerstone'),
-    leg('Rock shelter', nearest([q['pos_xyz'] for q in ground['rock_shelters']]), 'first artifact spot in the boulder field; risk + reward'),
+    leg('Rock shelter', nearest([q['pos_xyz'] for q in ground['rock_shelters']]), 'first sage mark (ochre handprint) + first artifact spot in the boulder field'),
     leg('Split Rock', [l for l in poi['landmarks'] if l['name'] == 'Split Rock'][0]['pos_xyz'], 'landmark; hints at a way up Lookout'),
     leg('Clay bank (end of the spring run)', clay_end, 'clay for pottery (tier 2)'),
     leg('Nearest way up', nearest([r_['bottom_xyz'] for r_ in esc['routes'] if 'scramble' not in r_['kind']]), 'the plateau, later'),
 ]
+# ---------- first sage mark (systems design b4369c4, opening-30min.md sec. 3): the rock shelter due west, under the bluff ----------
+sh = min(ground['rock_shelters'], key=lambda q: np.hypot(q['pos_xyz'][0] - spawn[0], q['pos_xyz'][2] - spawn[2]))
+dx, dz = sh['downslope_dir_xz']; nn = max(np.hypot(dx, dz), 1e-6); dx, dz = dx / nn, dz / nn
+wr, wc = int((sh['pos_xyz'][2] - 2.5 * dz) / S), int((sh['pos_xyz'][0] - 2.5 * dx) / S)        # back wall, 2.5 m in from the drip line
+sage_marks = [{'id': 1, 'name': 'First sage mark (placeholder; lore names it)', 'shelter_id': sh['id'], 'shelter_pos_xyz': sh['pos_xyz'],
+               'mark_pos_xyz': [round(wc * S, 1), round(float(H[wr, wc]) + 1.4, 2), round(wr * S, 1)],
+               'mark_faces_xz': [round(dx, 3), round(dz, 3)],
+               'dist_m': leg('', sh['pos_xyz'], '')['dist_m'],
+               'what': 'ochre handprint decal on the back wall of the shelter slab, ~1.4 m up, facing out (down the slope); small reward + memory at the wall',
+               'reveal': 'show on the minimap when the first fire is lit',
+               'owners': 'placement map-data; name and memory text lore; reward systems design'}]
 danger = {
     'nearest_hostile_camp': leg('hostile camp', nearest([q['pos_xyz'] for q in camps if q['type'] == 'hostile_camp']), 'avoid early'),
     'nearest_den': leg('den', nearest([f['pos_xyz'] for f in fauna['features'] if f['type'] == 'den']), 'predator den'),
@@ -91,6 +102,7 @@ json.dump({
                         'note': 'guaranteed, within ~150-220 m of the spawn; on top of the general pickups map'},
     'safe_start': {'radius_m': 700, 'minutes': 20, 'rule': 'no predator or hostile spawns within 700 m of the spawn for the first ~20 in-game minutes; prey (deer, turkey, cottontail) welcome'},
     'first_goals': goals,
+    'sage_marks': sage_marks,
     'danger_for_reference': danger},
     open(f'{OUT}/chattooga_start.json', 'w'), indent=1)
 print('spawn', spawn, '| spring', P(sr, scl), '| run length m', len(path) * S, 'closest to beech m', round(dist_run_beech),

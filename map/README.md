@@ -269,3 +269,11 @@ sanctuary share), `build_escarpment.py` (bluff height, number of ways up) and `b
 
 ## Still to come
 - Place names (ridges, gaps, coves) as game-coordinate points/lines.
+
+### Nov 30 (late night)
+Smoothed stream centrelines (Chaikin) and Beech Spring Run meander. Channel banks reach full height at the water's
+edge. New `carve_streams.py` gives a monotonic bed, and water is capped under the bank lip. De-terraced the
+contour-derived DEM on slopes. The Lookout bluff follows the caprock contour, with bluff creases softened. Lichen is
+limited to faces, the brow and outcrops. New `build_bluffs.py` writes `terrain/chattooga_bluff_faces.json` for the
+bluff-wall kit. The first sage mark is in `start/chattooga_start.json`. The Great Beech is pinned. Run order now
+includes `carve_streams.py` and `build_bluffs.py` after `build_crater.py`.

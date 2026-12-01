@@ -37,6 +37,20 @@ plateau = ndimage.binary_fill_holes(plateau)
 brow_col = np.array([np.nonzero(row)[0].max() if row.any() else 0 for row in plateau])
 brow_col = ndimage.median_filter(brow_col, 41)
 cols = np.arange(GW)[None, :]
+# caprock (PM brief Nov 30: Lookout needs real bluffs along its front): the bluff is the edge of the sandstone caprock,
+# which sits at nearly one elevation along the mountain. Everything near the front at or above that level (spurs
+# included) is caprock; the bluff then follows that contour around spurs, coves and the front alike.
+CAP_BELOW = 22.0
+_front = (cols >= brow_col[:, None] - int(400 / S)) & (cols <= brow_col[:, None])
+_top = np.array([np.percentile(H0[r][plateau[r] & _front[r]], 70) if (plateau[r] & _front[r]).sum() > 20 else np.nan for r in range(GH)])
+_top = np.where(np.isnan(_top), np.nanmedian(_top), _top)
+cap_level = ndimage.gaussian_filter1d(ndimage.median_filter(_top, 61), 30) - CAP_BELOW
+cap = (H0 >= cap_level[:, None]) & (cols < brow_col[:, None] + int(900 / S))
+labc, nc = ndimage.label(cap)
+keepc = np.unique(labc[plateau & cap]); keepc = keepc[keepc > 0]
+plateau = ndimage.binary_fill_holes(plateau | np.isin(labc, keepc))
+brow_col = np.array([np.nonzero(row)[0].max() if row.any() else 0 for row in plateau])
+brow_col = ndimage.median_filter(brow_col, 41)
 near_front = cols >= (brow_col[:, None] - 150)              # only the main front, not gorges deep in the plateau
 edge_src = plateau & near_front & (cols >= brow_col[:, None] - 25)
 
@@ -149,9 +163,9 @@ dp, (pr_, pc_) = ndimage.distance_transform_edt(~plateau, return_indices=True)
 hb = ndimage.gaussian_filter(H0[pr_, pc_], 8)                  # local brow height (nearest plateau, smoothed)
 u = hb - H0                                                     # depth below the brow
 rimdrop = hb - ndimage.minimum_filter(H0, size=41)              # does the ground fall hard beyond here?
-face = (~plateau) & (dp * S < 220) & (ndimage.maximum_filter(rimdrop * (dp * S < 20), size=61) > 15 * K)
+face = (~plateau) & (dp * S < 220) & (cols >= brow_col[:, None] - int(600 / S))   # the caprock edge along the front, spurs and coves (not deep plateau canyons)
 U0, HOLD, TAPER = 1.5, 25.0 * K, 70.0 * K                               # cliff starts 1.5 m below the brow
-taper = np.clip(1 - (u - U0 - HOLD) / TAPER, 0, 1) * (u > U0)
+taper = np.clip(1 - (u - U0 - HOLD) / TAPER, 0, 1); taper = taper * taper * (3 - 2 * taper) * np.clip((u - U0) / 1.5, 0, 1)   # smoothstep: no kink line on the slope (PM Nov 30 terracing)
 dc = ndimage.distance_transform_edt(~corr) * S
 keep_corr = np.clip(dc / 50.0, 0, 1); keep_corr = keep_corr * keep_corr * (3 - 2 * keep_corr)   # bluff eases out over 50 m into a corridor
 # soft outer edge: the drop fades out over the last ~80 m of the face zone (a hard edge left a trench + reverse wall)
@@ -272,6 +286,24 @@ if nsl:
         if not connected(walkable(Ht) & ~corr_wide & inside):
             H = Ht; filled += 1
     print('slots found', nsl, '| filled', filled)
+# terraced banding (PM Nov 30): the bluff drop + 70 deg face cap left sharp crease lines running parallel to the bluff
+# down the slope below it. Soften the edit (not the faces, ways up or creeks) and keep it only if the seal holds.
+import gc; gc.collect()
+_zone = fin_zone & ~plateau & ~keep_ch & ~ndimage.binary_dilation(corr, iterations=2)
+_bb = ndimage.find_objects(_zone.astype(np.uint8))[0]
+_bb = (slice(max(0, _bb[0].start - 20), _bb[0].stop + 20), slice(max(0, _bb[1].start - 20), _bb[1].stop + 20))
+_Hb, _H0b = H[_bb].astype('float32'), H0[_bb].astype('float32')
+gy4, gx4 = np.gradient(_Hb, S)
+_zb = _zone[_bb] & ~ndimage.binary_dilation(np.degrees(np.arctan(np.hypot(gx4, gy4))) > 48, iterations=3); del gy4, gx4
+_w = (ndimage.gaussian_filter(_zb.astype('float32'), 3) * _zb)
+for _sig in (6, 4):
+    Ht = H.copy()
+    Ht[_bb] = np.where(_zb, _Hb * (1 - _w) + (_H0b + ndimage.gaussian_filter(_Hb - _H0b, _sig)) * _w, _Hb)
+    Ht = face_cap(Ht)
+    if not connected(walkable(Ht) & ~corr_wide & inside):
+        print('crease smoothing sigma', _sig, 'px changed', int((np.abs(Ht - H) > 0.1).sum())); H = Ht; break
+    del Ht; gc.collect()
+else: print('crease smoothing skipped (would open a leak)')
 ok_with = connected(walkable(H) & inside)
 ok_without = connected(walkable(H) & ~corr_wide & inside)
 print('plateau<->valley walkable with corridors:', ok_with, '| without corridors:', ok_without)

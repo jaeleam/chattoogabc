@@ -11,6 +11,8 @@ mv "$WORK/water_tmp/chattooga_height_carved_meters.exr" "$WORK/water_tmp/chattoo
 mv "$WORK/water_tmp/"* "$M/water/"
 python3 "$P/build_escarpment.py" "$M"
 python3 "$P/build_crater.py" "$M"
+python3 "$P/carve_streams.py" "$M"
+python3 "$P/build_bluffs.py" "$M"
 python3 "$P/fix_water_heights.py" "$M"
 python3 "$P/build_resources.py" "$M/geology" "$M/water/chattooga_streams.json"
 python3 "$P/render_resources.py" "$M/geology"

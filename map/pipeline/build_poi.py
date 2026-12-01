@@ -132,6 +132,8 @@ if licks:
 # 6 Great Beech: a lone giant beech on the open inner-valley floor
 m = (reg == 3) & (veg == 1) & (slope < 6)
 p_ = best(m, -(cc - gfoot[:, None]) * S / 800 - np.abs(np.arange(GH)[:, None] * S - 3000) / 3000 + rng.random((GH, GW)) * 0.3)
+GREAT_BEECH_XZ = (3415.0, 3000.0)      # pinned (Nov 30): the start (option A) is built around it; don't let it wander between runs
+p_ = (int(GREAT_BEECH_XZ[1] / S), int(GREAT_BEECH_XZ[0] / S))
 if p_: add_lm('Great Beech', *p_, 'a single enormous beech alone in the open, its copper leaves holding into winter',
               'beech dominated this landscape ~12,500 years ago', 'a gathering and rest spot; beechnut mast brings bears and turkeys', 28)
 # 7 Sentinel Knob: the highest sanctuary crest in the middle valley

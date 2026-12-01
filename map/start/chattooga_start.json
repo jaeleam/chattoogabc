@@ -8,8 +8,8 @@
  },
  "spawn": {
   "pos_xyz": [
-   3440.0,
-   63.28,
+   3438.0,
+   63.07,
    3000.0
   ],
   "facing": "face -X (west): the Great Beech in front, the Lookout bluff behind it"
@@ -17,181 +17,181 @@
  "spring": {
   "pos_xyz": [
    3218.0,
-   66.85,
+   66.62,
    2902.0
   ],
   "note": "new spring at the foot of Lookout (gameplay addition; real spring country)"
  },
  "spring_run": {
   "name": "Beech Spring Run",
-  "length_m": 1142,
-  "closest_to_great_beech_m": 109,
+  "length_m": 1462,
+  "closest_to_great_beech_m": 106,
   "note": "in water/chattooga_streams.json; carved like the other creeks (order 1, ~2.6 m wide, ~0.9 m deep)"
  },
  "starter_pickups": {
   "cobbles_hammerstone": [
    [
-    3406.0,
-    55.64,
-    2856.0
+    3370.0,
+    57.24,
+    2898.0
    ],
    [
-    3412.0,
-    55.42,
+    3334.0,
+    58.59,
+    2930.0
+   ],
+   [
+    3436.0,
+    54.8,
+    2826.0
+   ],
+   [
+    3320.0,
+    59.09,
+    2938.0
+   ],
+   [
+    3404.0,
+    55.47,
     2850.0
    ],
    [
-    3420.0,
-    55.21,
-    2842.0
-   ],
-   [
-    3362.0,
-    57.53,
-    2900.0
-   ],
-   [
-    3398.0,
-    56.05,
-    2864.0
-   ],
-   [
-    3370.0,
-    57.18,
-    2892.0
+    3328.0,
+    58.82,
+    2932.0
    ]
   ],
   "reeds": [
    [
-    3448.0,
-    55.05,
-    2816.0
+    3356.0,
+    58.89,
+    2906.0
    ],
    [
-    3408.0,
-    56.92,
-    2860.0
+    3418.0,
+    56.2,
+    2842.0
    ],
    [
     3242.0,
-    63.98,
-    2928.0
+    64.41,
+    2934.0
    ],
    [
-    3358.0,
-    58.91,
-    2910.0
+    3254.0,
+    63.41,
+    2940.0
    ],
    [
-    3290.0,
-    60.79,
-    2950.0
+    3432.0,
+    55.84,
+    2822.0
    ],
    [
-    3318.0,
-    60.13,
-    2944.0
+    3252.0,
+    63.84,
+    2932.0
    ],
    [
-    3464.0,
-    54.79,
-    2796.0
+    3368.0,
+    58.31,
+    2894.0
    ],
    [
-    3400.0,
-    56.85,
-    2858.0
+    3276.0,
+    62.13,
+    2946.0
    ]
   ],
   "sticks": [
    [
-    3548.0,
-    79.92,
-    2986.0
+    3582.0,
+    95.77,
+    3028.0
    ],
    [
-    3466.0,
-    68.92,
-    3006.0
-   ],
-   [
-    3450.0,
-    78.02,
-    3130.0
-   ],
-   [
-    3522.0,
-    78.6,
-    3004.0
-   ],
-   [
-    3576.0,
-    81.83,
-    2966.0
-   ],
-   [
-    3562.0,
-    73.25,
-    2950.0
-   ],
-   [
-    3498.0,
-    76.01,
+    3528.0,
+    83.25,
     3026.0
    ],
    [
-    3438.0,
-    75.65,
-    3140.0
+    3564.0,
+    70.55,
+    2912.0
    ],
    [
-    3516.0,
-    61.35,
-    2860.0
+    3436.0,
+    73.55,
+    3092.0
+   ],
+   [
+    3544.0,
+    82.03,
+    3000.0
+   ],
+   [
+    3522.0,
+    81.57,
+    3024.0
+   ],
+   [
+    3530.0,
+    90.39,
+    3050.0
+   ],
+   [
+    3544.0,
+    98.54,
+    3062.0
    ],
    [
     3538.0,
-    74.27,
-    2966.0
+    77.96,
+    2986.0
+   ],
+   [
+    3544.0,
+    99.03,
+    3112.0
    ]
   ],
   "straight_saplings": [
    [
-    3604.0,
-    77.83,
-    2930.0
+    3584.0,
+    74.94,
+    2936.0
    ],
    [
-    3550.0,
-    68.15,
-    2904.0
+    3454.0,
+    72.88,
+    3058.0
    ],
    [
-    3502.0,
-    70.81,
-    2980.0
+    3584.0,
+    85.5,
+    2972.0
    ],
    [
-    3568.0,
-    76.8,
-    2956.0
+    3510.0,
+    75.41,
+    3000.0
    ]
   ],
   "bark_strips": [
    [
-    3424.0,
-    65.99,
-    3058.0
+    3416.0,
+    68.89,
+    3092.0
    ],
    [
-    3440.0,
-    71.9,
-    3072.0
+    3482.0,
+    87.2,
+    3102.0
    ],
    [
     3554.0,
-    77.06,
-    2966.0
+    81.52,
+    3158.0
    ]
   ],
   "note": "guaranteed, within ~150-220 m of the spawn; on top of the general pickups map"
@@ -206,10 +206,10 @@
    "name": "Beech Spring",
    "pos_xyz": [
     3218.0,
-    66.85,
+    66.62,
     2902.0
    ],
-   "dist_m": 243,
+   "dist_m": 241,
    "walk_min": 2.9,
    "jog_min": 1.2,
    "why": "water; the run below it has cobbles and reeds"
@@ -217,44 +217,44 @@
   {
    "name": "Chelsea settled camp",
    "pos_xyz": [
-    3288.0,
-    62.79,
-    2224.0
+    3176.0,
+    60.76,
+    2416.0
    ],
-   "dist_m": 791,
-   "walk_min": 9.4,
-   "jog_min": 4.1,
+   "dist_m": 640,
+   "walk_min": 7.6,
+   "jog_min": 3.3,
    "why": "people, first quest/trade, safety at night"
   },
   {
    "name": "Chert quarry",
    "pos_xyz": [
-    3776.0,
-    64.58,
+    3800.0,
+    63.15,
     3632.0
    ],
-   "dist_m": 716,
-   "walk_min": 8.5,
+   "dist_m": 728,
+   "walk_min": 8.7,
    "jog_min": 3.7,
    "why": "Tier 2: chert to knap with the hammerstone"
   },
   {
    "name": "Rock shelter",
    "pos_xyz": [
-    2778.0,
-    191.13,
-    2940.0
+    2886.0,
+    152.89,
+    2922.0
    ],
-   "dist_m": 665,
-   "walk_min": 7.9,
-   "jog_min": 3.4,
-   "why": "first artifact spot in the boulder field; risk + reward"
+   "dist_m": 557,
+   "walk_min": 6.6,
+   "jog_min": 2.9,
+   "why": "first sage mark (ochre handprint) + first artifact spot in the boulder field"
   },
   {
    "name": "Split Rock",
    "pos_xyz": [
     3440.0,
-    61.04,
+    61.71,
     2032.0
    ],
    "dist_m": 968,
@@ -265,11 +265,11 @@
   {
    "name": "Clay bank (end of the spring run)",
    "pos_xyz": [
-    4010.0,
-    43.35,
+    4006.0,
+    43.43,
     2472.0
    ],
-   "dist_m": 777,
+   "dist_m": 776,
    "walk_min": 9.2,
    "jog_min": 4.0,
    "why": "clay for pottery (tier 2)"
@@ -277,39 +277,64 @@
   {
    "name": "Nearest way up",
    "pos_xyz": [
-    2872.0,
-    76.74,
-    3672.0
+    2892.0,
+    107.51,
+    3440.0
    ],
-   "dist_m": 880,
-   "walk_min": 10.5,
-   "jog_min": 4.5,
+   "dist_m": 701,
+   "walk_min": 8.3,
+   "jog_min": 3.6,
    "why": "the plateau, later"
+  }
+ ],
+ "sage_marks": [
+  {
+   "id": 1,
+   "name": "First sage mark (placeholder; lore names it)",
+   "shelter_id": 6,
+   "shelter_pos_xyz": [
+    2886.0,
+    152.89,
+    2922.0
+   ],
+   "mark_pos_xyz": [
+    2884.0,
+    154.99,
+    2924.0
+   ],
+   "mark_faces_xz": [
+    0.396,
+    -0.918
+   ],
+   "dist_m": 557,
+   "what": "ochre handprint decal on the back wall of the shelter slab, ~1.4 m up, facing out (down the slope); small reward + memory at the wall",
+   "reveal": "show on the minimap when the first fire is lit",
+   "owners": "placement map-data; name and memory text lore; reward systems design"
   }
  ],
  "danger_for_reference": {
   "nearest_hostile_camp": {
    "name": "hostile camp",
    "pos_xyz": [
-    2016.0,
-    272.72,
-    3304.0
+    1992.0,
+    272.53,
+    3312.0
    ],
-   "dist_m": 1456,
-   "walk_min": 17.3,
-   "jog_min": 7.5,
+   "dist_m": 1479,
+   "walk_min": 17.6,
+   "jog_min": 7.6,
    "why": "avoid early"
   },
   "nearest_den": {
    "name": "den",
    "pos_xyz": [
-    6248.0,
-    73.18,
-    2936.0
+    6368.0,
+    38.38,
+    3040.0
    ],
-   "dist_m": 2809,
-   "walk_min": 33.4,
-   "jog_min": 14.4,
+   "dist_m": 2930,
+   "walk_min": 34.9,
+   "jog_min": 15.0,
    "why": "predator den"
   }
  }

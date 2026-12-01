@@ -6,10 +6,10 @@
    "name": "Cache behind the falls",
    "pos_xyz": [
     2144.0,
-    136.79,
+    134.39,
     4208.0
    ],
-   "dist_from_start_m": 1772,
+   "dist_from_start_m": 1770,
    "hidden": "in the dry overhang behind the pour-off",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -23,10 +23,10 @@
    "name": "Rock City cache",
    "pos_xyz": [
     2384.0,
-    266.32,
+    265.71,
     3200.0
    ],
-   "dist_from_start_m": 1075,
+   "dist_from_start_m": 1073,
    "hidden": "deep in the lanes of the maze, under a leaning slab",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -38,11 +38,11 @@
   {
    "name": "Scramble-top cache",
    "pos_xyz": [
-    1840.0,
-    267.87,
-    3686.0
+    1842.0,
+    267.74,
+    3684.0
    ],
-   "dist_from_start_m": 1741,
+   "dist_from_start_m": 1736,
    "hidden": "cairn at the top of the hidden scramble",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -54,11 +54,11 @@
   {
    "name": "Shelter cache",
    "pos_xyz": [
-    2556.0,
-    180.09,
-    606.0
+    2616.0,
+    166.49,
+    822.0
    ],
-   "dist_from_start_m": 2552,
+   "dist_from_start_m": 2328,
    "hidden": "buried under the hearth of the farthest rock shelter",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -74,7 +74,7 @@
     13.88,
     4152.0
    ],
-   "dist_from_start_m": 3757,
+   "dist_from_start_m": 3759,
    "hidden": "on a ledge just above the water of the sinkhole pond",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -86,11 +86,11 @@
   {
    "name": "Crater-rim cache",
    "pos_xyz": [
-    1804.0,
-    263.11,
-    2102.0
+    1806.0,
+    263.16,
+    2094.0
    ],
-   "dist_from_start_m": 1866,
+   "dist_from_start_m": 1867,
    "hidden": "stone-lined pit on the crater rim, left by a sage who studied the sky-iron",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -102,11 +102,11 @@
   {
    "name": "Ledge ruin 1",
    "pos_xyz": [
-    9176.0,
-    27.54,
-    2456.0
+    8936.0,
+    21.08,
+    1400.0
    ],
-   "dist_from_start_m": 5762,
+   "dist_from_start_m": 5726,
    "hidden": "under a low limestone overhang",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -118,11 +118,11 @@
   {
    "name": "Ledge ruin 2",
    "pos_xyz": [
-    9800.0,
-    72.08,
-    4368.0
+    8376.0,
+    46.19,
+    3272.0
    ],
-   "dist_from_start_m": 6505,
+   "dist_from_start_m": 4945,
    "hidden": "under a low limestone overhang",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [
@@ -134,11 +134,11 @@
   {
    "name": "Ledge ruin 3",
    "pos_xyz": [
-    5824.0,
-    66.96,
-    2992.0
+    5808.0,
+    69.79,
+    952.0
    ],
-   "dist_from_start_m": 2384,
+   "dist_from_start_m": 3132,
    "hidden": "under a low limestone overhang",
    "setting": "small sage ruin: a tumbled dry-stone wall closing off part of the overhang, a collapsed pole-and-bark roof, a soot-black ceiling, carved marks on the rock, and the cache in a stone-lined pit or niche",
    "contents": [

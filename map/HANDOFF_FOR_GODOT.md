@@ -273,3 +273,50 @@ Modern lakes and reservoirs are left out (they're not in the terrain).
 - **Merging:** everything under `map/` on `map-data` is safe to pull. `map/pipeline/` is the generator (not needed in
   Godot) and `map/work/` is git-ignored. Nothing is marked "do not pull" right now; any future item that is will say so
   in this file.
+
+## Nov 30 (late night, PM brief): streams, Lookout bluffs, lichen, terracing, first sage mark
+- **Streams, smoother:** every creek centreline is now smoothed into natural curves, so there are no more straight runs
+  with right-angle bends. Beech Spring Run follows a smoothed, gently meandering line (~1.2 km long) instead of the old
+  stair-stepped one.
+- **Streams, carved deep enough:**
+  - Channels have a flat bed, and the banks reach full height (depth + 0.25 m) by the water's edge.
+  - A new step, `carve_streams.py`, makes every bed run downhill without a break. Where a creek met a bump, it now cuts
+    through it.
+  - Water Y in `water/chattooga_streams.json` is capped just under the lower bank lip. 97% of stream points now sit
+    below both banks: about 0.4–0.6 m of water in creeks and ~1.6 m in the river.
+  - The water ribbon and shader are yours / environment tech art's.
+- **Terraced banding:**
+  - Most of it was in the source data. Parts of the USGS 10 m DEM were built from 20 ft contours, which left flat
+    "treads" every ~6 m of height. These are now smoothed out on sloping ground (`build_heightmap.py`); flats and steep
+    rock are left alone.
+  - The rest were crease lines from the bluff cut. Those are softened, with the seal re-checked after the change.
+- **Lookout bluffs:**
+  - The bluff now follows the caprock edge (~22 m below each stretch's plateau top), spurs included. At your
+    screenshot spot (z 2.66 km), the face is at x ≈ 2.6 km, at the front of the mountain. Before, it sat in a hollow
+    behind a spur.
+  - Still sealed: the only ways up are the 5 routes.
+- **Route ids changed:** they're sorted north to south and now read 1 = Z 0.94 km, 2 = Z 1.89, 3 = Z 3.38 (new ramp;
+  replaces the old Z 3.67 one), 4 = the hidden scramble (Z 3.68), 5 = Z 4.35. Positions are in
+  `terrain/chattooga_escarpment.json`. Re-read the ids if you hard-coded any.
+- **Where the bluff faces go:** `terrain/chattooga_bluff_faces.json`, for art's sandstone bluff-wall kit.
+  - 71 runs, 7.2 km of face in all; faces are 6–70 m tall, median 32 m.
+  - Each point gives `top_xyz` (the lip), `bottom_y` (the foot), `height_m` and `outward_dir_xz`.
+  - Placement: walls face outward, running from the foot up to the lip. Use corner and end pieces where a run ends or
+    turns. Cliff-top edge pieces go along the lip.
+  - The ways up and the scramble are gaps in the runs; leave them open.
+- **Lichen used sparingly:** slot 2, `lichen_sandstone`, now goes only on the bluff faces themselves, a ~12 m band at
+  the brow, and scattered outcrops on the plateau. That's 2.2% of the map.
+  - Steep slope that isn't face gets boulder ground (slot 3).
+  - The rest of the escarpment slope is leaf litter (slot 6), with boulder patches.
+  - Where `ridge_rock` (slot 10) has no art yet, it falls back to limestone rubble (slot 5).
+- **First sage mark (systems design b4369c4):** `start/chattooga_start.json` → `sage_marks[0]`.
+  - It's at the rock shelter due west of the spawn, 557 m away, up the slope under the bluff (shelter id 7, slab at
+    2886, 153, 2922).
+  - `mark_pos_xyz` (2884, 155.1, 2924) is the ochre handprint on the back wall, ~1.4 m up, facing `mark_faces_xz`.
+  - Show it on the minimap when the first fire is lit.
+  - Distance: the opening doc says 665 m. It's now 557 m, because the bluff foot moved to the real caprock edge. Same
+    shelter direction, same walk up the boulder field.
+- **Great Beech pinned** at (3415, 3000), so the start no longer shifts between rebuilds.
+  - The spawn, Beech Spring (241 m) and the starter pickups are unchanged.
+  - Chelsea settled camp: 640 m. Chert quarry: 728 m. Nearest way up (route 3): 701 m.
+- **Merging:** nothing new is marked "do not pull".

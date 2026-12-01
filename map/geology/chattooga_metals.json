@@ -12,21 +12,21 @@
   "how_worked": "cold-hammered and ground with hammerstones and sandstone; no smelting. Awls, blades, spear and arrow points, fish hooks.",
   "crater": {
    "center_xyz": [
-    1804.0,
-    263.11,
-    2102.0
+    1806.0,
+    263.16,
+    2094.0
    ],
    "rim_radius_m": 16.0,
    "depth_m": 5.0,
    "rim_height_m": 1.6,
    "ejecta_m": 60.0,
-   "max_slope_deg": 41.8
+   "max_slope_deg": 42.2
   },
   "main_mass": {
    "pos_xyz": [
-    1804.0,
-    263.11,
-    2102.0
+    1806.0,
+    263.16,
+    2094.0
    ],
    "size": "about 1.5 m, several hundred kg",
    "note": "too big to move: chip and hammer pieces off it (slow, loud: draws animals)"
@@ -34,243 +34,135 @@
   "fragments": [
    {
     "pos_xyz": [
-     1826.0,
-     260.42,
-     1824.0
+     1828.0,
+     260.48,
+     1816.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1810.0,
-     263.53,
-     1874.0
+     1812.0,
+     263.23,
+     1866.0
     ],
     "size": "head-sized, 5-15 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     2120.0,
-     287.57,
-     1810.0
+     2122.0,
+     288.54,
+     1802.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1752.0,
-     271.63,
-     1940.0
+     1754.0,
+     271.24,
+     1932.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1788.0,
-     271.76,
-     1988.0
+     1790.0,
+     271.3,
+     1980.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1668.0,
-     278.23,
-     2248.0
+     1670.0,
+     279.21,
+     2240.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1856.0,
-     264.1,
-     1768.0
+     1858.0,
+     267.81,
+     1760.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     2178.0,
-     285.31,
-     1484.0
+     2180.0,
+     283.23,
+     1476.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1994.0,
-     286.32,
-     1646.0
+     1996.0,
+     287.72,
+     1638.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1988.0,
-     266.52,
-     2152.0
+     1990.0,
+     266.54,
+     2144.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1776.0,
-     270.67,
-     2204.0
+     1778.0,
+     269.83,
+     2196.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     2116.0,
-     273.21,
-     1334.0
+     2118.0,
+     272.51,
+     1326.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1870.0,
-     275.4,
-     1592.0
+     1872.0,
+     276.24,
+     1584.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     2138.0,
-     299.85,
-     1590.0
+     2140.0,
+     299.5,
+     1582.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1842.0,
+     1844.0,
      267.95,
-     2126.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1766.0,
-     270.88,
-     1814.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1716.0,
-     278.02,
-     2034.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     2094.0,
-     276.39,
-     2090.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1826.0,
-     256.88,
-     2260.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1878.0,
-     249.45,
-     2272.0
-    ],
-    "size": "head-sized, 5-15 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1654.0,
-     271.44,
-     2516.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1960.0,
-     257.95,
-     2014.0
-    ],
-    "size": "head-sized, 5-15 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1708.0,
-     279.84,
-     2134.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1798.0,
-     267.89,
-     1664.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     2026.0,
-     273.54,
-     1284.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1780.0,
-     256.07,
-     1754.0
-    ],
-    "size": "fist-sized, 0.5-2 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1880.0,
-     265.89,
-     1834.0
+     2118.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
@@ -278,62 +170,170 @@
    {
     "pos_xyz": [
      1768.0,
-     257.87,
-     2536.0
+     271.47,
+     1806.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     2142.0,
-     289.2,
-     1496.0
-    ],
-    "size": "head-sized, 5-15 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1886.0,
-     277.22,
-     1718.0
+     1718.0,
+     277.61,
+     2026.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     2188.0,
-     300.11,
-     1622.0
-    ],
-    "size": "head-sized, 5-15 kg",
-    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
-   },
-   {
-    "pos_xyz": [
-     1936.0,
-     275.53,
-     1680.0
+     2096.0,
+     276.62,
+     2082.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
-     1836.0,
-     262.08,
-     1968.0
+     1828.0,
+     257.67,
+     2252.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1880.0,
+     251.77,
+     2264.0
     ],
     "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1656.0,
+     273.33,
+     2508.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1962.0,
+     259.69,
+     2006.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1710.0,
+     276.13,
+     2126.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1800.0,
+     266.49,
+     1656.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2028.0,
+     272.65,
+     1276.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1782.0,
+     254.26,
+     1746.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
    },
    {
     "pos_xyz": [
      1882.0,
-     274.22,
-     1650.0
+     266.05,
+     1826.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1770.0,
+     260.63,
+     2528.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2144.0,
+     288.32,
+     1488.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1888.0,
+     276.52,
+     1710.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     2190.0,
+     298.3,
+     1614.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1938.0,
+     277.01,
+     1672.0
+    ],
+    "size": "fist-sized, 0.5-2 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1838.0,
+     262.03,
+     1960.0
+    ],
+    "size": "head-sized, 5-15 kg",
+    "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
+   },
+   {
+    "pos_xyz": [
+     1884.0,
+     274.09,
+     1642.0
     ],
     "size": "fist-sized, 0.5-2 kg",
     "note": "half-buried, rust-brown crust, heavy for its size; bright metal where scraped"
@@ -345,13 +345,13 @@
   {
    "tier": 3,
    "cave_entrance_xyz": [
-    6248.0,
-    73.18,
-    2936.0
+    9384.0,
+    39.05,
+    2776.0
    ],
    "facing_dir_xz": [
-    -0.217,
-    0.976
+    -0.062,
+    -0.998
    ],
    "den_at_entrance": "short_faced_bear",
    "vein_depth_m": 260,
@@ -380,27 +380,27 @@
  "hematite_beds": [
   {
    "pos_xyz": [
-    4272.0,
-    54.3,
-    1208.0
+    4248.0,
+    42.9,
+    952.0
    ],
-   "dist_from_start_m": 1976
+   "dist_from_start_m": 2202
   },
   {
    "pos_xyz": [
-    10320.0,
-    189.6,
-    2032.0
+    10384.0,
+    189.03,
+    2024.0
    ],
-   "dist_from_start_m": 6948
+   "dist_from_start_m": 7012
   },
   {
    "pos_xyz": [
-    10232.0,
-    179.11,
-    736.0
+    10240.0,
+    178.58,
+    744.0
    ],
-   "dist_from_start_m": 7159
+   "dist_from_start_m": 7164
   }
  ],
  "smelter": {
@@ -416,65 +416,65 @@
  "clay_beds": [
   {
    "pos_xyz": [
-    8050.0,
-    5.07,
-    3792.0
+    8960.0,
+    11.96,
+    2476.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    9128.0,
-    10.42,
-    3232.0
+    7310.0,
+    9.44,
+    3656.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    7090.0,
-    15.39,
-    3508.0
+    8798.0,
+    10.39,
+    3674.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    8568.0,
-    11.27,
-    600.0
+    8360.0,
+    10.61,
+    1076.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    8826.0,
-    0.0,
-    4836.0
+    4996.0,
+    34.72,
+    4444.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    4596.0,
-    36.61,
-    1060.0
+    6844.0,
+    15.4,
+    2994.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    5274.0,
-    29.33,
-    932.0
+    4630.0,
+    36.25,
+    1072.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    3858.0,
-    38.12,
-    1016.0
+    5300.0,
+    29.41,
+    806.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   }

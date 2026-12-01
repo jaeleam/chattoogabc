@@ -232,15 +232,15 @@
   }
  },
  "budget_expected_counts_inside_bounds": {
-  "trees": 691278,
-  "hero_trees": 116,
-  "boulders_all_classes": 138490,
-  "boulders_giant_class4_zone_share_pct": 5.7,
-  "grass_sedge_tufts": 10079635,
-  "ferns_shrubs": 2829212,
-  "loose_sticks": 1406199,
-  "loose_stones": 315925,
-  "standing_saplings": 738248
+  "trees": 695987,
+  "hero_trees": 114,
+  "boulders_all_classes": 87350,
+  "boulders_giant_class4_zone_share_pct": 3.2,
+  "grass_sedge_tufts": 10419529,
+  "ferns_shrubs": 2763428,
+  "loose_sticks": 1411778,
+  "loose_stones": 217995,
+  "standing_saplings": 717243
  },
  "models_from_art": {
   "note": "branch art/animal-library, art/models/. All face +X and are normalized to ~1 m: rotate -90 deg about Y and scale to the true size given.",
