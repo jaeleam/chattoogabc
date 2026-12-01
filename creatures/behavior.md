@@ -7,8 +7,9 @@ How each animal acts in play. Group sizes and zone weights stay in map-data's `m
 ## How every animal works
 
 - **States:** rest or bedded → graze or forage → wander → **alert** → flee, defend or attack → dead. Predators add stalk, and scavengers add feed.
-- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2 (crouch 0.5 if it's added). Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.
+- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2; crouched still 0.35, crouch-walking 0.5, and ×0.7 more when crouched in grass, cane or brush. Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.
 - **The alert pause matters most for sightings.** Prey stop and stare for the listed seconds before they run. Right now they bolt the instant you're inside 30 m, so you rarely see them at all.
+- **Acceleration:** Flee and charge acceleration: run speed ramps linearly from 0 to top speed over accel_s (systems design's ask, fe99cb9). A deer bolting at 20 m covers about 9 m in the ~1.05 s a full throw (28 m/s) takes to reach it, so it's about 29 m off when the spear lands. Small game (cottontail 0.3 s, turkey 0.4 s, pigeons) stays hard to hit once it bolts, on purpose. The armadillo's 0.3 s starts after its 0.5 s startle jump. Big animals are slow to get going (elk 0.8 s, mastodon 1.5 s), which also gives a player a moment to dodge a charge. Applies from a standstill or a walk; an animal already running keeps its speed.
 - **Herds share alarm:** when one member goes on alert, the whole group follows within 0.5 s and flees together after its leader.
 - **Fire:** wolves and dire wolves keep off a lit torch and a campfire (see their rows). The jaguar and the short-faced bear ignore fire.
 - **Hit zones:** vital (heart and lungs, behind the front leg) ×2, head and neck ×1.5, body ×1, leg ×0.5 and slowed.
@@ -17,26 +18,26 @@ How each animal acts in play. Group sizes and zone weights stay in map-data's `m
 
 ## At a glance
 
-| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s | Danger to player | HP |
+| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s (0 → top in) | Danger to player | HP |
 |---|---|---|---|---|---|---|---|
-| White-tailed deer | family groups of does and fawns | prey | dawn/dusk | 60 m / 30 m | 12.0 | rare: rut buck, cornered (12) | doe 45, buck 55 |
-| Elk | herds | prey (bulls defend in rut) | dawn/dusk | 80 m / 45 m | 11.0 | rut bull charge (25) | cow 90, bull 120 |
-| Caribou *(not built)* | large herds | prey | day | 70 m / 25 m | 11.0 | none | 70 |
-| Mastodon | family groups of cows and calves | neutral giant (defensive) | day | 60 m / doesn't flee | 6.5 | charge if crowded (45; bull 60) | cow 450, bull 600 |
-| Flat-headed peccary | noisy herds | defensive prey | dusk/night | 35 m / 15 m | 7.0 | herd charge (10 each, up to 3) | 40 |
-| Vero tapir *(not built)* | alone or a mother and calf | shy prey | night | 50 m / 30 m | 6.0 | cornered shove (8) | 90 |
-| Jefferson's ground sloth | alone | neutral giant (defensive) | day | 30 m / doesn't flee | 2.0 | claw swipe within 3 m (30) | 220 |
-| Giant beaver | alone or a family of up to 3 | prey | dusk/night, at water | 40 m / 25 m | 3.0 | cornered bite (12) | 50 |
-| Gray wolf *(not built)* | small packs of 2-4 | wary predator, scavenger | dusk/night | 90 m / doesn't flee | 10.0 | only if you're weak or at a kill (8) | 45 |
-| Dire wolf | packs of 4-8 with a lead wolf | predator | dusk/night | 100 m / doesn't flee | 9.0 | pack attack (14 each) | 70 |
-| Jaguar | alone | ambush predator | night | 60 m / doesn't flee | 12.0 | ambush pounce (40, then 15s) | 90 |
-| Short-faced bear | alone | apex predator and scavenger | any | 50 m / doesn't flee | 9.0 | apex (swipe 35, bite 45) | 300 |
-| Black bear *(not built)* | alone, or a sow with 1-2 cubs | omnivore, avoids people | any | 50 m / 25 m | 8.0 | sow with cubs (20) | 130 |
-| Wild turkey | fall flocks | prey | day | 40 m / 25 m | 7.0 | none | 8 |
-| Passenger pigeon | flocks of hundreds to thousands | prey | day | 40 m / 30 m | 15.0 | none | 2 |
-| Gray fox | alone or a pair | small predator, scavenger (no threat) | dusk/night | 45 m / 20 m | 9.0 | cornered bite (4) | 15 |
-| Cottontail | alone or 2-3 nearby | prey | dawn/dusk | 25 m / 6 m | 8.0 | none | 5 |
-| Beautiful armadillo | alone or 2 | harmless | night | 25 m / 12 m | 4.0 | none | 20 |
+| White-tailed deer | family groups of does and fawns | prey | dawn/dusk | 60 m / 30 m | 12.0 (0.6 s) | rare: rut buck, cornered (12) | doe 45, buck 55 |
+| Elk | herds | prey (bulls defend in rut) | dawn/dusk | 80 m / 45 m | 11.0 (0.8 s) | rut bull charge (25) | cow 90, bull 120 |
+| Caribou *(not built)* | large herds | prey | day | 70 m / 25 m | 11.0 (0.8 s) | none | 70 |
+| Mastodon | family groups of cows and calves | neutral giant (defensive) | day | 60 m / doesn't flee | 6.5 (1.5 s) | charge if crowded (45; bull 60) | cow 450, bull 600 |
+| Flat-headed peccary | noisy herds | defensive prey | dusk/night | 35 m / 15 m | 7.0 (0.5 s) | herd charge (10 each, up to 3) | 40 |
+| Vero tapir *(not built)* | alone or a mother and calf | shy prey | night | 50 m / 30 m | 6.0 (0.8 s) | cornered shove (8) | 90 |
+| Jefferson's ground sloth | alone | neutral giant (defensive) | day | 30 m / doesn't flee | 2.0 (1.0 s) | claw swipe within 3 m (30) | 220 |
+| Giant beaver | alone or a family of up to 3 | prey | dusk/night, at water | 40 m / 25 m | 3.0 (0.6 s) | cornered bite (12) | 50 |
+| Gray wolf *(not built)* | small packs of 2-4 | wary predator, scavenger | dusk/night | 90 m / doesn't flee | 10.0 (0.5 s) | only if you're weak or at a kill (8) | 45 |
+| Dire wolf | packs of 4-8 with a lead wolf | predator | dusk/night | 100 m / doesn't flee | 9.0 (0.5 s) | pack attack after a warning (10 each, 2 at once) | 70 |
+| Jaguar | alone | ambush predator | night | 60 m / doesn't flee | 12.0 (0.3 s) | ambush pounce (40, then 15s) | 90 |
+| Short-faced bear | alone | apex predator and scavenger | any | 50 m / doesn't flee | 9.0 (0.8 s) | apex (swipe 35, bite 45) | 300 |
+| Black bear *(not built)* | alone, or a sow with 1-2 cubs | omnivore, avoids people | any | 50 m / 25 m | 8.0 (0.7 s) | sow with cubs (20) | 130 |
+| Wild turkey | fall flocks | prey | day | 40 m / 25 m | 7.0 (0.4 s) | none | 8 |
+| Passenger pigeon | flocks of hundreds to thousands | prey | day | 40 m / 30 m | 15.0 (0.3 s) | none | 2 |
+| Gray fox | alone or a pair | small predator, scavenger (no threat) | dusk/night | 45 m / 20 m | 9.0 (0.4 s) | cornered bite (4) | 15 |
+| Cottontail | alone or 2-3 nearby | prey | dawn/dusk | 25 m / 6 m | 8.0 (0.3 s) | none | 5 |
+| Beautiful armadillo | alone or 2 | harmless | night | 25 m / 12 m | 4.0 (0.3 s) | none | 20 |
 
 Player speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wolves, jaguars and bears are faster than a sprint, so the answer to a predator is cover, fire, a boulder top, or a fight, not running.
 
@@ -120,17 +121,17 @@ Player speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wol
 - **Active:** dusk/night.
 - **When it notices you** (90 m at a walk, holds 2–4 s): stops and watches, then shadows the player at 60-100 m for up to 2 minutes, slipping in and out of view.
 - **Flight:** backs off 20 m if the player sprints at it; leaves when one wolf is under half health.
-- **Attack:** 8 damage, every 1.5 s: only with 3+ wolves and the player under 40% health, or at a carcass at night.
-- **Fire:** keeps 10 m from a lit torch and 15 m from a campfire.
+- **Attack:** 8 damage, every 2.0 s: only with 3+ wolves and the player under 40% health, or at a carcass at night; at most 2 bite at once.
+- **Fire:** keeps 12 m from a lit torch or a lit fire.
 - **Spawns at:** den, trail.
 
 ### Dire wolf
 - **Social:** packs of 4-8 with a lead wolf. Show at most 8 at once.
 - **Active:** dusk/night.
 - **When it notices you** (100 m at a walk, holds 2–4 s): the pack drops low and stalks to 40 m.
-- **Flight:** retreats when two wolves are down or under 30% health, or the lead wolf dies.
-- **Attack:** 14 damage, every 1.5 s: attacks in the open when the pack is 4+, or a lone player at night; two flank, the rest hold the front.
-- **Fire:** won't close inside 8 m of a lit torch but waits in the dark; a campfire keeps them 15 m off.
+- **Flight:** backs off 60 m when one wolf takes 20+ damage in a hit or drops under 50% (comes back at most once); leaves when two are down or the lead wolf dies.
+- **Attack:** 10 damage, every 2.0 s: only after a 3 s+ warning (stalk, growl, bluff rush); a pack of 4+ in the open at dusk or night, or a weakened player; at most 2 bite at once, the rest circle.
+- **Fire:** keeps 12 m from a lit torch or a lit fire, and waits beyond it.
 - **Escape:** can't climb boulders taller than 1.5 m: a boulder top is safe.
 - **Spawns at:** grazing_ground, den.
 

@@ -55,7 +55,7 @@ There are fewer water stops, and two pairs sit close: **Blowing + Beech** (627 m
 
   | Hub | Resident |
   |---|---|
-  | Blowing / Beech | deer; no herd and no mastodons for the first 20 minutes (safe start) |
+  | Blowing / Beech | deer; from 10 min a mastodon family at the Blowing Spring lick (740 m from the spawn), the opening's "giants on the horizon"; no other herd here in the first 20 minutes |
   | Gamble / Hair | elk |
   | Hemphill | deer |
   | Knox | mastodon family (a lick 350 m away) |
@@ -82,6 +82,23 @@ It tracks the time since your last sighting.
 - **Nature events,** one every 10–15 minutes, picked to fit the place: dire wolves running down a deer across an opening; elk bulls bugling and sparring (it's the fall rut); mastodons at a spring or lick; a short-faced bear on a carcass at a bone scatter with wolves waiting; a pigeon mega-flock that dims the light; a giant beaver at its dam at dusk; later, caribou filing through a ridge gap in the cold months.
 
 **Rough rate:** flushes give about one sighting per 160 m, the director caps any gap at about 2.5 minutes, and ambient animals and flyovers come on top. That should land at one sighting every 1.5–2.5 minutes. If it feels too busy, raise `nudge_after_s` and lower the flush chances.
+
+## Balance pass after Joe's playtest (Nov 30, night)
+
+Joe's readouts: **valley 1 sighting in 10 minutes; plateau 11, with dire wolves killing him.** Causes found in `animals.gd`, and the fixes (all in `chattooga_creatures.json` → `encounters.balance_fixes_nov30`, `threat_phases`, `predator_attack_tuning`):
+
+**Valley too quiet**
+- In beech forest the director placed animals up to 100 m out, and the tree colliders near the player blocked its single chest ray on most of its 6 tries. **Sight caps are now semi-open 60 m and closed 40 m; 12 tries, anchors and grass openings first; a spot counts as visible if any of 3 rays (head, chest, rump) is clear,** for placing and for counting sightings.
+- The forced crossing was spawned without checking the player could see it. **Now the crossing point is checked first, then the other side.**
+- Flush rolls only happen while walking, and Joe was working at the start. **Staying within 60 m of one spot for 60 s now rolls a flush as if 45 m had been walked.**
+- The opening (`opening.md`) puts prey in view in the first 30 s and keeps the start area stocked with small game.
+
+**Plateau too deadly**
+- The predator share was only applied to staged encounters. **It now caps ambient spawns too: at most 1 predator group within 400 m (2 in danger-4 regions).**
+- Dire wolves were boosted ×1.5 on the plateau and attacked by day; a pack of 4–8 biting 14 each every 1.5 s killed in 2–3 s. **Now: threat phases (no predators for 20 min, a gentle introduction to 45 min), a 3 s+ warning before any bite, at most 2 biting at once for 10 every 2 s, packs hold off a raised weapon, torch or fire, break off when one is hurt, and don't start fights by day on a healthy player.** The plateau boost is ×1.0 until 45 min.
+- Dusk and night species count ×0.6 by day until day and night exist.
+
+**Crouch:** crouched still ×0.35, crouch-walking ×0.5, and ×0.7 more in grass, cane or brush cover. A grazing doe that notices a walker at 60 m notices a crouch-walker in grass at 21 m, which puts throwing range (15–20 m) within reach only by stalking. Predators' notice range drops the same way.
 
 ## Regions
 

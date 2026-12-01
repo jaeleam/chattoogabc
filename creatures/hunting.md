@@ -102,10 +102,10 @@ Proposed species for the upper Coosa drainage (the Chattooga River and its creek
 
 | Size | Animals | Tool | Butcher time | Scent draws scavengers from |
 |---|---|---|---|---|
-| small | Cottontail, Passenger pigeon, Wild turkey, Gray fox, Beautiful armadillo | by hand (pluck or skin small game), hammerstone to crack bones | 6 s | — |
-| medium | White-tailed deer, Flat-headed peccary, Giant beaver, Gray wolf, Dire wolf, Jaguar | a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide | 20 s | 250 m |
-| large | Elk, Caribou, Vero tapir, Black bear | chert butchering knife; hide scraper later at camp | 35 s | 400 m |
-| megafauna | Mastodon, Jefferson's ground sloth, Short-faced bear | chert knife and axe; butcher in place in stages, take what you can carry | 60 s | 600 m |
+| small | Cottontail, Passenger pigeon, Wild turkey, Gray fox, Beautiful armadillo | by hand (pluck or skin small game), hammerstone to crack bones | 3 s | — |
+| medium | White-tailed deer, Flat-headed peccary, Giant beaver, Gray wolf, Dire wolf, Jaguar | a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide | 8 s | 250 m |
+| large | Elk, Caribou, Vero tapir, Black bear | chert butchering knife; hide scraper later at camp | 12 s | 400 m |
+| megafauna | Mastodon, Jefferson's ground sloth, Short-faced bear | chert knife and axe; butcher in place in stages, take what you can carry | 20 s | 600 m |
 
 **Tier 1 → tier 2 bridge:** with tier 1 tools only you get small game whole and meat and bone from bigger kills, but no usable hides. A sharp chert flake (struck with the hammerstone) is what opens up skinning. Whether that flake is its own item or the tier 2 butchering knife is systems design's call.
 

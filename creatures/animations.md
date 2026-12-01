@@ -68,4 +68,69 @@ Ordered so the animals Joe sees most get moving first. **P1** stops the gliding 
 
 Suggested order inside a wave: every animal's P1, then every animal's P2. Wave 1 P1 is 27 clips across 7 models (deer and elk have two models each); with P2 it's about 50.
 
+## Combat clips: attacks and hit reactions
+
+Every animal also needs `hit` and `death` (above). These are the fight clips, in order of need. **Warning** clips are what make a predator readable before it bites (rule: 3 s+ of visible warning before any attack except the jaguar's ambush). Times are for the build to sync damage: *hit at* is when the damage lands.
+
+| # | Animal | Clip | Kind | What | Why now |
+|---|---|---|---|---|---|
+| 1 | Dire wolf | `growl` | warning | 1.5 s loop: head low, hackles up, lips back | it's what kills Joe; the warning clips are what make the danger readable |
+|  |  | `bluff_rush` | warning | 1.0 s rush that stops 4-6 m short |  |
+|  |  | `attack_bite` | attack | 0.6 s lunge and bite, hit at 0.3, reach 1.6 |  |
+|  |  | `attack_leap` | attack | 1.0 s leap that opens a fight, hit at 0.55, reach 4 |  |
+|  |  | `hit` | react | 0.4 s yelp and flinch |  |
+|  |  | `hit_heavy` | react | 0.8 s stagger back; plays when the pack breaks off |  |
+|  |  | `circle` | loop | trot sideways around the player at 8-12 m |  |
+| 2 | White-tailed deer | `hit` | react | 0.4 s flinch and sidestep | the tier 1 hunt: hit, mule kick, limp |
+|  |  | `hit_vital` | react | 0.6 s: the 'mule kick' (hind legs kick up, then it bolts); tells the player it was a heart or lung hit |  |
+|  |  | `limp_walk / limp_run` | loop | for leg hits (x0.6 speed for life) |  |
+|  |  | `attack_antler` | attack | buck only: 1.2 s head-down lunge, hit at 0.7, reach 1.8 |  |
+| 3 | Flat-headed peccary | `bluff_charge` | warning | 1.0 s rush that stops short, teeth clacking | first animal that fights back |
+|  |  | `attack_bite` | attack | 0.6 s lunge and bite, hit at 0.3, reach 1.0 |  |
+|  |  | `hit` | react | 0.4 s squeal and flinch |  |
+| 4 | Cottontail | `death_kick` | death | 0.8 s of kicks | the first hunt |
+| 5 | Wild turkey | `hit` | react | 0.3 s wing-flap flinch | the first hunt |
+|  |  | `death_flap` | death | 1.5 s of wing flapping on the ground |  |
+| 6 | Elk | `hit` | react | 0.5 s flinch | rut bull charge |
+|  |  | `hit_vital` | react | 0.6 s hunch and stagger |  |
+|  |  | `limp_walk / limp_run` | loop | leg hits |  |
+|  |  | `display_bugle` | warning | bull: 2.5 s bugle and antler thrash before a charge |  |
+|  |  | `attack_antler` | attack | bull: 1.4 s charge-and-hook, hit at 0.8, reach 2.2 |  |
+| 7 | Mastodon | `display_trumpet` | warning | 2.0 s: ears out, trunk up, head shake | readable 'don't crowd it' |
+|  |  | `attack_tusk` | attack | 1.6 s tusk sweep, hit at 0.9, reach 3.5, knocks the player down |  |
+|  |  | `hit` | react | 0.6 s head toss |  |
+| 8 | Short-faced bear | `rear_roar` | warning | 2.0 s standing roar | apex, from 60 min |
+|  |  | `bluff_charge` | warning | 1.5 s charge that stops 5 m short |  |
+|  |  | `attack_swipe` | attack | 1.0 s, hit at 0.5, reach 2.2 |  |
+|  |  | `attack_bite` | attack | 1.2 s, hit at 0.7, reach 1.8 |  |
+|  |  | `hit` | react | 0.6 s |  |
+|  |  | `hit_heavy` | react | 1.0 s rears back |  |
+| 9 | Jaguar | `snarl` | warning | 1.0 s when the player spots it; then it slinks off or charges | from 45 min |
+|  |  | `pounce` | attack | 1.0 s leap from up to 12 m, hit at 0.6, knocks the player down |  |
+|  |  | `bite_hold` | loop | on the downed player, 15 damage every 1.5 s |  |
+|  |  | `hit` | react | 0.5 s; any hit breaks the hold |  |
+| 10 | Jefferson's ground sloth | `rear_up` | warning | 2.0 s onto its hind legs, claws spread (holds as a loop) |  |
+|  |  | `attack_swipe` | attack | from upright: 1.2 s claw swipe, hit at 0.7, reach 2.5 |  |
+|  |  | `hit` | react | 0.6 s |  |
+| 11 | Giant beaver | `attack_bite` | attack | 0.7 s, hit at 0.35, reach 0.8 |  |
+|  |  | `hit` | react | 0.4 s |  |
+| 12 | Gray fox | `attack_bite` | attack | 0.5 s, hit at 0.25, reach 0.6 |  |
+|  |  | `hit` | react | 0.3 s |  |
+| 13 | Beautiful armadillo | `startle_jump` | react | also its hit reaction: jumps straight up |  |
+|  |  | `hit` | react | 0.3 s |  |
+| 14 | Passenger pigeon | `death` | death | a short tumble |  |
+| 15 | Gray wolf | `growl` | warning | as the dire wolf | once built |
+|  |  | `attack_bite` | attack | 0.6 s, hit at 0.3, reach 1.4 |  |
+|  |  | `hit` | react | 0.4 s |  |
+|  |  | `circle` | loop | as the dire wolf |  |
+| 16 | Black bear | `bluff_charge` | warning | 1.2 s charge with a jaw pop, stops 5 m short | once built |
+|  |  | `attack_swipe` | attack | 0.9 s, hit at 0.45, reach 1.8 |  |
+|  |  | `hit` | react | 0.5 s |  |
+| 17 | Caribou | `hit` | react | 0.4 s | once built |
+|  |  | `limp_walk / limp_run` | loop | leg hits |  |
+| 18 | Vero tapir | `attack_shove` | attack | 0.8 s, hit at 0.4, reach 1.2 | once built |
+|  |  | `hit` | react | 0.5 s |  |
+
+**For the survivor (art, via the production manager):** knocked down (mastodon tusk, jaguar pounce), get up, and a block-hit reaction.
+
 **Note for Joe:** art reported Tripo has only a quadruped walk preset, and it broke on the wolf and bear. Hand-keying in Blender or buying an animal animation pack is still an open choice. This list works for either: a pack needs clips mapped to these names.

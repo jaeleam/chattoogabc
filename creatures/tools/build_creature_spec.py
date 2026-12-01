@@ -35,7 +35,36 @@ ENCOUNTERS = {
         "parkland": "semi", "talus_woodland": "semi", "rocky_barrens": "semi",
         "closed_forest": "closed", "hardwood_groves": "closed", "bottomland_thicket": "closed",
     },
-    "max_staged_distance_by_sight_class": {"open": 140, "semi": 100, "closed": 60},
+    "max_staged_distance_by_sight_class": {"open": 140, "semi": 60, "closed": 40},
+    "balance_fixes_nov30": {
+        "why": "Joe's playtest: valley 1 sighting in 10 min, plateau 11 with dire wolves killing him",
+        "director_tries": "12 placement tries, not 6; try anchors and grass_openings cells inside the cone first",
+        "three_rays": "a spot is visible if any of 3 rays (head, chest, rump) is clear, for placement and for counting sightings; the build checks the chest only, which tree trunks near the player block",
+        "crossing_check": "before staging a crossing, check that the crossing point 40-60 m ahead is visible; try the other side if not",
+        "working_flush": "while the player stays within 60 m of one spot for 60 s (gathering, crafting, building), roll a flush or a visible small-game spawn as if 45 m had been walked",
+        "predator_cap_ambient": "the region's predator share applies to ambient spawns too, not only staged ones: at most 1 predator group within 400 m of the player in danger 2-3 regions, 2 in danger 4",
+        "dusk_species_daytime": "until day and night exist, dusk/night species count x0.6 (night-only x0.35)",
+    },
+    "threat_phases": {
+        "note": "agreed with systems design's opening (b4369c4). The opening rules end at 35 min or the first sleep, whichever is later",
+        "phases": [
+            {"name": "calm", "play_min": [0, 25], "rules": "no predators staged or spawned anywhere (systems design asked for none within 1,200 m; none at all is simpler and stricter). The director stages prey only and nudges after 60 s. Predators show only as signs: a fresh deer kill with tracks at a bone scatter, a gray fox on a ledge"},
+            {"name": "first wolves", "play_min": [25, 35], "rules": "the staged gentle pair (opening, minute 25-35). Nothing else predatory"},
+            {"name": "introduction", "play_min": [35, 60], "rules": "starts at 35 min or the first sleep, whichever is later. Predator spawns x0.5, at most 1 predator group near the player, no jaguar, no short-faced bear. Predators don't start a fight unless the player is under 40 health, sprinting away within 40 m of them, carrying fresh meat, or hits one"},
+            {"name": "wild", "play_min": [60, None], "rules": "the full behaviour rules with the attack tuning. Standing limits all game: dire wolf packs of 2-3 within 2 km of the Great Beech (4-8 only beyond); no jaguar ambush within 1 km of the spawn"},
+        ],
+        "first_hour_valley": "for the first 60 min no dire wolf pack of 4+ and no short-faced bear in the Inner Valley, Ridge & Valley or Summerville Bottoms (regions 3-5): plateau, bluffs and far edges only",
+        "forced_crossings": "prey only, always",
+    },
+    "predator_attack_tuning": {
+        "telegraph": "every attack (except the jaguar's ambush) is preceded by at least 3 s of warning, a sound and a visible tell: wolves growl and bluff-rush (stopping 4-6 m short), bears huff and rear, peccaries clack, the jaguar lashes its tail and snarls when spotted, mastodons trumpet, the sloth rears",
+        "attacker_cap": "at most 2 pack members bite at once; the rest circle at 8-12 m",
+        "standing_your_ground": "facing a pack with a weapon raised, a lit torch, or within 12 m of a lit fire: they hold at 8-12 m and don't close",
+        "break_off": "a pack backs off 60 m when one wolf takes 20+ damage in one hit or drops under 50%, and comes back at most once",
+        "daytime": "until day and night exist (and by day once they do), dire wolves don't start an attack on a player over 50% health unless provoked or at a carcass or carrying fresh meat",
+        "plateau": "the plateau's dire wolf boost is x1.0 until the wild phase (was x1.5)",
+        "first_wolves": "the opening pair (minute 25-35): two dire wolves, scaled to 0.85 (young), with gray-wolf rules (gray wolves aren't built; Joe said no stand-in models, and these are dire wolves). A howl from their side 20-40 s before they show. They show in the open, crossing broadside 60-90 m off, never behind the player: at 150-200 m a dire wolf is about 5 px tall and doesn't read. They follow at 40-60 m and leave if the player holds a lit torch or stays within 12 m of fire. They come in only if the player is under 40 health, sprints away within 40 m of them, carries fresh meat, or hits one; then one at a time, with a 3 s growl first, and both leave once one is hurt",
+    },
     "ambient": {
         "ring_m": [60, 320],
         "forward_share": 0.65,
@@ -58,7 +87,7 @@ ENCOUNTERS = {
         "hub_applies_to": "the ambient layer only; the director ignores hubs and places by the player's heading",
         "cap_per_spring": "at most 2 groups within 250 m of a spring (its resident plus one), and only one of them a large herd (elk or mastodons)",
         "paired_springs": "springs closer than 800 m share one hub and one cap: Gamble + Hair (621 m) and Blowing + Beech (627 m). One resident between them, at one spring at dawn and the other at dusk",
-        "residents": "one resident group per hub, 6 in all: Blowing/Beech (deer; no herd or mastodons in the first 20 minutes, safe start), Gamble/Hair (elk), Hemphill (deer), Knox (mastodon family: lick 350 m away), Perennial (deer or elk), Marble (elk). A player who goes back finds animals there",
+        "residents": "one resident group per hub, 6 in all: Blowing/Beech (deer; from 10 min a mastodon family at the Blowing Spring lick, 740 m from the spawn, as the opening's 'giants on the horizon'; no other herd here in the first 20 min), Gamble/Hair (elk), Hemphill (deer), Knox (mastodon family: lick 350 m away), Perennial (deer or elk), Marble (elk). A player who goes back finds animals there",
         "drink_anywhere": "drinking also uses any stream, ford (8 now) or slough within 150 m, so animals aren't pulled to the 8 springs to drink",
         "anchor_one_group": "each anchor (spring, ford, lick, grazing ground, den) hosts one group at a time; a second spawn snaps to the next-nearest anchor or stays where it rolled",
         "start_spring": "Beech Spring keeps the safe-start rule: prey only for the first 20 minutes",
@@ -117,13 +146,17 @@ ENCOUNTERS = {
         "cooldown_after_predator_s": 240,
         "apex_cooldown_s": 900,
         "apex_species": ["short_faced_bear"],
-        "no_apex_before_play_s": 600,
+        "no_apex_before_play_s": 3600,
         "safe_start": "keep map-data's rule: no predators within 700 m of the spawn for the first 20 minutes",
         "near_camps": "no predator spawns within 300 m of a people camp (chattooga_camps.json)",
         "crest_multiplier": {"within_m_of_ridgeline": 40, "predator_weight": 0.3, "deer_turkey_weight": 1.2},
     },
     "noise": {
-        "player_speed_multiplier": {"still": 0.6, "walk": 1.0, "jog": 1.6, "sprint": 2.2, "crouch_if_added": 0.5},
+        "player_speed_multiplier": {"still": 0.6, "walk": 1.0, "jog": 1.6, "sprint": 2.2, "crouch_still": 0.35, "crouch_walk": 0.5},
+        "crouch_cover": "crouched in tall grass, sedge, canebrake or brush (grass cards, canebrake POIs, deadfall), notice range x0.7 more",
+        "crouch_examples": "a grazing doe (alert 60 m) notices a walking player at 60 m in beech forest; crouch-walking 30 m; crouch-walking through grass cover 21 m: inside throwing range (15-20 m) only by crouching through cover",
+        "crouch_predators": "crouch cuts predators' notice range the same way (a dire wolf's 100 m becomes 50 m)",
+        "throw_noise": "a throw makes no noise of its own; where it lands does. A spear or stone landing within 10 m of an animal alerts it and its group (stones on rock: 15 m). A hit alerts the target's group at once",
         "sight_multiplier_by_class": {"open": 1.3, "semi": 1.0, "closed": 0.7},
         "detection": "an animal notices the player inside alert_m x speed multiplier x sight multiplier; wind and smell can come later",
     },
@@ -320,9 +353,9 @@ S["wolf"] = dict(
     on_notice="stops and watches, then shadows the player at 60-100 m for up to 2 minutes, slipping in and out of view",
     flee="backs off 20 m if the player sprints at it; leaves when one wolf is under half health",
     defend="",
-    attack={"damage": 8, "cooldown_s": 1.5, "who": "only with 3+ wolves and the player under 40% health, or at a carcass at night"},
+    attack={"damage": 8, "cooldown_s": 2.0, "who": "only with 3+ wolves and the player under 40% health, or at a carcass at night; at most 2 bite at once"},
     hp={"any": 45},
-    fire="keeps 10 m from a lit torch and 15 m from a campfire",
+    fire="keeps 12 m from a lit torch or a lit fire",
     bedded="",
     anchors=["den", "trail"],
     staged_max_m=45, flushable=False,
@@ -336,11 +369,11 @@ S["dire_wolf"] = dict(
     render_cap=8, speeds={"walk": 1.5, "run": 9.0},
     alert_m=100, flee_m=0, alert_hold_s=[2, 4],
     on_notice="the pack drops low and stalks to 40 m",
-    flee="retreats when two wolves are down or under 30% health, or the lead wolf dies",
+    flee="backs off 60 m when one wolf takes 20+ damage in a hit or drops under 50% (comes back at most once); leaves when two are down or the lead wolf dies",
     defend="",
-    attack={"damage": 14, "cooldown_s": 1.5, "who": "attacks in the open when the pack is 4+, or a lone player at night; two flank, the rest hold the front"},
+    attack={"damage": 10, "cooldown_s": 2.0, "who": "only after a 3 s+ warning (stalk, growl, bluff rush); a pack of 4+ in the open at dusk or night, or a weakened player; at most 2 bite at once, the rest circle"},
     hp={"any": 70},
-    fire="won't close inside 8 m of a lit torch but waits in the dark; a campfire keeps them 15 m off",
+    fire="keeps 12 m from a lit torch or a lit fire, and waits beyond it",
     escape="can't climb boulders taller than 1.5 m: a boulder top is safe",
     bedded="",
     anchors=["grazing_ground", "den"],
@@ -479,6 +512,19 @@ S["beautiful_armadillo"] = dict(
     anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (dig, nose down)", "startle_jump"], "P3": ["hit"]},
 )
 
+# Time from standing (or walking) to top run speed when an animal bolts or charges, linear.
+# Systems design asked for ~0.6 s on the deer (fe99cb9) so the first moment of a bolt is catchable.
+ACCEL_S = {
+    "white_tailed_deer": 0.6, "elk": 0.8, "caribou": 0.8, "mastodon": 1.5, "flat_headed_peccary": 0.5,
+    "tapir": 0.8, "ground_sloth": 1.0, "giant_beaver": 0.6, "wolf": 0.5, "dire_wolf": 0.5,
+    "jaguar": 0.3, "short_faced_bear": 0.8, "black_bear": 0.7, "wild_turkey": 0.4,
+    "passenger_pigeon": 0.3, "gray_fox": 0.4, "cottontail": 0.3, "beautiful_armadillo": 0.3,
+}
+ACCEL_NOTE = ("Flee and charge acceleration: run speed ramps linearly from 0 to top speed over accel_s (systems design's ask, fe99cb9). "
+              "A deer bolting at 20 m covers about 9 m in the ~1.05 s a full throw (28 m/s) takes to reach it, so it's about 29 m off when the spear lands. "
+              "Small game (cottontail 0.3 s, turkey 0.4 s, pigeons) stays hard to hit once it bolts, on purpose. The armadillo's 0.3 s starts after its 0.5 s startle jump. "
+              "Big animals are slow to get going (elk 0.8 s, mastodon 1.5 s), which also gives a player a moment to dodge a charge. Applies from a standstill or a walk; an animal already running keeps its speed")
+
 # --------------------------------------------------------------------------------------------
 # 4. Drops. Item ids are proposals for systems design; counts are per animal.
 # --------------------------------------------------------------------------------------------
@@ -536,10 +582,10 @@ SIZE_CLASS = {
     "megafauna": ["mastodon", "ground_sloth", "short_faced_bear"],
 }
 HARVEST = {
-    "small": {"tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones", "time_s": 6, "scent_m": 0},
-    "medium": {"tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide", "time_s": 20, "scent_m": 250},
-    "large": {"tool": "chert butchering knife; hide scraper later at camp", "time_s": 35, "scent_m": 400},
-    "megafauna": {"tool": "chert knife and axe; butcher in place in stages, take what you can carry", "time_s": 60, "scent_m": 600},
+    "small": {"tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones", "time_s": 3, "scent_m": 0},
+    "medium": {"tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide", "time_s": 8, "scent_m": 250},
+    "large": {"tool": "chert butchering knife; hide scraper later at camp", "time_s": 12, "scent_m": 400},
+    "megafauna": {"tool": "chert knife and axe; butcher in place in stages, take what you can carry", "time_s": 20, "scent_m": 600},
 }
 
 # --------------------------------------------------------------------------------------------
@@ -657,7 +703,7 @@ STUCK_SPEAR = {
 }
 SKINNING = {
     "confirmed": "Yes: the hide scraper is the field skinning edge for small and medium kills",
-    "speed": "butchering a medium kill with the scraper takes x1.25 the time (25 s for a deer); the knife is x1.0",
+    "speed": "butchering a medium kill with the scraper takes x1.25 the time (10 s for a deer); the knife is x1.0. Times are systems design's 3/8/12/20 s (b4369c4), adopted",
     "large": "large needs the knife, megafauna the knife and flint axe, as systems design's table says. Systems design: please rename 'huge' to 'megafauna' to match this spec",
 }
 
@@ -689,6 +735,112 @@ FISH_RULES = {
     "drops": "meat 1-3 portions, small bones (gorge hooks, needles); gar also gives scales",
     "art": "simple swim-loop and flop clips; fish can be vertex-animated (no rig)",
 }
+
+# --------------------------------------------------------------------------------------------
+# 8. Combat clips: attacks and hit reactions per animal (for art). Times in seconds;
+#    "hit" is when the damage lands, reach in metres from the animal's front.
+# --------------------------------------------------------------------------------------------
+COMBAT_CLIPS = {
+    "white_tailed_deer": [
+        ("hit", "react", "0.4 s flinch and sidestep"),
+        ("hit_vital", "react", "0.6 s: the 'mule kick' (hind legs kick up, then it bolts); tells the player it was a heart or lung hit"),
+        ("limp_walk / limp_run", "loop", "for leg hits (x0.6 speed for life)"),
+        ("attack_antler", "attack", "buck only: 1.2 s head-down lunge, hit at 0.7, reach 1.8"),
+    ],
+    "elk": [
+        ("hit", "react", "0.5 s flinch"), ("hit_vital", "react", "0.6 s hunch and stagger"),
+        ("limp_walk / limp_run", "loop", "leg hits"),
+        ("display_bugle", "warning", "bull: 2.5 s bugle and antler thrash before a charge"),
+        ("attack_antler", "attack", "bull: 1.4 s charge-and-hook, hit at 0.8, reach 2.2"),
+    ],
+    "mastodon": [
+        ("display_trumpet", "warning", "2.0 s: ears out, trunk up, head shake"),
+        ("attack_tusk", "attack", "1.6 s tusk sweep, hit at 0.9, reach 3.5, knocks the player down"),
+        ("hit", "react", "0.6 s head toss"),
+    ],
+    "flat_headed_peccary": [
+        ("bluff_charge", "warning", "1.0 s rush that stops short, teeth clacking"),
+        ("attack_bite", "attack", "0.6 s lunge and bite, hit at 0.3, reach 1.0"),
+        ("hit", "react", "0.4 s squeal and flinch"),
+    ],
+    "ground_sloth": [
+        ("rear_up", "warning", "2.0 s onto its hind legs, claws spread (holds as a loop)"),
+        ("attack_swipe", "attack", "from upright: 1.2 s claw swipe, hit at 0.7, reach 2.5"),
+        ("hit", "react", "0.6 s"),
+    ],
+    "giant_beaver": [("attack_bite", "attack", "0.7 s, hit at 0.35, reach 0.8"), ("hit", "react", "0.4 s")],
+    "dire_wolf": [
+        ("growl", "warning", "1.5 s loop: head low, hackles up, lips back"),
+        ("bluff_rush", "warning", "1.0 s rush that stops 4-6 m short"),
+        ("attack_bite", "attack", "0.6 s lunge and bite, hit at 0.3, reach 1.6"),
+        ("attack_leap", "attack", "1.0 s leap that opens a fight, hit at 0.55, reach 4"),
+        ("hit", "react", "0.4 s yelp and flinch"),
+        ("hit_heavy", "react", "0.8 s stagger back; plays when the pack breaks off"),
+        ("circle", "loop", "trot sideways around the player at 8-12 m"),
+    ],
+    "gray_fox": [("attack_bite", "attack", "0.5 s, hit at 0.25, reach 0.6"), ("hit", "react", "0.3 s")],
+    "jaguar": [
+        ("snarl", "warning", "1.0 s when the player spots it; then it slinks off or charges"),
+        ("pounce", "attack", "1.0 s leap from up to 12 m, hit at 0.6, knocks the player down"),
+        ("bite_hold", "loop", "on the downed player, 15 damage every 1.5 s"),
+        ("hit", "react", "0.5 s; any hit breaks the hold"),
+    ],
+    "short_faced_bear": [
+        ("rear_roar", "warning", "2.0 s standing roar"),
+        ("bluff_charge", "warning", "1.5 s charge that stops 5 m short"),
+        ("attack_swipe", "attack", "1.0 s, hit at 0.5, reach 2.2"),
+        ("attack_bite", "attack", "1.2 s, hit at 0.7, reach 1.8"),
+        ("hit", "react", "0.6 s"), ("hit_heavy", "react", "1.0 s rears back"),
+    ],
+    "black_bear": [
+        ("bluff_charge", "warning", "1.2 s charge with a jaw pop, stops 5 m short"),
+        ("attack_swipe", "attack", "0.9 s, hit at 0.45, reach 1.8"), ("hit", "react", "0.5 s"),
+    ],
+    "wolf": [
+        ("growl", "warning", "as the dire wolf"), ("attack_bite", "attack", "0.6 s, hit at 0.3, reach 1.4"),
+        ("hit", "react", "0.4 s"), ("circle", "loop", "as the dire wolf"),
+    ],
+    "tapir": [("attack_shove", "attack", "0.8 s, hit at 0.4, reach 1.2"), ("hit", "react", "0.5 s")],
+    "caribou": [("hit", "react", "0.4 s"), ("limp_walk / limp_run", "loop", "leg hits")],
+    "wild_turkey": [("hit", "react", "0.3 s wing-flap flinch"), ("death_flap", "death", "1.5 s of wing flapping on the ground")],
+    "passenger_pigeon": [("death", "death", "a short tumble")],
+    "cottontail": [("death_kick", "death", "0.8 s of kicks")],
+    "beautiful_armadillo": [("startle_jump", "react", "also its hit reaction: jumps straight up"), ("hit", "react", "0.3 s")],
+}
+COMBAT_ORDER = [
+    ("dire_wolf", "it's what kills Joe; the warning clips are what make the danger readable"),
+    ("white_tailed_deer", "the tier 1 hunt: hit, mule kick, limp"),
+    ("flat_headed_peccary", "first animal that fights back"),
+    ("cottontail", "the first hunt"), ("wild_turkey", "the first hunt"),
+    ("elk", "rut bull charge"), ("mastodon", "readable 'don't crowd it'"),
+    ("short_faced_bear", "apex, from 60 min"), ("jaguar", "from 45 min"),
+    ("ground_sloth", ""), ("giant_beaver", ""), ("gray_fox", ""), ("beautiful_armadillo", ""), ("passenger_pigeon", ""),
+    ("wolf", "once built"), ("black_bear", "once built"), ("caribou", "once built"), ("tapir", "once built"),
+]
+
+# --------------------------------------------------------------------------------------------
+# 9. The first 30 minutes: the animal side (systems design leads the whole opening)
+# --------------------------------------------------------------------------------------------
+OPENING = [
+    {"min": "0-1", "player": "spawns at the Great Beech facing west",
+     "animals": "A turkey flock (4-6) scratches beech mast 35-45 m off: life in view from the first second"},
+    {"min": "1-2", "player": "walks to Beech Spring (systems design's first goal)",
+     "animals": "Staged: a doe and a young deer (a doe scaled 0.6 until art makes a fawn) drinking at Beech Spring, unaware, 50-65 m off as the player arrives (a doe is 16 px tall at about 66 m, the readable limit; systems design's 60-80 m is too far at the far end). They lift their heads, stare, stamp and trot into the beech"},
+    {"min": "2-13", "player": "water, gathering, tools, fire",
+     "animals": "Prey-only director nudging at 60 s; working flushes while the player gathers; a pigeon flyover at about 3 min"},
+    {"min": "10-20", "player": "",
+     "animals": "A mastodon family at the Blowing Spring lick, about 740 m north, seen from rising ground: a reason to look past the valley (for systems design to point at if it wants)"},
+    {"min": "16-20", "player": "two throwing spears made at the fire; goal: hunt something small",
+     "animals": "Staged flush, if the player hasn't hunted yet: a cottontail (or turkey) bolts 15-25 m ahead within 150 m of the fire. If it gets away, another within 2 min, up to 3"},
+    {"min": "~20-25", "player": "",
+     "animals": "Predator signs only: a fresh deer kill with wolf tracks at a bone scatter on the route out; a gray fox watching from a ledge"},
+    {"min": "25-35", "player": "first danger, readable",
+     "animals": "The gentle wolf pair: two young dire wolves with gray-wolf rules. A howl 20-40 s first, then they cross open ground broadside 60-90 m off, follow at 40-60 m, and leave at a torch or fire. They come in only if the player is weak (under 40), sprints away from them, carries fresh meat or hits one: one at a time, with a 3 s growl"},
+    {"min": "35-60", "player": "",
+     "animals": "Introduction phase (from 35 min or the first sleep, whichever is later): predators x0.5, one group at most, no jaguar or short-faced bear"},
+    {"min": "60+", "player": "",
+     "animals": "The wild phase: full rules. Packs stay 2-3 within 2 km of the Great Beech; the valley floor gets packs of 4+ and the short-faced bear only after the first hour"},
+]
 
 ANIM_PRIORITY = [
     # wave, species, why
@@ -722,8 +874,10 @@ def build():
     assert set(S) == set(fauna_ids), set(S) ^ set(fauna_ids)
     assert set(DROPS) == set(fauna_ids)
     assert set(MATERIALS) == set(fauna_ids)
+    assert set(ACCEL_S) == set(fauna_ids)
     assert sorted(sum(SIZE_CLASS.values(), [])) == sorted(fauna_ids)
     assert sorted(s for _, s, _ in ANIM_PRIORITY) == sorted(fauna_ids)
+    assert set(COMBAT_CLIPS) == set(fauna_ids) and sorted(a for a, _ in COMBAT_ORDER) == sorted(fauna_ids)
     for d in DROPS.values():
         for k in d:
             assert k in ITEMS, k
@@ -733,6 +887,7 @@ def build():
     for sid in fauna_ids:
         rec = dict(S[sid])
         rec["size_class"] = size_of[sid]
+        rec["speeds"] = dict(rec["speeds"], accel_s=ACCEL_S[sid])
         rec["materials"] = MATERIALS[sid]
         rec["hit_zone_family"] = HIT_ZONE_FAMILY_OF[sid]
         rec["drops"] = DROPS[sid]
@@ -745,8 +900,12 @@ def build():
         "units": "metres, seconds, m/s; damage and hp on the build's weapon scale (spear 14, hafted hammerstone 10, hammerstone 6, digging stick 4; player health 100)",
         "encounters": ENCOUNTERS,
         "regions": REGIONS,
+        "accel_note": ACCEL_NOTE,
         "clip_info": CLIP_INFO,
         "animation_priority": [{"wave": w, "species": s, "why": why} for w, s, why in ANIM_PRIORITY],
+        "opening_first_30_min": OPENING,
+        "combat_clips": {sid: [{"clip": c, "kind": k, "what": w} for c, k, w in v] for sid, v in COMBAT_CLIPS.items()},
+        "combat_clip_order": [{"species": a, "why": b} for a, b in COMBAT_ORDER],
         "hunting": HUNTING,
         "hit_zones": HIT_ZONE_FAMILIES,
         "awareness": AWARENESS,
@@ -781,7 +940,7 @@ DANGER = {
     "white_tailed_deer": "rare: rut buck, cornered (12)", "elk": "rut bull charge (25)", "caribou": "none",
     "mastodon": "charge if crowded (45; bull 60)", "flat_headed_peccary": "herd charge (10 each, up to 3)",
     "tapir": "cornered shove (8)", "ground_sloth": "claw swipe within 3 m (30)", "giant_beaver": "cornered bite (12)",
-    "wolf": "only if you're weak or at a kill (8)", "dire_wolf": "pack attack (14 each)", "jaguar": "ambush pounce (40, then 15s)",
+    "wolf": "only if you're weak or at a kill (8)", "dire_wolf": "pack attack after a warning (10 each, 2 at once)", "jaguar": "ambush pounce (40, then 15s)",
     "short_faced_bear": "apex (swipe 35, bite 45)", "black_bear": "sow with cubs (20)", "wild_turkey": "none",
     "passenger_pigeon": "none", "gray_fox": "cornered bite (4)", "cottontail": "none", "beautiful_armadillo": "none",
 }
@@ -795,18 +954,19 @@ def write_docs(out):
          "every number here is also in `creatures/chattooga_creatures.json` under `species`.\n\n",
          "## How every animal works\n\n",
          "- **States:** rest or bedded → graze or forage → wander → **alert** → flee, defend or attack → dead. Predators add stalk, and scavengers add feed.\n",
-         "- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2 (crouch 0.5 if it's added). Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.\n",
+         "- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2; crouched still 0.35, crouch-walking 0.5, and ×0.7 more when crouched in grass, cane or brush. Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.\n",
          "- **The alert pause matters most for sightings.** Prey stop and stare for the listed seconds before they run. Right now they bolt the instant you're inside 30 m, so you rarely see them at all.\n",
+         "- **Acceleration:** " + out["accel_note"] + ".\n",
          "- **Herds share alarm:** when one member goes on alert, the whole group follows within 0.5 s and flees together after its leader.\n",
          "- **Fire:** wolves and dire wolves keep off a lit torch and a campfire (see their rows). The jaguar and the short-faced bear ignore fire.\n",
          "- **Hit zones:** vital (heart and lungs, behind the front leg) ×2, head and neck ×1.5, body ×1, leg ×0.5 and slowed.\n",
          "- **Wounds:** a hit animal bleeds 1 hp/s for every 10 damage, for 20 s, leaving a blood trail (a decal every 3 m). Wounded prey run 150–250 m, then stop or bed down, so tracking pays. Details in `hunting.md`.\n",
          "- **Hit points** are on the build's weapon scale: wooden spear 14, hafted hammerstone 10, hammerstone 6. Joe: a tier 1 spear **can** kill a deer, but it should be hard; a vital hit plus a short track does it. Elk and bigger should wait for tier 2 points, darts and arrows.\n\n",
          "## At a glance\n\n",
-         "| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s | Danger to player | HP |\n|---|---|---|---|---|---|---|---|\n"]
+         "| Animal | Social | Role | Active | Notices / flees (walk) | Run m/s (0 → top in) | Danger to player | HP |\n|---|---|---|---|---|---|---|---|\n"]
     for sid, r in sp.items():
         fl = f"{r['flee_m']} m" if r["flee_m"] else "doesn't flee"
-        L.append(f"| {NAMES[sid]}{' *(not built)*' if r.get('not_built') else ''} | {r['social'].split(';')[0].split(' led by')[0].split(', following')[0]} | {r['role']} | {r['active'].split(';')[0]} | {r['alert_m']} m / {fl} | {r['speeds'].get('run', r['speeds'].get('fly', ''))} | {DANGER[sid]} | {_hp(r['hp'])} |\n")
+        L.append(f"| {NAMES[sid]}{' *(not built)*' if r.get('not_built') else ''} | {r['social'].split(';')[0].split(' led by')[0].split(', following')[0]} | {r['role']} | {r['active'].split(';')[0]} | {r['alert_m']} m / {fl} | {r['speeds'].get('run', r['speeds'].get('fly', ''))} ({r['speeds']['accel_s']} s) | {DANGER[sid]} | {_hp(r['hp'])} |\n")
     L.append("\nPlayer speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wolves, jaguars and bears are faster than a sprint, so the answer to a predator is cover, fire, a boulder top, or a fight, not running.\n\n## Each animal\n\n")
     for sid, r in sp.items():
         L.append(f"### {NAMES[sid]}{' (not built yet)' if r.get('not_built') else ''}\n")
@@ -848,6 +1008,14 @@ def write_docs(out):
             L.append(f"| {NAMES[e['species']]} | {spd} | {', '.join(r['anims']['P1'])} | {', '.join(r['anims']['P2'])} | {', '.join(r['anims']['P3']) or '—'} | {e['why']} |\n")
         L.append("\n")
     L.append("Suggested order inside a wave: every animal's P1, then every animal's P2. Wave 1 P1 is 27 clips across 7 models (deer and elk have two models each); with P2 it's about 50.\n\n")
+    L.append("## Combat clips: attacks and hit reactions\n\n"
+             "Every animal also needs `hit` and `death` (above). These are the fight clips, in order of need. **Warning** clips are what make a predator readable before it bites (rule: 3 s+ of visible warning before any attack except the jaguar's ambush). Times are for the build to sync damage: *hit at* is when the damage lands.\n\n"
+             "| # | Animal | Clip | Kind | What | Why now |\n|---|---|---|---|---|---|\n")
+    for i, e in enumerate(out["combat_clip_order"], 1):
+        rows = out["combat_clips"][e["species"]]
+        for j, c in enumerate(rows):
+            L.append(f"| {i if j == 0 else ''} | {NAMES[e['species']] if j == 0 else ''} | `{c['clip']}` | {c['kind']} | {c['what']} | {e['why'] if j == 0 else ''} |\n")
+    L.append("\n**For the survivor (art, via the production manager):** knocked down (mastodon tusk, jaguar pounce), get up, and a block-hit reaction.\n\n")
     L.append("**Note for Joe:** art reported Tripo has only a quadruped walk preset, and it broke on the wolf and bear. Hand-keying in Blender or buying an animal animation pack is still an open choice. This list works for either: a pack needs clips mapped to these names.\n")
     (ROOT / "animations.md").write_text("".join(L))
 
@@ -931,6 +1099,26 @@ def write_docs(out):
     for k, v in out["items"].items():
         L.append(f"| `{k}` | {v} |\n")
     (ROOT / "hunting.md").write_text("".join(L))
+
+    # ---------------- opening.md
+    TP = out["encounters"]["threat_phases"]["phases"]
+    PA = out["encounters"]["predator_attack_tuning"]
+    L = [GEN, "# The first 30 minutes: the animal side\n\n",
+         "Joe's playtest: *\"I spawn in and don't know what to do, then animals pop up everywhere and kill me.\"* Systems design leads the opening (`docs/systems/opening-30min.md`, systems-design b4369c4: goals, prompts, recipes). This is what the animals do, agreed with that spec. Times are play time in minutes.\n\n",
+         "| Time | The player (systems design's plan leads) | The animals |\n|---|---|---|\n"]
+    for o in out["opening_first_30_min"]:
+        L.append(f"| {o['min']} | {o['player'] or '—'} | {o['animals']} |\n")
+    L.append("\n## Threat phases\n\nDanger ramps with play time; the opening rules end at 35 min or the first sleep, whichever is later.\n\n| Phase | Play time | Rules |\n|---|---|---|\n")
+    for ph in TP:
+        a, b = ph["play_min"]
+        L.append(f"| {ph['name']} | {a}{'–' + str(b) if b else '+'} min | {ph['rules']} |\n")
+    L.append("\n## Predators that warn before they bite\n\n")
+    for k, v in PA.items():
+        L.append(f"- **{k.replace('_', ' ').capitalize()}:** {v[0].upper() + v[1:]}.\n")
+    TPD = out["encounters"]["threat_phases"]
+    L.append(f"- **First hour, valley floor:** {TPD['first_hour_valley'][0].upper() + TPD['first_hour_valley'][1:]}.\n- **Forced crossings:** {TPD['forced_crossings']}.\n")
+    L.append("\nDire wolf bite is now 10 every 2 s (was 14 every 1.5 s), with at most 2 biting. Two wolves do about 10 damage a second, or 5 with a block: about 20 s to stop them, run for a boulder top or reach fire, instead of 2–3 s.\n")
+    (ROOT / "opening.md").write_text("".join(L))
 
     # ---------------- hit-zones.md
     Z = out["hit_zones"]
