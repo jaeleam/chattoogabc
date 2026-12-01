@@ -1,0 +1,1126 @@
+{
+ "what": "Sample cross-sections of the carved channels. After importing chattooga_height_carved_meters.exr, sample your terrain height at centre_xz and at bank_offset_m either side (perpendicular to the stream): it should match terrain_y_* within ~5 cm, and water_y should sit below both banks. Bilinear sampling of the 2 m grid.",
+ "coord_note": "Godot X east, Z south, metres, NW corner origin",
+ "samples": [
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5206.32,
+    5216.05
+   ],
+   "terrain_y_centre": 29.692,
+   "water_y": 30.17,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 30.758,
+   "terrain_y_bank_right": 30.492,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5203.98,
+    5210.52
+   ],
+   "terrain_y_centre": 29.702,
+   "water_y": 30.05,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 30.532,
+   "terrain_y_bank_right": 30.549,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5190.2,
+    5175.12
+   ],
+   "terrain_y_centre": 29.703,
+   "water_y": 30.23,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 30.683,
+   "terrain_y_bank_right": 30.561,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5186.04,
+    5149.26
+   ],
+   "terrain_y_centre": 29.762,
+   "water_y": 30.09,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 30.525,
+   "terrain_y_bank_right": 30.785,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5078.71,
+    4914.0
+   ],
+   "terrain_y_centre": 30.969,
+   "water_y": 31.35,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 31.847,
+   "terrain_y_bank_right": 32.179,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5074.04,
+    4884.57
+   ],
+   "terrain_y_centre": 30.902,
+   "water_y": 31.2,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 31.55,
+   "terrain_y_bank_right": 32.042,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5116.33,
+    4991.42
+   ],
+   "terrain_y_centre": 30.618,
+   "water_y": 30.91,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 31.268,
+   "terrain_y_bank_right": 31.649,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5093.39,
+    4956.36
+   ],
+   "terrain_y_centre": 30.836,
+   "water_y": 31.07,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 31.439,
+   "terrain_y_bank_right": 31.896,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Mills Creek",
+   "order": 2,
+   "centre_xz": [
+    5232.08,
+    5722.92
+   ],
+   "terrain_y_centre": 29.032,
+   "water_y": 29.36,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 29.65,
+   "terrain_y_bank_right": 30.195,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Mills Creek",
+   "order": 2,
+   "centre_xz": [
+    5232.46,
+    5784.03
+   ],
+   "terrain_y_centre": 28.845,
+   "water_y": 29.27,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 29.921,
+   "terrain_y_bank_right": 29.472,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5526.51,
+    5890.2
+   ],
+   "terrain_y_centre": 27.1,
+   "water_y": 27.54,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 27.939,
+   "terrain_y_bank_right": 28.036,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5524.62,
+    5870.23
+   ],
+   "terrain_y_centre": 27.198,
+   "water_y": 27.6,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 28.046,
+   "terrain_y_bank_right": 28.002,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5070.15,
+    4859.47
+   ],
+   "terrain_y_centre": 30.898,
+   "water_y": 31.13,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 31.278,
+   "terrain_y_bank_right": 31.855,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5081.17,
+    4779.68
+   ],
+   "terrain_y_centre": 31.487,
+   "water_y": 31.75,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 32.303,
+   "terrain_y_bank_right": 32.434,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5079.43,
+    4703.3
+   ],
+   "terrain_y_centre": 31.989,
+   "water_y": 32.22,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 32.649,
+   "terrain_y_bank_right": 33.121,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5068.96,
+    4677.49
+   ],
+   "terrain_y_centre": 32.18,
+   "water_y": 32.51,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 32.91,
+   "terrain_y_bank_right": 33.245,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5011.62,
+    4453.4
+   ],
+   "terrain_y_centre": 33.724,
+   "water_y": 33.97,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 34.372,
+   "terrain_y_bank_right": 34.538,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5003.46,
+    4447.14
+   ],
+   "terrain_y_centre": 33.818,
+   "water_y": 34.14,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 34.687,
+   "terrain_y_bank_right": 34.515,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5032.09,
+    4531.28
+   ],
+   "terrain_y_centre": 33.064,
+   "water_y": 33.42,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 33.747,
+   "terrain_y_bank_right": 33.983,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Alpine Creek",
+   "order": 2,
+   "centre_xz": [
+    5027.21,
+    4492.72
+   ],
+   "terrain_y_centre": 33.425,
+   "water_y": 33.61,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 33.92,
+   "terrain_y_bank_right": 34.269,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    6792.82,
+    2719.8
+   ],
+   "terrain_y_centre": 16.387,
+   "water_y": 16.75,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 17.259,
+   "terrain_y_bank_right": 17.064,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    6795.86,
+    2708.88
+   ],
+   "terrain_y_centre": 16.457,
+   "water_y": 16.84,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 17.383,
+   "terrain_y_bank_right": 17.457,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    6831.22,
+    2939.54
+   ],
+   "terrain_y_centre": 14.643,
+   "water_y": 14.89,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 15.377,
+   "terrain_y_bank_right": 15.662,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    6819.09,
+    2905.67
+   ],
+   "terrain_y_centre": 15.047,
+   "water_y": 15.35,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 15.984,
+   "terrain_y_bank_right": 15.653,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7044.11,
+    3560.44
+   ],
+   "terrain_y_centre": 10.273,
+   "water_y": 10.64,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 10.994,
+   "terrain_y_bank_right": 11.434,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7045.58,
+    3561.83
+   ],
+   "terrain_y_centre": 10.276,
+   "water_y": 10.72,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 11.075,
+   "terrain_y_bank_right": 11.467,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7054.68,
+    3589.17
+   ],
+   "terrain_y_centre": 10.016,
+   "water_y": 10.36,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 10.693,
+   "terrain_y_bank_right": 10.986,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7078.13,
+    3606.36
+   ],
+   "terrain_y_centre": 9.797,
+   "water_y": 10.21,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 10.566,
+   "terrain_y_bank_right": 10.791,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7220.34,
+    3708.92
+   ],
+   "terrain_y_centre": 8.304,
+   "water_y": 8.54,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 9.143,
+   "terrain_y_bank_right": 8.715,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7227.9,
+    3699.79
+   ],
+   "terrain_y_centre": 8.285,
+   "water_y": 8.53,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 9.154,
+   "terrain_y_bank_right": 8.685,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7333.12,
+    3673.65
+   ],
+   "terrain_y_centre": 8.234,
+   "water_y": 8.44,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 8.73,
+   "terrain_y_bank_right": 9.361,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7348.39,
+    3694.09
+   ],
+   "terrain_y_centre": 8.087,
+   "water_y": 8.57,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 8.753,
+   "terrain_y_bank_right": 9.226,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7147.04,
+    3753.28
+   ],
+   "terrain_y_centre": 8.762,
+   "water_y": 8.99,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 9.82,
+   "terrain_y_bank_right": 9.242,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7120.47,
+    3681.28
+   ],
+   "terrain_y_centre": 9.387,
+   "water_y": 9.66,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 10.034,
+   "terrain_y_bank_right": 10.627,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7250.78,
+    3660.66
+   ],
+   "terrain_y_centre": 8.124,
+   "water_y": 8.58,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 8.895,
+   "terrain_y_bank_right": 9.184,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Raccoon Creek",
+   "order": 2,
+   "centre_xz": [
+    7314.43,
+    3662.17
+   ],
+   "terrain_y_centre": 7.94,
+   "water_y": 8.37,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 8.923,
+   "terrain_y_bank_right": 8.748,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    397.77,
+    3338.23
+   ],
+   "terrain_y_centre": 212.649,
+   "water_y": 212.87,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 213.105,
+   "terrain_y_bank_right": 213.935,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    398.24,
+    3341.78
+   ],
+   "terrain_y_centre": 212.697,
+   "water_y": 212.89,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 213.039,
+   "terrain_y_bank_right": 214.244,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    357.86,
+    3276.26
+   ],
+   "terrain_y_centre": 212.785,
+   "water_y": 213.03,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 213.175,
+   "terrain_y_bank_right": 213.265,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    389.53,
+    3320.59
+   ],
+   "terrain_y_centre": 212.587,
+   "water_y": 212.9,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 213.283,
+   "terrain_y_bank_right": 213.74,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    378.77,
+    3223.83
+   ],
+   "terrain_y_centre": 212.979,
+   "water_y": 213.13,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 213.642,
+   "terrain_y_bank_right": 214.093,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    383.13,
+    3219.4
+   ],
+   "terrain_y_centre": 213.045,
+   "water_y": 213.23,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 213.618,
+   "terrain_y_bank_right": 214.519,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    555.81,
+    2915.02
+   ],
+   "terrain_y_centre": 213.23,
+   "water_y": 213.71,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 214.28,
+   "terrain_y_bank_right": 214.067,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    558.25,
+    2926.94
+   ],
+   "terrain_y_centre": 213.244,
+   "water_y": 213.63,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 214.056,
+   "terrain_y_bank_right": 214.619,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    429.18,
+    2876.89
+   ],
+   "terrain_y_centre": 213.853,
+   "water_y": 214.09,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 215.001,
+   "terrain_y_bank_right": 214.394,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    440.79,
+    2891.43
+   ],
+   "terrain_y_centre": 213.8,
+   "water_y": 214.16,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 214.908,
+   "terrain_y_bank_right": 214.595,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    407.53,
+    2714.01
+   ],
+   "terrain_y_centre": 216.32,
+   "water_y": 216.57,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 216.811,
+   "terrain_y_bank_right": 217.564,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Middle Fork Little River",
+   "order": 2,
+   "centre_xz": [
+    464.47,
+    2639.93
+   ],
+   "terrain_y_centre": 216.563,
+   "water_y": 216.81,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 217.838,
+   "terrain_y_bank_right": 217.046,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1542.28,
+    1047.52
+   ],
+   "terrain_y_centre": 266.42,
+   "water_y": 266.64,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 267.696,
+   "terrain_y_bank_right": 266.718,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1532.31,
+    969.11
+   ],
+   "terrain_y_centre": 266.422,
+   "water_y": 266.95,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 267.424,
+   "terrain_y_bank_right": 267.66,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1518.75,
+    887.34
+   ],
+   "terrain_y_centre": 267.782,
+   "water_y": 268.01,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 268.252,
+   "terrain_y_bank_right": 268.843,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1523.82,
+    895.99
+   ],
+   "terrain_y_centre": 267.776,
+   "water_y": 268.14,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 268.406,
+   "terrain_y_bank_right": 269.161,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1571.02,
+    1105.35
+   ],
+   "terrain_y_centre": 266.387,
+   "water_y": 266.73,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 267.508,
+   "terrain_y_bank_right": 267.108,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1599.07,
+    1139.26
+   ],
+   "terrain_y_centre": 265.999,
+   "water_y": 266.2,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 267.401,
+   "terrain_y_bank_right": 266.59,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1633.83,
+    1194.41
+   ],
+   "terrain_y_centre": 263.718,
+   "water_y": 263.93,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 263.912,
+   "terrain_y_bank_right": 265.264,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1646.77,
+    1166.77
+   ],
+   "terrain_y_centre": 265.539,
+   "water_y": 265.59,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 266.084,
+   "terrain_y_bank_right": 266.972,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1465.22,
+    808.09
+   ],
+   "terrain_y_centre": 267.878,
+   "water_y": 268.06,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 268.305,
+   "terrain_y_bank_right": 269.008,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Gilreath Creek",
+   "order": 2,
+   "centre_xz": [
+    1507.04,
+    856.72
+   ],
+   "terrain_y_centre": 267.803,
+   "water_y": 267.96,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 268.023,
+   "terrain_y_bank_right": 268.904,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5188.51,
+    2500.09
+   ],
+   "terrain_y_centre": 36.651,
+   "water_y": 36.89,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 37.733,
+   "terrain_y_bank_right": 37.224,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5162.37,
+    2535.55
+   ],
+   "terrain_y_centre": 36.761,
+   "water_y": 36.98,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 38.018,
+   "terrain_y_bank_right": 37.366,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5233.03,
+    2006.87
+   ],
+   "terrain_y_centre": 33.864,
+   "water_y": 34.04,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 34.721,
+   "terrain_y_bank_right": 34.459,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5233.96,
+    2004.87
+   ],
+   "terrain_y_centre": 33.793,
+   "water_y": 34.04,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 34.77,
+   "terrain_y_bank_right": 34.41,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5235.1,
+    2181.65
+   ],
+   "terrain_y_centre": 34.835,
+   "water_y": 35.09,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 35.783,
+   "terrain_y_bank_right": 35.548,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5227.89,
+    2251.14
+   ],
+   "terrain_y_centre": 35.165,
+   "water_y": 35.39,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 36.024,
+   "terrain_y_bank_right": 35.676,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5343.01,
+    82.96
+   ],
+   "terrain_y_centre": 24.807,
+   "water_y": 25.27,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 25.936,
+   "terrain_y_bank_right": 25.887,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5380.59,
+    9.2
+   ],
+   "terrain_y_centre": 24.856,
+   "water_y": 24.99,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 26.036,
+   "terrain_y_bank_right": 25.42,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5239.77,
+    1544.56
+   ],
+   "terrain_y_centre": 31.064,
+   "water_y": 31.52,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 32.051,
+   "terrain_y_bank_right": 31.962,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Chelsea Creek",
+   "order": 2,
+   "centre_xz": [
+    5235.29,
+    1525.28
+   ],
+   "terrain_y_centre": 30.903,
+   "water_y": 31.14,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 31.843,
+   "terrain_y_bank_right": 31.54,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5301.47,
+    849.17
+   ],
+   "terrain_y_centre": 28.636,
+   "water_y": 29.01,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 29.573,
+   "terrain_y_bank_right": 29.8,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5303.03,
+    850.84
+   ],
+   "terrain_y_centre": 28.699,
+   "water_y": 29.16,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 29.693,
+   "terrain_y_bank_right": 29.775,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5283.71,
+    1203.35
+   ],
+   "terrain_y_centre": 29.633,
+   "water_y": 29.87,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 30.44,
+   "terrain_y_bank_right": 30.158,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5306.95,
+    1163.15
+   ],
+   "terrain_y_centre": 29.543,
+   "water_y": 29.71,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 29.693,
+   "terrain_y_bank_right": 30.186,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5273.55,
+    708.07
+   ],
+   "terrain_y_centre": 27.948,
+   "water_y": 28.2,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 29.077,
+   "terrain_y_bank_right": 28.576,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5267.02,
+    678.4
+   ],
+   "terrain_y_centre": 27.988,
+   "water_y": 28.31,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 28.929,
+   "terrain_y_bank_right": 28.777,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5233.72,
+    525.88
+   ],
+   "terrain_y_centre": 26.912,
+   "water_y": 27.26,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 27.889,
+   "terrain_y_bank_right": 27.717,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5231.29,
+    610.99
+   ],
+   "terrain_y_centre": 27.708,
+   "water_y": 28.0,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 28.368,
+   "terrain_y_bank_right": 28.515,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5226.31,
+    514.33
+   ],
+   "terrain_y_centre": 26.895,
+   "water_y": 27.34,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 27.693,
+   "terrain_y_bank_right": 27.834,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5226.71,
+    515.26
+   ],
+   "terrain_y_centre": 26.895,
+   "water_y": 27.21,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 27.669,
+   "terrain_y_bank_right": 27.725,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5400.98,
+    173.23
+   ],
+   "terrain_y_centre": 25.642,
+   "water_y": 25.83,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 26.682,
+   "terrain_y_bank_right": 26.14,
+   "bank_offset_m": 4.81
+  },
+  {
+   "stream": "Teloga Creek",
+   "order": 2,
+   "centre_xz": [
+    5301.87,
+    307.99
+   ],
+   "terrain_y_centre": 26.099,
+   "water_y": 26.32,
+   "water_width_m": 5.62,
+   "terrain_y_bank_left": 27.009,
+   "terrain_y_bank_right": 26.461,
+   "bank_offset_m": 4.81
+  }
+ ]
+}

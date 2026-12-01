@@ -184,17 +184,16 @@ def smoothstep(a, b, x):
 # water surface: smooth the terrain along the channel, take the channel-local minimum so it sits in the valley
 Hs = ndimage.gaussian_filter(H, 2.0)
 chan_h = ndimage.minimum_filter(Hs, size=5)[ir, ic]       # bed reference from nearest centerline
-t = dist_m / np.maximum(hw, 1e-6)
-bed = chan_h - dep
-# flat bed, banks that reach full height (depth + 0.25 m) by the water's edge, then a gentle outer slope back to the
-# land (PM Nov 30: the old wide dish left the banks barely above the bed, so water sat over its own banks)
-bank_t = bed + (dep + 0.25) * smoothstep(0.5, 1.15, t) + np.clip(t - 1.15, 0, None) * hw * 0.5
-carve_profile = (t < 4.0).astype('float64')
-carved = np.where(t < 4.0, np.minimum(H, bank_t), H)
-
-water = (t <= 1.0) & (ocls >= 1)                          # perennial channels hold water; dry gullies don't
+# one channel profile for all steps (pipeline/channel.py, PM Dec 1): flat bed, 1:2.2 banks, water just under the bank tops
+import channel as CH
 wfrac = np.vectorize(lambda o: WATER_FRAC[o])(np.arange(8))[ocls]
-surface = np.where(water, bed + wfrac * dep, np.nan)          # water sits below the bank tops, not flush with the ground
+wd = wfrac * dep                                          # water depth over the flat bed
+bhalf = CH.bed_half(2 * hw, wd); whalf = bhalf + wd * CH.RUN
+bed = chan_h - (wd + CH.FREEBOARD)                        # water surface sits ~0.3 m under floodplain-level banks
+carved = np.where(dist_m < bhalf + 12 * CH.RUN, np.minimum(H, CH.surface(bed, dist_m, bhalf)), H)
+t = dist_m / np.maximum(whalf, 1e-6)                      # t <= 1: under water
+water = (t <= 1.0) & (ocls >= 1)                          # perennial channels hold water; dry gullies don't
+surface = np.where(water, bed + wd, np.nan)
 
 # ---------- swamps: NHD marsh polygons + derived wet bottomland ----------
 sw_nhd = rasterize([(g, 1) for g in swamps_g], out_shape=(GH, GW), fill=0, dtype='uint8') if swamps_g else np.zeros((GH, GW), 'uint8')
@@ -267,5 +266,5 @@ json.dump({'coord_note': 'Godot units: X east (map columns), Z south (map rows),
            'width_note': 'width_m is the class width; widths_m gives the width at each point (narrower at riffles, wider at pools)',
            'streams': paths}, open(f'{OUT}/chattooga_streams.json', 'w'), allow_nan=False)
 print('paths', len(paths), 'named', len({p["name"] for p in paths if p["name"]}))
-np.save(f'{WORK}/chan_t.npy', np.minimum(t, 20).astype('float16')); np.save(f'{WORK}/chan_o.npy', ocls.astype('int8')); np.save(f'{WORK}/chan_hw.npy', hw.astype('float16'))
+np.save(f'{WORK}/chan_t.npy', np.minimum(t, 20).astype('float16')); np.save(f'{WORK}/chan_o.npy', ocls.astype('int8')); np.save(f'{WORK}/chan_hw.npy', whalf.astype('float16'))   # water half-width (m): chan_t x chan_hw = distance
 np.save(f'{WORK}/carved.npy', carved); np.save(f'{WORK}/water.npy', water); np.save(f'{WORK}/swamp.npy', swamp)

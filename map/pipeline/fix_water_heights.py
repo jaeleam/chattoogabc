@@ -14,6 +14,7 @@ from scipy import ndimage
 from skimage import measure
 import OpenEXR
 import mapxform as M
+import channel as CH
 
 MAP = sys.argv[1]
 S = M.SPACING
@@ -28,29 +29,33 @@ near_bluff = ndimage.binary_dilation(np.load(f'{WORK}/escarpment_barrier.npy'), 
 p = f'{MAP}/water/chattooga_streams.json'
 d = json.load(open(p))
 stats = []
-for s in d['streams']:
+shoals = json.load(open(f'{WORK}/shoals.json'))['shoals'] if os.path.exists(f'{WORK}/shoals.json') else []
+for si, s in enumerate(d['streams']):
     pts = np.array(s['points_xyz'], 'float64')
     c, r = pts[:, 0] / S, pts[:, 2] / S
     b = ndimage.map_coordinates(bed, [r, c], order=1)
     sv = ndimage.map_coordinates(np.where(surf > -5, surf, np.nan), [r, c], order=0)
-    frac = {1: 0.5, 2: 0.5, 3: 0.55, 4: 0.6, 5: 0.65, 6: 0.65, 7: 0.7}.get(s['order'], 0.5)
-    y = b + frac * s['depth_m']
-    use = np.isfinite(sv) & (sv >= b + 0.2 * s['depth_m'])
-    y[use] = sv[use]
+    y = b + CH.water_depth(s['order'], s['depth_m'])
+    # shoals (fords): the bed rises there but the water line doesn't; carry the water across from either side
+    sh = [q for q in shoals if q['stream'] == si]
+    if sh and len(y) > 4:
+        near = np.zeros(len(y), bool)
+        for q in sh: near |= np.hypot(pts[:, 0] - q['pos_xz'][0], pts[:, 2] - q['pos_xz'][1]) < 25
+        if (~near).sum() >= 2: y[near] = np.interp(np.flatnonzero(near), np.flatnonzero(~near), y[~near])
     g = ndimage.map_coordinates(H, [r, c], order=1)
     if len(y) > 4: y = ndimage.uniform_filter1d(y, 3, mode='nearest')
     y = np.maximum(y, g + 0.1)          # uncarved small creeks and bluff waterfalls ride just over the actual ground
     # keep the water inside its banks: never above the lower bank lip at the ribbon edge (PM Nov 30), except at bluff waterfalls
     tg = np.gradient(pts[:, [0, 2]], axis=0) if len(pts) > 1 else np.array([[1.0, 0.0]])
     tg = tg / np.maximum(np.hypot(*tg.T), 1e-6)[:, None]; nx, nz = -tg[:, 1], tg[:, 0]
-    off = (s.get('width_m') or 3.0) / 2 + 1.0
+    off = np.array(s.get('water_widths_m') or [s.get('water_width_m') or s.get('width_m') or 3.0] * len(pts), float) / 2 + 1.0
     lip = np.minimum(*[ndimage.map_coordinates(H, [(pts[:, 2] + sd * off * nz) / S, (pts[:, 0] + sd * off * nx) / S], order=1) for sd in (1, -1)])
     fall = ndimage.map_coordinates(near_bluff.astype(float), [r, c], order=0) > 0
     y = np.where(fall, y, np.maximum(np.minimum(y, lip - 0.15), b + 0.25))
     y = np.where(fall, y, np.maximum(y, g + 0.05))                     # never below its own bed at the centreline
     stats.append(float((y < g - 0.01).mean()))
     s['points_xyz'] = [[round(float(x), 2), round(float(yy), 2), round(float(z), 2)] for x, yy, z in zip(pts[:, 0], y, pts[:, 2])]
-d['height_note'] = 'Y = water surface: channel bed on the final carved terrain + 0.5-0.7 x depth_m (about half a metre below the bank tops on small creeks), never below the ground at the point (river keeps its surface raster level). Points where Y drops fast are bluff waterfalls.'
+d['height_note'] = 'Y = water surface over the flat channel bed (pipeline/channel.py): water depth = 0.5-0.7 x depth_m, about 0.3 m under floodplain-level bank tops, never above the lower bank lip. water_widths_m = the water surface width at each point (draw the ribbon that wide, or better, use water/chattooga_water_surface_meters.exr). Shoals (fords) keep the water line with ~0.35 m of water over a raised gravel bed. Points where Y drops fast are bluff waterfalls.'
 json.dump(d, open(p, 'w'), allow_nan=False)
 print('streams', len(stats), 'with any point below the ground at its exact spot:', sum(v > 0 for v in stats),
       ' worst share', round(max(stats), 3))
@@ -92,11 +97,11 @@ for s in d['streams']:
     tt = np.arange(0, t[-1] + 0.01, 1.0)
     xs, ys, zs = (np.interp(tt, t, pts[:, k]) for k in range(3))
     ri = np.clip((zs / S).round().astype(int), 0, GH - 1); ci = np.clip((xs / S).round().astype(int), 0, GW - 1)
-    hw = (s.get('width_m') or 3.0) / 2
+    hwp = np.interp(tt, t, np.array(s.get('water_widths_m') or [s.get('width_m') or 3.0] * len(pts), float)) / 2
     keep = ys > cl_y[ri, ci]                                       # higher water wins at overlaps (confluences)
-    cl_m[ri[keep], ci[keep]] = True; cl_y[ri[keep], ci[keep]] = ys[keep]; cl_hw[ri[keep], ci[keep]] = np.maximum(cl_hw[ri[keep], ci[keep]], hw)
+    cl_m[ri[keep], ci[keep]] = True; cl_y[ri[keep], ci[keep]] = ys[keep]; cl_hw[ri[keep], ci[keep]] = np.maximum(cl_hw[ri[keep], ci[keep]], hwp[keep])
 dd, (jr, jc) = ndimage.distance_transform_edt(~cl_m, return_indices=True)
-yy = cl_y[jr, jc]; reach = dd * S <= cl_hw[jr, jc] + 1.5          # ribbon + a little, the ground clips it at the banks
+yy = cl_y[jr, jc]; reach = dd * S <= cl_hw[jr, jc] + 1.0          # ribbon + a little, the ground clips it at the banks
 wsurf = np.where(reach & (yy > H + 0.02), yy, wsurf)
 pool_px = np.zeros((GH, GW), bool)
 # swamp pools: flood the swamp's low ground from inside it; lower the level until the pool is held in (never spills)
@@ -140,3 +145,22 @@ json.dump({'coord_note': 'Godot X east, Z south, meters, NW corner origin; 2 m g
                    'Map v3 will add the same two files plus marked deep water (gator water) and spring pools.'},
           open(f'{MAP}/water/chattooga_water_depth.json', 'w'), indent=1)
 print('water raster px', int((wsurf > -5).sum()), '| depth classes px', share, '| max depth m', round(float(depth.max()), 2))
+
+# ---------- carve check for the build (PM Dec 1): import must keep the carve exactly ----------
+rngc = np.random.default_rng(5); checks = []
+for si, s in enumerate(d['streams']):
+    pts = np.array(s['points_xyz'], 'float64')
+    if len(pts) < 6: continue
+    for k in rngc.choice(np.arange(2, len(pts) - 2), size=min(2, len(pts) - 4), replace=False):
+        x, y_, z = pts[k]; tg = pts[k + 1] - pts[k - 1]; tg = tg / max(np.hypot(tg[0], tg[2]), 1e-6)
+        n_ = np.array([-tg[2], tg[0]]); wh_ = (s.get('water_widths_m') or [s.get('width_m') or 3.0] * len(pts))[k] / 2
+        def th(xx, zz): return round(float(ndimage.map_coordinates(H, [[zz / S], [xx / S]], order=1)[0]), 3)
+        checks.append({'stream': s.get('name') or f'#{si}', 'order': s['order'], 'centre_xz': [round(x, 2), round(z, 2)],
+                       'terrain_y_centre': th(x, z), 'water_y': round(float(y_), 3), 'water_width_m': round(2 * wh_, 2),
+                       'terrain_y_bank_left': th(x + n_[0] * (wh_ + 2), z + n_[1] * (wh_ + 2)), 'terrain_y_bank_right': th(x - n_[0] * (wh_ + 2), z - n_[1] * (wh_ + 2)),
+                       'bank_offset_m': round(wh_ + 2, 2)})
+json.dump({'what': 'Sample cross-sections of the carved channels. After importing chattooga_height_carved_meters.exr, sample your terrain height '
+                   'at centre_xz and at bank_offset_m either side (perpendicular to the stream): it should match terrain_y_* within ~5 cm, '
+                   'and water_y should sit below both banks. Bilinear sampling of the 2 m grid.',
+           'coord_note': 'Godot X east, Z south, metres, NW corner origin', 'samples': checks[:80]}, open(f'{MAP}/water/chattooga_carve_check.json', 'w'), indent=1)
+print('carve check samples', len(checks[:80]))

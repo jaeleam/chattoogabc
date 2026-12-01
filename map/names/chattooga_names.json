@@ -18,7 +18,7 @@
    "kind": "Stream",
    "pos_xyz": [
     5119.0,
-    30.95,
+    30.56,
     5613.2
    ],
    "inside_playable": false,
@@ -93,7 +93,7 @@
    "kind": "Stream",
    "pos_xyz": [
     5246.9,
-    30.3,
+    30.55,
     1441.8
    ],
    "inside_playable": true,
@@ -153,7 +153,7 @@
    "kind": "Stream",
    "pos_xyz": [
     1604.2,
-    265.06,
+    264.52,
     1208.5
    ],
    "inside_playable": true,
@@ -183,7 +183,7 @@
    "kind": "Stream",
    "pos_xyz": [
     1604.2,
-    265.06,
+    264.52,
     1208.5
    ],
    "inside_playable": true,
@@ -378,7 +378,7 @@
    "kind": "Stream",
    "pos_xyz": [
     8585.3,
-    8.88,
+    8.82,
     1437.9
    ],
    "inside_playable": true,
@@ -423,7 +423,7 @@
    "kind": "Stream",
    "pos_xyz": [
     8841.3,
-    7.66,
+    7.53,
     2652.2
    ],
    "inside_playable": true,
@@ -468,7 +468,7 @@
    "kind": "Stream",
    "pos_xyz": [
     8691.3,
-    1.82,
+    2.1,
     4259.0
    ],
    "inside_playable": true,
@@ -483,7 +483,7 @@
    "kind": "Stream",
    "pos_xyz": [
     8848.4,
-    3.19,
+    3.99,
     2771.4
    ],
    "inside_playable": true,
@@ -978,7 +978,7 @@
    "kind": "Stream",
    "pos_xyz": [
     8335.4,
-    5.43,
+    5.16,
     3952.5
    ],
    "inside_playable": true,
@@ -1008,7 +1008,7 @@
    "kind": "Stream",
    "pos_xyz": [
     5377.2,
-    30.6,
+    29.59,
     1095.4
    ],
    "inside_playable": true,
