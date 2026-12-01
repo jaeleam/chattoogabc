@@ -1,0 +1,38 @@
+{
+  "_about": "Seven Sages tier 1 hunting, player side (systems design chat, 2026-11-30). PULL. Spec: docs/systems/hunting-tier1.md. Animal hp/bleed/drops: creature-design branch.",
+  "wooden_spear": {
+    "thrust": {"input": "LMB", "damage": 14, "stamina": 10, "reach_m": 2.6},
+    "power_thrust": {"input": "hold LMB", "hold_s": 0.6, "damage": 24, "stamina": 18, "recovery_s": 0.8, "reach_m": 2.6},
+    "throw": {
+      "input": "hold RMB to ready, LMB to throw, release RMB to cancel",
+      "charge_full_s": 1.0, "charge_min_s": 0.3,
+      "damage": {"base": 16, "per_charge": 12},
+      "launch_speed_mps": {"base": 12, "per_charge": 10},
+      "falloff": {"full_to_m": 15, "min_factor": 0.6, "min_at_m": 30},
+      "stamina": 12,
+      "tired_below_stamina": 25, "tired_spread_deg": 3,
+      "break_chance": {"animal": 0.03, "ground": 0.03, "log": 0.03, "tree": 0.08, "rock": 0.20, "water": 0.0},
+      "broken_leaves": {"stick": 2},
+      "despawn": false, "marker_minimap": true, "highlight_within_m": 40,
+      "stuck_in_animal": "travels with it; dropped at the carcass, or at its last position if it leaves the simulation alive"
+    }
+  },
+  "thrown_stone": {
+    "item": "stone",
+    "input": "hold RMB to ready, LMB to throw",
+    "charge_full_s": 1.0, "charge_min_s": 0.3,
+    "damage": {"base": 5, "per_charge": 3},
+    "launch_speed_mps": {"base": 14, "per_charge": 6},
+    "falloff": {"full_to_m": 10, "min_factor": 0.6, "min_at_m": 20},
+    "stamina": 3,
+    "after": "becomes a normal loose stone pickup", "breaks": false
+  },
+  "hit_zones": {
+    "vitals": {"mult": 2.0},
+    "head": {"mult": 1.5},
+    "body": {"mult": 1.0},
+    "legs": {"mult": 0.6, "run_speed_mult": 0.6}
+  },
+  "unaware_mult": 1.5,
+  "_damage_formula": "weapon damage (after charge and range falloff) x zone mult x (unaware_mult if the animal is not alerted)"
+}
