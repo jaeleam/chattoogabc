@@ -119,10 +119,11 @@ static func _load_recipes() -> Array:
 		push_warning("Items: spec/tier1.json missing; no recipes")
 		return []
 	var r: Array = d.get("recipes", [])
-	# Placeholder until systems design sends the throwing spear's recipe: the pike's, making two.
-	if not r.any(func(x): return x.get("out") == "throwing_spear"):
-		r.append({"out": "throwing_spear", "n": 2, "cost": {"sapling": 1}, "tools": ["hammerstone|hafted_hammerstone"],
-			"station": "fire_pit_lit", "time_s": 8, "placeholder": true})
+	# The throwing spear's recipe lives in the hunting data (systems design fe99cb9, final): 1 sapling -> 2.
+	var hj := _load_json("res://spec/hunting_tier1.json")
+	var tr: Dictionary = hj.get("throwing_spear", {}).get("recipe", {})
+	if not tr.is_empty() and not r.any(func(x): return x.get("out") == "throwing_spear"):
+		r.append(tr)
 	return r
 
 

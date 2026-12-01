@@ -689,7 +689,7 @@ const MOVES := {
 	],
 }
 const RECOVER := {"stone": 0.26, "hammer": 0.3, "sword": 0.16, "dig": 0.3, "fist": 0.14}
-const COST := {"stone": 9.0, "hammer": 11.0, "sword": 6.0, "dig": 5.0, "fist": 4.0, "spear": 8.0, "spear_power": 18.0, "throw": 10.0}
+const COST := {"stone": 9.0, "hammer": 11.0, "sword": 6.0, "dig": 5.0, "fist": 4.0, "spear": 8.0, "spear_power": 18.0, "throw": 8.0}
 
 
 ## One hand's swing in progress.
@@ -795,6 +795,17 @@ func charge() -> float:
 	if _charge < 0.0:
 		return -1.0
 	return clampf(_charge / (1.2 if move_kind(_id) == "throw" else 0.35), 0.0, 1.0)
+
+
+## The throwing spear's close-up jab (rev 3: an animal under the crosshair within 1.6 m): a short thrust,
+## 5 stamina, 0.5 s. Not a weapon to fight with.
+func jab() -> bool:
+	if busy() or blocking or not GS.spend_stamina(5.0):
+		return false
+	_thrust_power = false
+	_thrust_t = 0.0
+	_cd = 0.5
+	return true
 
 
 func cancel_charge() -> void:

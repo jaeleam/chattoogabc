@@ -135,7 +135,11 @@ func _setup_play() -> void:
 	rg.name = "Regions"
 	add_child(rg)
 	rg.setup(map_name, player, places)
+	var an_node := get_node_or_null("Animals")
+	if an_node:
+		an_node.regions_ref = rg
 	rg.entered.connect(sh.region_banner)
+	rg.cold_warning.connect(sh.cold_warning)
 	player.water_y = places.water_surface
 	hud.add_child(sh)
 	actions.sleep_started.connect(sh.sleep_fade)
@@ -153,6 +157,8 @@ func _process(delta: float) -> void:
 		return
 	var p := player.global_position
 	GS.tick(delta, actions.shelter_warmth(p), player.ground_height(p))
+	var wf: Array = actions.warmth_at(p)
+	GS.tick_cold(delta, float(wf[0]), GS.region_cold, bool(wf[1]))
 	_save_t += delta
 	if _save_t > 120.0 and not _test_run():   # autosave every two minutes
 		_save_t = 0.0

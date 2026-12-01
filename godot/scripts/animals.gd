@@ -24,7 +24,8 @@ const SIZE_SCALE := {  # true size -> what the model's height or length is fitte
 	"white_tailed_deer": ["h", 1.25], "elk": ["h", 1.85], "mastodon": ["h", 3.1], "flat_headed_peccary": ["h", 0.95],
 	"ground_sloth": ["h", 1.6], "giant_beaver": ["l", 2.0], "dire_wolf": ["h", 1.0], "jaguar": ["h", 1.0],
 	"short_faced_bear": ["h", 2.0], "wild_turkey": ["h", 1.0], "passenger_pigeon": ["l", 0.4], "gray_fox": ["h", 0.5],
-	"cottontail": ["l", 0.4], "beautiful_armadillo": ["l", 1.2],
+	"cottontail": ["l", 0.4], "beautiful_armadillo": ["l", 1.2], "black_bear": ["h", 0.95], "gray_wolf": ["h", 0.8],
+	"caribou": ["h", 1.2], "vero_tapir": ["h", 1.0],
 }
 const PREDATORS := ["dire_wolf", "wolf", "jaguar", "short_faced_bear", "black_bear"]
 const GIANTS := ["mastodon", "ground_sloth"]
@@ -61,7 +62,10 @@ var _hz := {}                           # creature design hit_zones
 
 # Director state (seconds of play)
 var last_sighting := 0.0
-var dir_note := ""                     # what the director last did, for the readout
+var dir_note := ""
+var regions_ref: Regions
+var _work_at := Vector3.INF
+var _work_t := 0.0                     # what the director last did, for the readout
 var staged_n := 0
 var sightings: Array = []
 var _last_staged := -1000.0
@@ -213,6 +217,13 @@ func _track_player() -> void:
 	if _walked >= every:
 		_walked = 0.0
 		_try_flush()
+	# Working in one spot (gathering, crafting, building) for 60 s rolls a flush as if 45 m had been walked.
+	if _work_at == Vector3.INF or p.distance_to(_work_at) > 60.0:
+		_work_at = p
+		_work_t = now
+	elif now - _work_t > 60.0:
+		_work_t = now
+		_try_flush()
 	if GS.play_time >= _next_flyover and _flock_t < 0.0:
 		_next_flyover = GS.play_time + _rng.randf_range(180, 360)
 		if _zone_at(p.x, p.z) in _enc.get("sky", {}).get("zones", ["parkland", "hardwood_groves", "closed_forest"]):
@@ -251,9 +262,9 @@ func _manage() -> void:
 		var anc := _nearest_anchor(s, at, float(amb.get("anchor_snap_radius_m", 120)))
 		if anc != Vector3.INF:
 			at = anc + Vector3(_rng.randf_range(-12, 12), 0, _rng.randf_range(-12, 12))
-	if at.distance_to(pp) < 180.0 and _visible_spot(at, float(SIZE_SCALE[s.id][1])):
+	if at.distance_to(pp) < 180.0 and _visible_spot(at, float(SIZE_SCALE.get(s.id, ["h", 1.0])[1])):
 		return
-	if not _spawn_ok(s, at):
+	if not _spawn_ok(s, at) or not _predator_ok(s, at):
 		return
 	_spawn_group(s, Vector2(at.x, at.z), "graze")
 
@@ -337,6 +348,27 @@ func _nearest_anchor(s: Dictionary, near: Vector3, r: float) -> Vector3:
 	return best
 
 
+## Threat phases and the predator cap (creature design's balance pass, agreed with systems design's opening):
+## no predators for the first 25 minutes, then (from 35 min) half as many, one group at most, no jaguar or
+## short-faced bear until the hour; and at any time at most 1 predator group within 400 m (2 in danger 4+).
+func _predator_ok(s: Dictionary, at: Vector3) -> bool:
+	if not s.id in PREDATORS:
+		return true
+	var mins := GS.play_time / 60.0
+	if mins < 35.0:
+		return false
+	if mins < 60.0 and (s.id in ["jaguar", "short_faced_bear"] or _rng.randf() < 0.5):
+		return false
+	var cap := 2 if regions_ref and regions_ref.danger_at(at) >= 4 else 1
+	if mins < 60.0:
+		cap = 1
+	var n := 0
+	for g in _groups:
+		if String(g.species) in PREDATORS and (g.node as Node3D).global_position.distance_to(target.global_position) < 400.0:
+			n += 1
+	return n < cap
+
+
 func _spawn_ok(s: Dictionary, at: Vector3) -> bool:
 	if not bounds.is_empty() and not Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), bounds):
 		return false
@@ -375,6 +407,16 @@ func _visible_spot(p: Vector3, height: float) -> bool:
 	return _clear_line(cam.global_position, chest)
 
 
+## Balance pass (creature design 5db815f): a spot counts as visible if any of 3 rays (head, chest, rump) is
+## clear, for placing and for counting sightings; tree trunks near the player blocked the single chest ray.
+func _clear_any(cam: Vector3, base: Vector3, h: float, fwd := Vector3.ZERO) -> bool:
+	var f := fwd * h * 0.5
+	for q in [base + Vector3(0, h * 0.9, 0) + f, base + Vector3(0, h * 0.6, 0), base + Vector3(0, h * 0.6, 0) - f]:
+		if _clear_line(cam, q):
+			return true
+	return false
+
+
 func _clear_line(a: Vector3, b: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(a, b, 1)
 	q.exclude = [target.get_rid()]
@@ -395,21 +437,24 @@ func _director() -> void:
 	if s.is_empty():
 		dir_note = "no species fits here (%s)" % _region_id(pp)
 		return
-	var h := float(SIZE_SCALE[s.id][1])
+	var h := float(SIZE_SCALE.get(s.id, ["h", 1.0])[1])
 	var cls: String = ZONE_CLASS.get(_zone_at(pp.x, pp.z), "semi")
 	var cap := float(_enc.get("max_staged_distance_by_sight_class", {}).get(cls, 100))
 	var far := minf(minf(h * float(_enc.get("readable_distance_factor", 50)), cap), float(s.get("staged_max_m", 100)))
 	var near := float(s.get("flee_m", 20)) + 5.0 if not s.id in PREDATORS else 40.0
 	near = minf(near, far * 0.8)
 	var activity := _activity(s)
-	for i in int(dr.get("placement_tries", 6)):
+	for i in maxi(int(dr.get("placement_tries", 6)), 12):
 		var ang := deg_to_rad(_rng.randf_range(-float(dr.get("cone_deg", 35)), float(dr.get("cone_deg", 35))))
 		var at := pp + _heading.rotated(Vector3.UP, ang) * _rng.randf_range(near, far)
 		var chest := Vector3(at.x, _ground(at.x, at.z) + h * 0.6, at.z)
+		if not _predator_ok(s, at):
+			dir_note = "%s: predator cap or threat phase" % s.id
+			continue
 		if not _spawn_ok(s, at):
 			dir_note = "%s: spot refused (water, edge or spring cap)" % s.id
 			continue
-		if _clear_line(target.camera.global_position, chest):
+		if _clear_any(target.camera.global_position, Vector3(at.x, _ground(at.x, at.z), at.z), h, _heading.cross(Vector3.UP)):
 			_stage(s, at, activity)
 			dir_note = "staged %s %s at %d m" % [s.id, activity, int(at.distance_to(pp))]
 			staged_n += 1
@@ -418,8 +463,12 @@ func _director() -> void:
 	if force:
 		# Crossing: from 70–90° to the side, 60–80 m out, walking across the path 40–60 m ahead.
 		var side := 1.0 if _rng.randf() < 0.5 else -1.0
-		var from := pp + _heading.rotated(Vector3.UP, side * deg_to_rad(_rng.randf_range(70, 90))) * _rng.randf_range(60, 80)
 		var cross := pp + _heading * _rng.randf_range(40, 60)
+		# Check the crossing point can be seen first (balance pass); otherwise try the other side.
+		if not _clear_any(target.camera.global_position, Vector3(cross.x, _ground(cross.x, cross.z), cross.z), h):
+			cross = pp + _heading.rotated(Vector3.UP, side * 0.35) * _rng.randf_range(30, 45)
+			side = -side
+		var from := pp + _heading.rotated(Vector3.UP, side * deg_to_rad(_rng.randf_range(70, 90))) * _rng.randf_range(60, 80)
 		var to := cross + (cross - from).normalized() * 60.0
 		if not _spawn_ok(s, from):
 			# Last resort: straight ahead, line of sight or not; it walks into view.
@@ -472,7 +521,7 @@ func _check_sightings(dt: float) -> void:
 			var px := h / (k * maxf(cam.global_position.distance_to(chest), 0.1)) * 1080.0
 			if px < float(_enc.get("sighting", {}).get("min_px_tall_1080p", 16)):
 				continue
-			if not _clear_line(cam.global_position, chest):
+			if not _clear_any(cam.global_position, n.global_position, h, -n.global_transform.basis.z):
 				continue
 			g.in_view = true
 			g.unseen = 0.0
@@ -648,7 +697,7 @@ func _make(id: String, path: String) -> Node3D:
 	inst.rotation.y = PI * 0.5      # the art faces +X; Godot's forward is -Z
 	if not _fit.has(path):
 		var aabb: AABB = Transform3D(inst.basis, Vector3.ZERO) * _skinned_aabb(inst)
-		var spec: Array = SIZE_SCALE[id]
+		var spec: Array = SIZE_SCALE.get(id, ["h", 1.0])
 		var cur := aabb.size.y if spec[0] == "h" else maxf(aabb.size.x, aabb.size.z)
 		var s: float = float(spec[1]) / maxf(cur, 0.01)
 		_fit[path] = [s, -aabb.position.y * s, maxf(aabb.size.z, aabb.size.x) * s, aabb.size.y * s]
@@ -756,8 +805,14 @@ func _alive_member(g: Dictionary):
 func _noise() -> float:
 	var nm: Dictionary = _enc.get("noise", {}).get("player_speed_multiplier", {})
 	var hs := Vector2(target.velocity.x, target.velocity.z).length()
-	var crouch := float(_enc.get("noise", {}).get("crouch_if_added", 0.5)) if target.crouching else 1.0
-	return _noise_by_speed(nm, hs) * crouch
+	if target.crouching:
+		# Crouched still x0.35, crouch-walking x0.5, and x0.7 more in grass cover (balance pass).
+		var c := float(nm.get("crouch_still", 0.35)) if hs < 0.3 else float(nm.get("crouch_walk", 0.5))
+		var z := _zone_at(target.global_position.x, target.global_position.z)
+		if z in ["grass_openings", "marsh", "bottomland_thicket", "pine_savanna"]:
+			c *= 0.7
+		return c
+	return _noise_by_speed(nm, hs)
 
 
 func _noise_by_speed(nm: Dictionary, hs: float) -> float:
@@ -885,18 +940,36 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 			goal = p + away * 20.0
 			speed = run_v
 		"stalk":
-			# Predators close in, keep off fire, and attack when the spec's conditions hold.
+			# Predators close in and attack when the spec's conditions hold (balance pass, predator_attack_tuning).
 			var keep := 0.0
-			if a.id in ["dire_wolf", "wolf"] and _fire_near(p) < 15.0:
-				keep = 12.0
+			var hp_vm = actions.vm if actions != null else null
+			var guard: bool = (hp_vm != null and hp_vm.blocking) or bool(GS.active_slot().get("lit", false))
+			if a.id in ["dire_wolf", "wolf"] and (_fire_near(p) < 15.0 or guard):
+				keep = 10.0            # standing your ground: weapon raised, lit torch or fire: they hold at 8-12 m
 			var pack := 0
+			var biting := 0
+			var hurt := false
 			for b in g.members:
 				if b.state != "dead":
 					pack += 1
+					if b.state in ["warn", "charge"]:
+						biting += 1
+					if float(b.hp) < float(b.max_hp) * 0.5:
+						hurt = true
+			if hurt and a.id in ["dire_wolf", "wolf"] and not g.get("broke_off", false):
+				# Break off: a pack backs off 60 m when one drops under half health (comes back at most once).
+				g.broke_off = true
+				for b in g.members:
+					if b.state != "dead":
+						b.state = "flee"
+						b.t = 60.0 / maxf(run_v, 1.0)
+				return
+			var sprinting_away := Vector2(target.velocity.x, target.velocity.z).length() > 5.0 and d < 40.0
 			var attacks := false
 			match String(a.id):
-				"dire_wolf":
-					attacks = pack >= 4
+				"dire_wolf", "wolf":
+					# By day a pack doesn't start on a healthy player unless provoked or the player runs.
+					attacks = GS.health < 50.0 or a.get("wounded", false) or sprinting_away
 				"short_faced_bear":
 					attacks = d < 15.0
 				"jaguar":
@@ -904,17 +977,35 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 					attacks = d < 12.0 and look.angle_to(-to_p.normalized()) > deg_to_rad(60)
 				_:
 					attacks = GS.health < 40.0 and pack >= 3
-			if attacks and keep == 0.0:
-				a.state = "charge"
-				a.t = 8.0
-			elif d > 42.0 or keep > 0.0:
-				goal = pp - to_p.normalized() * (40.0 if keep == 0.0 else keep)
+			if attacks and keep == 0.0 and biting < 2:
+				# At least 3 s of warning before any bite (the jaguar's ambush excepted).
+				if a.id == "jaguar":
+					a.state = "charge"
+					a.t = 8.0
+				else:
+					a.state = "warn"
+					a.t = 3.0
+					if GS.play_time - float(g.get("warned_at", -100.0)) > 10.0:
+						g.warned_at = GS.play_time
+						GS.say({"dire_wolf": "A low growl. The wolf is coming for you.", "wolf": "A low growl.", "short_faced_bear": "A deep huff. The bear rears up."}.get(a.id, "It's about to charge."), Color(1, 0.55, 0.4))
+			elif d > 42.0 or keep > 0.0 or biting >= 2:
+				var hold := 40.0 if keep == 0.0 and biting < 2 else maxf(keep, 10.0)
+				goal = pp - to_p.normalized() * hold
 				speed = walk_v * 1.6
 			else:
 				_face(a, to_p, delta)
 				_play(a, "idle")
 				_settle(a)
 				return
+		"warn":
+			# The tell: face the player, stamp and stare (the alert clip); bluff a few metres closer.
+			_face(a, to_p, delta)
+			_play(a, "alert")
+			if float(a.t) <= 0.0:
+				a.state = "charge"
+				a.t = 8.0
+			_settle(a)
+			return
 		"charge":
 			if float(a.t) <= 0.0 or (a.id in ["dire_wolf", "wolf"] and _fire_near(p) < 8.0):
 				a.state = "stalk" if predator else "watch"
@@ -926,6 +1017,7 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 				_attack_player(a)
 				speed = 0.0
 	if speed <= 0.0 or goal == Vector3.INF:
+		a.v = 0.0
 		_play(a, "graze" if a.state == "graze" else ("bedded" if a.state == "bedded" else "idle"))
 		_settle(a)
 		return
@@ -937,6 +1029,12 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 			a.t = _rng.randf_range(4, 12)
 		return
 	dir = dir.normalized()
+	# Flee and charge acceleration (creature design d20690e): from a standstill or a walk, run speed ramps up
+	# over accel_s; an animal already running keeps its speed.
+	var accel := float(sp.get("accel_s", 0.6))
+	var v_now := float(a.get("v", 0.0))
+	if speed > v_now and accel > 0.0:
+		speed = minf(speed, v_now + run_v / accel * delta)
 	var np := Vector2(p.x, p.z) + dir * speed * delta
 	if not bounds.is_empty() and not Geometry2D.is_point_in_polygon(np, bounds):
 		a.goal = Vector3.INF
@@ -987,6 +1085,9 @@ func _attack_player(a: Dictionary) -> void:
 	if a.id == "mastodon" and a.male:
 		dmg = 60.0
 	a.atk_t = float(atk.get("cooldown_s", 2.0))
+	if a.id in ["dire_wolf", "wolf"]:
+		dmg = minf(dmg, 10.0)          # balance pass: 10 every 2 s, at most 2 biting
+		a.atk_t = maxf(float(a.atk_t), 2.0)
 	_play(a, "attack")
 	# The blow lands on the clip's hit frame (clips.json), and only if you're still there: in reach on the
 	# ground and at its height (Joe: wolves hit him while he hovered 38 m up).
@@ -1063,7 +1164,7 @@ func _strike(a: Dictionary, dmg: float) -> void:
 # --- Hunting ---------------------------------------------------------------------------------
 
 const ZONE_MULT := {"vitals": 2.0, "head": 1.5, "body": 1.0, "legs": 0.6}
-const FAMILY := {"whitetail_deer": "cervid", "elk": "cervid", "caribou": "cervid", "flat_headed_peccary": "suid",
+const FAMILY := {"white_tailed_deer": "cervid", "elk": "cervid", "caribou": "cervid", "flat_headed_peccary": "suid",
 	"vero_tapir": "suid", "gray_wolf": "canid", "wolf": "canid", "dire_wolf": "canid", "gray_fox": "canid",
 	"jaguar": "felid", "short_faced_bear": "ursid", "black_bear": "ursid", "mastodon": "proboscidean",
 	"ground_sloth": "sloth", "giant_beaver": "rodent", "beautiful_armadillo": "armadillo"}

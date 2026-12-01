@@ -95,7 +95,9 @@ Then `build_places.py` and `build_minimap.py` as below, and copy the changed `ma
 | 1–8, mouse wheel | pick a hotbar slot (while flying, 1–3 still set fly speed) |
 | Left click | use what's in hand (`scripts/viewmodel.gd`): punch (bare fists, both raised); smash with the hammerstone (lifted high, brought down); swing the hafted hammerstone wide from the side; dig with the digging stick; quick cuts with the torch, sticks and saplings; thrust the pike (two hands; hold the click for a power thrust, the bar under the crosshair fills); throw the throwing spear (hold to throw harder; walk over and press E to take it back, a white mark shows it on the minimap; it can break into 2 sticks); place a camp piece; fill the gourd at water or drink from it (brought to your mouth) |
 | Right mouse (hold) | block: bare fists (both come up), the torch, the hafted hammerstone, the pike |
-| C | crouch: lower and slower, and animals notice you at half range |
+| C | crouch: lower and slower; animals notice you at 0.35 (still) to 0.5 (moving), less again in grass |
+| Space at a ledge / wall | pull up over a ledge to 2.15 m; at a taller face, grab on and climb (W up, A/D sideways, Space lets go; uses stamina; 5 m at most on Map v2) |
+| In deep water | swim (look down to dive, Space up, C down, Shift fast); 14 s of breath under water; push into a bank to climb out |
 | F7 | debug: draw every animal's hit zones |
 | H | swap the torch to the other hand |
 | E | pick up the stick, stone, reeds, bark, sapling or chert you're looking at (aim at it or just next to it; the prompt shows when it's in reach, about 3.5 m); drink with your hands at a stream, spring or swamp; sleep on a placed bedroll or lie down in a placed tent (saves, and you wake there; a bedroll laid inside the tent is the best night's sleep) |

@@ -31,7 +31,17 @@ const STAMINA_REGEN := 25.0                      # per second
 var slots: Array = []          # each: {} or {"id": String, "n": int, "charges": int (gourds)}
 var active := 0                # hotbar slot in hand
 var equip := {}                # slot name -> item id
-var region_cold := 0.0         # the region's cold rating (regions.gd); Map v3's warmth ladder
+var region_cold := 0.0
+# Cold and the warmth ladder (systems design 10aa60c, cold-and-warmth.md): comfort = warmth - cold drives a hidden
+# 0-100 body heat; its state slows stamina, stops healing, slows you, and in the end hurts.
+const COLD_ON := true
+static var COLD: Dictionary = Items._load_json("res://spec/v3_cold.json").get("cold", {})
+var body_heat := 100.0
+var warmth_now := 0.0          # your warmth this tick (clothing, fire, torch, tent, wet)
+var comfort := 0.0
+var cold_state := "fine"
+var wet_t := 0.0               # seconds of "wet" left (swimming; 3 min after)
+var by_fire := false         # the region's cold rating (regions.gd); Map v3's warmth ladder
 var act := 0                   # the act of the region you're in (Map v3: 1 coast .. 5 the north; 0 = no acts on this map)
 var acts := {}                 # act number -> true once reached (each act's start point unlocks)
 var health := MAX_HEALTH
@@ -54,6 +64,9 @@ func _init() -> void:
 
 
 func new_game() -> void:
+	body_heat = 100.0
+	wet_t = 0.0
+	cold_state = "fine"
 	slots = []
 	for i in NSLOTS:
 		slots.append({})
@@ -272,6 +285,49 @@ func drink(amount: float) -> void:
 	thirst = minf(MAX_THIRST, thirst + amount)
 
 
+## Max stamina: 30% less while Cold or worse.
+func max_stamina() -> float:
+	return MAX_STAMINA * (0.7 if cold_state in ["cold", "freezing", "hypothermia"] else 1.0)
+
+
+func move_mult() -> float:
+	return 0.9 if cold_state in ["cold", "freezing", "hypothermia"] else 1.0
+
+
+func can_sprint() -> bool:
+	return not cold_state in ["freezing", "hypothermia"]
+
+
+## One tick of the cold system: `w` your warmth, `c` the place's cold.
+func tick_cold(delta: float, w: float, c: float, near_fire: bool) -> void:
+	if not COLD_ON:
+		return
+	wet_t = maxf(0.0, wet_t - delta)
+	warmth_now = w
+	by_fire = near_fire
+	comfort = w - c
+	var bh: Dictionary = COLD.get("body_heat", {})
+	if comfort >= 0.0:
+		body_heat = minf(100.0, body_heat + float(bh.get("recover_by_fire_per_s" if near_fire else "recover_per_s", 0.5)) * delta)
+	else:
+		body_heat = maxf(0.0, body_heat - float(bh.get("drain_per_s_per_comfort", 0.02)) * -comfort * delta)
+	var st := "fine"
+	if body_heat <= 0.0:
+		st = "hypothermia"
+	elif body_heat < 25.0:
+		st = "freezing"
+	elif body_heat < 50.0:
+		st = "cold"
+	elif body_heat < 75.0:
+		st = "chilled"
+	cold_state = st
+	if st == "freezing":
+		health = maxf(0.0, health - 0.5 * delta)
+	elif st == "hypothermia":
+		health = maxf(0.0, health - 1.0 * delta)
+	stamina = minf(stamina, max_stamina())
+
+
 func clothing_warmth() -> float:
 	var w := 0.0
 	for k in equip:
@@ -283,12 +339,12 @@ func tick(delta: float, shelter_warmth: float, altitude: float) -> void:
 	if _stam_t > 0.0:
 		_stam_t -= delta
 	else:
-		stamina = minf(MAX_STAMINA, stamina + STAMINA_REGEN * delta)
+		stamina = minf(max_stamina(), stamina + STAMINA_REGEN * delta * (0.8 if cold_state in ["chilled", "cold", "freezing", "hypothermia"] else 1.0))
 	play_time += delta
 	thirst = maxf(0.0, thirst - THIRST_PER_SEC * delta)
 	if thirst <= 0.0:
 		health = maxf(0.0, health - 0.5 * delta)   # parched: slow harm
-	elif thirst > 50.0 and health < MAX_HEALTH:
+	elif thirst > 50.0 and health < MAX_HEALTH and not cold_state in ["cold", "freezing", "hypothermia"]:
 		health = minf(MAX_HEALTH, health + 0.15 * delta)  # slowly heal when watered
 	if COLD_ENABLED:
 		# Colder with height (the plateau) and at night; clothing and shelter push back.
@@ -326,7 +382,7 @@ func say(text: String, color: Color = Color(0.95, 0.92, 0.85)) -> void:
 func save_game(player_pos: Vector3, yaw: float) -> void:
 	var d := {"version": SAVE_VERSION, "slots": slots, "active": active, "equip": equip, "health": health,
 		"stamina": stamina, "thirst": thirst, "warmth": warmth, "placed": placed, "picked": picked.keys(),
-		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "gather": gather, "act": act, "acts": acts.keys(), "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
+		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "gather": gather, "act": act, "acts": acts.keys(), "body_heat": body_heat, "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
@@ -364,6 +420,7 @@ func load_game() -> Dictionary:
 	bed = d.get("bed", [])
 	play_time = float(d.get("play_time", 0.0))
 	act = int(d.get("act", 0))
+	body_heat = float(d.get("body_heat", 100.0))
 	acts = {}
 	for k in d.get("acts", []):
 		acts[int(k)] = true

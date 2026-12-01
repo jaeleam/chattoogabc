@@ -9,12 +9,14 @@ extends Node
 ## one act, no extra cold.
 
 signal entered(region: Dictionary)
+signal cold_warning(cold: float, warmth: float)
 
 var player: Node3D
 var places: Places
 var _regions: Array = []
 var _cur := ""
 var _t := 0.0
+var _warned := false
 
 
 func setup(map_name: String, p: Node3D, pl: Places) -> void:
@@ -46,8 +48,20 @@ func at(pos: Vector3) -> Dictionary:
 	if _regions.is_empty() and places:
 		var nm := places.area_at(pos)
 		if nm != "":
-			return {"id": nm, "name": nm, "act": 0, "danger": 0, "cold": 0.0}
+			return {"id": nm, "name": nm, "act": 0, "danger": 0, "cold": _v2_cold(nm)}
 	return {}
+
+
+## Map v2's cold ratings (systems design's cold spec, by day): valley 10, plateau 20, Taylor's crest 15.
+func _v2_cold(area: String) -> float:
+	var v2: Dictionary = GS.COLD.get("v2", {})
+	var a := area.to_lower()
+	var key := "valley"
+	if "plateau" in a:
+		key = "plateau"
+	elif "taylor" in a and "crest" in a:
+		key = "taylors_crest"
+	return float((v2.get(key, [10, 20]) as Array)[0])
 
 
 func danger_at(pos: Vector3) -> int:
@@ -71,6 +85,12 @@ func _process(delta: float) -> void:
 	var r := at(player.global_position)
 	var id := String(r.get("id", ""))
 	GS.region_cold = float(r.get("cold", 0.0))
+	if id != _cur:
+		_warned = false
+	if not _warned and GS.COLD_ON and GS.comfort < 0.0 and id != "":
+		# The first time it's colder than you're dressed for in a region (spec: 5 s).
+		_warned = true
+		cold_warning.emit(GS.region_cold, GS.warmth_now)
 	if id == _cur or id == "":
 		return
 	var first := _cur == ""

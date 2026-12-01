@@ -21,7 +21,14 @@ var guard_broken := 0.0          # Driftwright: 1.2 s at 60% speed, no blocking
 var shake := 0.0
 # Swimming, breath, step-up and mantling: Iron & Gold's player.gd (try_step_up, free_at, swim, climb's pull-up),
 # ready for Map v3's coast, swamp and river.
-const STEP_H := 0.5
+const STEP_H := 0.55
+const MANTLE_MAX := 2.15
+const CLIMB_UP := 2.0
+const CLIMB_SIDE := 1.5
+var climbing := false
+var _climb_n := Vector3.ZERO
+var _climb_from := 0.0
+const CLIMB_MAX := 5.0            # Map v2 keeps the escarpment sealed: faces climb 5 m at most (the ways up stay the ways up)
 const SWIM := 2.6
 const SWIM_FAST := 3.8
 const BREATH_MAX := 14.0
@@ -138,12 +145,13 @@ func _physics_process(delta: float) -> void:
 	var dir := (transform.basis * Vector3(input.x, 0, input.y))
 	dir.y = 0
 	dir = dir.normalized()
-	var sprinting := Input.is_action_pressed("sprint") and input.length() > 0.1 and not GS.ui_open
+	var sprinting := Input.is_action_pressed("sprint") and input.length() > 0.1 and not GS.ui_open and GS.can_sprint()
 	if sprinting and not flying and not hovering:
 		sprinting = GS.stamina > 1.0
 		if sprinting:
 			GS.drain_stamina(SPRINT_STAMINA, delta)
 	var speed := sprint_speed if sprinting else (walk_speed if Input.is_action_pressed("walk_slow") else jog_speed)
+	speed *= GS.move_mult()
 	if crouching and not flying and not hovering:
 		speed = minf(speed, walk_speed * 0.9)
 		sprinting = false
@@ -179,6 +187,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if mantling:
 		return
+	if climbing:
+		_climb(input, delta)
+		_keep_in_bounds()
+		return
 	if not hovering and _water(input, delta):
 		_keep_in_bounds()
 		return
@@ -191,6 +203,8 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor():
 			velocity.y -= _gravity * delta
 		if Input.is_action_just_pressed("jump") and down <= 0.0 and _try_mantle():
+			return
+		if Input.is_action_just_pressed("jump") and down <= 0.0 and _try_grab():
 			return
 		if Input.is_action_just_pressed("jump") and is_on_floor() and down <= 0.0:
 			velocity.y = jump_velocity
@@ -353,6 +367,8 @@ func _water(input: Vector2, delta: float) -> bool:
 					GS.say("No air! Up to the surface!", Color(0.55, 0.75, 0.95))
 	else:
 		breath = minf(BREATH_MAX, breath + delta * 5.0)
+	if swimming:
+		GS.wet_t = float(GS.COLD.get("warmth_sources", {}).get("wet_after_min", 3)) * 60.0
 	if not swimming:
 		return false
 	var look := -camera.global_transform.basis.z
@@ -413,7 +429,7 @@ func _try_step_up(delta: float) -> void:
 
 ## Space at a ledge up to `reach` high (chest height on land): pull yourself up over it, if there's room to
 ## stand on top (Iron & Gold's free_at check, so a bad ledge never puts you in the rock).
-func _try_mantle(reach := 1.6, min_top := -INF) -> bool:
+func _try_mantle(reach := MANTLE_MAX, min_top := -INF) -> bool:
 	var fwd := -transform.basis.z
 	fwd.y = 0
 	fwd = fwd.normalized()
@@ -459,4 +475,75 @@ func _free_at(p: Vector3) -> bool:
 	q.transform = Transform3D(Basis.IDENTITY, p + cs.position + Vector3(0, 0.3, 0))
 	q.collision_mask = 1
 	q.exclude = [get_rid()]
-	return get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()
+	if not get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty():
+		return false
+	return p.y >= ground_height(p) - 0.15        # never under the Terrain3D surface
+
+
+## Space at a steep face too tall to mantle: grab on and climb (Iron & Gold's climb(): W up 2 m/s, A/D sideways
+## 1.5 m/s, 9 stamina/s moving and 3.5 hanging; Space jumps off; out of stamina, your grip goes).
+func _wall_hit(dir: Vector3, h: float) -> Dictionary:
+	var a := global_position + Vector3(0, h, 0)
+	var q := PhysicsRayQueryParameters3D.create(a, a + dir * 0.8, 1)
+	q.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(q)
+
+
+func _try_grab() -> bool:
+	if GS.stamina < 6.0 or swimming:
+		return false
+	var fwd := -transform.basis.z
+	fwd.y = 0
+	var r := _wall_hit(fwd.normalized(), 1.05)
+	if r.is_empty() or (r.normal as Vector3).y > 0.6:
+		return false
+	var c: Object = r.collider
+	if c and c.has_meta("scatter"):
+		var cs := (c as Node).get_child(int(r.shape)) as CollisionShape3D if int(r.shape) < (c as Node).get_child_count() else null
+		if cs and cs.shape is CylinderShape3D and (cs.shape as CylinderShape3D).radius < 1.0:
+			return false          # tree trunks aren't climbed
+	climbing = true
+	_climb_from = global_position.y
+	_climb_n = r.normal
+	velocity = Vector3.ZERO
+	return true
+
+
+func _climb(input: Vector2, delta: float) -> void:
+	var into := -Vector3(_climb_n.x, 0, _climb_n.z).normalized()
+	var chest := _wall_hit(into, 1.05)
+	var knee := _wall_hit(into, 0.35)
+	var head := _wall_hit(into, 1.6)
+	if chest.is_empty() and head.is_empty():
+		# Over the top: pull up if there's a lip, otherwise let go.
+		climbing = false
+		if not knee.is_empty():
+			_try_mantle(1.2)
+		return
+	var hit: Dictionary = chest if not chest.is_empty() else head
+	if Input.is_action_just_pressed("jump"):
+		climbing = false
+		velocity = Vector3(_climb_n.x, 0, _climb_n.z).normalized() * 3.5 + Vector3(0, 3.5, 0)
+		GS.spend_stamina(6.0)
+		return
+	if is_on_floor() and input.y > 0.3:
+		climbing = false
+		return
+	_climb_n = _climb_n.lerp(hit.normal, minf(1.0, 10.0 * delta)).normalized()
+	var up_t := (Vector3.UP - _climb_n * Vector3.UP.dot(_climb_n)).normalized()
+	var side := _climb_n.cross(Vector3.UP).normalized()
+	var mv := up_t * (-input.y) * CLIMB_UP + side * (-input.x) * CLIMB_SIDE
+	if GS.ui_open:
+		mv = Vector3.ZERO
+	if mv.y > 0.0 and global_position.y - _climb_from > CLIMB_MAX:
+		mv.y = 0.0
+		if Time.get_ticks_msec() % 2000 < 20:
+			GS.say("Too sheer to climb higher.", Color(0.85, 0.85, 0.8))
+	velocity = mv - _climb_n * 0.6
+	GS.drain_stamina(9.0 if mv.length() > 0.1 else 3.5, delta)
+	if GS.stamina <= 0.0:
+		climbing = false
+		GS.say("Your grip goes.", Color(1, 0.5, 0.4))
+		return
+	move_and_slide()
+	_fall_peak = global_position.y

@@ -199,6 +199,14 @@ func _use() -> void:
 				else:
 					GS.say("Click on a fire pit to light it. Light torches at a lit fire.", Color(0.85, 0.85, 0.8))
 				return
+			if vm and s.id == "throwing_spear":
+				# Rev 3: an animal within 1.6 m under the crosshair gets a jab instead of a throw.
+				var jh := _look_hit(float(Items.HUNT.get("throwing_spear", {}).get("jab", {}).get("reach_m", 1.6)) + 0.75, 16)
+				if not jh.is_empty() and jh.collider.has_meta("animal"):
+					if vm.jab():
+						Sfx.play("swing", -6.0, 1.1)
+						_swing_landed(s.id, "jab")
+					return
 			if vm:
 				var kind := vm.press()
 				if kind != "":
@@ -228,7 +236,7 @@ func _swing_landed(held: String, kind: String) -> void:
 	var reach := float(stats.get("reach_m", 1.2)) + 0.75      # from the eye
 	if held == "":
 		reach = 1.6
-	var wait := {"fist": 0.12, "sword": 0.18, "spear": 0.2, "spear_power": 0.1}.get(kind, 0.3) as float
+	var wait := {"fist": 0.12, "sword": 0.18, "spear": 0.2, "spear_power": 0.1, "jab": 0.18}.get(kind, 0.3) as float
 	await get_tree().create_timer(wait).timeout
 	var hit := _look_hit(reach, 1 | PICKUP_LAYER | 16)
 	if not hit.is_empty() and hit.collider.has_meta("animal"):
@@ -241,6 +249,8 @@ func _swing_landed(held: String, kind: String) -> void:
 				dmg = float(ht.get("power_thrust", {}).get("damage", 24))
 			elif held == "":
 				dmg = 3.0
+			elif kind == "jab":
+				dmg = float(Items.HUNT.get("throwing_spear", {}).get("jab", {}).get("damage", 6))
 			var r: Dictionary = hunt.hit_animal(hit.collider, held if held != "" else "fists", hit.position, dmg, player.camera.global_position)
 			if not r.is_empty():
 				# Driftwright's MELEE_FEEL: [shake, hitstop s] per blow (sword / axe / hammer rows).
@@ -317,7 +327,7 @@ func _interact() -> void:
 			# A thrown spear lying where it landed (or its two broken halves).
 			var what: String = c.get_meta("thrown")
 			var id2 := "stick" if what == "broken" else "throwing_spear"
-			var n2 := 2 if what == "broken" else 1
+			var n2 := int(Thrown.spec().get("broken_leaves", {}).get("stick", 1)) if what == "broken" else 1
 			if GS.add_item(id2, n2) == 0:
 				GS.picked_up(id2, n2)
 				Thrown.marks.erase(c)
@@ -368,6 +378,10 @@ func _use_camp(c: Object) -> void:
 		return
 	var it := Items.get_item(id)
 	var at: Vector3 = (c as Node3D).global_position
+	if (it.get("sleep", false) or id == "fibre_tent") and GS.COLD_ON and GS.comfort < 0.0 \
+			and not (_camp_near(at, "fibre_tent", 1.8) or id == "fibre_tent") :
+		GS.say("Too cold to sleep. Get warm first (a fire, or the tent with a fire close by).", Color(0.7, 0.85, 1.0))
+		return
 	if it.get("sleep", false) or id == "fibre_tent":
 		# Sleep on a bedroll, or lie down in a tent; a bedroll laid inside a tent is the best night.
 		var tent := id == "fibre_tent" or _camp_near(at, "fibre_tent", 1.8)
@@ -681,6 +695,27 @@ func _tick_fires(delta: float) -> void:
 
 
 ## Warmth from camp pieces near a point (for the cold system, when it's on).
+## Your warmth now (cold spec): clothing, a lit fire pit within 4 m (+25), a lit torch in hand (+5), inside a
+## tent (its warmth), wet (-15 while swimming and 3 min after). Returns [warmth, near a fire].
+func warmth_at(p: Vector3) -> Array:
+	var src: Dictionary = GS.COLD.get("warmth_sources", {})
+	var w := GS.clothing_warmth()
+	var fire := false
+	for d in GS.placed:
+		var dp := Vector3(d.pos[0], d.pos[1], d.pos[2])
+		if d.id == "fire_pit" and d.get("lit", false) and p.distance_to(dp) < float(src.get("fire_pit", {}).get("within_m", 4)):
+			fire = true
+		elif d.id == "fibre_tent" and p.distance_to(dp) < 2.0:
+			w += float(Items.get_item("fibre_tent").get("warmth", 15.0))
+	if fire:
+		w += float(src.get("fire_pit", {}).get("warmth", 25))
+	if bool(GS.active_slot().get("lit", false)):
+		w += float(src.get("torch_in_hand", 5))
+	if GS.wet_t > 0.0:
+		w += float(src.get("wet", -15))
+	return [w, fire]
+
+
 func shelter_warmth(p: Vector3) -> float:
 	var w := 0.0
 	for d in GS.placed:

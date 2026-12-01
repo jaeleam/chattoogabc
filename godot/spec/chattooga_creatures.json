@@ -32,8 +32,65 @@
   },
   "max_staged_distance_by_sight_class": {
    "open": 140,
-   "semi": 100,
-   "closed": 60
+   "semi": 60,
+   "closed": 40
+  },
+  "balance_fixes_nov30": {
+   "why": "Joe's playtest: valley 1 sighting in 10 min, plateau 11 with dire wolves killing him",
+   "director_tries": "12 placement tries, not 6; try anchors and grass_openings cells inside the cone first",
+   "three_rays": "a spot is visible if any of 3 rays (head, chest, rump) is clear, for placement and for counting sightings; the build checks the chest only, which tree trunks near the player block",
+   "crossing_check": "before staging a crossing, check that the crossing point 40-60 m ahead is visible; try the other side if not",
+   "working_flush": "while the player stays within 60 m of one spot for 60 s (gathering, crafting, building), roll a flush or a visible small-game spawn as if 45 m had been walked",
+   "predator_cap_ambient": "the region's predator share applies to ambient spawns too, not only staged ones: at most 1 predator group within 400 m of the player in danger 2-3 regions, 2 in danger 4",
+   "dusk_species_daytime": "until day and night exist, dusk/night species count x0.6 (night-only x0.35)"
+  },
+  "threat_phases": {
+   "note": "agreed with systems design's opening (b4369c4). The opening rules end at 35 min or the first sleep, whichever is later",
+   "phases": [
+    {
+     "name": "calm",
+     "play_min": [
+      0,
+      25
+     ],
+     "rules": "no predators staged or spawned anywhere (systems design asked for none within 1,200 m; none at all is simpler and stricter). The director stages prey only and nudges after 60 s. Predators show only as signs: a fresh deer kill with tracks at a bone scatter, a gray fox on a ledge"
+    },
+    {
+     "name": "first wolves",
+     "play_min": [
+      25,
+      35
+     ],
+     "rules": "the staged gentle pair (opening, minute 25-35). Nothing else predatory"
+    },
+    {
+     "name": "introduction",
+     "play_min": [
+      35,
+      60
+     ],
+     "rules": "starts at 35 min or the first sleep, whichever is later. Predator spawns x0.5, at most 1 predator group near the player, no jaguar, no short-faced bear. Predators don't start a fight unless the player is under 40 health, sprinting away within 40 m of them, carrying fresh meat, or hits one"
+    },
+    {
+     "name": "wild",
+     "play_min": [
+      60,
+      null
+     ],
+     "rules": "the full behaviour rules with the attack tuning. Standing limits all game: dire wolf packs of 2-3 within 2 km of the Great Beech (4-8 only beyond); no jaguar ambush within 1 km of the spawn"
+    }
+   ],
+   "first_hour_valley": "for the first 60 min no dire wolf pack of 4+ and no short-faced bear in the Inner Valley, Ridge & Valley or Summerville Bottoms (regions 3-5): plateau, bluffs and far edges only",
+   "forced_crossings": "prey only, always"
+  },
+  "predator_attack_tuning": {
+   "telegraph": "every attack (except the jaguar's ambush) is preceded by at least 3 s of warning, a sound and a visible tell: wolves growl and bluff-rush (stopping 4-6 m short), bears huff and rear, peccaries clack, the jaguar lashes its tail and snarls when spotted, mastodons trumpet, the sloth rears",
+   "attacker_cap": "at most 2 pack members bite at once; the rest circle at 8-12 m",
+   "standing_your_ground": "facing a pack with a weapon raised, a lit torch, or within 12 m of a lit fire: they hold at 8-12 m and don't close",
+   "break_off": "a pack backs off 60 m when one wolf takes 20+ damage in one hit or drops under 50%, and comes back at most once",
+   "daytime": "until day and night exist (and by day once they do), dire wolves don't start an attack on a player over 50% health unless provoked or at a carcass or carrying fresh meat",
+   "plateau": "the plateau's dire wolf boost is x1.0 until the wild phase (was x1.5)",
+   "first_wolves": "the opening pair (minute 25-35): two dire wolves, scaled to 0.85 (young), with gray-wolf rules (gray wolves aren't built; Joe said no stand-in models, and these are dire wolves). A howl from their side 20-40 s before they show. They show in the open, crossing broadside 60-90 m off, never behind the player: at 150-200 m a dire wolf is about 5 px tall and doesn't read. They follow at 40-60 m and leave if the player holds a lit torch or stays within 12 m of fire. They come in only if the player is under 40 health, sprints away within 40 m of them, carries fresh meat, or hits one; then one at a time, with a 3 s growl first, and both leave once one is hurt"
   },
   "ambient": {
    "ring_m": [
@@ -63,7 +120,7 @@
    "hub_applies_to": "the ambient layer only; the director ignores hubs and places by the player's heading",
    "cap_per_spring": "at most 2 groups within 250 m of a spring (its resident plus one), and only one of them a large herd (elk or mastodons)",
    "paired_springs": "springs closer than 800 m share one hub and one cap: Gamble + Hair (621 m) and Blowing + Beech (627 m). One resident between them, at one spring at dawn and the other at dusk",
-   "residents": "one resident group per hub, 6 in all: Blowing/Beech (deer; no herd or mastodons in the first 20 minutes, safe start), Gamble/Hair (elk), Hemphill (deer), Knox (mastodon family: lick 350 m away), Perennial (deer or elk), Marble (elk). A player who goes back finds animals there",
+   "residents": "one resident group per hub, 6 in all: Blowing/Beech (deer; from 10 min a mastodon family at the Blowing Spring lick, 740 m from the spawn, as the opening's 'giants on the horizon'; no other herd here in the first 20 min), Gamble/Hair (elk), Hemphill (deer), Knox (mastodon family: lick 350 m away), Perennial (deer or elk), Marble (elk). A player who goes back finds animals there",
    "drink_anywhere": "drinking also uses any stream, ford (8 now) or slough within 150 m, so animals aren't pulled to the 8 springs to drink",
    "anchor_one_group": "each anchor (spring, ford, lick, grazing ground, den) hosts one group at a time; a second spawn snaps to the next-nearest anchor or stays where it rolled",
    "start_spring": "Beech Spring keeps the safe-start rule: prey only for the first 20 minutes",
@@ -188,7 +245,7 @@
    "apex_species": [
     "short_faced_bear"
    ],
-   "no_apex_before_play_s": 600,
+   "no_apex_before_play_s": 3600,
    "safe_start": "keep map-data's rule: no predators within 700 m of the spawn for the first 20 minutes",
    "near_camps": "no predator spawns within 300 m of a people camp (chattooga_camps.json)",
    "crest_multiplier": {
@@ -203,8 +260,13 @@
     "walk": 1.0,
     "jog": 1.6,
     "sprint": 2.2,
-    "crouch_if_added": 0.5
+    "crouch_still": 0.35,
+    "crouch_walk": 0.5
    },
+   "crouch_cover": "crouched in tall grass, sedge, canebrake or brush (grass cards, canebrake POIs, deadfall), notice range x0.7 more",
+   "crouch_examples": "a grazing doe (alert 60 m) notices a walking player at 60 m in beech forest; crouch-walking 30 m; crouch-walking through grass cover 21 m: inside throwing range (15-20 m) only by crouching through cover",
+   "crouch_predators": "crouch cuts predators' notice range the same way (a dire wolf's 100 m becomes 50 m)",
+   "throw_noise": "a throw makes no noise of its own; where it lands does. A spear or stone landing within 10 m of an animal alerts it and its group (stones on rock: 15 m). A hit alerts the target's group at once",
    "sight_multiplier_by_class": {
     "open": 1.3,
     "semi": 1.0,
@@ -308,6 +370,7 @@
    "note": "a crest highway: few predators, deer and turkey along the top"
   }
  },
+ "accel_note": "Flee and charge acceleration: run speed ramps linearly from 0 to top speed over accel_s (systems design's ask, fe99cb9). A deer bolting at 20 m covers about 9 m in the ~1.05 s a full throw (28 m/s) takes to reach it, so it's about 29 m off when the spear lands. Small game (cottontail 0.3 s, turkey 0.4 s, pigeons) stays hard to hit once it bolts, on purpose. The armadillo's 0.3 s starts after its 0.5 s startle jump. Big animals are slow to get going (elk 0.8 s, mastodon 1.5 s), which also gives a player a moment to dodge a charge. Applies from a standstill or a walk; an animal already running keeps its speed",
  "clip_info": {
   "idle": "loop; standing, breathing, ear and tail flicks",
   "walk": "loop, in place; authored at the species' walk speed",
@@ -409,6 +472,445 @@
   },
   {
    "wave": 4,
+   "species": "tapir",
+   "why": "once built"
+  }
+ ],
+ "opening_first_30_min": [
+  {
+   "min": "0-1",
+   "player": "spawns at the Great Beech facing west",
+   "animals": "A turkey flock (4-6) scratches beech mast 35-45 m off: life in view from the first second"
+  },
+  {
+   "min": "1-2",
+   "player": "walks to Beech Spring (systems design's first goal)",
+   "animals": "Staged: a doe and a young deer (a doe scaled 0.6 until art makes a fawn) drinking at Beech Spring, unaware, 50-65 m off as the player arrives (a doe is 16 px tall at about 66 m, the readable limit; systems design's 60-80 m is too far at the far end). They lift their heads, stare, stamp and trot into the beech"
+  },
+  {
+   "min": "2-13",
+   "player": "water, gathering, tools, fire",
+   "animals": "Prey-only director nudging at 60 s; working flushes while the player gathers; a pigeon flyover at about 3 min"
+  },
+  {
+   "min": "10-20",
+   "player": "",
+   "animals": "A mastodon family at the Blowing Spring lick, about 740 m north, seen from rising ground: a reason to look past the valley (for systems design to point at if it wants)"
+  },
+  {
+   "min": "16-20",
+   "player": "two throwing spears made at the fire; goal: hunt something small",
+   "animals": "Staged flush, if the player hasn't hunted yet: a cottontail (or turkey) bolts 15-25 m ahead within 150 m of the fire. If it gets away, another within 2 min, up to 3"
+  },
+  {
+   "min": "~20-25",
+   "player": "",
+   "animals": "Predator signs only: a fresh deer kill with wolf tracks at a bone scatter on the route out; a gray fox watching from a ledge"
+  },
+  {
+   "min": "25-35",
+   "player": "first danger, readable",
+   "animals": "The gentle wolf pair: two young dire wolves with gray-wolf rules. A howl 20-40 s first, then they cross open ground broadside 60-90 m off, follow at 40-60 m, and leave at a torch or fire. They come in only if the player is weak (under 40), sprints away from them, carries fresh meat or hits one: one at a time, with a 3 s growl"
+  },
+  {
+   "min": "35-60",
+   "player": "",
+   "animals": "Introduction phase (from 35 min or the first sleep, whichever is later): predators x0.5, one group at most, no jaguar or short-faced bear"
+  },
+  {
+   "min": "60+",
+   "player": "",
+   "animals": "The wild phase: full rules. Packs stay 2-3 within 2 km of the Great Beech; the valley floor gets packs of 4+ and the short-faced bear only after the first hour"
+  }
+ ],
+ "combat_clips": {
+  "white_tailed_deer": [
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.4 s flinch and sidestep"
+   },
+   {
+    "clip": "hit_vital",
+    "kind": "react",
+    "what": "0.6 s: the 'mule kick' (hind legs kick up, then it bolts); tells the player it was a heart or lung hit"
+   },
+   {
+    "clip": "limp_walk / limp_run",
+    "kind": "loop",
+    "what": "for leg hits (x0.6 speed for life)"
+   },
+   {
+    "clip": "attack_antler",
+    "kind": "attack",
+    "what": "buck only: 1.2 s head-down lunge, hit at 0.7, reach 1.8"
+   }
+  ],
+  "elk": [
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.5 s flinch"
+   },
+   {
+    "clip": "hit_vital",
+    "kind": "react",
+    "what": "0.6 s hunch and stagger"
+   },
+   {
+    "clip": "limp_walk / limp_run",
+    "kind": "loop",
+    "what": "leg hits"
+   },
+   {
+    "clip": "display_bugle",
+    "kind": "warning",
+    "what": "bull: 2.5 s bugle and antler thrash before a charge"
+   },
+   {
+    "clip": "attack_antler",
+    "kind": "attack",
+    "what": "bull: 1.4 s charge-and-hook, hit at 0.8, reach 2.2"
+   }
+  ],
+  "mastodon": [
+   {
+    "clip": "display_trumpet",
+    "kind": "warning",
+    "what": "2.0 s: ears out, trunk up, head shake"
+   },
+   {
+    "clip": "attack_tusk",
+    "kind": "attack",
+    "what": "1.6 s tusk sweep, hit at 0.9, reach 3.5, knocks the player down"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.6 s head toss"
+   }
+  ],
+  "flat_headed_peccary": [
+   {
+    "clip": "bluff_charge",
+    "kind": "warning",
+    "what": "1.0 s rush that stops short, teeth clacking"
+   },
+   {
+    "clip": "attack_bite",
+    "kind": "attack",
+    "what": "0.6 s lunge and bite, hit at 0.3, reach 1.0"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.4 s squeal and flinch"
+   }
+  ],
+  "ground_sloth": [
+   {
+    "clip": "rear_up",
+    "kind": "warning",
+    "what": "2.0 s onto its hind legs, claws spread (holds as a loop)"
+   },
+   {
+    "clip": "attack_swipe",
+    "kind": "attack",
+    "what": "from upright: 1.2 s claw swipe, hit at 0.7, reach 2.5"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.6 s"
+   }
+  ],
+  "giant_beaver": [
+   {
+    "clip": "attack_bite",
+    "kind": "attack",
+    "what": "0.7 s, hit at 0.35, reach 0.8"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.4 s"
+   }
+  ],
+  "dire_wolf": [
+   {
+    "clip": "growl",
+    "kind": "warning",
+    "what": "1.5 s loop: head low, hackles up, lips back"
+   },
+   {
+    "clip": "bluff_rush",
+    "kind": "warning",
+    "what": "1.0 s rush that stops 4-6 m short"
+   },
+   {
+    "clip": "attack_bite",
+    "kind": "attack",
+    "what": "0.6 s lunge and bite, hit at 0.3, reach 1.6"
+   },
+   {
+    "clip": "attack_leap",
+    "kind": "attack",
+    "what": "1.0 s leap that opens a fight, hit at 0.55, reach 4"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.4 s yelp and flinch"
+   },
+   {
+    "clip": "hit_heavy",
+    "kind": "react",
+    "what": "0.8 s stagger back; plays when the pack breaks off"
+   },
+   {
+    "clip": "circle",
+    "kind": "loop",
+    "what": "trot sideways around the player at 8-12 m"
+   }
+  ],
+  "gray_fox": [
+   {
+    "clip": "attack_bite",
+    "kind": "attack",
+    "what": "0.5 s, hit at 0.25, reach 0.6"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.3 s"
+   }
+  ],
+  "jaguar": [
+   {
+    "clip": "snarl",
+    "kind": "warning",
+    "what": "1.0 s when the player spots it; then it slinks off or charges"
+   },
+   {
+    "clip": "pounce",
+    "kind": "attack",
+    "what": "1.0 s leap from up to 12 m, hit at 0.6, knocks the player down"
+   },
+   {
+    "clip": "bite_hold",
+    "kind": "loop",
+    "what": "on the downed player, 15 damage every 1.5 s"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.5 s; any hit breaks the hold"
+   }
+  ],
+  "short_faced_bear": [
+   {
+    "clip": "rear_roar",
+    "kind": "warning",
+    "what": "2.0 s standing roar"
+   },
+   {
+    "clip": "bluff_charge",
+    "kind": "warning",
+    "what": "1.5 s charge that stops 5 m short"
+   },
+   {
+    "clip": "attack_swipe",
+    "kind": "attack",
+    "what": "1.0 s, hit at 0.5, reach 2.2"
+   },
+   {
+    "clip": "attack_bite",
+    "kind": "attack",
+    "what": "1.2 s, hit at 0.7, reach 1.8"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.6 s"
+   },
+   {
+    "clip": "hit_heavy",
+    "kind": "react",
+    "what": "1.0 s rears back"
+   }
+  ],
+  "black_bear": [
+   {
+    "clip": "bluff_charge",
+    "kind": "warning",
+    "what": "1.2 s charge with a jaw pop, stops 5 m short"
+   },
+   {
+    "clip": "attack_swipe",
+    "kind": "attack",
+    "what": "0.9 s, hit at 0.45, reach 1.8"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.5 s"
+   }
+  ],
+  "wolf": [
+   {
+    "clip": "growl",
+    "kind": "warning",
+    "what": "as the dire wolf"
+   },
+   {
+    "clip": "attack_bite",
+    "kind": "attack",
+    "what": "0.6 s, hit at 0.3, reach 1.4"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.4 s"
+   },
+   {
+    "clip": "circle",
+    "kind": "loop",
+    "what": "as the dire wolf"
+   }
+  ],
+  "tapir": [
+   {
+    "clip": "attack_shove",
+    "kind": "attack",
+    "what": "0.8 s, hit at 0.4, reach 1.2"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.5 s"
+   }
+  ],
+  "caribou": [
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.4 s"
+   },
+   {
+    "clip": "limp_walk / limp_run",
+    "kind": "loop",
+    "what": "leg hits"
+   }
+  ],
+  "wild_turkey": [
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.3 s wing-flap flinch"
+   },
+   {
+    "clip": "death_flap",
+    "kind": "death",
+    "what": "1.5 s of wing flapping on the ground"
+   }
+  ],
+  "passenger_pigeon": [
+   {
+    "clip": "death",
+    "kind": "death",
+    "what": "a short tumble"
+   }
+  ],
+  "cottontail": [
+   {
+    "clip": "death_kick",
+    "kind": "death",
+    "what": "0.8 s of kicks"
+   }
+  ],
+  "beautiful_armadillo": [
+   {
+    "clip": "startle_jump",
+    "kind": "react",
+    "what": "also its hit reaction: jumps straight up"
+   },
+   {
+    "clip": "hit",
+    "kind": "react",
+    "what": "0.3 s"
+   }
+  ]
+ },
+ "combat_clip_order": [
+  {
+   "species": "dire_wolf",
+   "why": "it's what kills Joe; the warning clips are what make the danger readable"
+  },
+  {
+   "species": "white_tailed_deer",
+   "why": "the tier 1 hunt: hit, mule kick, limp"
+  },
+  {
+   "species": "flat_headed_peccary",
+   "why": "first animal that fights back"
+  },
+  {
+   "species": "cottontail",
+   "why": "the first hunt"
+  },
+  {
+   "species": "wild_turkey",
+   "why": "the first hunt"
+  },
+  {
+   "species": "elk",
+   "why": "rut bull charge"
+  },
+  {
+   "species": "mastodon",
+   "why": "readable 'don't crowd it'"
+  },
+  {
+   "species": "short_faced_bear",
+   "why": "apex, from 60 min"
+  },
+  {
+   "species": "jaguar",
+   "why": "from 45 min"
+  },
+  {
+   "species": "ground_sloth",
+   "why": ""
+  },
+  {
+   "species": "giant_beaver",
+   "why": ""
+  },
+  {
+   "species": "gray_fox",
+   "why": ""
+  },
+  {
+   "species": "beautiful_armadillo",
+   "why": ""
+  },
+  {
+   "species": "passenger_pigeon",
+   "why": ""
+  },
+  {
+   "species": "wolf",
+   "why": "once built"
+  },
+  {
+   "species": "black_bear",
+   "why": "once built"
+  },
+  {
+   "species": "caribou",
+   "why": "once built"
+  },
+  {
    "species": "tapir",
    "why": "once built"
   }
@@ -561,7 +1063,7 @@
  },
  "field_skinning": {
   "confirmed": "Yes: the hide scraper is the field skinning edge for small and medium kills",
-  "speed": "butchering a medium kill with the scraper takes x1.25 the time (25 s for a deer); the knife is x1.0",
+  "speed": "butchering a medium kill with the scraper takes x1.25 the time (10 s for a deer); the knife is x1.0. Times are systems design's 3/8/12/20 s (b4369c4), adopted",
   "large": "large needs the knife, megafauna the knife and flint axe, as systems design's table says. Systems design: please rename 'huge' to 'megafauna' to match this spec"
  },
  "small_game_candidates": [
@@ -730,7 +1232,8 @@
    "render_cap": 6,
    "speeds": {
     "walk": 1.3,
-    "run": 12.0
+    "run": 12.0,
+    "accel_s": 0.6
    },
    "alert_m": 60,
    "flee_m": 30,
@@ -820,7 +1323,7 @@
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
-    "time_s": 20,
+    "time_s": 8,
     "scent_m": 250
    },
    "anim_wave": 1
@@ -832,7 +1335,8 @@
    "render_cap": 12,
    "speeds": {
     "walk": 1.4,
-    "run": 11.0
+    "run": 11.0,
+    "accel_s": 0.8
    },
    "alert_m": 80,
    "flee_m": 45,
@@ -923,7 +1427,7 @@
    },
    "harvest": {
     "tool": "chert butchering knife; hide scraper later at camp",
-    "time_s": 35,
+    "time_s": 12,
     "scent_m": 400
    },
    "anim_wave": 1
@@ -935,7 +1439,8 @@
    "render_cap": 15,
    "speeds": {
     "walk": 1.4,
-    "run": 11.0
+    "run": 11.0,
+    "accel_s": 0.8
    },
    "alert_m": 70,
    "flee_m": 25,
@@ -1016,7 +1521,7 @@
    },
    "harvest": {
     "tool": "chert butchering knife; hide scraper later at camp",
-    "time_s": 35,
+    "time_s": 12,
     "scent_m": 400
    },
    "anim_wave": 4
@@ -1028,7 +1533,8 @@
    "render_cap": 8,
    "speeds": {
     "walk": 1.6,
-    "run": 6.5
+    "run": 6.5,
+    "accel_s": 1.5
    },
    "alert_m": 60,
    "flee_m": 0,
@@ -1117,7 +1623,7 @@
    },
    "harvest": {
     "tool": "chert knife and axe; butcher in place in stages, take what you can carry",
-    "time_s": 60,
+    "time_s": 20,
     "scent_m": 600
    },
    "anim_wave": 2
@@ -1129,7 +1635,8 @@
    "render_cap": 12,
    "speeds": {
     "walk": 1.2,
-    "run": 7.0
+    "run": 7.0,
+    "accel_s": 0.5
    },
    "alert_m": 35,
    "flee_m": 15,
@@ -1208,7 +1715,7 @@
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
-    "time_s": 20,
+    "time_s": 8,
     "scent_m": 250
    },
    "anim_wave": 2
@@ -1220,7 +1727,8 @@
    "render_cap": 2,
    "speeds": {
     "walk": 1.2,
-    "run": 6.0
+    "run": 6.0,
+    "accel_s": 0.8
    },
    "alert_m": 50,
    "flee_m": 30,
@@ -1303,7 +1811,7 @@
    },
    "harvest": {
     "tool": "chert butchering knife; hide scraper later at camp",
-    "time_s": 35,
+    "time_s": 12,
     "scent_m": 400
    },
    "anim_wave": 4
@@ -1315,7 +1823,8 @@
    "render_cap": 1,
    "speeds": {
     "walk": 0.9,
-    "run": 2.0
+    "run": 2.0,
+    "accel_s": 1.0
    },
    "alert_m": 30,
    "flee_m": 0,
@@ -1397,7 +1906,7 @@
    },
    "harvest": {
     "tool": "chert knife and axe; butcher in place in stages, take what you can carry",
-    "time_s": 60,
+    "time_s": 20,
     "scent_m": 600
    },
    "anim_wave": 3
@@ -1410,7 +1919,8 @@
    "speeds": {
     "walk": 1.0,
     "run": 3.0,
-    "swim": 2.0
+    "swim": 2.0,
+    "accel_s": 0.6
    },
    "alert_m": 40,
    "flee_m": 25,
@@ -1488,7 +1998,7 @@
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
-    "time_s": 20,
+    "time_s": 8,
     "scent_m": 250
    },
    "anim_wave": 3
@@ -1500,7 +2010,8 @@
    "render_cap": 4,
    "speeds": {
     "walk": 1.5,
-    "run": 10.0
+    "run": 10.0,
+    "accel_s": 0.5
    },
    "alert_m": 90,
    "flee_m": 0,
@@ -1513,13 +2024,13 @@
    "defend": "",
    "attack": {
     "damage": 8,
-    "cooldown_s": 1.5,
-    "who": "only with 3+ wolves and the player under 40% health, or at a carcass at night"
+    "cooldown_s": 2.0,
+    "who": "only with 3+ wolves and the player under 40% health, or at a carcass at night; at most 2 bite at once"
    },
    "hp": {
     "any": 45
    },
-   "fire": "keeps 10 m from a lit torch and 15 m from a campfire",
+   "fire": "keeps 12 m from a lit torch or a lit fire",
    "bedded": "",
    "anchors": [
     "den",
@@ -1577,7 +2088,7 @@
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
-    "time_s": 20,
+    "time_s": 8,
     "scent_m": 250
    },
    "anim_wave": 4
@@ -1589,7 +2100,8 @@
    "render_cap": 8,
    "speeds": {
     "walk": 1.5,
-    "run": 9.0
+    "run": 9.0,
+    "accel_s": 0.5
    },
    "alert_m": 100,
    "flee_m": 0,
@@ -1598,17 +2110,17 @@
     4
    ],
    "on_notice": "the pack drops low and stalks to 40 m",
-   "flee": "retreats when two wolves are down or under 30% health, or the lead wolf dies",
+   "flee": "backs off 60 m when one wolf takes 20+ damage in a hit or drops under 50% (comes back at most once); leaves when two are down or the lead wolf dies",
    "defend": "",
    "attack": {
-    "damage": 14,
-    "cooldown_s": 1.5,
-    "who": "attacks in the open when the pack is 4+, or a lone player at night; two flank, the rest hold the front"
+    "damage": 10,
+    "cooldown_s": 2.0,
+    "who": "only after a 3 s+ warning (stalk, growl, bluff rush); a pack of 4+ in the open at dusk or night, or a weakened player; at most 2 bite at once, the rest circle"
    },
    "hp": {
     "any": 70
    },
-   "fire": "won't close inside 8 m of a lit torch but waits in the dark; a campfire keeps them 15 m off",
+   "fire": "keeps 12 m from a lit torch or a lit fire, and waits beyond it",
    "escape": "can't climb boulders taller than 1.5 m: a boulder top is safe",
    "bedded": "",
    "anchors": [
@@ -1666,7 +2178,7 @@
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
-    "time_s": 20,
+    "time_s": 8,
     "scent_m": 250
    },
    "anim_wave": 2
@@ -1680,7 +2192,8 @@
     "walk": 1.3,
     "run": 12.0,
     "run_burst_s": 3,
-    "run_after_burst": 6.0
+    "run_after_burst": 6.0,
+    "accel_s": 0.3
    },
    "alert_m": 60,
    "flee_m": 0,
@@ -1759,7 +2272,7 @@
    },
    "harvest": {
     "tool": "a sharp chert edge (flake or butchering knife) to skin; hammerstone alone gives meat and bone but a ruined hide",
-    "time_s": 20,
+    "time_s": 8,
     "scent_m": 250
    },
    "anim_wave": 3
@@ -1771,7 +2284,8 @@
    "render_cap": 1,
    "speeds": {
     "walk": 1.8,
-    "run": 9.0
+    "run": 9.0,
+    "accel_s": 0.8
    },
    "alert_m": 50,
    "flee_m": 0,
@@ -1859,7 +2373,7 @@
    },
    "harvest": {
     "tool": "chert knife and axe; butcher in place in stages, take what you can carry",
-    "time_s": 60,
+    "time_s": 20,
     "scent_m": 600
    },
    "anim_wave": 3
@@ -1871,7 +2385,8 @@
    "render_cap": 3,
    "speeds": {
     "walk": 1.4,
-    "run": 8.0
+    "run": 8.0,
+    "accel_s": 0.7
    },
    "alert_m": 50,
    "flee_m": 25,
@@ -1956,7 +2471,7 @@
    },
    "harvest": {
     "tool": "chert butchering knife; hide scraper later at camp",
-    "time_s": 35,
+    "time_s": 12,
     "scent_m": 400
    },
    "anim_wave": 4
@@ -1969,7 +2484,8 @@
    "speeds": {
     "walk": 1.0,
     "run": 7.0,
-    "fly": 12.0
+    "fly": 12.0,
+    "accel_s": 0.4
    },
    "alert_m": 40,
    "flee_m": 25,
@@ -2036,7 +2552,7 @@
    },
    "harvest": {
     "tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones",
-    "time_s": 6,
+    "time_s": 3,
     "scent_m": 0
    },
    "anim_wave": 1
@@ -2048,7 +2564,8 @@
    "render_cap": 300,
    "speeds": {
     "walk": 0.5,
-    "fly": 15.0
+    "fly": 15.0,
+    "accel_s": 0.3
    },
    "alert_m": 40,
    "flee_m": 30,
@@ -2106,7 +2623,7 @@
    },
    "harvest": {
     "tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones",
-    "time_s": 6,
+    "time_s": 3,
     "scent_m": 0
    },
    "anim_wave": 1
@@ -2118,7 +2635,8 @@
    "render_cap": 2,
    "speeds": {
     "walk": 1.2,
-    "run": 9.0
+    "run": 9.0,
+    "accel_s": 0.4
    },
    "alert_m": 45,
    "flee_m": 20,
@@ -2188,7 +2706,7 @@
    },
    "harvest": {
     "tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones",
-    "time_s": 6,
+    "time_s": 3,
     "scent_m": 0
    },
    "anim_wave": 2
@@ -2200,7 +2718,8 @@
    "render_cap": 3,
    "speeds": {
     "walk": 0.8,
-    "run": 8.0
+    "run": 8.0,
+    "accel_s": 0.3
    },
    "alert_m": 25,
    "flee_m": 6,
@@ -2262,7 +2781,7 @@
    },
    "harvest": {
     "tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones",
-    "time_s": 6,
+    "time_s": 3,
     "scent_m": 0
    },
    "anim_wave": 1
@@ -2274,7 +2793,8 @@
    "render_cap": 2,
    "speeds": {
     "walk": 0.6,
-    "run": 4.0
+    "run": 4.0,
+    "accel_s": 0.3
    },
    "alert_m": 25,
    "flee_m": 12,
@@ -2341,7 +2861,7 @@
    },
    "harvest": {
     "tool_tier1": "by hand (pluck or skin small game), hammerstone to crack bones",
-    "time_s": 6,
+    "time_s": 3,
     "scent_m": 0
    },
    "anim_wave": 3

@@ -23,7 +23,8 @@ var _model: Node3D
 
 
 static func spec() -> Dictionary:
-	return Items.HUNT.get("wooden_spear", {}).get("throw", {})
+	var t: Dictionary = Items.HUNT.get("throwing_spear", {}).get("throw", {})
+	return t if not t.is_empty() else Items.HUNT.get("wooden_spear", {}).get("throw", {})
 
 
 static func launch(parent: Node, at: Vector3, dir: Vector3, k: float, h: Node, ex: Array) -> Thrown:
@@ -70,7 +71,9 @@ func _physics_process(delta: float) -> void:
 		_land_ground(global_position, Vector3.UP, "ground")
 		return
 	var p0 := global_position + (-global_transform.basis.z) * 0.6   # the point leads
-	vel.y -= 9.8 * float(spec().get("gravity_mult", 1.0)) * delta
+	var sp0 := spec()
+	vel.y -= 9.8 * float(sp0.get("gravity_scale", sp0.get("gravity_mult", 1.0))) * delta
+	vel *= 1.0 - float(sp0.get("drag_per_s", 0.0)) * delta
 	var step := vel * delta
 	var q := PhysicsRayQueryParameters3D.create(p0, p0 + step, MASK)
 	q.exclude = exclude
@@ -85,9 +88,14 @@ func _physics_process(delta: float) -> void:
 		var dmg := float(sp.get("damage", {}).get("base", 16)) + float(sp.get("damage", {}).get("per_charge", 12)) * charge
 		var fo: Dictionary = sp.get("falloff", {})
 		var dist := from.distance_to(hit.position)
+		# Rev 3: full to 25 m, x0.6 by 40 m, x0.5 from 50 m.
+		var full := float(fo.get("full_to_m", 25))
+		var mid := float(fo.get("min_at_m", 40))
 		var f := 1.0
-		if dist > float(fo.get("full_to_m", 15)):
-			f = lerpf(1.0, float(fo.get("min_factor", 0.6)), clampf((dist - float(fo.get("full_to_m", 15))) / maxf(float(fo.get("min_at_m", 30)) - float(fo.get("full_to_m", 15)), 1.0), 0.0, 1.0))
+		if dist > mid:
+			f = lerpf(float(fo.get("min_factor", 0.6)), float(fo.get("floor_factor", 0.6)), clampf((dist - mid) / maxf(float(fo.get("floor_at_m", 50)) - mid, 1.0), 0.0, 1.0))
+		elif dist > full:
+			f = lerpf(1.0, float(fo.get("min_factor", 0.6)), clampf((dist - full) / maxf(mid - full, 1.0), 0.0, 1.0))
 		var r: Dictionary = hunt.hit_animal(c, "throwing_spear", hit.position, dmg * f, from)
 		if not r.is_empty():
 			if randf() < float(sp.get("break_chance", {}).get("animal", 0.03)):
@@ -129,7 +137,7 @@ func _land_ground(at: Vector3, normal: Vector3, how: String) -> void:
 	if broken:
 		m = (load(BROKEN) as PackedScene).instantiate()
 		m.scale = Vector3.ONE
-		GS.say("The spear broke (2 sticks where it fell)", Color(1, 0.75, 0.5))
+		GS.say("The spear broke (a stick where it fell)", Color(1, 0.75, 0.5))
 	else:
 		# Slanting back along the flight, part buried (the stuck-in-the-ground art).
 		m = Node3D.new()

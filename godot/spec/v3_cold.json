@@ -1,0 +1,97 @@
+{
+ "_about": "cold only, from systems-design 10aa60c docs/systems/v3/data/v3.json (PULL for v3 prep)",
+ "cold": {
+  "warmth_sources": {
+   "fire_pit": {
+    "warmth": 25,
+    "within_m": 4
+   },
+   "large_campfire": {
+    "warmth": 40,
+    "within_m": 6
+   },
+   "torch_in_hand": 5,
+   "tent": "its warmth",
+   "food_warm": 10,
+   "rested": 5,
+   "wet": -15,
+   "wet_after_min": 3
+  },
+  "sets": {
+   "none": 0,
+   "tier1": 14,
+   "tier2": 28,
+   "tier3": 32,
+   "tier4": 36,
+   "north": 60,
+   "north_lined": 70
+  },
+  "modifiers": {
+   "crest_wind": 5,
+   "cold_snap": 15,
+   "after_first_frost_nights": 5,
+   "caves_fixed": 10
+  },
+  "v2": {
+   "valley": [
+    10,
+    20
+   ],
+   "plateau": [
+    20,
+    30
+   ],
+   "taylors_crest": [
+    15,
+    25
+   ]
+  },
+  "body_heat": {
+   "max": 100,
+   "recover_per_s": 0.5,
+   "recover_by_fire_per_s": 2.0,
+   "drain_per_s_per_comfort": 0.02,
+   "states": [
+    {
+     "from": 75,
+     "name": "fine"
+    },
+    {
+     "from": 50,
+     "name": "chilled",
+     "stamina_regen_mult": 0.8
+    },
+    {
+     "from": 25,
+     "name": "cold",
+     "max_stamina_mult": 0.7,
+     "passive_heal": false,
+     "move_mult": 0.9
+    },
+    {
+     "from": 1,
+     "name": "freezing",
+     "hp_per_s": -0.5,
+     "no_sprint": true
+    },
+    {
+     "from": 0,
+     "name": "hypothermia",
+     "hp_per_s": -1.0
+    }
+   ]
+  },
+  "banner": {
+   "show_cold_vs_warmth_s": 5,
+   "snowflake_per_cold": 12
+  },
+  "sleep_blocked_if_comfort_below": 0,
+  "sleep_ok_in_tent_with_fire_within_m": 4,
+  "fuel": {
+   "stick_burn_min": 4,
+   "spruce_stick_burn_min": 2,
+   "peat_burn_min": 6
+  },
+  "water_drain_open_sand_day": 1.25
+ }
+}

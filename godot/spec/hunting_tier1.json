@@ -1,6 +1,17 @@
 {
- "_about": "Seven Sages tier 1 hunting, player side (systems design chat, 2026-11-30). PULL. Spec: docs/systems/hunting-tier1.md. Animal hp/bleed/drops: creature-design branch.",
+ "_about": "Seven Sages tier 1 hunting, player side (systems design chat, 2026-11-30, rev 3: pike + throwing spear, longer throw). PULL. Spec: docs/systems/hunting-tier1.md. Animal hp/bleed/zones/awareness/stuck spears: creature-design branch.",
+ "controls": {
+  "throw": "click LMB = throw at charge 0; hold LMB to charge, release to throw",
+  "charge_full_s": 0.8,
+  "block": "RMB on every item; cancels a charge at no cost",
+  "jab_instead_within_m": 1.6,
+  "jab_items": [
+   "throwing_spear"
+  ]
+ },
  "wooden_spear": {
+  "display_name": "Wooden Pike",
+  "thrown": false,
   "thrust": {
    "input": "LMB",
    "damage": 14,
@@ -15,12 +26,15 @@
    "recovery_s": 0.8,
    "reach_m": 2.6
   },
+  "block_fraction": 0.6
+ },
+ "throwing_spear": {
+  "display_name": "Throwing Spear",
+  "stack": 4,
+  "length_m": 1.3,
   "throw": {
-   "input": "hold RMB to ready, LMB to throw, release RMB to cancel",
-   "charge_full_s": 1.0,
-   "charge_min_s": 0.3,
    "damage": {
-    "base": 16,
+    "base": 14,
     "per_charge": 12
    },
    "launch_speed_mps": {
@@ -30,34 +44,54 @@
    "falloff": {
     "full_to_m": 25,
     "min_factor": 0.6,
-    "min_at_m": 40
+    "min_at_m": 40,
+    "floor_factor": 0.5,
+    "floor_at_m": 50
    },
-   "stamina": 12,
+   "stamina": 8,
    "tired_below_stamina": 25,
    "tired_spread_deg": 3,
    "break_chance": {
-    "animal": 0.03,
-    "ground": 0.03,
-    "log": 0.03,
-    "tree": 0.08,
-    "rock": 0.2,
+    "animal": 0.04,
+    "ground": 0.04,
+    "log": 0.04,
+    "tree": 0.1,
+    "rock": 0.25,
     "water": 0.0
    },
    "broken_leaves": {
-    "stick": 2
+    "stick": 1
    },
    "despawn": false,
    "marker_minimap": true,
    "highlight_within_m": 40,
-   "stuck_in_animal": "travels with it; dropped at the carcass, or at its last position if it leaves the simulation alive",
-   "gravity_mult": 0.7
+   "pickup_restacks": true,
+   "stuck_in_animal": "per creature design hit-zones.md; dropped at last position if the animal leaves the simulation alive",
+   "gravity_scale": 0.7,
+   "drag_per_s": 0.1
+  },
+  "jab": {
+   "damage": 6,
+   "stamina": 5,
+   "time_s": 0.5,
+   "reach_m": 1.6
+  },
+  "block_fraction": 0.3,
+  "recipe": {
+   "out": "throwing_spear",
+   "n": 2,
+   "cost": {
+    "sapling": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone"
+   ],
+   "station": "fire_pit_lit",
+   "time_s": 8
   }
  },
  "thrown_stone": {
   "item": "stone",
-  "input": "hold RMB to ready, LMB to throw",
-  "charge_full_s": 1.0,
-  "charge_min_s": 0.3,
   "damage": {
    "base": 5,
    "per_charge": 3
@@ -73,7 +107,19 @@
   },
   "stamina": 3,
   "after": "becomes a normal loose stone pickup",
-  "breaks": false
+  "breaks": false,
+  "block_fraction": 0.3
+ },
+ "block_fraction_optional": {
+  "_note": "build blocks a flat 0.5 today; these are an optional refinement",
+  "wooden_spear": 0.6,
+  "hafted_hammerstone": 0.5,
+  "digging_stick": 0.5,
+  "hammerstone": 0.4,
+  "torch": 0.4,
+  "hands": 0.4,
+  "throwing_spear": 0.3,
+  "stone": 0.3
  },
  "hit_zones": {
   "vitals": {
@@ -91,6 +137,8 @@
   }
  },
  "unaware_mult": 1.5,
- "_damage_formula": "weapon damage (after charge and range falloff) x zone mult x (unaware_mult if the animal is not alerted)",
- "_rev3_note": "Throw numbers set from the production manager's summary of systems-design fe99cb9 (hunting rev 3): launch 18-28 m/s, 0.7x gravity, full damage to 25 m. Replace with the file itself when fe99cb9 is pushed."
+ "_damage_formula": "weapon damage (after charge and range falloff) x zone mult (creature overrides apply) x unaware_mult if the target is unaware when the hit lands",
+ "ask_creature_design": {
+  "flee_accel_s": 0.6
+ }
 }

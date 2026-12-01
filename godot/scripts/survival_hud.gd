@@ -9,6 +9,9 @@ var _hot := []
 var _prompt: Label
 var _msgs: VBoxContainer
 var _hurt: ColorRect
+var _frost: ColorRect
+var _cold_lbl: Label
+var _cold_tw: Tween
 var _breath: ProgressBar
 var _banner: Label
 var _banner_tw: Tween
@@ -43,8 +46,13 @@ func _ready() -> void:
 	_bar(bars, "health", Color(0.78, 0.22, 0.2))
 	_bar(bars, "stamina", Color(0.85, 0.75, 0.3))
 	_bar(bars, "thirst", Color(0.3, 0.6, 0.9))
-	if GS.COLD_ENABLED:
-		_bar(bars, "warmth", Color(0.95, 0.55, 0.25))
+	if GS.COLD_ON:
+		_bar(bars, "body heat", Color(0.95, 0.55, 0.25))     # the thermometer (cold spec)
+		_cold_lbl = Label.new()
+		_cold_lbl.add_theme_font_size_override("font_size", 12)
+		_cold_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
+		_cold_lbl.add_theme_constant_override("outline_size", 3)
+		bars.add_child(_cold_lbl)
 
 	var hot := HBoxContainer.new()
 	hot.anchor_left = 0.5
@@ -83,6 +91,16 @@ func _ready() -> void:
 		hot.add_child(p)
 		_hot.append({"panel": p, "tex": tex, "n": n})
 
+	_frost = ColorRect.new()
+	_frost.color = Color(0.82, 0.92, 1.0, 0.0)
+	_frost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frost.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fm := ShaderMaterial.new()
+	var sh := Shader.new()
+	sh.code = "shader_type canvas_item;\nvoid fragment() { vec2 d = abs(UV - 0.5) * 2.0; float e = smoothstep(0.55, 1.0, max(d.x, d.y)); COLOR = vec4(COLOR.rgb, COLOR.a * e * 2.5); }"
+	fm.shader = sh
+	_frost.material = fm
+	add_child(_frost)
 	_hurt = ColorRect.new()
 	_hurt.color = Color(0.7, 0.0, 0.0, 0.0)
 	_hurt.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -234,8 +252,13 @@ func _process(_delta: float) -> void:
 	_bars.health.value = GS.health
 	_bars.stamina.value = GS.stamina
 	_bars.thirst.value = GS.thirst
-	if _bars.has("warmth"):
-		_bars.warmth.value = GS.warmth
+	if _bars.has("body heat"):
+		_bars["body heat"].value = GS.body_heat
+		var st := GS.cold_state
+		_cold_lbl.text = "%s · warmth %d vs cold %d" % [st.capitalize(), int(GS.warmth_now), int(GS.region_cold)] + (" · wet" if GS.wet_t > 0.0 else "")
+		_cold_lbl.modulate = Color(1, 1, 1) if st == "fine" else (Color(0.7, 0.85, 1.0) if st in ["chilled", "cold"] else Color(1, 0.5, 0.45))
+		# Frost at the screen edges: faint when Chilled, heavy when Freezing.
+		_frost.color.a = {"fine": 0.0, "chilled": 0.08, "cold": 0.16, "freezing": 0.28, "hypothermia": 0.36}.get(st, 0.0)
 	_prompt.text = actions.prompt if actions and not GS.ui_open else ""
 	visible = not GS.ui_open   # the inventory screen has its own hotbar row
 	for i in _hot.size():
@@ -318,12 +341,20 @@ func region_banner(r: Dictionary) -> void:
 	var sub := ""
 	if int(r.get("act", 0)) > 0:
 		sub = "\nAct %d · danger %d" % [int(r.act), int(r.get("danger", 0))]
+	var flakes := int(float(r.get("cold", 0.0)) / float(GS.COLD.get("banner", {}).get("snowflake_per_cold", 12)))
+	if GS.COLD_ON:
+		sub += ("\n" if sub == "" else "  ") + ("❄".repeat(clampi(flakes, 0, 5)) if flakes > 0 else "mild")
 	_banner.text = String(r.get("name", "")) + sub
 	_banner.modulate.a = 0.0
 	_banner_tw = create_tween()
 	_banner_tw.tween_property(_banner, "modulate:a", 1.0, 0.6)
 	_banner_tw.tween_interval(2.8)
 	_banner_tw.tween_property(_banner, "modulate:a", 0.0, 1.2)
+
+
+## "Cold here: 35 · Your warmth: 28" the first time a region is colder than you're dressed for (5 s).
+func cold_warning(cold: float, warmth: float) -> void:
+	GS.say("Cold here: %d · Your warmth: %d" % [int(cold), int(warmth)], Color(0.7, 0.85, 1.0))
 
 
 ## The spear charge (0..1), or -1 to hide it.
