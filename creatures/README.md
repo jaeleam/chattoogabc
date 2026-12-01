@@ -5,9 +5,10 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 
 | File | What | For |
 |---|---|---|
+| [`opening.md`](opening.md) | The first 30 minutes, animal side: what's in view minute by minute, threat phases, predators that warn before they bite | build, systems design |
 | [`encounters.md`](encounters.md) | Why Joe saw no animals in 30 minutes, and spawn rules by zone and region to get a sighting every 2–3 minutes | build |
 | [`behavior.md`](behavior.md) | Behaviour sheet for all 18 species: herd or loner, role, when they notice and flee, attacks, day or night | build |
-| [`animations.md`](animations.md) | Clip list per animal, in priority order | art |
+| [`animations.md`](animations.md) | Clip list per animal, in priority order, plus attack, warning and hit-reaction clips | art |
 | [`hit-zones.md`](hit-zones.md) | Hit-zone shapes per species, which states count as unaware, spears stuck in fleeing animals, the hide scraper as the skinning edge | build, systems design |
 | [`hunting.md`](hunting.md) | Size class and materials per species, tier 1 hunting, fish, small game, drops, and where tier 2 materials come from | build, systems design |
 | [`chattooga_creatures.json`](chattooga_creatures.json) | All of the above as data | build |
@@ -25,6 +26,7 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 - New small game (squirrel, grouse, raccoon, muskrat, box turtle, waterfowl) and fish species: proposals in `hunting.md` for animal research to confirm and art to build.
 
 ## Change log
+- **Nov 30, later:** after Joe's playtest: the opening's animal side, threat phases, predator warning and attack tuning, balance fixes (valley too quiet, plateau too deadly), crouch numbers, combat clip list.
 - **Nov 30, late:** hit zones, awareness, stuck spears and field skinning for systems design (f4d0684); spring rules for map data's 8 springs (cfa33d0): smaller hubs, caps, shared hubs for close pairs.
 - **Nov 30, night:** Joe's answers; size classes (small, medium, large, megafauna) and materials per species for systems design; tier 1 hunting (hit zones, bleeding, deer with a spear, small-game methods); fish; small-game candidates; spring rules.
 - **Nov 30:** first version: encounter rules, behaviour sheet, animation list, hunting and drops.

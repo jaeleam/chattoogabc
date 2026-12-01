@@ -7,7 +7,7 @@ How each animal acts in play. Group sizes and zone weights stay in map-data's `m
 ## How every animal works
 
 - **States:** rest or bedded → graze or forage → wander → **alert** → flee, defend or attack → dead. Predators add stalk, and scavengers add feed.
-- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2 (crouch 0.5 if it's added). Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.
+- **Noticing the player:** inside `alert_m × speed × sight`. Speed: still 0.6, walk 1.0, jog 1.6, sprint 2.2; crouched still 0.35, crouch-walking 0.5, and ×0.7 more when crouched in grass, cane or brush. Sight: open ground 1.3, semi-open 1.0, closed forest 0.7.
 - **The alert pause matters most for sightings.** Prey stop and stare for the listed seconds before they run. Right now they bolt the instant you're inside 30 m, so you rarely see them at all.
 - **Herds share alarm:** when one member goes on alert, the whole group follows within 0.5 s and flees together after its leader.
 - **Fire:** wolves and dire wolves keep off a lit torch and a campfire (see their rows). The jaguar and the short-faced bear ignore fire.
@@ -28,7 +28,7 @@ How each animal acts in play. Group sizes and zone weights stay in map-data's `m
 | Jefferson's ground sloth | alone | neutral giant (defensive) | day | 30 m / doesn't flee | 2.0 | claw swipe within 3 m (30) | 220 |
 | Giant beaver | alone or a family of up to 3 | prey | dusk/night, at water | 40 m / 25 m | 3.0 | cornered bite (12) | 50 |
 | Gray wolf *(not built)* | small packs of 2-4 | wary predator, scavenger | dusk/night | 90 m / doesn't flee | 10.0 | only if you're weak or at a kill (8) | 45 |
-| Dire wolf | packs of 4-8 with a lead wolf | predator | dusk/night | 100 m / doesn't flee | 9.0 | pack attack (14 each) | 70 |
+| Dire wolf | packs of 4-8 with a lead wolf | predator | dusk/night | 100 m / doesn't flee | 9.0 | pack attack after a warning (10 each, 2 at once) | 70 |
 | Jaguar | alone | ambush predator | night | 60 m / doesn't flee | 12.0 | ambush pounce (40, then 15s) | 90 |
 | Short-faced bear | alone | apex predator and scavenger | any | 50 m / doesn't flee | 9.0 | apex (swipe 35, bite 45) | 300 |
 | Black bear *(not built)* | alone, or a sow with 1-2 cubs | omnivore, avoids people | any | 50 m / 25 m | 8.0 | sow with cubs (20) | 130 |
@@ -120,7 +120,7 @@ Player speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wol
 - **Active:** dusk/night.
 - **When it notices you** (90 m at a walk, holds 2–4 s): stops and watches, then shadows the player at 60-100 m for up to 2 minutes, slipping in and out of view.
 - **Flight:** backs off 20 m if the player sprints at it; leaves when one wolf is under half health.
-- **Attack:** 8 damage, every 1.5 s: only with 3+ wolves and the player under 40% health, or at a carcass at night.
+- **Attack:** 8 damage, every 2.0 s: only with 3+ wolves and the player under 40% health, or at a carcass at night; at most 2 bite at once.
 - **Fire:** keeps 10 m from a lit torch and 15 m from a campfire.
 - **Spawns at:** den, trail.
 
@@ -128,8 +128,8 @@ Player speeds for comparison: walk 1.4, jog 3.25, sprint 6 m/s. Wolves, dire wol
 - **Social:** packs of 4-8 with a lead wolf. Show at most 8 at once.
 - **Active:** dusk/night.
 - **When it notices you** (100 m at a walk, holds 2–4 s): the pack drops low and stalks to 40 m.
-- **Flight:** retreats when two wolves are down or under 30% health, or the lead wolf dies.
-- **Attack:** 14 damage, every 1.5 s: attacks in the open when the pack is 4+, or a lone player at night; two flank, the rest hold the front.
+- **Flight:** backs off 60 m when one wolf takes 20+ damage in a hit or drops under 50% (comes back at most once); leaves when two are down or the lead wolf dies.
+- **Attack:** 10 damage, every 2.0 s: only after a 3 s+ warning (stalk, growl, bluff rush); a pack of 4+ in the open at dusk or night, or a weakened player; at most 2 bite at once, the rest circle.
 - **Fire:** won't close inside 8 m of a lit torch but waits in the dark; a campfire keeps them 15 m off.
 - **Escape:** can't climb boulders taller than 1.5 m: a boulder top is safe.
 - **Spawns at:** grazing_ground, den.
