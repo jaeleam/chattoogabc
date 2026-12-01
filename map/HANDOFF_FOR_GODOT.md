@@ -342,3 +342,6 @@ Modern lakes and reservoirs are left out (they're not in the terrain).
   `ground_bottomland_mud.jpg`, 9 `ground_stream_gravel.jpg` and 10 `ground_ridge_rock.jpg`. The fallbacks are gone.
 - **Still current from 1a296bd:** the Lookout texture rules (lichen only on faces, the brow and outcrops) and the bluff
   placements in `terrain/chattooga_bluff_faces.json`. Route ids are unchanged since then. Nothing is marked "do not pull".
+
+## map/concept/ — do not pull
+Concept sketches only (Map v3 five-band idea, Nov 30). Not game data; skip this folder when merging.
