@@ -33,3 +33,6 @@ superseded work.
 | `art/ui/` | HUD and minimap icons |
 
 New files land under the same rules. If a new folder appears and isn't listed here, ask in `docs/handoff/` before pulling it.
+
+## Map v3 content (Dec 1): pull at the v3 switch, not before
+- `art/models/v3/` and `art/textures/v3/`: swamp and coast items (river cane, cane spear, fish net, crude pots, swamp clay bank). Built for Map v3; the build stays on Map v2 until map data's test patch is proven.
