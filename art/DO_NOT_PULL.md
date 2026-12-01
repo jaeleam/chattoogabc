@@ -29,5 +29,6 @@ superseded work.
 | `art/models/plants/`, `rocks/`, `scatter/` | trees, rocks, scatter; `plants/felled/` for felled trees |
 | `art/models/viewmodel/` | first-person hands |
 | `art/textures/`, `art/cards/` | ground textures, gear textures, decals, grass and sedge cards |
+| `art/ui/` | HUD and minimap icons |
 
 New files land under the same rules. If a new folder appears and isn't listed here, ask in `docs/handoff/` before pulling it.

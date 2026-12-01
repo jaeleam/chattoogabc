@@ -1,0 +1,29 @@
+{
+ "fps": 30,
+ "clips": {
+  "spear_ready": {
+   "loop": false,
+   "frames": 10,
+   "note": "forearm pulls back 22 cm along its length, wrist tilts back; hold"
+  },
+  "spear_throw": {
+   "loop": false,
+   "frames": 30,
+   "release_frame": 9,
+   "note": "drives 50 cm forward, fingers open at the release frame"
+  },
+  "spear_cancel": {
+   "loop": false,
+   "frames": 12
+  },
+  "grip_haft": {
+   "note": "existing pose"
+  },
+  "grip_stone": {
+   "note": "existing pose"
+  },
+  "open": {
+   "note": "existing pose"
+  }
+ }
+}
