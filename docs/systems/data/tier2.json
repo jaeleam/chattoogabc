@@ -1220,11 +1220,12 @@
    "large": [
     "butchering_knife"
    ],
-   "huge": [
+   "megafauna": [
     "butchering_knife",
     "flint_axe"
    ]
   },
+  "scraper_time_mult": 1.25,
   "without_edge": "meat, bone, long_bone and fat only; hide/fur ruined",
   "poor_hide": "leather output halved, minimum 1"
  },

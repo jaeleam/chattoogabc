@@ -28,7 +28,7 @@ then finishes a wounded deer, so one good hit is a kill you have to track.
 **Landing, pickup and breakage**
 | Hits | Result | Break chance |
 |---|---|---|
-| An animal | Sticks in it and goes with it. When it dies, the spear lies by the carcass. If it leaves the simulation alive, the spear drops at its last position. | 3% |
+| An animal | Sticks in it and goes with it (creature design: up to 3 per animal, a 25% chance per 50 m of brush that it falls out onto the blood trail). When it dies, the spear comes out as the first butchering step. If it leaves the simulation alive, the spear drops at its last position. | 3% |
 | Ground, log, tree trunk | Sticks in at the hit angle; a glancing hit lies flat. | ground 3%, tree 8% |
 | Rock, boulder | Bounces off and lies flat. | 20% |
 | Water | Lies on the channel bed (you walk on the bed already). | 0% |
@@ -55,10 +55,10 @@ Any **stone** in the hotbar can be thrown the same way (hold RMB, LMB).
 | Legs | 0.6 | Limps: run speed × 0.6 for the rest of its life. |
 
 - **Unaware:** an animal that hasn't noticed the player (not in its alert state) takes **× 1.5**. Stacks with the zone.
-- Hit zones need per-species collision shapes (four boxes or capsules). **Hand-back to creature design and the build.**
+- **Shapes, which states count as unaware, and overrides** (mastodon head ×0.5, armadillo shell ×0.6 against spears and stones, tiny animals head and body only) are creature design's: `creatures/hit-zones.md` on branch `creature-design` (a418fa8).
 
 ## 5. Check: can tier 1 kill a deer and small game? (Joe: yes to both)
-Doe 45 hp, buck 55. Bleed = 1 hp/s per 10 damage taken (creature design). Run 12 m/s, then they stop after 150–250 m.
+Doe 45 hp, buck 55. Bleed = 1 hp/s per 10 damage taken, for **20 s** (creature design; the 20 s clock pauses while a spear is stuck in the animal). Run 12 m/s, then they stop after 150–250 m.
 
 | Hit | Damage | Doe result |
 |---|---|---|
@@ -69,7 +69,7 @@ Doe 45 hp, buck 55. Bleed = 1 hp/s per 10 damage taken (creature design). Run 12
 | Full throw, legs, alerted | 17 | 28 hp left, bleeding 1.7/s, limping: about 16 s, drops 100–150 m away. |
 | Half-charge throw, body, alerted | 22 | 23 hp left, bleeding 2.2/s: about 10 s, drops 120–130 m away. |
 | Power thrust, vitals, unaware (stalked to 2.6 m) | 72 | Dead. Hard to get that close (bedded deer flush at 15 m). |
-| Thrust, alerted | 14 | Only ever one hit; 31 hp left, bleeding 1.4/s: dies in about 22 s, likely lost. |
+| Thrust, alerted | 14 | Only ever one hit; 31 hp left, bleeding 1.4/s for 20 s: **3 hp left**, bedded 150–250 m off. Follow the blood and finish it. |
 
 **So:** one solid throw kills a doe, and where you hit decides whether you walk up to it or track it. Bucks need a good hit.
 An elk cow (90 hp) dies only to an unaware vitals throw or a long blood trail, which fits creature design's "large game waits for tier 2".
@@ -87,5 +87,5 @@ Creature design's tool table stands: small game by hand; bigger kills give meat 
 until a chert edge exists. Nothing to add here; tier 2 says what the chert edge is.
 
 ## 7. Hand-backs
-- **Creature design:** hit-zone shapes per species; confirm the unaware rule fits their alert states; spears stuck in fleeing animals.
+- **Creature design:** done in a418fa8 (`creatures/hit-zones.md`): shapes, unaware states, stuck spears, field skinning.
 - **Art / build:** throw animation (raise, throw), the spear stuck in the ground and in a carcass, a broken spear, a minimap spear marker.

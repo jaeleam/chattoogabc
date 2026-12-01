@@ -25,14 +25,14 @@ New from systems design: `leather`, `cured_fur_<species>` (tags `cured_fur_any`,
 `cured_fur_large` = bear, caribou, jaguar), `worked_clay`, `potsherd`, `bow_stave`, `spear_point`, `arrowhead`, `log`, cooked foods.
 
 ## 3. Butchering
-Creature design owns drops, butcher times and scent. The tool gate, settled here:
+Creature design owns drops, butcher times and scent, and confirmed the hide scraper as the field skinning edge (a418fa8). Size classes are theirs: small, medium, large, **megafauna**. The tool gate:
 
 | Size | Tool needed for hide or fur | Without it |
 |---|---|---|
 | small | hands | – |
-| medium | hide scraper or knife | meat, bone, long bone and fat; hide ruined |
+| medium | hide scraper (×1.25 butcher time) or knife | meat, bone, long bone and fat; hide ruined |
 | large | knife | same |
-| huge | knife and flint axe | same |
+| megafauna | knife and flint axe | same |
 
 A **poor hide** (creature design: 3+ hits, or blunt kills) tans to half the leather, minimum 1.
 
@@ -52,7 +52,7 @@ A **poor hide** (creature design: 3+ hits, or blunt kills) tans to half the leat
 | 1 small hide | 1 leather | 3 min |
 | 1 medium hide + 1 fat | 2 leather | 4 min |
 | 1 large hide + 1 fat | 3 leather | 5 min |
-| 1 huge hide + 2 fat | 4 leather | 6 min |
+| 1 megafauna hide (`hide_huge`) + 2 fat | 4 leather | 6 min |
 | 1 fur (+ 1 fat, except fox and rabbit) | 1 cured fur of that species | 4 min |
 
 ## 5. Recipes
@@ -148,5 +148,5 @@ Small game alone keeps you fed: a cottontail is 1–2 meat (creature design), so
 - Skills: are these four the right crafts (skills.md)?
 
 ## 9. Hand-backs
-- **Creature design:** hit-zone shapes; fish for the pole and small game for the snare; confirm the hide scraper as the field skinning edge.
+- **Creature design:** fish for the pole and small game for the snare (hit zones and the skinning edge are settled).
 - **Art:** icons or models for leather, cured furs, worked clay, potsherd, bow stave, meats, log; unfired and cracked pots.
