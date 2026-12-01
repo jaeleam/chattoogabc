@@ -130,7 +130,7 @@ Beech or oak: 60 chop work (axe: 5 hits) → 6 sticks + 4 bark strips + 1 log; t
 Hammerstones can't fell trees.
 
 ## 7. Hunger and cooking
-Moved to tier 1: [camp-and-food.md](camp-and-food.md) (roasting at the fire pit, beechnuts, hunger numbers). Tier 2 adds the cooking spit (3 at once, fills 20) and the drying rack (dried meat, never spoils).
+Moved to tier 1: [camp-and-food.md](camp-and-food.md) (roasting, Enshrouded-style food buffs). Tier 2 adds the cooking spit (3 at once; max health +25, regen +0.25/s, 25 min) and the drying rack (dried meat: max health +15, regen +0.15/s, 30 min, never spoils).
 
 ## 8. Open for Joe
 - Any of the recipe numbers once he reviews.

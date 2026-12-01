@@ -13,7 +13,7 @@
    "health": 100,
    "stamina": 100,
    "water": 60,
-   "hunger": 70
+   "food_slots": "empty (Hungry from minute 5, mild)"
   },
   "newcomer_grace_min": 35,
   "prompt_repeat_if_idle_s": 90,
@@ -25,7 +25,7 @@
     1,
     2
    ],
-   "what": "doe and fawn drinking at Beech Spring, unaware, 60-80 m",
+   "what": "doe and fawn drinking at Beech Spring, unaware, 60-80 m; stand-in: a doe scaled 0.6 for the fawn (Joe OK)",
    "owner": "creature design"
   },
   {
@@ -50,7 +50,7 @@
     25,
     35
    ],
-   "what": "gentle wolf pair: howl first, shown at 150-200 m in the open, follow, keep off fire",
+   "what": "gentle wolf pair: howl first, shown at 150-200 m in the open, follow, keep off fire; stand-in: young dire wolves with gray-wolf rules (Joe OK)",
    "owner": "creature design"
   }
  ],
@@ -114,7 +114,7 @@
    "id": "cook",
    "goal": "Cook and eat",
    "done_when": "ate:cooked",
-   "prompt": "Hold the meat and press E on the lit fire. Take it off when it browns. Eat it from your pack (E)."
+   "prompt": "Hold the meat and press E on the lit fire. Take it off when it browns. Eat it (E) for a buff: food makes you tougher for a while."
   },
   {
    "id": "bedroll",
@@ -201,7 +201,7 @@
    "id": "food",
    "unlock": "first_meat",
    "title": "Food",
-   "text": "Raw meat spoils in half an hour; roasted lasts longer; dried keeps. A buried cache keeps food twice as long."
+   "text": "Eating gives a buff for a while: meat toughens you, nuts give stamina, fruit speeds recovery, roots let you run longer. Three foods at once. Cooked lasts longer. Going hungry only slows you down."
   },
   {
    "id": "sleep",
@@ -237,7 +237,7 @@
    "id": "forage",
    "unlock": "first_forage",
    "title": "Foraging",
-   "text": "Nuts keep forever. Fruit doesn't. Roast what you can: it fills more."
+   "text": "Nuts keep forever. Fruit doesn't. Roast what you can: it's stronger and lasts longer."
   },
   {
    "id": "bitter",

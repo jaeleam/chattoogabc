@@ -67,15 +67,24 @@
       "name": "Roasted Meat",
       "type": "food",
       "stack": 20,
-      "food": 18,
-      "spoils_min": 90
+      "spoils_min": 90,
+      "buff": "health",
+      "amount": 20,
+      "min": 20,
+      "water": 0,
+      "also": {
+        "heal": 0.2
+      }
     },
     "meat_burnt": {
       "name": "Burnt Meat",
       "type": "food",
       "stack": 20,
-      "food": 8,
-      "spoils_min": null
+      "spoils_min": null,
+      "buff": "health",
+      "amount": 10,
+      "min": 10,
+      "water": 0
     }
   },
   "recipes": [
@@ -605,26 +614,36 @@
       "_forage": "nuts, seeds and tubers: forage_tier1.json processing.roast"
     },
     "raw_meat": {
-      "food": 5,
-      "spoils_min": 30
+      "buff": "health",
+      "amount": 5,
+      "min": 5,
+      "water": 0
     },
     "hunger": {
-      "needs_joe": "switch on now (recommended) or with the cold",
-      "max": 100,
-      "start": 70,
-      "empty_from_full_min": 75,
-      "at_zero": {
-        "hp_per_s": -0.1,
-        "stamina_regen_mult": 0.5
+      "slots": 3,
+      "same_food": "refreshes its own slot",
+      "full": "a new food replaces the slot with the least time left",
+      "stacking": "different foods stack, even of the same kind",
+      "hungry": {
+        "after_empty_min": 5,
+        "effects": {
+          "passive_heal": false,
+          "stamina_regen_mult": 0.85
+        },
+        "damage": 0,
+        "_note": "sleep still heals; no starvation damage"
       },
-      "heal_needs": {
-        "water_above": 50,
-        "hunger_above": 50
+      "start": "no food slots; Hungry from minute 5 (mild)",
+      "raw_vs_processed": "processing roughly doubles strength and duration",
+      "carry": "waits for a weight system; then nut fats add carry",
+      "kinds": {
+        "health": "max health +{a}",
+        "heal": "health regen +{a}/s",
+        "stamina": "max stamina +{a}",
+        "recover": "stamina regen +{a}%",
+        "endurance": "sprint and jump cost \u2212{a}%"
       },
-      "well_fed": {
-        "above": 80,
-        "stamina_regen_mult": 1.2
-      }
+      "_about": "Enshrouded-style (Joe, Nov 30): food buffs, mild Hungry. Replaces the hunger bar. PULL."
     },
     "inventory": {
       "hotbar": 8,
@@ -662,7 +681,8 @@
         "rested": {
           "min": 20,
           "stamina_regen_mult": 1.25,
-          "hunger_thirst_drain_mult": 0.8
+          "food_buff_time_mult": 1.2,
+          "thirst_drain_mult": 0.8
         }
       },
       "blocked_if_predator_within_m": 150,
@@ -706,7 +726,7 @@
       "wake": {
         "health": 50,
         "water_min": 40,
-        "hunger_min": 40
+        "food_slots": "cleared"
       }
     }
   }

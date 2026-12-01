@@ -1,39 +1,52 @@
-# Seven Sages: tier 1 camp and food (cooking, hunger, storage, inventory, tent vs bedroll, butchering, crouch)
+# Seven Sages: tier 1 camp and food (cooking, food buffs, storage, inventory, tent vs bedroll, butchering, crouch)
 
-Systems design chat, Nov 30, 2026. **Status: PULL** (hunger: pull once Joe says yes to switching it on now; see section 2).
+Systems design chat, Nov 30, 2026. **Status: PULL** (all of it, food buffs included: Joe, Nov 30).
 Data: the `camp_and_food` block and new recipes in [`data/tier1.json`](data/tier1.json). Supports [opening-30min.md](opening-30min.md).
 
 ## 1. Cooking at the fire pit (tier 1)
 - **Roast:** with raw meat in hand, E on a **lit** fire pit puts it on the stones. Up to **4 pieces** at once, each done in **20 s**
   (a sizzle and a colour change). E takes them off.
-- **Burnt:** left on more than **60 s** after done, a piece burns (fills less, never spoils).
+- **Burnt:** left on more than **60 s** after done, a piece burns (a weaker buff, never spoils).
 - Roasting is also the tier 1 answer to small game: no spit needed. The cooking spit (tier 2) cooks 3 at once, faster, and a bit better.
 - **Beechnuts** (new, tier 1 forage): picked up by hand under beech trees in fall (more under the Great Beech and hero beeches).
   Edible raw; roasted on the fire pit (8 s, up to 10 at once) they fill more. **Hand-back to plant research** to confirm, and for the rest of the forage list.
 
-| Food | Fills | Spoils after | Source |
+| Food | Buff | Spoils after | Source |
 |---|---|---|---|
-| Raw meat | 5 | 30 min | butchering |
-| Roasted meat | 18 | 90 min | fire pit, 20 s |
-| Burnt meat | 8 | never | left on too long |
-| Beechnuts and the other forage foods | see forage-tier1.md | | |
-| Spit-cooked meat (tier 2) | 20 | 90 min | cooking spit |
-| Dried meat (tier 2) | 15 | never | drying rack |
+| Raw meat | max health +5, 5 min | 30 min | butchering |
+| Roasted meat | max health +20, health regen +0.2/s, 20 min | 90 min | fire pit, 20 s |
+| Burnt meat | max health +10, 10 min | never | left on too long |
+| Spit-cooked meat (tier 2) | max health +25, health regen +0.25/s, 25 min | 90 min | cooking spit |
+| Dried meat (tier 2) | max health +15, health regen +0.15/s, 30 min | never | drying rack |
+| Nuts, fruit, seeds, roots | see forage-tier1.md | | |
 
 Eat with **E on the item in the inventory**, or put food on the hotbar and click. Spoiled food is gone (it turns to nothing; no sickness yet).
 
-## 2. Hunger (recommend: on now, cold stays off)
-| | Value |
-|---|---|
-| Hunger | 100 max; **new games start at 70** |
-| Drain | empties from full in about **75 min** of play (sprinting doesn't speed it up) |
-| At zero | lose 0.1 health/s; stamina comes back at half speed |
-| Healing | needs **both** water and hunger above 50 (today it's water only) |
-| Well fed (above 80) | stamina comes back 20% faster |
+## 2. Food buffs (Joe: hunger on, light, Enshrouded-style)
+There's **no hunger bar**. Eating gives a **buff** for a while; going without only slows you down a little.
 
-One rabbit (1–2 meat, roasted 18–36) is about a meal; a doe (8–12 meat) feeds you for a long session if you dry or keep it cool
-(storage, section 3). **Joe:** hunger was going in "with the cold". The opening needs it now to give the first hunt a point.
-If he'd rather wait, pull everything else here and leave hunger off; the tracker still sends players on the hunt.
+| | Rule |
+|---|---|
+| Food slots | **3**. Each food you eat fills a slot with its buff and a timer (icons by the bars). |
+| Same food again | refreshes its own slot; it doesn't take a second one |
+| All 3 full | a new food replaces the slot with the least time left |
+| Stacking | different foods stack, even when they buff the same thing |
+| **Hungry** | after **5 min** with no food slots: no passive healing (sleep still heals) and stamina comes back 15% slower. **No damage, ever.** |
+| Start of a new game | no food slots, so Hungry from minute 5: mild, and a reason for the first meal |
+| Raw vs processed | processing roughly doubles the strength and the time |
+
+**The five buff kinds** (each food family has its own, so a good meal is a mix):
+| Kind | Effect | Foods |
+|---|---|---|
+| **Hearty** | max health + | meat |
+| **Mending** | health regen + | cooked meat, roasted roots (as a second effect) |
+| **Energy** | max stamina + | nuts: beech, hickory, acorn, hazel |
+| **Quick** | stamina regen + | fruit: grape, persimmon, hackberry (grapes and persimmons also give water) |
+| **Endurance** | sprint and jump cost − | seeds and roots: goosefoot, arrowhead |
+
+A full meal at camp (roasted meat, hickory nutmeat and grapes) is about +20 health, +15 stamina and +15% stamina regen for 8–20 minutes.
+**Carry** (Joe's example) waits for a weight system; when there is one, nut fats add carry.
+Food only buffs; water stays the survival need.
 
 ## 3. Storage (tier 1)
 | Piece | Cost | Tools | Slots | Notes |
@@ -57,7 +70,7 @@ Both show on the minimap as a small icon. Storage jar (tier 2) is unchanged.
 | Sleep | yes | rest only (sit out a while; no save) | yes |
 | Sets where you wake and saves | yes | no | yes |
 | Health while sleeping | +25 | +10 | **back to full** |
-| On waking | – | – | **Rested:** stamina comes back 25% faster and hunger and thirst drain 20% slower, for 20 min |
+| On waking | – | – | **Rested:** stamina comes back 25% faster, food buffs last 20% longer and thirst drains 20% slower, for 20 min |
 | Warmth (when the cold is on) | +5 | tent's 15 | 15 + 5 |
 | Can sleep with a predator within 150 m | no ("Not safe to sleep") | – | no |
 | Fast to move | yes: packs into a hotbar item | no: 8 s to pack, needs its pack slot | |
@@ -94,4 +107,4 @@ Butcher times are creature design's numbers: this is the ask to change them. Sce
 ## 8. Death
 - **First 35 min (newcomer grace):** keep everything; wake at the bedroll or the Great Beech.
 - **After:** the **pack** drops in a bundle where you died (hotbar and clothing stay with you), marked on the minimap, never despawns.
-  Wake at your bedroll (or the Great Beech) with health 50, water and hunger at least 40.
+  Wake at your bedroll (or the Great Beech) with health 50, water at least 40, and no food buffs.

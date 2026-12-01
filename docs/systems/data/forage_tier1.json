@@ -1,5 +1,5 @@
 {
- "_about": "Seven Sages tier 1 foraging (systems design, 2026-11-30). PULL after camp_and_food (needs hunger on). Spec: docs/systems/forage-tier1.md. Source: Project doc claude/seven-sages-forage-list.md.",
+ "_about": "Seven Sages tier 1 foraging (systems design, 2026-11-30). PULL. Foods give buffs per tier1.json camp_and_food.hunger (Enshrouded-style). Spec: docs/systems/forage-tier1.md. Source: Project doc claude/seven-sages-forage-list.md.",
  "zones": {
   "1": "openings",
   "2": "beech forest",
@@ -14,18 +14,22 @@
   "beechnuts": {
    "name": "Beechnuts",
    "type": "food",
-   "food": 2,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 5,
+   "min": 5,
+   "water": 0
   },
   "beechnuts_roasted": {
    "name": "Roasted Beechnuts",
    "type": "food",
-   "food": 4,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 10,
+   "min": 12,
+   "water": 0
   },
   "hickory_nut": {
    "name": "Hickory Nuts (in shell)",
@@ -36,112 +40,142 @@
   "hickory_nutmeat": {
    "name": "Hickory Nutmeat",
    "type": "food",
-   "food": 6,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 15,
+   "min": 15,
+   "water": 0
   },
   "acorns": {
    "name": "Acorns",
    "type": "food",
-   "food": 3,
-   "water": 0,
    "spoils_min": null,
    "stack": 40,
+   "buff": "stamina",
+   "amount": 5,
+   "min": 5,
+   "water": 0,
    "status": "bitter"
   },
   "acorns_leached": {
    "name": "Leached Acorns",
    "type": "food",
-   "food": 4,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 8,
+   "min": 10,
+   "water": 0
   },
   "acorns_roasted": {
    "name": "Roasted Acorns",
    "type": "food",
-   "food": 6,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 12,
+   "min": 15,
+   "water": 0
   },
   "hazelnuts": {
    "name": "Hazelnuts",
    "type": "food",
-   "food": 2,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 5,
+   "min": 5,
+   "water": 0
   },
   "hazelnuts_roasted": {
    "name": "Roasted Hazelnuts",
    "type": "food",
-   "food": 3,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "stamina",
+   "amount": 8,
+   "min": 10,
+   "water": 0
   },
   "wild_grapes": {
    "name": "Wild Grapes",
    "type": "food",
-   "food": 2,
-   "water": 3,
    "spoils_min": 60,
-   "stack": 40
+   "stack": 40,
+   "buff": "recover",
+   "amount": 15,
+   "min": 8,
+   "water": 3
   },
   "persimmon": {
    "name": "Persimmon",
    "type": "food",
-   "food": 8,
-   "water": 2,
    "spoils_min": 90,
    "stack": 20,
+   "buff": "recover",
+   "amount": 25,
+   "min": 15,
+   "water": 2,
    "before_frost": {
-    "food": 1,
-    "water": 0,
+    "buff": "recover",
+    "amount": 5,
+    "min": 3,
     "status": "pucker"
    }
   },
   "hackberries": {
    "name": "Hackberries",
    "type": "food",
-   "food": 1,
-   "water": 0,
    "spoils_min": null,
-   "stack": 60
+   "stack": 60,
+   "buff": "recover",
+   "amount": 10,
+   "min": 10,
+   "water": 0
   },
   "goosefoot_seed": {
    "name": "Goosefoot Seed",
    "type": "food",
-   "food": 1,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "endurance",
+   "amount": 5,
+   "min": 5,
+   "water": 0
   },
   "goosefoot_parched": {
    "name": "Parched Goosefoot Meal",
    "type": "food",
-   "food": 4,
-   "water": 0,
    "spoils_min": null,
-   "stack": 40
+   "stack": 40,
+   "buff": "endurance",
+   "amount": 15,
+   "min": 15,
+   "water": 0
   },
   "arrowhead_tuber": {
    "name": "Arrowhead Tuber",
    "type": "food",
-   "food": 3,
-   "water": 0,
    "spoils_min": 120,
-   "stack": 20
+   "stack": 20,
+   "buff": "endurance",
+   "amount": 10,
+   "min": 8,
+   "water": 0
   },
   "arrowhead_roasted": {
    "name": "Roasted Arrowhead",
    "type": "food",
-   "food": 9,
-   "water": 0,
    "spoils_min": 120,
-   "stack": 20
+   "stack": 20,
+   "buff": "endurance",
+   "amount": 20,
+   "min": 20,
+   "water": 0,
+   "also": {
+    "heal": 0.1
+   }
   },
   "pokeberries": {
    "name": "Pokeberries",
@@ -480,7 +514,8 @@
   },
   "pucker": {
    "next_foods_half": 2,
-   "max_min": 3
+   "max_min": 3,
+   "_note": "the next 2 foods give half the buff and half the time"
   },
   "sick_mild": {
    "hp_loss": 10,
@@ -493,10 +528,10 @@
    "hp_loss": 25,
    "over_s": 30,
    "water": -20,
-   "hunger": -15,
    "no_sprint": true,
    "stamina_regen_mult": 0.5,
-   "min": 5
+   "min": 5,
+   "clears_food_slots": 1
   },
   "_rules": {
    "sickness_floor_hp": 5,
@@ -556,7 +591,7 @@
    "marker_min": 5,
    "thought": "The beeches are dropping.",
    "not_before_min": 35,
-   "ask_creature_design": "stage pigeons landing, then turkeys and deer at the stand; a black bear (or stand-in) in the second half in mast years"
+   "ask_creature_design": "stage pigeons landing, then turkeys and deer at the stand; the black bear (real model, Joe) in the second half in mast years"
   }
  },
  "tips": [
