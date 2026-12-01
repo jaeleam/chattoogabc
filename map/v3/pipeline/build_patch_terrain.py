@@ -29,10 +29,10 @@ def fbm(scale_m, seed):
     return out / out.std()
 
 # ---------- pieces ----------
-def geo_piece(path, lon0, lat0, angle_deg, x_off, z_off):
+def geo_piece(path, lon0, lat0, angle_deg, x_off, z_off, dz=0.0):
     """Sample a lon/lat raster so that (lon0, lat0) lands at v3 (x_off, z_off); angle turns the piece (deg, + = clockwise)."""
     with rasterio.open(path) as s: A = s.read(1).astype('float64'); b = s.bounds; rx, ry = s.res
-    lx, lz = X - x_off, Z - z_off
+    lx, lz = X - x_off, Z - z_off + dz
     t = np.radians(angle_deg); ex = lx * np.cos(t) - lz * np.sin(t); ez = lx * np.sin(t) + lz * np.cos(t)
     lon = lon0 + ex / (111320 * np.cos(np.radians(lat0))); lat = lat0 - ez / 110540
     row = (b.top - lat) / ry; col = (lon - b.left) / rx
@@ -43,7 +43,7 @@ V2 = np.load(f'{MAP}/work/carved.npy').astype('float64')
 heart = ndimage.map_coordinates(V2, [(Z - 1200.0) / S, X / S], order=1, mode='nearest')
 
 # swamp: Ocala lowland window NW corner (-81.6552, 29.1985) at v3 (0, 5600)
-swamp, _ = geo_piece(f'{MAP}/v3/source/v3_ocala_springs_3dep10m.tif', -81.6552, 29.1985, 0, 0, 5600)
+swamp, _ = geo_piece(f'{MAP}/v3/source/v3_ocala_springs_3dep10m.tif', -81.6552, 29.1985, 0, 0, 5600)   # v1: its edge slough tucked under the heart's blend
 swamp = np.clip(swamp, -0.5, None) + 8.0
 # coast inland: Juniper Springs (-81.712, 29.1834) at v3 (3500, 8550); the ridges and Juniper Prairie lie north of it
 coast, _ = geo_piece(f'{MAP}/v3/source/v3_ocala_springs_3dep10m.tif', -81.712, 29.1834, 0, 3500, 8550)
@@ -57,7 +57,11 @@ sr = np.array(shore_rc, float); slon = pb.left + sr[:, 1] * pr[0]; slat = pb.top
 k = np.polyfit(slon * 111320 * np.cos(np.radians(30.35)), slat * 110540, 1)[0]
 ang = -np.degrees(np.arctan(k))                                  # turn so the shore runs east-west
 mid_lon = -86.22; mid_lat = float(np.interp(mid_lon, slon, slat))
-shore, _ = geo_piece(f'{MAP}/v3/source/v3_panhandle_dunes_3dep10m.tif', mid_lon, mid_lat, ang, 4000, 9350)
+_cr = np.random.default_rng(12)
+_cx = np.arange(NX) * S
+cove = sum(a_ * np.sin(2 * np.pi * _cx / L_ + p_) for a_, L_, p_ in zip((95.0, 45.0, 18.0), (2600.0, 1100.0, 420.0), _cr.uniform(0, 6.28, 3)))
+cove = np.where(np.abs(_cx - 3450) < 450, cove * np.clip(np.abs(_cx - 3450) / 450, 0, 1), cove)   # keep the tide-line beach (chapter 3) a calm, open beach
+shore, _ = geo_piece(f'{MAP}/v3/source/v3_panhandle_dunes_3dep10m.tif', mid_lon, mid_lat, ang, 4000, 9250, dz=cove[None, :])   # v1: coves and points
 print('shoreline turn deg', round(ang, 1), '| shore anchor', round(mid_lon, 3), round(mid_lat, 4))
 
 # ---------- wavy seams ----------
@@ -66,9 +70,9 @@ def softclip(x, lo, hi):
 def smoothstep(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
 n1, n2, n3, n4, n5 = fbm(2600, 1), fbm(2200, 2), fbm(1800, 3), fbm(500, 4), fbm(1000, 6)
-b_hs = softclip(5700 + 220 * n1 + 200 * n5 + 60 * n4, 5300, 6150)                                          # heart | swamp (wavy, organic)
+b_hs = softclip(6000 + 200 * n1 + 180 * n5 + 60 * n4, 5650, 6400)   # v1: the heart grows south (~18 km2), the swamp back toward plan                                          # heart | swamp (wavy, organic)
 b_sc = softclip(7250 + 200 * n2 + 180 * n5[::-1] + 50 * n4, 6850, 7650)                                          # swamp | coast
-b_cs = softclip(8700 + 120 * n3 + 90 * n5[:, ::-1] + 40 * n4, 8450, 8950)                                          # coast inland | shore
+b_cs = softclip(8650 + 120 * n3 + 90 * n5[:, ::-1] + 40 * n4, 8400, 8900)                                          # coast inland | shore
 w_heart = 1 - smoothstep(b_hs - 450, b_hs + 350, Z)                        # long terrace slope down to the swamp
 w_shore = smoothstep(b_cs - 180, b_cs + 180, Z)
 w_coast = smoothstep(b_sc - 260, b_sc + 260, Z) * (1 - w_shore)
@@ -79,7 +83,7 @@ gbrow = ndimage.median_filter(np.load(f'{MAP}/work/gbrow.npy').astype('float64')
 brow_x = np.interp((Z[:, 0] - 1200.0) / S, np.arange(len(gbrow)), gbrow) * S                     # per v3 row, metres
 plat = (X < brow_x[:, None] + 40).astype(float) * (1 - smoothstep(b_hs + 300, b_hs + 700, Z))   # the whole mesa footprint, canyons included
 plat = ndimage.gaussian_filter(plat, 3)
-bp = np.minimum(b_hs - 300, 5050 + 230 * fbm(1400, 5) + 90 * fbm(350, 8))   # the mesa's own wavy south end
+bp = np.minimum(b_hs - 300, 5150 + 230 * fbm(1400, 5) + 90 * fbm(350, 8))   # the mesa's own wavy south end
 d = Z - bp
 low = np.where(w_heart < 0.98, (w_swamp * swamp + w_coast * coast + w_shore * shore) / np.maximum(1 - w_heart, 1e-3), swamp)
 cliff = 40.0 * smoothstep(0, 8, d)                                         # 40 m caprock cliff over 8 m (~79°): sealed
@@ -92,6 +96,40 @@ H = H * (1 - plat) + H_plat * plat
 blend = 4 * np.minimum(w_heart, 1 - w_heart) + 4 * np.minimum(w_shore, 1 - w_shore) + 4 * np.minimum(w_coast + w_shore, 1 - w_coast - w_shore)
 blend = np.clip(blend, 0, 1) * (1 - plat)                                    # never soften the mesa's cliff
 H = H * (1 - blend * 0.6) + ndimage.gaussian_filter(H, 4) * blend * 0.6
+
+# ---------- coast features (v1): karst sinkholes (some with ponds; the coast's only stone besides the spring run) and pine islands ----------
+coast_in = (w_coast > 0.75) & (w_shore < 0.2)
+sr0, sc0 = int((8550 - Z0) / S), int(3500 / S)
+rngc = np.random.default_rng(21)
+avoid = [(8550, 3500), (8030, 3760), (7600, 3950), (8300, 3230)]       # spring, chapter 4, the trade camp, the scrub stop
+sinks = []
+cand = np.argwhere(coast_in[::25, ::25]) * 25
+for k in rngc.permutation(len(cand)):
+    r, c = cand[k]
+    zz, xx = r * S + Z0, c * S
+    if any(np.hypot(zz - a_, xx - b_) < 160 for a_, b_ in avoid) or any(np.hypot(zz - q['z'], xx - q['x']) < 450 for q in sinks): continue
+    rad = float(rngc.uniform(12, 26)); dep = float(rngc.uniform(4, 8))
+    sinks.append({'x': float(xx), 'z': float(zz), 'radius_m': round(rad, 1), 'depth_m': round(dep, 1)})
+    if len(sinks) >= 8: break
+for q in sinks:
+    dq = np.hypot(X - q['x'], Z - q['z'])
+    bowl = H - q['depth_m'] * (1 - smoothstep(q['radius_m'] * 0.25, q['radius_m'], dq)) ** 1.3
+    rimmed = np.where(dq < q['radius_m'] * 0.55, np.minimum(H, ndimage.minimum_filter(bowl, 3)), bowl)
+    H = np.where(dq < q['radius_m'] * 1.05, rimmed, H)
+islands = []
+prairie = coast_in & (X > 4300) & (ndimage.uniform_filter(np.hypot(*np.gradient(H, S)), 25) < 0.03)
+cand = np.argwhere(prairie[::30, ::30]) * 30
+for k in rngc.permutation(len(cand)):
+    r, c = cand[k]; zz, xx = r * S + Z0, c * S
+    if any(np.hypot(zz - q['z'], xx - q['x']) < 380 for q in islands) or any(np.hypot(zz - q['z'], xx - q['x']) < 120 for q in sinks): continue
+    rad = float(rngc.uniform(30, 70)); lift = float(rngc.uniform(0.6, 1.3))
+    islands.append({'x': float(xx), 'z': float(zz), 'radius_m': round(rad, 1), 'lift_m': round(lift, 2)})
+    if len(islands) >= 10: break
+for q in islands:
+    dq = np.hypot(X - q['x'], Z - q['z']) / q['radius_m'] + 0.25 * fbm(80, 30)
+    H = H + q['lift_m'] * (1 - smoothstep(0.55, 1.0, dq))
+json.dump({'sinkholes': sinks, 'pine_islands': islands}, open(f'{WORK}/patch_coast_features.json', 'w'), indent=1)
+print('sinkholes', len(sinks), '| pine islands', len(islands))
 
 # ---------- the sea: real sea floor offshore of the Panhandle shore ----------
 sea_now = (w_shore > 0.5) & (H < 0.25)

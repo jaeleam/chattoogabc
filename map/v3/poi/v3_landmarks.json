@@ -20,9 +20,9 @@
    "name": "Glyptodont grazing ground",
    "kind": "set_piece_area",
    "pos_xyz": [
-    3804.0,
-    9.3,
-    7422.0
+    3646.0,
+    6.02,
+    7982.0
    ],
    "radius_m": 90,
    "note": "the live glyptodont set piece (watch it, don't crowd it); creature design spawns here"

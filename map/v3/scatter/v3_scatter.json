@@ -1,0 +1,209 @@
+{
+ "coord_note": "v3 frame; 4 m rasters: pixel (r, c) covers X 4c..4c+4, Z 2600+4r..; 2 m rasters as the heightmap",
+ "trees_png": {
+  "res_m": 4,
+  "R": "trees per hectare = R * 2.0",
+  "G": "dominant species id",
+  "B": "second species id (mix ~70/30)"
+ },
+ "species": [
+  {
+   "id": 1,
+   "name": "American beech",
+   "height_m": [
+    14,
+    28
+   ],
+   "note": "signature tree; smooth grey bark, copper leaves held into winter"
+  },
+  {
+   "id": 2,
+   "name": "Hophornbeam / ironwood",
+   "height_m": [
+    6,
+    14
+   ],
+   "note": "understory"
+  },
+  {
+   "id": 3,
+   "name": "Oak",
+   "height_m": [
+    15,
+    28
+   ],
+   "note": "dry slopes, ridges, opening edges; brown leaves hanging on"
+  },
+  {
+   "id": 4,
+   "name": "Eastern hemlock",
+   "height_m": [
+    15,
+    30
+   ],
+   "note": "coves, north slopes, plateau; dark evergreen"
+  },
+  {
+   "id": 5,
+   "name": "Eastern white pine",
+   "height_m": [
+    18,
+    35
+   ],
+   "note": "plateau tops and ridges"
+  },
+  {
+   "id": 6,
+   "name": "Jack pine",
+   "height_m": [
+    3,
+    15
+   ],
+   "note": "plateau savanna clumps and the brow; twisted, flat-topped (art: brow sets built; parkland 4/9/15 m sheet ready)"
+  },
+  {
+   "id": 7,
+   "name": "Red spruce (relic)",
+   "height_m": [
+    12,
+    22
+   ],
+   "note": "rare; coldest north-facing plateau hollows (art: spruce sheet)"
+  },
+  {
+   "id": 8,
+   "name": "Hickory",
+   "height_m": [
+    15,
+    26
+   ],
+   "note": "scattered in beech forest"
+  },
+  {
+   "id": 9,
+   "name": "Elm / ash",
+   "height_m": [
+    12,
+    25
+   ],
+   "note": "banks and bottomland edges"
+  },
+  {
+   "id": 10,
+   "name": "Magnolia",
+   "height_m": [
+    8,
+    18
+   ],
+   "note": "cove forest"
+  },
+  {
+   "id": 11,
+   "name": "Alder / willow",
+   "height_m": [
+    3,
+    10
+   ],
+   "note": "shrubby; creek banks, bottomland, marsh edges"
+  },
+  {
+   "id": 12,
+   "name": "Birch",
+   "height_m": [
+    8,
+    18
+   ],
+   "note": "bottomland"
+  },
+  {
+   "id": 13,
+   "name": "Atlantic white cedar",
+   "height_m": [
+    10,
+    20
+   ],
+   "note": "dark spires in spring-fed swamps (Summerville Bottoms)"
+  },
+  {
+   "id": 14,
+   "name": "Dead snag",
+   "height_m": [
+    6,
+    20
+   ],
+   "note": "standing dead trunk (art: jack pine snags); burned glades, barrens"
+  },
+  {
+   "id": 15,
+   "name": "Sand pine",
+   "height_m": [
+    5,
+    12
+   ],
+   "note": "scrub ridges; pitch"
+  },
+  {
+   "id": 16,
+   "name": "Slash pine",
+   "height_m": [
+    15,
+    28
+   ],
+   "note": "pine islands, prairie edges; pitch"
+  },
+  {
+   "id": 17,
+   "name": "Scrub oak (myrtle / sand live oak)",
+   "height_m": [
+    2,
+    6
+   ],
+   "note": "shrubby; acorns"
+  },
+  {
+   "id": 18,
+   "name": "Cabbage palm (one warm pocket by the spring; STRETCH)",
+   "height_m": [
+    6,
+    12
+   ],
+   "note": "research: later-era stretch"
+  },
+  {
+   "id": 19,
+   "name": "Red bay / sweet bay",
+   "height_m": [
+    5,
+    14
+   ],
+   "note": "swamp forest understory"
+  }
+ ],
+ "undergrowth_png": {
+  "res_m": 4,
+  "R": "grass and sedge tufts per 100 m2 = R * 0.5",
+  "G": "ferns and shrubs per 100 m2 = G * 0.25",
+  "B": "NEW: saw palmetto clumps (coast) or river cane clusters (veg zone 16) per 100 m2 = B * 0.25"
+ },
+ "pickups_png": {
+  "res_m": 4,
+  "R": "loose sticks per 100 m2 = R * 0.1",
+  "G": "loose stones per 100 m2 = G * 0.1 (on the coast ONLY at the spring run and the sinkholes)",
+  "B": "straight saplings per 100 m2 = B * 0.1",
+  "A": "NEW: shells (whelk, quahog, oyster) per 100 m2 = A * 0.1, on the tide line"
+ },
+ "keep_clear_png": {
+  "res_m": 2,
+  "R": "255 = no trees, shrubs or big scatter (causeway crests, tutorial stops 14 m, starts 10 m, trade camp 40 m, burrows 3 m, the shell shelter 8 m, the herd ground 25 m, the spring, water)",
+  "G": "255 = no grass either (water, causeway crests, stop centres, camp centre)"
+ },
+ "budget_expected_counts": {
+  "trees": 584707,
+  "palmetto_clumps": 930540,
+  "cane_clusters": 754696,
+  "grass_sedge_tufts": 12330531,
+  "shrubs": 3881216,
+  "shells": 20214,
+  "coast_stones": 887
+ }
+}

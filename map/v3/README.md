@@ -19,3 +19,33 @@ Rebuild: `bash map/v3/pipeline/run_patch.sh` (after `map/pipeline/run_all.sh`). 
   - `poi/v3_landmarks.json` (the glyptodont shell shelter and the herd ground).
 - **Sources:** `source/` (3DEP 10 m clips of Pigeon Mountain, the Ocala springs and the Panhandle dunes); v2's terrain
   for the Beech Heart and South Lookout.
+
+## Test patch v1 (Dec 1, evening): the review fixes, plus ground, vegetation and scatter
+1. **Waking start:** on dry bank, 0.49 m above the spring water and 5 m back from the pool (`start/v3_coast_tutorial.json` → `starts.act1_waking`).
+2. **Chapter 4:** now at about (3760, 8030) by Old Shell. It's 581 m from the spring and ~470 m from the camp, no longer
+   overlapping chapter 5. A cluster of 6 burrows sits within 150 m of it.
+3. **Glyptodont grazing ground:** 123 m from chapter 4, 100 m from the shell, more than 350 m from gator pool #1 and away
+   from the swamp edge.
+4. **The middle causeway** now passes ~130 m west of the boardwalk pool. The pool's **basking bank** (`bask_xyz`) is on the
+   far side: 85 m from the camp and 146 m from the causeway.
+5. **Gator water near a causeway:** candidates within 30 m of one carry `no_basking_bank_toward_xz` and a far-side
+   `bask_xz`.
+6. **Coast:**
+   - The shoreline now has coves and points, with the chapter 3 beach kept calm.
+   - There are 8 **sinkholes**. The low ones hold ponds, and their rims are limestone rubble, the coast's stone source.
+   - There are 10 **pine islands** in the prairie.
+   - Ground: **scrub sand** on the west ridges, **wet prairie** on the east flats, dunes and beach.
+   - The features are listed in `poi/v3_coast_features.json`.
+7. **Swamp:**
+   - The north edge is a dry margin with fingers and hammock islands; standing water forms only on near-flat ground.
+   - There are 141 separate water bodies; the largest holds a third of the water. About 31% of the swamp is wet.
+   - Size: 11.4 km² (v0: 13.7). The Beech Heart grew to 17.2 km² within the patch.
+8. **Region edges:** soft weights everywhere. The ground blends over 10–20 m between slots and over ~150 m between
+   regions; the preview shows the blended colours.
+- **Ground:** `ground/v3_ground_control.png` (v2 format; slots 0–16) and `v3_ground.json` (slot list with fallbacks).
+  The new slots pending art are beach_sand, scrub_sand, wet_prairie, swamp_muck, dune_grass_sand and sea_floor.
+- **Vegetation:** `vegetation/v3_vegetation_index.png` + `v3_vegetation_zones.json`. v2's zones 1–10 carry over, plus 11
+  coast scrub, 12 wet prairie, 13 pine island, 14 beach and dunes, 15 cedar swamp forest, 16 canebrake and 17 sedge marsh.
+- **Scatter:** `scatter/v3_trees.png`, `v3_undergrowth.png` (**B** = palmetto or cane), `v3_pickups.png` (**A** =
+  shells; coast stones only at the spring run and the sinks), `v3_keep_clear.png` and `v3_scatter.json` (formats,
+  species 1–19, budget).

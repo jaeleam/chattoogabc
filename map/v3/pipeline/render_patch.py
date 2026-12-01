@@ -9,8 +9,11 @@ d = 4; h = H[::d, ::d]; w = Wt[::d, ::d]; S = 2 * d
 gy, gx = np.gradient(h, S); sl = np.arctan(np.hypot(gx, gy) * 2); asp = np.arctan2(-gx, gy)
 hs = np.clip(np.sin(np.radians(40)) * np.cos(sl) + np.cos(np.radians(40)) * np.sin(sl) * np.cos(np.radians(315) - asp), 0, 1)
 tint = {1: (0.88, 0.82, 0.60), 2: (0.40, 0.50, 0.36), 3: (0.46, 0.62, 0.34), 4: (0.70, 0.64, 0.50), 0: (0.2, 0.4, 0.7)}
-rgb = np.zeros(h.shape + (3,))
-for k, c in tint.items(): rgb[reg == k] = c
+Wt4 = np.load(f'{WORK}/patch_w.npy').astype(float)[:, ::d, ::d]          # soft region weights: wide blends, no hard lines
+sea_d = np.load(f'{WORK}/patch_sea.npy')[::d, ::d]
+mesa_w = np.load(f'{WORK}/patch_mesa_w.npy')[::d, ::d] if __import__('os').path.exists(f'{WORK}/patch_mesa_w.npy') else (reg == 4).astype(float)
+heart_w = Wt4[0] * (1 - mesa_w); rgb = (heart_w[..., None] * tint[3] + (Wt4[0] * mesa_w)[..., None] * tint[4] + Wt4[1][..., None] * tint[2] + (Wt4[2] + Wt4[3])[..., None] * tint[1])
+rgb[sea_d] = tint[0]
 img = np.clip(rgb * (0.4 + 0.75 * hs[..., None]), 0, 1)
 wet = w > -5; img[wet] = np.array([0.12, 0.36, 0.72]) * (0.8 + 0.25 * hs[wet, None])
 cw = np.load(f'{WORK}/patch_causeways.npy')[::d, ::d]; img[cw] = [0.98, 0.9, 0.55]
@@ -28,14 +31,17 @@ ax.plot(J['ford_xz'][0] / 1000, J['ford_xz'][1] / 1000, 'D', color='orange', mec
 bp = J['boardwalk_pool']['center_xz']; ax.plot(bp[0] / 1000, bp[1] / 1000, 'o', mfc='none', mec='red', ms=12, mew=2.5)
 for g in J['gator_water_candidates'][:6]: ax.plot(g['center_xz'][0] / 1000, g['center_xz'][1] / 1000, 'o', mfc='none', mec='red', ms=8, mew=1.5)
 for lm in L: ax.plot(lm['pos_xyz'][0] / 1000, lm['pos_xyz'][2] / 1000, 'h' if lm['kind'] == 'shelter' else 's', ms=9, color='#c9a227', mec='k')
+CF = json.load(open(f'{WORK}/patch_coast_features.json'))
+for q in CF['sinkholes']: ax.plot(q['x'] / 1000, q['z'] / 1000, 'o', ms=6, mfc='#2a7fbf' if 'pond_water_y' in q else '#8a7a60', mec='k')
+for q in CF['pine_islands']: ax.plot(q['x'] / 1000, q['z'] / 1000, '^', ms=7, color='#2f5d2a', mec='k')
 for x, z, t in [(1.2, 3.6, 'SOUTH LOOKOUT\n(mesa)'), (5.2, 3.3, 'BEECH HEART'), (1.6, 6.3, 'THE GREAT SWAMP'), (5.9, 6.3, 'THE GREAT SWAMP'),
                 (1.4, 8.3, 'COAST: scrub ridges'), (5.8, 8.2, 'COAST: wet prairie'), (4.0, 9.7, 'THE SEA')]:
     ax.text(x, z, t, fontsize=9.5, weight='bold', ha='center', color='w', bbox=dict(fc='k', alpha=0.45, lw=0, pad=2))
 ax.text(1.62, 7.75, 'west\ncauseway', fontsize=7.5, ha='center'); ax.text(4.25, 6.95, 'middle\ncauseway', fontsize=7.5)
-ax.set_xlabel('km (X, east)'); ax.set_ylabel('km (Z, south) in the v3 frame'); ax.set_title('Map v3 test patch: coast → Great Swamp → Beech Heart (2 m grid, real terrain)')
+ax.set_xlabel('km (X, east)'); ax.set_ylabel('km (Z, south) in the v3 frame'); ax.set_title('Map v3 test patch v1: coast → Great Swamp → Beech Heart (2 m grid, real terrain)')
 # close-up of the coast tutorial ground
 ax2 = fig.add_axes([0.6, 0.36, 0.38, 0.58])
-x0, x1, z0, z1 = 2.6, 5.0, 7.1, 9.6
+x0, x1, z0, z1 = 2.6, 5.0, 7.0, 9.5
 r0, r1, c0, c1 = int((z0 - 2.6) * 500), int((z1 - 2.6) * 500), int(x0 * 500), int(x1 * 500)
 hh = H[r0:r1, c0:c1]; ww = Wt[r0:r1, c0:c1]
 gy2, gx2 = np.gradient(hh, 2.0); sl2 = np.arctan(np.hypot(gx2, gy2) * 3); asp2 = np.arctan2(-gx2, gy2)
@@ -52,8 +58,8 @@ for c in T['chapters']:
 ax2.plot(bp[0] / 1000, bp[1] / 1000, 'o', mfc='none', mec='red', ms=16, mew=2.5)
 for lm in L: ax2.plot(lm['pos_xyz'][0] / 1000, lm['pos_xyz'][2] / 1000, 'h' if lm['kind'] == 'shelter' else 's', ms=11, color='#c9a227', mec='k')
 ax2.set_xlim(x0, x1); ax2.set_ylim(z1, z0); ax2.set_title('close-up: the coast tutorial (all within ~1.1 km of the spring)', fontsize=9.5)
-txt = ('Five tutorial chapters (white): 1 waking spring, 2 scrub ridge (300 m), 3 tide line (790 m),\n4 prairie + burrows (820 m), 5 trade camp + boardwalk (1,050 m).\n'
+txt = ('Five tutorial chapters (white), metres from the spring: ' + ', '.join(f"{c['n']} {c['dist_from_spring_m']}" for c in T['chapters']) + '.\n'
        'Red rings: marked deep water (thick = the boardwalk pool). Sand lines: the two causeways.\n'
-       'Orange diamond: the ford on the river. Gold hexagon: the glyptodont shell shelter;\ngold square: the glyptodont grazing ground. Brown dots: tortoise burrows (' + str(len(B)) + ').')
+       'Orange diamond: the ford on the river. Gold hexagon: the glyptodont shell shelter;\ngold square: the glyptodont grazing ground. Brown dots: tortoise burrows (' + str(len(B)) + ').\nSmall circles: sinkholes (blue = pond). Green triangles: pine islands in the prairie.')
 fig.text(0.6, 0.08, txt, fontsize=9.2, va='bottom')
 fig.savefig(f'{OUT}/v3_test_patch_preview.png'); print('ok')

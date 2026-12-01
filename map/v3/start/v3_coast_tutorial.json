@@ -6,7 +6,7 @@
    "place": "the blue spring (waking site)",
    "pos_xyz": [
     3500.0,
-    3.06,
+    2.74,
     8550.0
    ],
    "radius_m": 60,
@@ -17,13 +17,13 @@
    "n": 2,
    "place": "the scrub",
    "pos_xyz": [
-    3204.0,
-    11.54,
-    8500.0
+    3888.0,
+    9.21,
+    8548.0
    ],
    "radius_m": 120,
    "note": "sand ridge: scrub pine (pitch) and saw palmetto",
-   "dist_from_spring_m": 300
+   "dist_from_spring_m": 388
   },
   {
    "n": 3,
@@ -31,31 +31,31 @@
    "pos_xyz": [
     3446.0,
     0.5,
-    9336.0
+    9236.0
    ],
    "radius_m": 150,
    "note": "beach: shells, crabs, tide-pool salt; the spring run meets the sea nearby",
-   "dist_from_spring_m": 787
+   "dist_from_spring_m": 688
   },
   {
    "n": 4,
    "place": "the prairie and the tortoise burrows",
    "pos_xyz": [
-    3804.0,
-    6.36,
-    7788.0
+    3760.0,
+    4.94,
+    8030.0
    ],
    "radius_m": 200,
    "note": "open wet prairie: first hunts; the glyptodont watch spot and the carapace shelter close by",
-   "dist_from_spring_m": 820
+   "dist_from_spring_m": 581
   },
   {
    "n": 5,
    "place": "the north edge: swamp trade camp and boardwalk",
    "pos_xyz": [
-    3950.0,
-    7.88,
-    7600.0
+    3990.0,
+    7.73,
+    7620.0
    ],
    "radius_m": 80,
    "note": "boardwalk overlooks the marked deep pool (gator water #1); the trader points across the swamp: two causeways and the ford",
@@ -65,11 +65,13 @@
  "starts": {
   "act1_waking": {
    "pos_xyz": [
-    3510.0,
-    6.66,
-    8558.0
+    3500.0,
+    7.08,
+    8568.0
    ],
-   "facing": "toward the spring pool, the sea behind"
+   "facing": "toward the spring pool, the sea behind",
+   "height_above_spring_water_m": 0.49,
+   "dist_from_pool_edge_m": 5.0
   },
   "act3_start_at_base": {
    "pos_xyz": [
