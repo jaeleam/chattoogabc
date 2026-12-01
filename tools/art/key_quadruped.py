@@ -41,6 +41,14 @@ PRESETS = {
                  graze_neck=70),
     'rabbit': dict(walk=(24, 30, 16, 0.6), run=(10, 40, 30, 0.9, {'LH': 0.0, 'RH': 0.03, 'LF': 0.45, 'RF': 0.55}),
                  spine_flex=10, tail_lift=10, neck_alert=-6, alert_stamp=False, roll=-80, hop=True),
+    'peccary': dict(walk=(26, 16, 12, 0.75), run=(14, 22, 16, 0.7, {'LH': 0.0, 'RH': 0.1, 'LF': 0.5, 'RF': 0.6}),
+                 spine_flex=3, tail_lift=10, neck_alert=-10, alert_stamp=True, roll=-82, graze_neck=25, graze_head=40),
+    'fox':  dict(walk=(26, 20, 18, 0.8), run=(14, 32, 36, 0.85, {'LH': 0.0, 'RH': 0.08, 'LF': 0.5, 'RF': 0.58}),
+                 bushy_tail=True, spine_flex=12, tail_lift=10, neck_alert=-14, alert_stamp=False, roll=-82, attack_style='bite',
+                 graze_neck=70),
+    # elephants never leave the ground: the 'run' is a fast amble with all four feet keeping the walk's lateral order
+    'mastodon': dict(walk=(48, 13, 12, 0.55), run=(30, 13, 8, 0.6, {'LH': 0.0, 'LF': 0.22, 'RH': 0.5, 'RF': 0.72}),
+                 spine_flex=1.5, tail_lift=4, neck_alert=-14, alert_stamp=False, roll=-82, graze_neck=40),
     'bear': dict(walk=(44, 14, 14, 0.6), run=(22, 20, 22, 0.6, {'LH': 0.0, 'RH': 0.12, 'LF': 0.5, 'RF': 0.62}),
                  spine_flex=4, tail_lift=0, neck_alert=-14, alert_stamp=False, roll=-80),
 }
@@ -198,6 +206,30 @@ def new_action(name):
         pb.location = (0, 0, 0)
         pb.rotation_quaternion = (1, 0, 0, 0)
     return act
+
+
+def ground_settle(act, n):
+    """Measure the skinned mesh each frame and move the root so the body never sinks below the ground and,
+    once fallen, rests on it, lying beside where it stood (rigs whose root sits at ground level roll the
+    body under the floor otherwise)."""
+    sc = bpy.context.scene
+    pb = P[root]
+    to_local = B[root].matrix_local.to_3x3().inverted() @ W.to_3x3().inverted()
+    std = Pm[:, 1].mean()
+    for f in range(0, n + 1):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        m = mesh.evaluated_get(dg).to_mesh()
+        Z = np.array([(mesh.matrix_world @ v.co)[:] for v in m.vertices])
+        mesh.evaluated_get(dg).to_mesh_clear()
+        t = f / n
+        rest = ease((t - 0.55) / 0.3)
+        dz = ground - Z[:, 2].min()
+        dz = max(dz, 0.0) * (1 - rest) + dz * rest
+        dy = (std - Z[:, 1].mean()) * rest * 0.6
+        pb.location = pb.location + to_local @ Vector((0, dy, dz))
+        pb.keyframe_insert('location', frame=f)
+    print('death: settled on the ground')
 
 
 def finish(act):
@@ -382,7 +414,7 @@ def make_graze():
         down = 1.0
         chew = math.sin(2 * math.pi * t * 6)
         reach = PR.get('graze_neck', 110)
-        head_neck(pose, neck_pitch=reach * down, head_pitch=18 * down + 3 * chew)
+        head_neck(pose, neck_pitch=reach * down, head_pitch=PR.get('graze_head', 18) * down + 3 * chew)
         leg(pose, 'LF', 8, 0); leg(pose, 'RF', 5, 0)
         back_flex(pose, 6)
         pose.root_extra = Quaternion(axis_local(root, (0, 1, 0)), math.radians(4))   # weight onto the forelegs
@@ -568,6 +600,7 @@ def make_death():
         body_w = (Pm[:, 1].max() - Pm[:, 1].min())
         pose.loc = Vector((0, 0.5 * body_w * roll, -(0.55 * HIND_LEN * drop + 0.08 * HIND_LEN * roll)))
         key(pose, f)
+    ground_settle(act, n)
     finish(act)
     CLIPINFO['death'] = dict(loop=False, frames=n, note='holds the last frame as the carcass (lying on its left side)')
 
@@ -577,9 +610,44 @@ def vgroups():
     return {g.name: g.index for g in mesh.vertex_groups}
 
 
+def fix_bushy_tail():
+    """Big fluffy tails (fox): every vertex behind the rump that is nearer the tail chain than any leg bone
+    belongs to the tail alone, split between its two nearest tail bones."""
+    gi = vgroups()
+    segs = [(t, head[t], tail_[t]) for t in TAIL if t in gi]
+    legb = [(head[n], tail_[n]) for k in ('LH', 'RH') for n in LEGS[k]]
+    root_x = head[TAIL[0]].x
+
+    def sd(p, a, b):
+        ab = b - a
+        tt = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-9)))
+        return (a + ab * tt - p).length
+    n = 0
+    for v in mesh.data.vertices:
+        p = mesh.matrix_world @ v.co
+        if p.x > root_x + 0.01:
+            continue
+        dt = sorted((sd(p, a, b), t) for t, a, b in segs)
+        dl = min(sd(p, a, b) for a, b in legb)
+        if dt[0][0] > 0.8 * dl:
+            continue
+        for g in list(v.groups):
+            mesh.vertex_groups[g.group].remove([v.index])
+        if len(dt) > 1:
+            w0 = dt[1][0] / max(dt[0][0] + dt[1][0], 1e-9)
+            mesh.vertex_groups[gi[dt[0][1]]].add([v.index], w0, 'REPLACE')
+            mesh.vertex_groups[gi[dt[1][1]]].add([v.index], 1 - w0, 'REPLACE')
+        else:
+            mesh.vertex_groups[gi[dt[0][1]]].add([v.index], 1.0, 'REPLACE')
+        n += 1
+    print('bushy tail: bound', n, 'vertices to the tail')
+
+
 def fix_tail_weights(r_tail):
     if not TAIL:
         return
+    if PR.get('bushy_tail'):
+        return fix_bushy_tail()
     gi = vgroups()
     tail_idx = {gi[t] for t in TAIL if t in gi}
     segs = [(head[t], tail_[t]) for t in TAIL]

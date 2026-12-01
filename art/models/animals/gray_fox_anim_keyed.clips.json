@@ -1,0 +1,52 @@
+{
+ "model": "gray_fox_rigged.glb",
+ "preset": "fox",
+ "fps": 30,
+ "in_place": true,
+ "true_scale": 1.286,
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": 120
+  },
+  "walk": {
+   "loop": true,
+   "frames": 12,
+   "authored_speed_mps": 1.03
+  },
+  "run": {
+   "loop": true,
+   "frames": 10,
+   "authored_speed_mps": 4.42
+  },
+  "death": {
+   "loop": false,
+   "frames": 54,
+   "note": "holds the last frame as the carcass (lying on its left side)"
+  },
+  "alert": {
+   "loop": false,
+   "frames": 60,
+   "note": "one-shot into a held pose (last frame)"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 14
+  },
+  "attack": {
+   "loop": false,
+   "frames": 24,
+   "hit_frame": 12,
+   "note": "root moves forward during the lunge and returns"
+  },
+  "sneak": {
+   "loop": true,
+   "frames": 24,
+   "authored_speed_mps": 0.37
+  },
+  "bedded": {
+   "loop": true,
+   "frames": 120
+  }
+ }
+}

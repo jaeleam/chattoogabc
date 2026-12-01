@@ -1,0 +1,46 @@
+{
+ "model": "mastodon_cow_rigged.glb",
+ "preset": "mastodon",
+ "fps": 30,
+ "in_place": true,
+ "true_scale": 4.764,
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": 120
+  },
+  "walk": {
+   "loop": true,
+   "frames": 33,
+   "authored_speed_mps": 1.58
+  },
+  "run": {
+   "loop": true,
+   "frames": 18,
+   "authored_speed_mps": 6.66
+  },
+  "death": {
+   "loop": false,
+   "frames": 54,
+   "note": "holds the last frame as the carcass (lying on its left side)"
+  },
+  "graze": {
+   "loop": true,
+   "frames": 90
+  },
+  "alert": {
+   "loop": false,
+   "frames": 60,
+   "note": "one-shot into a held pose (last frame)"
+  },
+  "attack": {
+   "loop": false,
+   "frames": 36,
+   "note": "root moves forward during the lunge and returns"
+  },
+  "hit": {
+   "loop": false,
+   "frames": 14
+  }
+ }
+}
