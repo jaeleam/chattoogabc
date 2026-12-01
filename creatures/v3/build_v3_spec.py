@@ -18,6 +18,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 NEW = {}
 
 NEW["giant_tortoise"] = dict(
+    band="south",
     name="Giant tortoise (Hesperotestudo crassiscutata)", tag="REAL (Little Salt Spring, about 13,000-12,000 years ago)",
     regions=["coast"], zones="sand scrub, prairie openings, near springs", group=[1, 3],
     true_size="shell 1.2 m long, 0.6 m tall", size_class="large",
@@ -37,6 +38,7 @@ NEW["giant_tortoise"] = dict(
     combat=[("withdraw", "react", "its hit and alert reaction: head and legs in, 0.5 s"), ("on_back", "loop", "after a flip: rocking, legs paddling")],
 )
 NEW["gopher_tortoise"] = dict(
+    band="south",
     name="Gopher tortoise", tag="REAL",
     regions=["coast", "swamp (dry sand islands)"], zones="sandhill and scrub, dry sand ridges", group=[1, 2],
     true_size="shell 0.3 m long", size_class="small",
@@ -55,6 +57,7 @@ NEW["gopher_tortoise"] = dict(
     combat=[("withdraw", "react", "as the giant tortoise")],
 )
 NEW["alligator"] = dict(
+    band="south",
     name="American alligator", tag="REAL",
     regions=["coast (marked water only)", "swamp"], zones="marked deep water: dark, still pools and sloughs; banks beside them", group=[1, 1],
     true_size="3.5 m long, 0.5 m tall", size_class="large",
@@ -81,6 +84,7 @@ NEW["alligator"] = dict(
             ("alert_gape_hiss", "warning", "on a bank, 3 s")],
 )
 NEW["tundra_swan"] = dict(
+    band="south",
     name="Tundra swan", tag="REAL (winter visitor)",
     regions=["coast (the blue spring and lagoons)", "swamp (open water)", "Long Valley ponds on the way"], zones="open water and marsh", group=[6, 40],
     true_size="1.3 m long, wingspan 2 m", size_class="small",
@@ -100,6 +104,7 @@ NEW["tundra_swan"] = dict(
     combat=[("hit", "react", "0.3 s wing flap")],
 )
 NEW["pampathere"] = dict(
+    band="south",
     name="Pampathere (Holmesina)", tag="REAL for Florida, STRETCH for 12,500 years ago",
     regions=["coast", "swamp edge"], zones="prairie openings, scrub edges, marsh edges", group=[1, 2],
     true_size="1.9 m long, 0.9 m tall", size_class="large",
@@ -118,10 +123,11 @@ NEW["pampathere"] = dict(
     combat=[("huff_scrape", "warning", "3 s huff with a foreclaw scraping the ground"), ("attack_swipe", "attack", "0.9 s, hit at 0.5, reach 1.3"), ("hit", "react", "0.5 s")],
 )
 NEW["glyptodont"] = dict(
+    band="south",
     name="Glyptodont (Glyptotherium floridanum)", tag="REAL for Florida, STRETCH for 12,500 years ago",
-    regions=["coast (the set piece)"], zones="prairie and marsh edge near the swamp", group=[1, 1],
+    regions=["coast (the set piece)"], zones="prairie and marsh edge near the swamp", group=[2, 4],
     true_size="3 m long, 1.5 m tall", size_class="megafauna",
-    social="alone; one or two on the whole coast", role="neutral armoured giant: a set piece to watch, not a tier 1 hunt",
+    social="one small herd of 2-4 on the whole coast, grazing in a loose line (systems design's tutorial calls it a herd)", role="neutral armoured giant: a set piece to watch, not a tier 1 hunt",
     active="day", speeds={"walk": 0.6, "run": 2.0, "accel_s": 1.2},
     alert_m=30, flee_m=0, alert_hold_s=[3, 5],
     on_notice="stops grazing, turns its rear and tail toward the player",
@@ -136,6 +142,7 @@ NEW["glyptodont"] = dict(
     combat=[("tail_warning", "warning", "3 s tail lift, shake and huff"), ("attack_tail_swing", "attack", "1.4 s, hit at 0.8, reach 3 behind and to the sides, knockdown"), ("hit", "react", "0.6 s")],
 )
 NEW["manatee"] = dict(
+    band="south",
     name="West Indian manatee", tag="REAL (Pleistocene Florida)",
     regions=["coast (the blue spring run)"], zones="the clear spring run and spring pool", group=[1, 3],
     true_size="3 m long", size_class="megafauna",
@@ -152,6 +159,215 @@ NEW["manatee"] = dict(
     anims={"P1": ["drift (loop)", "surface_breathe"], "P2": ["turn", "swim_away"], "P3": []},
     combat=[],
 )
+
+# --------------------------------------------------------------------------------------------
+# 1b. Frozen North species (Big Bone Lick fauna; research's fact-check). Caribou, mastodon, dire wolf and
+#     short-faced bear carry over from v2 (caribou still needs its model).
+# --------------------------------------------------------------------------------------------
+NEW["columbian_mammoth"] = dict(
+    band="north",
+    name="Columbian mammoth", tag="REAL (Big Bone Lick)",
+    regions=["Frozen North", "Long Valley in cold snaps"], zones="open forest-tundra, outwash flats, the lick", group=[4, 12],
+    true_size="shoulder 3.8 m cow, 4.0 m bull", size_class="megafauna",
+    social="family herds led by a matriarch; bulls alone or in loose bachelor groups", role="neutral giant (defensive); the north's showcase",
+    active="day", speeds={"walk": 1.8, "run": 7.0, "accel_s": 1.6},
+    alert_m=80, flee_m=0, alert_hold_s=[3, 8],
+    on_notice="the matriarch faces the player, ears out, trunk raised; the herd bunches with calves inside",
+    flee="doesn't flee; drifts away at a walk if the player keeps off",
+    defend="family: trumpets and shakes its head at 40 m, charges inside 25 m. Bull: display at 50 m, charge at 30 m. A charge runs 30 m or until the player is 50 m off",
+    attack={"damage": 55, "cooldown_s": 5, "who": "after the 3 s+ display; bulls hit 70; knocks the player down"},
+    hp=900, hp_note="bull 1100",
+    hunt="Not a solo hunt with tier 1-2: a late-game kill with darts and arrows from cover, bleeding, a mire or the lick. A natural-death carcass at the lick (a set piece) is the realistic first source of hide and ivory",
+    hit_zones="proboscidean (head x0.5)",
+    drops={"meat": [120, 160], "fat": [15, 20], "hide_mammoth": [3, 4], "ivory_mammoth": [2, 2], "bone": [12, 12], "long_bone": [6, 6]},
+    materials="mammoth hide (mukluk soles, heavy covers), ivory (later-tier tools and ornaments), big bones (bone huts)",
+    anchors=["the lick", "outwash flats", "kettle ponds"], staged_max_m=200, flushable=False,
+    anims={"P1": ["idle", "walk", "run (charge)", "death"], "P2": ["graze (trunk)", "alert (ears out)", "attack_tusk", "hit"], "P3": ["trumpet_display", "drink", "dust"]},
+    combat=[("trumpet_display", "warning", "2.5 s: ears out, trunk up, trumpet"), ("attack_tusk", "attack", "1.8 s, hit at 1.0, reach 4, knockdown"), ("hit", "react", "0.6 s")],
+    clip_note="share the mastodon's clips (same family), scaled up",
+)
+NEW["helmeted_musk_ox"] = dict(
+    band="north",
+    name="Helmeted musk ox (Bootherium)", tag="REAL (named from Big Bone Lick)",
+    regions=["Frozen North", "Long Valley's north half in cold snaps"], zones="open forest-tundra, muskeg edges", group=[6, 15],
+    true_size="shoulder 1.5 m", size_class="large",
+    social="herds; calves in the middle", role="defensive herd prey (the source of the warmest wool)",
+    active="day", speeds={"walk": 1.3, "run": 9.0, "accel_s": 0.7},
+    alert_m=70, flee_m=0, alert_hold_s=[2, 4],
+    on_notice="the herd forms a ring, adults facing out and calves inside: the readable musk ox defence",
+    flee="if the player stays 30 m+ away for 30 s, the ring breaks and the herd trots off 200 m",
+    defend="from the ring, one adult at a time charges a player inside 12 m, after a 3 s head-down snort and foot stamp, then backs into the ring",
+    attack={"damage": 25, "cooldown_s": 3, "who": "one ring member at a time, inside 12 m; knockback"},
+    hp=220,
+    hunt="The ring makes it hard: wait for stragglers on a migration, or break the ring from two sides later. The horn boss takes head shots poorly (head x0.5)",
+    hit_zones="bovid (head x0.5: the horn boss)",
+    drops={"meat": [25, 35], "fat": [3, 3], "musk_ox_wool": [4, 6], "fur_musk_ox": [1, 1], "horn": [2, 2], "sinew": [3, 3], "bone": [5, 5]},
+    materials="musk ox wool, the cold system's top lining (+2 warmth per piece); a heavy fur; horn for scoops",
+    anchors=["open tundra", "muskeg edge"], staged_max_m=90, flushable=False,
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze", "alert", "ring_up (form the ring, face out)", "attack_charge", "hit"], "P3": ["snort_stamp"]},
+    combat=[("snort_stamp", "warning", "3 s head down, snort, foot stamp"), ("attack_charge", "attack", "1.0 s short charge and butt, hit at 0.6, reach 1.8, knockback"), ("hit", "react", "0.5 s")],
+)
+NEW["stag_moose"] = dict(
+    band="north",
+    name="Stag-moose (Cervalces)", tag="REAL (Big Bone Lick)",
+    regions=["Frozen North", "Long Valley"], zones="spruce woods, muskeg, kettle ponds", group=[1, 2],
+    true_size="shoulder 1.9 m", size_class="large",
+    social="alone, or a cow and calf; bulls alone", role="prey; bulls dangerous in the fall rut",
+    active="dawn and dusk", speeds={"walk": 1.5, "run": 11.0, "accel_s": 0.9},
+    alert_m=60, flee_m=35, alert_hold_s=[2, 4],
+    on_notice="big ears forward, stares",
+    flee="trots off through the spruce and muskeg, 200-300 m",
+    defend="rut bull: grunts and thrashes its huge palmate antlers at 30 m; charges inside 15 m during the display. A cow with a calf strikes with a front hoof inside 10 m",
+    attack={"damage": 30, "cooldown_s": 4, "who": "bull in rut, after the 3 s display; a cow's hoof strike does 15"},
+    hp=200, hp_note="bull 240",
+    hunt="A big tier 2 hunt in the muskeg: ambush at a kettle pond",
+    hit_zones="cervid",
+    drops={"meat": [35, 45], "fat": [3, 4], "hide_large": [1, 1], "sinew": [4, 4], "bone": [6, 6], "long_bone": [2, 2], "antler": "6 (bulls; big pieces for hafts and picks)"},
+    materials="the biggest antler (picks, hafts, big tools); a large hide",
+    anchors=["kettle pond", "muskeg"], staged_max_m=100, flushable=False,
+    anims={"P1": ["idle", "walk", "run", "death"], "P2": ["graze (browse, and feeding in ponds)", "alert", "hit", "attack_antler"], "P3": ["thrash_display", "hoof_strike"]},
+    combat=[("thrash_display", "warning", "3 s grunt and antler thrash"), ("attack_antler", "attack", "1.4 s, hit at 0.8, reach 2.4"), ("hoof_strike", "attack", "cow: 0.7 s, hit at 0.4, reach 1.5"), ("hit", "react", "0.5 s")],
+    clip_note="cervid family: adapt the elk's clips",
+)
+NEW["pleistocene_horse"] = dict(
+    band="north",
+    name="Horse (Pleistocene Equus)", tag="REAL (Big Bone Lick)",
+    regions=["Frozen North", "Long Valley open ground"], zones="open forest-tundra, outwash flats", group=[5, 15],
+    true_size="shoulder 1.4 m", size_class="large",
+    social="bands led by a stallion", role="very wary prey; the fastest animal in the game",
+    active="day", speeds={"walk": 1.6, "run": 15.0, "accel_s": 0.5},
+    alert_m=100, flee_m=60, alert_hold_s=[2, 3],
+    on_notice="heads up, ears forward; the stallion snorts",
+    flee="the band gallops 400-600 m and wheels to look back",
+    defend="the stallion places himself between the band and the player and stamps; a cornered horse kicks",
+    attack={"damage": 15, "cooldown_s": 2, "who": "cornered only: a back-kick after a stamp and snort"},
+    hp=90,
+    hunt="Hard to get close: stalk into an ambush at water or the lick",
+    hit_zones="equid (as cervid)",
+    drops={"meat": [18, 24], "fat": [2, 3], "hide_horse": [1, 1], "horse_hair": [2, 2], "sinew": [3, 3], "bone": [5, 5], "long_bone": [2, 2]},
+    materials="horse hair (strong cordage, fishing line, binding); a large hide",
+    anchors=["open flats", "the lick", "kettle ponds"], staged_max_m=90, flushable=False,
+    anims={"P1": ["idle", "walk", "run (gallop)", "death"], "P2": ["graze", "alert", "hit", "attack_kick"], "P3": ["trot", "rear_snort (stallion)"]},
+    combat=[("stamp_snort", "warning", "2-3 s stamp and snort"), ("attack_kick", "attack", "0.6 s back-kick, hit at 0.3, reach 1.6"), ("hit", "react", "0.4 s")],
+)
+NEW["ancient_bison"] = dict(
+    band="north",
+    name="Ancient bison (Bison antiquus)", tag="REAL (Big Bone Lick)",
+    regions=["Frozen North", "Long Valley in cold snaps"], zones="open forest-tundra, outwash flats, the lick", group=[10, 30],
+    true_size="shoulder 2.0 m", size_class="large",
+    social="herds (show up to 15 near the player); bulls on the edges", role="herd prey; stampedes",
+    active="day", speeds={"walk": 1.4, "run": 12.0, "accel_s": 0.8},
+    alert_m=80, flee_m=40, alert_hold_s=[2, 4],
+    on_notice="heads up, tails up; the bulls turn toward the player",
+    flee="the herd stampedes 300-500 m with a ground rumble you hear first; anything in its path is trampled",
+    defend="bulls: a 3 s head-down paw and snort at 20 m, charge inside 12 m",
+    attack={"damage": 30, "cooldown_s": 4, "who": "bulls after the paw-and-snort; trampling in a stampede does 20 (the rumble is the warning)"},
+    hp=300, hp_note="bull 400",
+    hunt="Ambush at the lick or from above a crossing; fire turns a stampede",
+    hit_zones="bovid",
+    drops={"meat": [40, 55], "fat": [6, 8], "bison_robe": [1, 1], "horn": [2, 2], "sinew": [4, 4], "bone": [8, 8], "long_bone": [4, 4]},
+    materials="the bison robe (fur-on hide: blankets, tent warmth, a heavy cloak), horn, lots of sinew",
+    anchors=["open flats", "the lick"], staged_max_m=120, flushable=False,
+    anims={"P1": ["idle", "walk", "run (stampede)", "death"], "P2": ["graze", "alert", "attack_charge", "hit"], "P3": ["paw_snort", "wallow"]},
+    combat=[("paw_snort", "warning", "3 s head down, pawing, snorting"), ("attack_charge", "attack", "1.2 s charge and hook, hit at 0.7, reach 2.2"), ("hit", "react", "0.5 s")],
+)
+
+NORTH_CARRY = ["caribou (v2 spec; its model is still waiting)", "mastodon (at the lick)", "dire wolf (packs of 4-8)", "short-faced bear", "Harlan's ground sloth (optional: Jefferson's model and rules, on open ground)"]
+NORTH_ZONES = {
+    "spruce woods": {"stag_moose": 3, "caribou": 2, "mastodon": 2, "dire_wolf": 2, "short_faced_bear": 1},
+    "muskeg": {"stag_moose": 3, "helmeted_musk_ox": 1, "caribou": 2},
+    "open forest-tundra": {"columbian_mammoth": 3, "helmeted_musk_ox": 3, "pleistocene_horse": 3, "ancient_bison": 3, "caribou": 3, "dire_wolf": 2, "short_faced_bear": 1},
+    "outwash flats": {"pleistocene_horse": 3, "ancient_bison": 2, "columbian_mammoth": 2, "dire_wolf": 1},
+    "kettle ponds": {"stag_moose": 2, "tundra_swan": 2, "columbian_mammoth": 1},
+    "the lick": {"columbian_mammoth": 3, "mastodon": 3, "ancient_bison": 3, "pleistocene_horse": 2, "dire_wolf": 1, "short_faced_bear": 1},
+    "ice front": {"caribou": 1, "dire_wolf": 1},
+}
+
+# --------------------------------------------------------------------------------------------
+# 1c. Systems design's asks (systems-design 10aa60c)
+# --------------------------------------------------------------------------------------------
+FISH_V3 = {
+    "net_rule": "Systems design's fish net: 1 fish every 10 min, holds 4. Each catch rolls on the table for the water it's set in. Night doubles catfish, bullhead and eel",
+    "waters": {
+        "coast spring run (clear, slow)": {"striped_mullet": 3, "largemouth_bass": 2, "redbreast_sunfish": 3, "american_eel": 1},
+        "coast lagoon and tidal creek": {"striped_mullet": 4, "sheepshead": 2, "red_drum": 2, "blue_crab": 3},
+        "swamp channel (moving)": {"bowfin": 2, "channel_catfish": 2, "redhorse": 2, "american_eel": 2, "warmouth": 2},
+        "swamp slough (still)": {"bowfin": 3, "florida_gar": 3, "brown_bullhead": 3, "warmouth": 2, "chain_pickerel": 1},
+    },
+    "species": {
+        "striped_mullet": ["Striped mullet", 0.4, 2, "schools jump at dusk: a sight and a sound"],
+        "largemouth_bass": ["Largemouth bass", 0.4, 2, ""],
+        "redbreast_sunfish": ["Redbreast sunfish", 0.18, 1, ""],
+        "warmouth": ["Warmouth (sunfish)", 0.2, 1, ""],
+        "sheepshead": ["Sheepshead", 0.4, 2, "around oyster bars"],
+        "red_drum": ["Red drum", 0.7, 3, ""],
+        "blue_crab": ["Blue crab", 0.15, 1, "not a fish; nets and the tide line"],
+        "bowfin": ["Bowfin", 0.6, 2, "on research's fish list; gulps air, outlasts dry spells in the mud"],
+        "florida_gar": ["Florida gar", 0.8, 3, "hard diamond scales: arrow points and ornaments"],
+        "brown_bullhead": ["Brown bullhead", 0.3, 1, ""],
+        "channel_catfish": ["Channel catfish", 0.6, 3, "fat 1"],
+        "redhorse": ["Redhorse sucker", 0.5, 2, ""],
+        "american_eel": ["American eel", 0.8, 3, "fat 1; out at night"],
+        "chain_pickerel": ["Chain pickerel", 0.5, 2, ""],
+    },
+    "note": "Species are proposals for Florida and the Southeast; research should check the list. Drops: meat (portions), small bones (gorge hooks, needles), gar scales",
+}
+
+PELTS_V3 = [
+    ("Coast", [("fur_rabbit", "cottontail", "blanket strips, linings"), ("fur_fox", "gray fox", "trim, mittens"), ("swan_down", "tundra swan (cold months)", "down linings: light warmth"), ("hide_medium", "white-tailed deer", "the coast's only real leather"), ("hide_gator", "alligator (marked water)", "tough leather, not a fur")],
+     "The coast is poor in fur on purpose: it's warm enough not to need much, and furs are a reason to move on"),
+    ("Great Swamp", [("fur_beaver", "giant beaver", "dense, warm and waterproof: the swamp's best fur"), ("fur_jaguar", "jaguar", "a rare prize pelt"), ("fur_wolf", "dire wolf (young pairs on dry islands)", "wolf fur early"), ("hide_gator", "alligator", "the main source"), ("hide_medium", "tapir, deer", "leather")],
+     "Optional, if research and art add them: river otter and raccoon pelts (both REAL in Florida)"),
+    ("Beech Heart (for reference)", [("fur_wolf", "dire wolf", "the hat"), ("fur_bear", "black bear (once built)", "the mantle"), ("hide_medium / hide_large", "deer, elk", "the leather staples")], ""),
+    ("Frozen North", [("fur_caribou", "caribou", "cured caribou fur: parka, hood, trousers"), ("musk_ox_wool", "helmeted musk ox", "the top lining"), ("fur_musk_ox", "helmeted musk ox", "a heavy fur"), ("bison_robe", "ancient bison", "a fur-on robe: blankets, tent warmth"), ("hide_mammoth", "Columbian mammoth", "mukluk soles, heavy covers"), ("hide_horse", "horse", "leather"), ("hide_large", "stag-moose", "leather"), ("fur_wolf / fur_bear", "dire wolf, short-faced bear", "as in tier 2")],
+     "The north's furs are what the cold ladder needs (systems design's cold-and-warmth.md): the first trips north are raids for caribou fur and musk ox wool"),
+]
+
+SET_PIECES = {
+    "glyptodont_herd": [
+        "Where: one herd of 2-4 on a prairie opening near the swamp edge, staged for chapter 4 (the prairie and tortoise burrows, about 50-80 min).",
+        "Staging: 80-150 m from the chapter 4 goal, in view from a rise or the trail, grazing in a slow line broadside. A sighting the player can't miss. They don't despawn while chapter 4 is active.",
+        "Watching: they ignore a player beyond 30 m. Closer, they turn their rears and tails toward the player.",
+        "Crowding: within 4 m of a rear or side, a 3 s tail lift and huff, then a swing for 35 that knocks the player down. The lesson: big and slow isn't harmless.",
+        "If the player throws at one: the spear hits the shell, bounces off with a hollow clunk (x0.3), and the herd moves off 100 m. Not a tier 1 target.",
+        "Nearby: an old empty carapace half-buried in the sand, big enough to crouch under (map data places it: a shelter and a landmark; STRETCH).",
+    ],
+    "guaranteed_gopher_tortoise": [
+        "When chapter 4 starts, or the player first holds throwing spears (whichever is first): place 2 gopher tortoises walking between burrows 40-120 m from the player's fire or the chapter goal, unaware.",
+        "They don't despawn, and they wander rather than flee until the player is within 8 m, so the player can always reach one.",
+        "While chapter 4 is active there's always at least one within 150 m: a new one comes out of a burrow 2 min after the last is caught.",
+        "Picking one up by hand is the 'slow, safe' first hunt; a thrown spear or stone also kills it (10 hp).",
+    ],
+}
+
+GUARDS = {
+    "drowned_village": {
+        "who": "hostile humans (lore says who; art reskins the survivor). Creature design gives their behaviour",
+        "layout": "a watcher on a raised platform or roof, 3-6 spearmen in the dry lanes, 1-2 throwers, and the chief in the central house. Alligators in the flooded lanes (marked deep water) cut some paths",
+        "archetypes": {
+            "watcher": "70 hp, notices at 70 m. On seeing the player, shouts the alarm (a 3 s call) before anyone attacks; throws spears inside 25 m",
+            "spearman": "80 hp, notices at 45 m. Pike thrust 14 every 1.5 s, reach 2.6; power thrust 22 after a 1 s wind-up. Patrols the dry lanes in pairs, investigates noises",
+            "thrower": "60 hp, notices at 50 m. Throwing spear 18 at up to 25 m, every 4 s, with a 1 s visible wind-up; keeps 10-20 m away behind the spearmen",
+            "chief (the boss)": "220 hp, notices at 45 m. Heavy club 25 every 2 s (a 1.2 s wind-up). A war cry rallies the others (they stop fleeing). Comes out once the alarm is up or the player reaches the central house",
+        },
+        "rules": [
+            "Same senses as animals: notice range x speed x sight x fog. Crouching in cane and swamp fog help (v3-rules.md).",
+            "The 3 s rule: the alarm shout comes first. Nobody attacks a player they haven't shouted about, except someone the player hits first.",
+            "The alarm spreads 60 m; the nearest group comes.",
+            "Morale: below 30% health they flee, unless the chief is alive and has war-cried.",
+            "Hit zones: head x2, torso x1, limbs x0.6. Unaware x1.5 applies: a sneak attack pays.",
+            "At most 2 fight the player in melee at once; the rest hold at 4-6 m.",
+            "They don't leave the village: past 80 m from it they go back.",
+        ],
+    },
+    "north_ruins": [
+        "Mammoth-bone hut 1: a short-faced bear's den. It sleeps inside by day (notice range x0.3 while asleep). Sneak in crouched for the loot, or fight it at the doorway. Fire at the door drives it out.",
+        "Mammoth-bone hut 2: a dire wolf den with pups. The 4-6 adults hunt by day and come back at dusk. At the den they're defensive: they attack inside 25 m, ignoring the daytime rule.",
+        "Mammoth-bone hut 3: lore decides (northern hostiles, or empty and cold, with the weather as the danger).",
+        "Routes north ruins: a wolf den, or nothing living; the cold and the route are the danger.",
+        "North Lookout's crater camp: a short-faced bear drawn to it (old bones, the smell of the camp), roaming within 300 m.",
+    ],
+}
 
 # Proposals from research's fact-check that fit the coast and swamp (not in the kickoff list; art cost).
 OPTIONAL_NEW = [
@@ -303,6 +519,12 @@ def build():
         "migration": MIGRATION,
         "stealth": STEALTH,
         "region_materials": [{"region": a, "animal_materials": b} for a, b in REGION_MATERIALS],
+        "north_carry_over": NORTH_CARRY,
+        "north_zone_weights": NORTH_ZONES,
+        "fish": FISH_V3,
+        "pelts_by_region": [{"region": r, "items": [{"item": i, "from": f, "use": u} for i, f, u in items], "note": n} for r, items, n in PELTS_V3],
+        "set_pieces": SET_PIECES,
+        "guards": GUARDS,
     }
     for sid, r in NEW.items():
         r["combat"] = [{"clip": c, "kind": k, "what": w} for c, k, w in r["combat"]]
@@ -314,40 +536,82 @@ def build():
 def write_docs(out):
     G = "<!-- Generated by creatures/v3/build_v3_spec.py. DO NOT PULL into the build until the switch to Map v3. -->\n\n"
     # ---------- species
-    L = [G, "# Map v3: coast and swamp species\n\n",
-         "Kickoff list (`claude/map-v3-kickoff.md`), with research's tags from `claude/map-v3-factcheck.md`. Same model as Map v2 (`creatures/behavior.md`): notice range × speed × sight, the alert pause, herd alarm, bleeding, hit zones and the unaware bonus, 3 s warnings, acceleration.\n\n",
-         "| Animal | Where | Size | Role | Notices / flees | Speed (0 → top) | Danger | HP |\n|---|---|---|---|---|---|---|---|\n"]
-    for sid, r in out["new_species"].items():
-        sp = r["speeds"]
-        top = sp.get("run", sp.get("fly", sp.get("swim_away", sp.get("swim"))))
-        dmg = "none" if not r["attack"] else f"{r['attack']['damage']}"
-        L.append(f"| {r['name']} | {', '.join(r['regions'])} | {r['size_class']} ({r['true_size']}) | {r['role']} | {r['alert_m']} m / {str(r['flee_m']) + ' m' if r['flee_m'] else 'doesn’t flee'} | {top} m/s ({sp['accel_s']} s) | {dmg} | {r['hp'] if r['hp'] else '—'} |\n")
-    for sid, r in out["new_species"].items():
-        L.append(f"\n## {r['name']}\n\n*{r['tag']}.* Group {r['group'][0]}–{r['group'][1]}; {r['zones']}.\n\n")
-        L.append(f"- **Social:** {r['social']}.\n- **Active:** {r['active']}.\n- **When it notices you:** {r['on_notice']}.\n- **Flight:** {r['flee']}.\n")
-        if r.get("defend") and r["defend"] != "none":
-            L.append(f"- **Defends:** {r['defend']}.\n")
-        if r["attack"]:
-            L.append(f"- **Attack:** {r['attack']['damage']} damage, every {r['attack']['cooldown_s']} s: {r['attack']['who']}.\n")
-        for k, lab in (("warning", "Warning"), ("ambush_rule", "Ambush rule"), ("hunt", "Hunting")):
-            if r.get(k):
-                L.append(f"- **{lab}:** {r[k]}.\n")
-        if r["drops"]:
-            d = "; ".join(f"{k.replace('_', ' ')} {v[0] if isinstance(v, list) and v[0] == v[1] else (f'{v[0]}–{v[1]}' if isinstance(v, list) else v)}" for k, v in r["drops"].items())
-            L.append(f"- **Drops:** {d}. **Material:** {r['materials']}.\n")
-        L.append(f"- **Hit zones:** {r['hit_zones']}.\n- **Clips:** P1 {', '.join(r['anims']['P1'])}; P2 {', '.join(r['anims']['P2'])}" + (f"; P3 {', '.join(r['anims']['P3'])}" if r['anims']['P3'] else "") + ".\n")
-        if r["combat"]:
-            L.append("- **Combat clips:** " + "; ".join(f"`{c['clip']}` ({c['kind']}): {c['what']}" for c in r["combat"]) + ".\n")
-    L.append("\n## New hit-zone families\n\n")
-    for k, v in out["hit_zones_new"].items():
-        L.append(f"- **{k}:** {v}.\n")
-    L.append("\n## Map v2 animals that also live in the south\n\n")
-    for k, v in out["v2_species_in_the_south"].items():
-        L.append(f"- **{k.capitalize()}:** {', '.join(x.replace('_', ' ') for x in v)}.\n")
-    L.append("\n## Optional extras from research's fact-check (need research's yes and art)\n\n")
-    for o in out["optional_new"]:
-        L.append(f"- **{o['name']}** ({o['where']}): {o['why']}.\n")
-    (HERE / "coast-swamp-species.md").write_text("".join(L))
+    def species_doc(band, title, intro, fname, extra):
+        L = [G, f"# {title}\n\n", intro,
+             "| Animal | Where | Size | Role | Notices / flees | Speed (0 → top) | Danger | HP |\n|---|---|---|---|---|---|---|---|\n"]
+        group = {k: v for k, v in out["new_species"].items() if v["band"] == band}
+        for sid, r in group.items():
+            sp = r["speeds"]
+            top = sp.get("run", sp.get("fly", sp.get("swim_away", sp.get("swim"))))
+            dmg = "none" if not r["attack"] else f"{r['attack']['damage']}"
+            hp = (str(r["hp"]) + (f" ({r['hp_note']})" if r.get("hp_note") else "")) if r["hp"] else "—"
+            fl = str(r['flee_m']) + ' m' if r['flee_m'] else "doesn't flee"
+            L.append(f"| {r['name']} | {', '.join(r['regions'])} | {r['size_class']} ({r['true_size']}) | {r['role']} | {r['alert_m']} m / {fl} | {top} m/s ({sp['accel_s']} s) | {dmg} | {hp} |\n")
+        for sid, r in group.items():
+            L.append(f"\n## {r['name']}\n\n*{r['tag']}.* Group {r['group'][0]}–{r['group'][1]}; {r['zones']}.\n\n")
+            L.append(f"- **Social:** {r['social']}.\n- **Active:** {r['active']}.\n- **When it notices you:** {r['on_notice']}.\n- **Flight:** {r['flee']}.\n")
+            if r.get("defend") and r["defend"] != "none":
+                L.append(f"- **Defends:** {r['defend']}.\n")
+            if r["attack"]:
+                L.append(f"- **Attack:** {r['attack']['damage']} damage, every {r['attack']['cooldown_s']} s: {r['attack']['who']}.\n")
+            for k, lab in (("warning", "Warning"), ("ambush_rule", "Ambush rule"), ("hunt", "Hunting")):
+                if r.get(k):
+                    L.append(f"- **{lab}:** {r[k]}.\n")
+            if r["drops"]:
+                d = "; ".join(f"{k.replace('_', ' ')} {v[0] if isinstance(v, list) and v[0] == v[1] else (f'{v[0]}–{v[1]}' if isinstance(v, list) else v)}" for k, v in r["drops"].items())
+                L.append(f"- **Drops:** {d}. **Material:** {r['materials']}.\n")
+            L.append(f"- **Hit zones:** {r['hit_zones']}.\n- **Clips:** P1 {', '.join(r['anims']['P1'])}; P2 {', '.join(r['anims']['P2'])}" + (f"; P3 {', '.join(r['anims']['P3'])}" if r['anims']['P3'] else "") + (f" ({r['clip_note']})" if r.get('clip_note') else "") + ".\n")
+            if r["combat"]:
+                L.append("- **Combat clips:** " + "; ".join(f"`{c['clip']}` ({c['kind']}): {c['what']}" for c in r["combat"]) + ".\n")
+        L += extra
+        (HERE / fname).write_text("".join(L))
+
+    ex = ["\n## New hit-zone families\n\n"] + [f"- **{k}:** {v}.\n" for k, v in out["hit_zones_new"].items()]
+    ex += ["\n## Map v2 animals that also live in the south\n\n"] + [f"- **{k.capitalize()}:** {', '.join(x.replace('_', ' ') for x in v)}.\n" for k, v in out["v2_species_in_the_south"].items()]
+    ex += ["\n## Optional extras from research's fact-check (need research's yes and art)\n\n"] + [f"- **{o['name']}** ({o['where']}): {o['why']}.\n" for o in out["optional_new"]]
+    species_doc("south", "Map v3: coast and swamp species",
+                "Kickoff list (`claude/map-v3-kickoff.md`), with research's tags from `claude/map-v3-factcheck.md`. Same model as Map v2 (`creatures/behavior.md`): notice range × speed × sight, the alert pause, herd alarm, bleeding, hit zones and the unaware bonus, 3 s warnings, acceleration.\n\n",
+                "coast-swamp-species.md", ex)
+    nz = out["north_zone_weights"]
+    ex = ["\n## Also in the north (carried over from Map v2)\n\n"] + [f"- {x}\n" for x in out["north_carry_over"]]
+    ex += ["\n## Spawn weights by north zone\n\nFor map data's north zones (names are placeholders until map data names them).\n\n| Zone | Weights |\n|---|---|\n"]
+    ex += [f"| {z} | {', '.join(f'{k.replace(chr(95), chr(32))} {v}' for k, v in w.items())} |\n" for z, w in nz.items()]
+    ex += ["\n**New hit-zone family:** bovid (musk ox, bison): as cervid, with the head x0.5 for the musk ox's horn boss. The horse uses cervid shapes.\n"]
+    species_doc("north", "Map v3: Frozen North species",
+                "The Big Bone Lick fauna from research's fact-check. The cold-gear materials come from here (systems design's `cold-and-warmth.md`). Migration in cold snaps is in `v3-rules.md`.\n\n",
+                "north-species.md", ex)
+
+    # ---------- systems design's asks
+    F = out["fish"]
+    L = [G, "# Map v3: answers to systems design's asks (systems-design 10aa60c)\n\n",
+         "## 1. Fish for the swamp fish net (and the coast)\n\n", f"{F['net_rule']}. {F['note']}.\n\n",
+         "| Fish | Length m | Meat | Note |\n|---|---|---|---|\n"]
+    for fid, (nm, ln, mt, nt) in F["species"].items():
+        L.append(f"| {nm} | {ln} | {mt} | {nt or '—'} |\n")
+    L.append("\n**Catch tables by water** (weights):\n\n| Water | Catch |\n|---|---|\n")
+    for w, t in F["waters"].items():
+        L.append(f"| {w} | {', '.join(f'{F[chr(115)+chr(112)+chr(101)+chr(99)+chr(105)+chr(101)+chr(115)][k][0]} {v}' for k, v in t.items())} |\n")
+    L.append("\n## 2. Pelt and hide sources by region\n\n")
+    for r in out["pelts_by_region"]:
+        L.append(f"### {r['region']}\n\n| Item | From | Use |\n|---|---|---|\n")
+        for it in r["items"]:
+            L.append(f"| `{it['item']}` | {it['from']} | {it['use']} |\n")
+        if r["note"]:
+            L.append(f"\n{r['note']}.\n")
+        L.append("\n")
+    L.append("## 3. The glyptodont herd set piece\n\n")
+    L += [f"- {x}\n" for x in out["set_pieces"]["glyptodont_herd"]]
+    L.append("\n## 4. A guaranteed gopher tortoise in chapter 4\n\n")
+    L += [f"- {x}\n" for x in out["set_pieces"]["guaranteed_gopher_tortoise"]]
+    Gd = out["guards"]["drowned_village"]
+    L.append(f"\n## 5. Guards for the drowned village and the northern ruins\n\n### The drowned village\n\n**Who:** {Gd['who']}.\n\n**Layout:** {Gd['layout']}.\n\n| Archetype | Behaviour |\n|---|---|\n")
+    for k, v in Gd["archetypes"].items():
+        L.append(f"| {k} | {v} |\n")
+    L.append("\n**Rules:**\n\n")
+    L += [f"- {x}\n" for x in Gd["rules"]]
+    L.append("\n### The north's ruins\n\n")
+    L += [f"- {x}\n" for x in out["guards"]["north_ruins"]]
+    (HERE / "systems-asks.md").write_text("".join(L))
 
     # ---------- rules
     L = [G, "# Map v3: danger by region and act, the opening, migration and stealth\n\n",
