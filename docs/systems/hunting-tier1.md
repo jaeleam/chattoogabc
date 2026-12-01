@@ -1,6 +1,6 @@
 # Seven Sages: tier 1 hunting (pike, throwing spear, thrown stones)
 
-Systems design chat, Nov 30, 2026 (rev. 2, night: the spear is split in two, Joe). **Status: PULL.**
+Systems design chat, Nov 30, 2026 (rev. 3, night: longer throwing range, Joe). **Status: PULL.**
 Data: [`data/hunting_tier1.json`](data/hunting_tier1.json). Animal hit points, bleeding, flee distances, hit-zone shapes, awareness
 states and stuck spears are creature design's (`creatures/behavior.md`, `creatures/hit-zones.md` on branch `creature-design`).
 
@@ -33,12 +33,34 @@ About 1.3 m, light, fire-hardened point.
 | Recipe | 1 sapling → **2 throwing spears**. Tool: hammerstone. Station: lit fire pit. 8 s. |
 | Stack | **4** per slot. Carry a stack or two. |
 | Throw damage | 14 + 12 × charge (**14** tap, **26** full) |
-| Launch speed | 14 + 8 × charge m/s along the crosshair; a real projectile with gravity; no aim assist or trajectory line |
-| Falloff | full damage to 15 m, falling evenly to 60% at 30 m and beyond. Effective hunting range 10–20 m. |
+| Launch speed | **18 + 10 × charge m/s** (18 tap, 28 full) along the crosshair; a real projectile at **0.7× gravity** (a readable arc) and light drag (loses 10% of its speed per second in flight); no aim assist or trajectory line |
+| Falloff | **full damage to 25 m**, falling evenly to 60% at 40 m, and 50% past 50 m. Useful to about **40 m**; a full lob carries about 60 m. |
 | Stamina | 8 per throw |
 | Tired arm | below 25 stamina, throws wobble up to ±3° |
 | Jab (target within 1.6 m) | 6 damage, 5 stamina, 0.5 s. Not a weapon to fight with. |
 | Block | weak (section 6) |
+
+**Recipe (final; replaces the build's placeholder):** 1 straight sapling → **2 throwing spears**. Tool: hammerstone (or hafted) in the
+inventory. Station: within 3 m of a **lit fire pit** (shape, then fire-harden). Craft time 8 s. Stack 4.
+
+**Range check against creature design** (`chattooga_creatures.json`, 1b1901c). Full throw, 28 m/s:
+| Distance | Flight time | Aim above the target | Deer (12 m/s) runs | Turkey (7) | Fox (9) |
+|---|---|---|---|---|---|
+| 10 m | 0.36 s | 2.5° | 4 m | 2.5 m | 3 m |
+| 20 m | 0.72 s | 5° | 9 m | 5 m | 6.5 m |
+| 25 m | 0.90 s | 6° | 11 m | 6 m | 8 m |
+| 30 m | 1.08 s | 7.6° | 13 m | 7.6 m | 10 m |
+| 40 m | 1.45 s | 10° | 17 m | 10 m | 13 m |
+
+- **Where shots happen:** creature design's notice range is alert × speed × sight. A deer (alert 60 m) notices a **crouch-walking** player at
+  30 m in semi-open woods, 21 m crouched in grass or brush, 39 m on open ground; then it **stares 2–4 s** before it bolts. So the normal
+  shot is **20–35 m at a staring animal**: flight 0.7–1.3 s, well inside the stare. That's what full damage to 25 m and useful to 40 m are for.
+- **Bolting animals run away from you,** mostly in line, so hitting one is a matter of **reach**, not sideways lead: a deer that bolts at
+  20 m is about 28–30 m off when a full throw arrives (inside the useful range, at about 85% damage). Before this change it was out of reach.
+- **Crossing shots** need a lead of about half a deer's body length per 5 m at 20 m; hard, as it should be.
+- **Ask to creature design:** a short acceleration when fleeing (0 → top speed over about **0.6 s**), so the first moment of a bolt is catchable.
+  Turkeys flushing into flight and pigeons stay hard targets on purpose.
+- **Tap throws** (18 m/s) are for under 15 m: at 25 m a tap takes 1.4 s to arrive.
 
 **Landing, retrieval and breakage**
 | Hits | Result | Break chance |
@@ -90,6 +112,8 @@ Deer run 12 m/s and stop after 150–250 m.
 | Full, body, unaware | 39 | 6 hp left, bleeding 3.9/s: drops within about 20 m. |
 | Full, body, alerted | 26 | 19 hp left, bleeding 2.6/s: about 7 s, drops 80–90 m away. |
 | Full, legs, alerted | 16 | 29 hp left, bleeding 1.6/s, limping: about 19 s, drops about 135 m away. |
+| Full at 35 m, vitals, alerted | 38 | 7 hp left, bleeding 3.8/s: drops within about 25 m. |
+| Full at 35 m, body, alerted | 19 | 26 hp left, bleeding 1.9/s (the clock pauses while the spear is in): about 14 s, about 165 m. |
 | Tap, body, alerted | 14 | 31 hp left, bleeding 1.4/s: dies in about 22 s if the spear stays in; if it falls out, the clock runs out and it beds down on about 3 hp, 150–250 m off. |
 
 **Pike** (you must get within 2.6 m: an ambush at a spring or trail, a bedded deer, or finishing a wounded one)

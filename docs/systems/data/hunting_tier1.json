@@ -1,5 +1,5 @@
 {
- "_about": "Seven Sages tier 1 hunting, player side (systems design chat, 2026-11-30, rev 2: pike + throwing spear). PULL. Spec: docs/systems/hunting-tier1.md. Animal hp/bleed/zones/awareness/stuck spears: creature-design branch.",
+ "_about": "Seven Sages tier 1 hunting, player side (systems design chat, 2026-11-30, rev 3: pike + throwing spear, longer throw). PULL. Spec: docs/systems/hunting-tier1.md. Animal hp/bleed/zones/awareness/stuck spears: creature-design branch.",
  "controls": {
   "throw": "click LMB = throw at charge 0; hold LMB to charge, release to throw",
   "charge_full_s": 0.8,
@@ -38,13 +38,15 @@
     "per_charge": 12
    },
    "launch_speed_mps": {
-    "base": 14,
-    "per_charge": 8
+    "base": 18,
+    "per_charge": 10
    },
    "falloff": {
-    "full_to_m": 15,
+    "full_to_m": 25,
     "min_factor": 0.6,
-    "min_at_m": 30
+    "min_at_m": 40,
+    "floor_factor": 0.5,
+    "floor_at_m": 50
    },
    "stamina": 8,
    "tired_below_stamina": 25,
@@ -64,7 +66,9 @@
    "marker_minimap": true,
    "highlight_within_m": 40,
    "pickup_restacks": true,
-   "stuck_in_animal": "per creature design hit-zones.md; dropped at last position if the animal leaves the simulation alive"
+   "stuck_in_animal": "per creature design hit-zones.md; dropped at last position if the animal leaves the simulation alive",
+   "gravity_scale": 0.7,
+   "drag_per_s": 0.1
   },
   "jab": {
    "damage": 6,
@@ -72,7 +76,19 @@
    "time_s": 0.5,
    "reach_m": 1.6
   },
-  "block_fraction": 0.3
+  "block_fraction": 0.3,
+  "recipe": {
+   "out": "throwing_spear",
+   "n": 2,
+   "cost": {
+    "sapling": 1
+   },
+   "tools": [
+    "hammerstone|hafted_hammerstone"
+   ],
+   "station": "fire_pit_lit",
+   "time_s": 8
+  }
  },
  "thrown_stone": {
   "item": "stone",
@@ -121,5 +137,8 @@
   }
  },
  "unaware_mult": 1.5,
- "_damage_formula": "weapon damage (after charge and range falloff) x zone mult (creature overrides apply) x unaware_mult if the target is unaware when the hit lands"
+ "_damage_formula": "weapon damage (after charge and range falloff) x zone mult (creature overrides apply) x unaware_mult if the target is unaware when the hit lands",
+ "ask_creature_design": {
+  "flee_accel_s": 0.6
+ }
 }

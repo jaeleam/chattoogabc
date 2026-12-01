@@ -74,12 +74,12 @@ A **poor hide** (creature design: 3+ hits, or blunt kills) tans to half the leat
 | Item | Cost | Tools / station | Notes |
 |---|---|---|---|
 | Atlatl | 1 stick + 1 antler + 1 sinew | knife | Throws darts. |
-| Darts ×2 | 1 sapling + 2 arrowheads + 2 sinew + 2 feathers | knife | 28 damage, about 30 m. |
+| Darts ×2 | 1 sapling + 2 arrowheads + 2 sinew + 2 feathers | knife | 28 damage, useful to about 50 m. |
 
-**Range ladder:** hand-thrown spears (wooden or chert) are for 10–20 m; atlatl darts reach about 30 m; the bow about 40 m. Chert throwing spears join the darts rather than replacing them: hit harder, but at half the range.
+**Range ladder:** hand-thrown spears (wooden or chert) are full damage to 25 m and useful to 40 m; atlatl darts are useful to about 50 m; the bow to about 60 m. Chert throwing spears join the darts rather than replacing them: they hit harder, but don't reach as far.
 | Bow stave | 1 sapling | drying rack, 10 min | |
 | Bow | 1 bow stave + 3 sinew | knife | |
-| Arrows ×4 | 1 sapling + 4 arrowheads + 2 sinew + 4 feathers | knife | 24 damage, about 40 m, 0.8 s draw. |
+| Arrows ×4 | 1 sapling + 4 arrowheads + 2 sinew + 4 feathers | knife | 24 damage, useful to about 60 m, 0.8 s draw. |
 | Quiver | 2 leather + 1 sinew | sewing kit | With a quiver, arrows and darts stack to 40 (otherwise 10). |
 
 Hit zones and the unaware bonus from the tier 1 hunting spec apply to every weapon.
