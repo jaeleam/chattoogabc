@@ -73,6 +73,39 @@ def to_game(geom):
     raise TypeError(geom.geom_type)
 
 fl['g'] = [to_game(g) for g in fl.geometry.force_2d()]
+# smooth centrelines into natural curves (PM Nov 30: some runs were dead straight with right-angle bends)
+def chaikin(xy, it=3):
+    for _ in range(it):
+        if len(xy) < 3: break
+        q = 0.75 * xy[:-1] + 0.25 * xy[1:]; r_ = 0.25 * xy[:-1] + 0.75 * xy[1:]
+        xy = np.vstack([xy[:1], np.column_stack([q, r_]).reshape(-1, 2), xy[-1:]])
+    return xy
+def densify(xy, step=3.0):
+    seg = np.hypot(*np.diff(xy, axis=0).T); t = np.concatenate([[0], np.cumsum(seg)])
+    if t[-1] < step: return xy
+    tt = np.append(np.arange(0, t[-1], step), t[-1])                 # keep the end point: junctions stay joined
+    return np.column_stack([np.interp(tt, t, xy[:, 0]), np.interp(tt, t, xy[:, 1])])
+# meander (PM Nov 30 night: still too straight): sideways wander scaled to channel size, wavelength ~12 channel widths
+# (natural meanders), amplitude a few metres; tapered to zero over the last 30 m at each end so confluences stay put
+MEANDER_M = {1: (3.0, 35.0), 2: (3.5, 45.0), 3: (4.5, 60.0), 4: (5.5, 80.0), 5: (6.5, 110.0), 6: (7.5, 150.0), 7: (8.0, 200.0)}
+_mrng = np.random.default_rng(29)
+def meander(xy, order):
+    if len(xy) < 4: return xy
+    amp, L = MEANDER_M.get(int(order), (3.0, 40.0)); amp /= M.SPACING; L /= M.SPACING
+    arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
+    if arc[-1] < 40 / M.SPACING: return xy
+    tg = np.gradient(xy, axis=0); tg /= np.maximum(np.hypot(*tg.T), 1e-6)[:, None]
+    ph = _mrng.uniform(0, 6.28, 3); jit = _mrng.uniform(0.8, 1.25)
+    off = amp * (np.sin(2 * np.pi * arc / (L * jit) + ph[0]) + 0.45 * np.sin(2 * np.pi * arc / (0.55 * L) + ph[1]) + 0.2 * np.sin(2 * np.pi * arc / (0.3 * L) + ph[2])) / 1.3
+    e = 30 / M.SPACING; off *= np.clip(arc / e, 0, 1) * np.clip((arc[-1] - arc) / e, 0, 1)
+    return xy + np.column_stack([-tg[:, 1], tg[:, 0]]) * off[:, None]
+def smooth_geom(g, order=2):
+    if isinstance(g, MultiLineString): return MultiLineString([smooth_geom(x, order) for x in g.geoms])
+    xy = np.array(g.coords)
+    if len(xy) < 2: return g
+    xy = chaikin(densify(xy, 6.0), 3)
+    return LineString(chaikin(meander(densify(xy, 2.0), order), 1))
+fl['g'] = [smooth_geom(g, o) for g, o in zip(fl['g'], fl['streamorder'])]
 swamps_g = [to_game(g) for g in swamps.geometry.force_2d()]
 
 # stream class by order: (full width m, depth m) in game units
@@ -117,7 +150,21 @@ def _spring_run():
         r_, c_ = best_[1], best_[2]; seen_.add((r_, c_)); path_.append((r_, c_))
         if np.hypot(r_ - sr_, c_ - scl_) * M.SPACING > 900: break
     return np.array(path_)
-spring_path = _spring_run()
+_raw = _spring_run().astype(float)
+_smooth = chaikin(densify(ndimage.uniform_filter1d(_raw, 15, axis=0, mode='nearest'), 3.0), 3)   # natural curves, no D8 stair steps
+_smooth[0] = _raw[0]
+# meander (PM Nov 30: the lower run was a dead-straight diagonal): sideways wander of ~5-9 m on 70-160 m bends
+_tg = np.gradient(_smooth, axis=0); _tg /= np.maximum(np.hypot(*_tg.T), 1e-6)[:, None]
+_arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(_smooth, axis=0).T))]) * M.SPACING
+_mr = np.random.default_rng(23)
+_off = sum(a_ * np.sin(2 * np.pi * _arc / L_ + ph_) for a_, L_, ph_ in zip((4.0, 2.5, 1.2), (160.0, 95.0, 55.0), _mr.uniform(0, 6.28, 3)))
+_off *= np.clip(_arc / 40.0, 0, 1) * np.clip((_arc[-1] - _arc) / 40.0, 0, 1)        # pinned at the spring and the mouth
+_smooth = _smooth + np.column_stack([-_tg[:, 1], _tg[:, 0]]) * (_off / M.SPACING)[:, None]
+from skimage.draw import line as _line
+_pix = []
+for (r0_, c0_), (r1_, c1_) in zip(np.round(_smooth[:-1]).astype(int), np.round(_smooth[1:]).astype(int)):
+    rr_, cc_ = _line(r0_, c0_, r1_, c1_); _pix += list(zip(rr_, cc_))
+spring_path = np.array(list(dict.fromkeys(_pix)))
 _sm = np.zeros((GH, GW), bool); _sm[spring_path[:, 0], spring_path[:, 1]] = True
 cl[_sm & (cl == 0)] = 2                                     # order 1
 json.dump({'spring_rc': [int(spring_path[0, 0]), int(spring_path[0, 1])], 'path_rc': spring_path.tolist()}, open(f'{WORK}/spring.json', 'w'))
@@ -138,9 +185,12 @@ def smoothstep(a, b, x):
 Hs = ndimage.gaussian_filter(H, 2.0)
 chan_h = ndimage.minimum_filter(Hs, size=5)[ir, ic]       # bed reference from nearest centerline
 t = dist_m / np.maximum(hw, 1e-6)
-carve_profile = 1 - smoothstep(0.6, 2.3, t)               # flat-ish bed, sloping banks out to ~2.3 half-widths
 bed = chan_h - dep
-carved = np.where(carve_profile > 0, np.minimum(H, H * (1 - carve_profile) + bed * carve_profile), H)
+# flat bed, banks that reach full height (depth + 0.25 m) by the water's edge, then a gentle outer slope back to the
+# land (PM Nov 30: the old wide dish left the banks barely above the bed, so water sat over its own banks)
+bank_t = bed + (dep + 0.25) * smoothstep(0.5, 1.15, t) + np.clip(t - 1.15, 0, None) * hw * 0.5
+carve_profile = (t < 4.0).astype('float64')
+carved = np.where(t < 4.0, np.minimum(H, bank_t), H)
 
 water = (t <= 1.0) & (ocls >= 1)                          # perennial channels hold water; dry gullies don't
 wfrac = np.vectorize(lambda o: WATER_FRAC[o])(np.arange(8))[ocls]
@@ -217,4 +267,5 @@ json.dump({'coord_note': 'Godot units: X east (map columns), Z south (map rows),
            'width_note': 'width_m is the class width; widths_m gives the width at each point (narrower at riffles, wider at pools)',
            'streams': paths}, open(f'{OUT}/chattooga_streams.json', 'w'), allow_nan=False)
 print('paths', len(paths), 'named', len({p["name"] for p in paths if p["name"]}))
+np.save(f'{WORK}/chan_t.npy', np.minimum(t, 20).astype('float16')); np.save(f'{WORK}/chan_o.npy', ocls.astype('int8')); np.save(f'{WORK}/chan_hw.npy', hw.astype('float16'))
 np.save(f'{WORK}/carved.npy', carved); np.save(f'{WORK}/water.npy', water); np.save(f'{WORK}/swamp.npy', swamp)

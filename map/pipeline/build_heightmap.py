@@ -96,6 +96,13 @@ for j, sr in enumerate(src_r):
     src_c[j] = np.interp(xg, Xr, np.arange(NC))
 G = ndimage.map_coordinates(Hrel, [np.repeat(src_r[:, None], GW, 1), src_c], order=3, mode='nearest')
 G = np.clip(G, 0, None)
+# de-terrace (PM Nov 30): parts of the USGS 10 m DEM were built from 20 ft contours, leaving flat treads every ~6 m of
+# height on the slopes (Joe saw them as terraced banding on Lookout's slope). Smooth them out on sloping ground only;
+# flats, and steep rock (re-cut by the escarpment step anyway), are left alone.
+_co = np.degrees(np.arctan(np.hypot(*np.gradient(ndimage.gaussian_filter(G, 10), M.SPACING))))
+_fi = ndimage.maximum_filter(np.degrees(np.arctan(np.hypot(*np.gradient(G, M.SPACING)))), size=9)
+_w = np.clip((_co - 2) / 4, 0, 1) * np.clip((45 - _fi) / 10, 0, 1)
+G = G * (1 - _w) + ndimage.gaussian_filter(G, 4) * _w
 gbrow = np.array([np.interp(brow[min(int(sr), NR - 1)], np.arange(NC), Xrow[min(int(sr), NR - 1)]) for sr in src_r]) / M.SPACING
 gcrest = np.array([np.interp(crest[min(int(sr), NR - 1)], np.arange(NC), Xrow[min(int(sr), NR - 1)]) for sr in src_r]) / M.SPACING
 gfoot = np.array([np.interp(foot[min(int(sr), NR - 1)], np.arange(NC), Xrow[min(int(sr), NR - 1)]) for sr in src_r]) / M.SPACING

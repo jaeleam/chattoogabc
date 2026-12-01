@@ -49,10 +49,10 @@ SLOTS = [  # id, name, texture file from the art chat (or None = pending), fallb
     (4, 'seep_moss', 'art/textures/ground_seep_moss.png', None),
     (5, 'limestone_rubble', 'art/textures/ground_limestone_rubble.png', None),
     (6, 'beech_litter', 'art/textures/ground_beech_litter.png', None),
-    (7, 'grass_opening', None, 1),
-    (8, 'bottomland_mud_sedge', None, 4),
-    (9, 'stream_bank_gravel', None, 5),
-    (10, 'ridge_rock', None, 2),
+    (7, 'grass_opening', 'art/textures/ground_grass_opening.jpg', None),
+    (8, 'bottomland_mud_sedge', 'art/textures/ground_bottomland_mud.jpg', None),
+    (9, 'stream_bank_gravel', 'art/textures/ground_stream_gravel.jpg', None),
+    (10, 'ridge_rock', 'art/textures/ground_ridge_rock.jpg', None),            # valley ridges are limestone/chert/shale: fall back to limestone rubble, not lichen sandstone
 ]
 NS = len(SLOTS)
 
@@ -68,8 +68,9 @@ lab_e, _ = ndimage.label(escarp)
 keep = np.unique(lab_e[barrier & escarp]); keep = keep[keep > 0]
 escarp = np.isin(lab_e, keep)                                          # only slope ground connected to the bluff
 lookout = plateau | escarp
-rim = ndimage.binary_dilation(barrier, iterations=int(40 / S))
-brow_band = plateau & (rim | (cc >= gbrow - int(40 / S)) & (cc < gbrow - 2))   # ~40 m band along the real cliff edge
+gy0, gx0 = np.gradient(H, S); steep_face = barrier & (np.degrees(np.arctan(np.hypot(gx0, gy0))) > 45)
+rim = ndimage.binary_dilation(steep_face, iterations=int(12 / S))
+brow_band = plateau & rim                                               # narrow lichen rim (~12 m) along the real cliff top only
 near_water = ndimage.binary_dilation(water | swamp, iterations=int(10 / S))
 bank = ndimage.binary_dilation(water, iterations=int(5 / S)) & ~water
 
@@ -89,7 +90,7 @@ idx[plateau & (veg == 10)] = 7                                               # s
 idx[plateau & (veg == 10) & clumps] = 0                                      # needle duff under the pine clumps
 idx[plateau & (slope < 8) & (n1 > 0.6)] = 1                                  # sandy patches
 idx[plateau & (veg == 1)] = 7                                                # grassy openings
-idx[plateau & ((n2 > 1.25) | ((slope > 10) & (n2 > 0.7)))] = 2               # lichen-crusted rock outcrops
+idx[plateau & ((n2 > 1.6) | ((slope > 18) & (n2 > 1.0)))] = 2               # a few lichen-crusted rock outcrops (sparingly)
 idx[plateau & near_water] = 4
 idx[brow_band] = 2
 # escarpment slope (Joe): leaves all the way up, trees and boulders standing in the litter. Leaf litter is the base;
@@ -97,9 +98,23 @@ idx[brow_band] = 2
 idx[escarp] = 6
 idx[escarp & (frac > 0.72) & (n2 > 0.35)] = 3
 idx[escarp & (frac < 0.18) & (n2 > 0.6)] = 5
-idx[escarp & (barrier | (slope > 40))] = 2                 # the bluff face and steep rock
+idx[escarp & steep_face] = 2                                 # the bluff faces themselves (true rock)
+idx[escarp & ~steep_face & (slope > 40)] = 3               # steep broken ground below/between faces: boulder field
 idx[escarp & near_water & (slope < 30)] = 4                # seeps
-idx[lookout & (slope > 35) & ~escarp] = 2
+idx[lookout & (slope > 45) & ~escarp] = 2
+
+# ---------- stream-bed layer (PM Nov 30 night): gravel (slot 9) along every carved bed and its banks, painted last ----------
+# bed = the water ribbon of each perennial creek and the river; bank = out to the bank top (+4 m); dry gullies get a
+# thin gravel bed too. Not on the bluff faces (creek pour-offs stay rock) and not in swamps (mud).
+chan_t = np.load(f'{WORK}/chan_t.npy').astype('float32'); chan_o = np.load(f'{WORK}/chan_o.npy'); chan_hw = np.load(f'{WORK}/chan_hw.npy').astype('float32')
+sb_bed = (chan_t <= 1.0) & (chan_o >= 1)
+sb_bank = (chan_t * chan_hw <= chan_hw * 1.15 + 4.0) & (chan_o >= 1) & ~sb_bed
+sb_gully = (chan_t <= 1.0) & (chan_o == 0)
+sb_skip = (escarp & steep_face) | (swamp & ~sb_bed)
+sb_bed &= ~sb_skip; sb_bank &= ~sb_skip; sb_gully &= ~sb_skip
+idx[sb_bed | sb_bank | sb_gully] = 9
+Image.fromarray(np.stack([sb_bed, sb_bank, sb_gully], -1).astype('uint8') * 255).save(f'{MAP}/ground/chattooga_streambed_mask.png')
+print('stream-bed layer px: bed', int(sb_bed.sum()), 'bank', int(sb_bank.sum()), 'gully', int(sb_gully.sum()))
 
 # ---------- soft blend: top-2 slots of blurred one-hot weights ----------
 best1 = np.full((GH, GW), -1.0, 'float32'); best2 = np.full((GH, GW), -1.0, 'float32')
@@ -170,15 +185,15 @@ json.dump({
     'rules': {
         'plateau_duff': 'plateau top, default, mixed with sandy patches, lichen outcrops and grass',
         'sandy_opening': 'plateau openings and flat glades',
-        'lichen_sandstone': '~40 m band along the brow, the bluff face, and Lookout ground steeper than 35 deg',
+        'lichen_sandstone': 'sparingly (PM Nov 30): the bluff faces, a ~12 m rim along the cliff top, a few plateau outcrops, and Lookout ground steeper than 45 deg',
         'boulder_field': 'patches in the gaps right under the bluff (the boulders themselves are meshes from chattooga_boulders.png)',
         'seep_moss': 'within 10 m of water or swamp on the plateau and the slope',
         'limestone_rubble': 'patches near the foot of the escarpment',
         'beech_litter': 'valley default and the whole escarpment slope up to the bluff (leaves all the way up) ',
         'grass_opening': 'valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)',
         'bottomland_mud_sedge': 'bottomland thicket and marsh (PENDING; fallback seep_moss)',
-        'stream_bank_gravel': 'channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble)',
-        'ridge_rock': 'valley barrens and anything steeper than 35 deg off Lookout (PENDING; fallback lichen_sandstone)'},
+        'stream_bank_gravel': 'every carved creek/river bed and its banks to the bank top (+4 m), and dry gully beds; see ground/chattooga_streambed_mask.png',
+        'ridge_rock': 'valley barrens and anything steeper than 35 deg off Lookout (PENDING; fallback limestone_rubble)'},
     'boulders': 'moved to scatter/chattooga_boulders.png (see scatter/chattooga_scatter.json)',
     'rock_shelters': sh_out,
     'rock_shelter_note': 'Giant tilted blocks at the bluff base: place the art kit shelter slabs (rock_shelters_and_dressing.png) here. These are the artifact and scavenging spots (Joe finds artifacts in this kind of boulder field in real life).'},

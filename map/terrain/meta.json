@@ -2,7 +2,7 @@
  "width": 5759,
  "height": 2948,
  "vertex_spacing_m": 2.0,
- "height_max_m": 377.1,
+ "height_max_m": 376.94,
  "lite_width": 1025,
  "lite_height": 525,
  "lite_spacing_m": 11.237,
@@ -15,6 +15,6 @@
  "ridge_to_ridge_m_median": 6900.0,
  "real_base_elevation_m": 180.5,
  "rotation_deg": 32.0,
- "sanctuary_segments": 51,
- "crest_segments": 152
+ "sanctuary_segments": 46,
+ "crest_segments": 137
 }

@@ -22,7 +22,8 @@ swamp = np.load(f'{WORK}/swamp.npy')
 GH, GW = H.shape
 with OpenEXR.File(f'{MAP}/water/chattooga_water_surface_meters.exr') as f:
     surf = f.channels()['RGB'].pixels[..., 0].astype('float64')
-bed = ndimage.minimum_filter(H, size=5)                     # lowest ground within ~4 m: the carved channel bed
+bed = ndimage.minimum_filter(H, size=5)
+near_bluff = ndimage.binary_dilation(np.load(f'{WORK}/escarpment_barrier.npy'), iterations=8)                     # lowest ground within ~4 m: the carved channel bed
 
 p = f'{MAP}/water/chattooga_streams.json'
 d = json.load(open(p))
@@ -39,6 +40,13 @@ for s in d['streams']:
     g = ndimage.map_coordinates(H, [r, c], order=1)
     if len(y) > 4: y = ndimage.uniform_filter1d(y, 3, mode='nearest')
     y = np.maximum(y, g + 0.1)          # uncarved small creeks and bluff waterfalls ride just over the actual ground
+    # keep the water inside its banks: never above the lower bank lip at the ribbon edge (PM Nov 30), except at bluff waterfalls
+    tg = np.gradient(pts[:, [0, 2]], axis=0) if len(pts) > 1 else np.array([[1.0, 0.0]])
+    tg = tg / np.maximum(np.hypot(*tg.T), 1e-6)[:, None]; nx, nz = -tg[:, 1], tg[:, 0]
+    off = (s.get('width_m') or 3.0) / 2 + 1.0
+    lip = np.minimum(*[ndimage.map_coordinates(H, [(pts[:, 2] + sd * off * nz) / S, (pts[:, 0] + sd * off * nx) / S], order=1) for sd in (1, -1)])
+    fall = ndimage.map_coordinates(near_bluff.astype(float), [r, c], order=0) > 0
+    y = np.where(fall, y, np.maximum(np.minimum(y, lip - 0.15), b + 0.25))
     stats.append(float((y < g - 0.01).mean()))
     s['points_xyz'] = [[round(float(x), 2), round(float(yy), 2), round(float(z), 2)] for x, yy, z in zip(pts[:, 0], y, pts[:, 2])]
 d['height_note'] = 'Y = water surface: channel bed on the final carved terrain + 0.5-0.7 x depth_m (about half a metre below the bank tops on small creeks), never below the ground at the point (river keeps its surface raster level). Points where Y drops fast are bluff waterfalls.'
