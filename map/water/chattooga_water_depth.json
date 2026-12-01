@@ -1,0 +1,27 @@
+{
+ "coord_note": "Godot X east, Z south, meters, NW corner origin; 2 m grid, same size as the heightmap",
+ "files": {
+  "chattooga_water_surface_meters.exr": "water surface height (m) per cell; -10 = dry. Swim/wade wherever surface > terrain",
+  "chattooga_water_depth_mm.png": "uint16, water depth in millimetres per cell (surface - terrain); 0 = dry"
+ },
+ "depth_classes": {
+  "wade_m": [
+   0.0,
+   0.5
+  ],
+  "chest_m": [
+   0.5,
+   1.2
+  ],
+  "swim_m": [
+   1.2,
+   99
+  ]
+ },
+ "px_per_class": {
+  "wade_m": 30347,
+  "chest_m": 18317,
+  "swim_m": 18089
+ },
+ "note": "Map v2: creeks are wading depth (0.3-0.6 m), the Chattooga River swims (1-2 m); swamps are shallow pools in their low parts (water_y in swamps.json), mud elsewhere. Map v3 will add the same two files plus marked deep water (gator water) and spring pools."
+}
