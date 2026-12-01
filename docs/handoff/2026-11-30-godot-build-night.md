@@ -87,8 +87,16 @@ superseded `tier1_wooden_spear_stuck*`/`_broken` props were left out. The early 
 - **Giant "Beech" text in the sky:** that was the survey label for the Great Beech (the markers layer). Survey labels are
   off in play now; **M** still shows them.
 - **Inventory doll:** no idle animation. He stands in the rest pose the clothing was fitted to, so the cape fits.
-- NEEDS JOE: **the freeze.** What were you doing when it froze (inventory open, crafting, butchering, near animals, at
-  night, after how long)? Any detail helps me reproduce it.
+- **The freeze (Joe: "flying over a wolf pack"):**
+  - What happened: the director kept staging groups ahead of the player even in flight. The wolves then charged and
+    attacked a player who was out of reach. Attacks used to ignore height, so they could also wear his health down
+    and set off the collapse and respawn mid-flight.
+  - Now:
+    - Attacks check height.
+    - While you're flying or hovering, animals don't notice you, predators drop their stalk or charge, and no new
+      groups are staged.
+  - NEEDS JOE: did the game lock up completely, or hitch for a few seconds? And which fly speed (1, 2 or 3)? If it
+    happens again, that tells me whether it's loading or a hang.
 
 ## 5. World
 - **Tree bases:** the clean-up now also drops the flat, upward-facing litter inside the root-flare ring (the brown patch),

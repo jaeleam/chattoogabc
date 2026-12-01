@@ -165,7 +165,10 @@ func _process(delta: float) -> void:
 	if _spawn_t <= 0.0:
 		_spawn_t = float(_enc.get("ambient", {}).get("spawn_tick_s", 2.0))
 		_manage()
-		_director()
+		# Flying and hovering are test modes: no new groups staged while you're up there (Joe's freeze came
+		# flying over a wolf pack; at 50 m/s the director kept staging packs ahead of him).
+		if not target.flying and not target.hovering:
+			_director()
 	_sight_t -= delta
 	if _sight_t <= 0.0:
 		_sight_t = 0.2
@@ -759,6 +762,11 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 	var cls: String = ZONE_CLASS.get(_zone_at(p.x, p.z), "semi")
 	var sight := float(_enc.get("noise", {}).get("sight_multiplier_by_class", {}).get(cls, 1.0))
 	var notice := float(s.get("alert_m", 40)) * _noise() * sight * (0.5 if a.state == "bedded" else 1.0)
+	if target.flying or target.hovering:
+		notice = 0.0           # animals don't notice or hunt a player in the test flight modes
+		if String(a.state) in ["stalk", "charge"]:
+			a.state = "watch" if not a.id in PREDATORS else "graze"
+			a.t = 4.0
 	var role := String(s.get("role", "prey"))
 	var predator: bool = a.id in PREDATORS
 	var defensive: bool = a.id in GIANTS or role.begins_with("neutral") or role.begins_with("defensive")
