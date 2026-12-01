@@ -1,126 +1,102 @@
-# Map v3 concept: five bands, south → north (map data, Nov 30, 2026)
+# Map v3 concept: a hub-and-spokes world (map data, Nov 30, 2026; revised)
 
-For Joe and the production manager. **On paper only; nothing has been rebuilt.** Joe will compare it against the current map
-before anything is built.
+For Joe and the production manager. **On paper only; nothing has been rebuilt.** Joe will compare it against the current map.
 
-**Sketch:** `map/concept/map_v3_layout.png` on the `map-data` branch. It's a concept image only (**do not pull** into Godot).
-Bands 2–4 in the sketch are drawn from today's real terrain, turned 90°.
+- **Sketch (recommended layout):** `map/concept/map_v3b_layout.png`
+- **First draft (five stripes, south → north):** `map/concept/map_v3_layout.png`
 
-## The idea in one paragraph
-One map, **5.9 km wide × 13.3 km tall ≈ 78 km²** (today: 11.5 × 5.9 = 68 km²). It's laid out as five bands from south to
-north, like Conan's desert-to-frozen-north or Enshrouded's biome ladder.
+Both are on the `map-data` branch, in a concept folder marked **do not pull**.
 
-The geology lines up. In the real world these landscapes run **SE → NW** in the same order:
-- the Coastal Plain;
-- the broad Coosa valley around Rome;
-- Chattooga's ridge-and-valley;
-- the Cumberland Plateau (Lookout runs on toward Chattanooga);
-- the ice, far to the north.
+**Why revised:** Joe felt a straight south → north ladder would be boring. He's right, and none of the games he named
+actually work that way.
 
-Today's map runs west (plateau) → east (Taylor's). **Turned 90°, so today's west becomes north, it already is bands 2, 3
-and 4, in the right order.** Only the two ends (Florida plain, frozen north) are new ground. About 70% of the map stays
-real Chattooga terrain.
-
-## Layout (north at top)
-| # | Band | N–S depth | Area | What it is | Danger (1–5) | Tiers | Terrain source |
-|---|---|---|---|---|---|---|---|
-| 5 | **Frozen north**: "Under the Glacier Wall" | 1.8 km | ~11 km² | Tundra and spruce parkland, braided meltwater outwash, kettle ponds, wind-blown silt, cold wind off the ice. A Big Bone Lick-style **salt lick**: mammoth, musk ox, caribou, stag-moose. The **ice wall** is the north border. | 5 | endgame; needs tier 4–5 cold gear | **New** |
-| — | *Frost Gate (4↔5)* | — | — | Climate is the barrier, not a cliff. The plateau's north back-slope drops gently into the cold. One sheltered **canyon road** (a Little River Canyon stand-in, real on Lookout) leads north. Past the weather line, the cold kills without gear. | | | New, short |
-| 4 | **Cumberland Plateau**: Lookout | 2.6 km | ~15 km² | Today's plateau: jack pine burns, bogs, Rock City, **Sky-Iron Crater** (soft iron), copper caves in the bluff overhangs | 4 | 3–4 | **Reused as-is** |
-| — | *Bluff line + boulder field (3↔4)* | 0.6 km | ~4 km² | Today's bluff: the 5 ways up plus the hidden scramble, rock shelters, sage caches, Pour-off Falls | 4 | | **Reused as-is** |
-| 3 | **Ridge & valley**: the Beech Heart (home) | 3.6 km | ~21 km² | Inner valley, **Great Beech start**, Mastodon Lick, Sentinel Knob, the first small ridges | 1–2 | 1–2 | **Reused as-is** |
-| 2 | **Open valleys**: Summerville Bottoms | 2.0 km | ~12 km² | Broad flats, the Chattooga River, swamps, canebrake; the biggest settled camps and the hostiles; clay; fishing | 2–3 (people) | 2–3 | **Reused, squeezed** from 3.0 → 2.0 km |
-| — | *Taylor's Ridge (1↔2)* | 0.9 km | ~5 km² | The wall between the valleys and the south. **3 wind gaps plus the river's water gap**. Red Mountain **hematite** (tier 5 ore), Lightning Pine | 3 | 5 (ore) | **Reused**, narrowed to crest plus slopes |
-| 1 | **Florida plain**: "The Lost Gulf Coast" | 1.8 km | ~11 km² | Sand ridges and relict dunes, **blue springs and sinkholes** as the only water, scrub oak, sand pine, saw palmetto, sabal. A salt-marsh strip, with the lowered Gulf as the south edge. Heat and thirst. | 3 | 2–3, side region | **New** |
-
-**Total:** 13.3 km × 5.9 km ≈ **78 km²**. Every band spans the full width, so the bands are long and shallow. Pushing to
-80 km² would give 0.3 km more to the new bands.
-
-### Crossings
-- **1 ↔ 2:** Taylor's Ridge. There are 3 gaps plus the river's water gap, and you can see across from both sides. The south
-  is reachable early, through a gap, but it's hot.
-- **2 ↔ 3:** no wall. The flats narrow and the ridges rise. Fords on the Chattooga River tributaries.
-- **3 ↔ 4:** the bluff line, today's sealed escarpment unchanged. 4 graded ways up plus the hidden scramble.
-- **4 ↔ 5:** the Frost Gate, a weather wall rather than a cliff. One canyon road. Gated by cold gear (tier 4–5), not
-  climbing.
-- **Optional spine river (STRETCH):**
-  - It runs from glacier meltwater down the plateau canyon, over the bluff as the big falls, and through the valleys out to
-    the Gulf.
-  - It's one landmark you can follow through every band, and the water gap in Taylor's.
-  - The real Chattooga flows SW along the valley, so the spine would be a second, invented river (or the Chattooga
-    re-routed). It's in the sketch but entirely optional.
-
-## Start, and the danger and tier gradient
-- **Keep the start at the Great Beech.** It stays at the north edge of band 3, under the bluff, with today's terrain around
-  it unchanged. Joe's 30-minute opening still works: the spring, the reeds and cobbles, the first sage mark at the shelter
-  up the boulder slope, and the Chelsea camp smoke.
-  - Only the compass flips. "Look east" for the smoke becomes "look south", because the camp now lies south of the start.
-- **The gradient is a ladder north with a side trip south,** not a straight south→north ramp:
-  - **Home (3):** danger 1–2, tiers 1–2.
-  - **South first (2, then 1):** people in the Bottoms (tier 2–3). Then the Florida plain, a hot, dry tier 2–3 side region
-    with one thing the north needs: **salt** (preserving meat for the long cold trip), plus shells, sabal fibre and hides.
-  - **Up (4):** copper caves (3), then soft iron at the crater (4).
-  - **Taylor's hematite plus a smelter (5),** back south.
-  - **The frozen north (5):** the final band, where hard-iron gear and cold gear finally pay off, and where the "song that
-    holds back the ice" lore lands.
-- **Why not start in the far south like Conan?** It would throw away the opening that's built and tuned. The plateau would
-  also sit only ~2 km from the frozen north, which squeezes the endgame. And the Gulf plain is the least-supported band, so
-  it shouldn't be the first thing players judge the world by.
-
-## What of today's map is reused, and where
-- **Reused as-is (turned 90°):**
-  - the plateau, the bluff line, the inner valley and the first ridges (old X 0–6.8 km);
-  - every gameplay layer on them: the escarpment seal and ways up, streams and stream-bed gravel, ground textures, POIs,
-    shelters, caches, Sky-Iron Crater, copper caves, camps, springs, fords and dens, and the start;
-  - the pipeline itself, plus a rotate step.
-- **Reused, squeezed:** the Summerville flats (old X 6.8–9.8 km, compressed 3.0 → 2.0 km, the same X-warp method we
-  already use) and Taylor's Ridge (old X 9.8–10.7 km: crest and slopes).
-- **Dropped:** about 1 km of Taylor's east flank, and ~1 km of flats squeezed out of band 2. Real place names keep their
-  real neighbours.
-- **New terrain, two options:**
-  - **(a)** Stylized, procedural: dunes, karst sinks and springs; outwash, kettles and the ice wall.
-  - **(b) My pick: real analog terrain.** For example, Florida's sand ridges and sinkhole country (Ocala or the Big Bend
-    springs) for band 1, and a real glacier front with its outwash plain in Alaska (USGS 5 m elevation data exists) for
-    band 5. Every band would then be real ground, which keeps the map's identity.
-  - Either way, the elevation data has to be uploaded by Joe (this workspace can't download it).
-
-## Rough cost, compared with today's map
-| Who | Work | Estimate |
+## What the reference games actually do
+| Game | Layout | What we borrow |
 |---|---|---|
-| **Map data (me)** | Rotate and re-cut bands 2–4, then re-seal and re-run every layer (~1–2 sessions). Band 1: terrain, springs and sinks, vegetation, ground slots, fauna, POIs (~2–3). Band 5: the same, plus the ice wall, braided channels and the Frost Gate (~2–3). Band blends, fixing the gradient, a full re-check (~1). | **~7–10 sessions.** Today's map took about that much to reach v2.1 |
-| **Build chat (my view)** | A new Terrain3D import (similar size, new shape). Everything hand-placed moves with the rotation: staged beats, encounter zones, the minimap. Two new ground and shader sets (sand, snow and tundra), heat and cold weather systems, the ice wall and its backdrop, new water types (spring pools, sinkholes, braided rivers, the sea edge). | **~5–8 sessions**, the most risk in the weather systems and the ice wall |
-| **Art (flag; not asked)** | The biggest cost. Two new biome kits: 15–25 plants, rocks and props, plus 8–10 ground textures. 6–8 new animals (tortoise, glyptodont, gator, capybara; musk ox, stag-moose; caribou is already planned). | Several waves; credits-limited |
-| **Today's map** | Keep going as is | 0 |
+| **Conan Exiles** (Exiled Lands) | You start crucified in the southern desert. The first hour is a route north to a river, then west. The swamp is a side branch to the east, just above the desert. The Frozen North came later as more land; the volcano sits in its northernmost part, with a "hidden things" pocket in the NE. The usual order is desert → highlands → jungle → Frozen North → volcano. | **A river spine** you can follow. **Side branches** off the main line. **A hidden pocket.** **A far landmark** that pulls you (the volcano, for us the ice wall). |
+| **Enshrouded** (Embervale) | A web, not a ladder. The Springlands start connects to Revelwood (NW) and the Nomad Highlands. The Highlands connect to four regions and split the map east from west. The late regions loop back (Veilwater → Revelwood). There are **mini-biomes inside regions** (Blackmire in Revelwood; the small Low Meadows zone). Gates are the Flame level against the Shroud, and the **Shroud lies in the valleys**, with safe ground above it. | **Hubs** that connect 2–4 regions. **Loops.** **Mini-biomes.** **Vertical layering** (danger low, safety high). **Gear gates** rather than walls. |
+| **Dune: Awakening** (Hagga Basin) | Everyone starts in Hagga Basin South. The next areas are to the north. Guides plan base moves by metal: copper and granite in the south → iron and carbon in the Vermillius Gap → aluminium at the Shield Wall. The endgame (Deep Desert) is a separate map. | **Resources that pull your base across the map.** |
 
-Performance should be about the same (+15% area). The long, thin shape just means more Terrain3D regions along one axis.
+**The common thread:** a clear starting area, a direction that pulls, but **branches, loops and pockets** so each player
+chooses a path. Gates are climate, gear or level, not just walls.
 
-## Trade-offs to weigh
-- **Research recommended against a seamless map with compressed edges** (claude/map-size-comparison.md, option (a)),
-  because squeezing ~500 km between real neighbours undercuts the "real Chattooga" identity. This concept softens that:
-  70% stays real, the order follows real geology, and the new bands could be real analog ground. It is still a stylized
-  world in the end, though.
-- **Felt size:** north to south is 13.3 km, about **65 min jogging** end to end, against 55–60 min along today's long axis.
-  East to west shrinks to 5.9 km (~30 min).
-- **Orientation:** the bluff faces south and the ridges run east to west. In the real world the ridges run NE–SW and the
-  bluff faces SE, so this is a game north. Sun and shadows change on every face.
-- **Era:** bands 1 and 5 are full-glacial (~25,000–18,000 years ago), not the 12,500 snapshot. That fits the
-  "best of 20k → 9k" menu (proposal-time-pockets), but the lore should frame it, for example as "the land the sea took back"
-  and the Sages' walk to the ice.
+## The revised layout (real north stays north): 9.6 × 8.4 km ≈ 80 km²
+| Region | Where | ~Area | Danger | What it is | Terrain |
+|---|---|---|---|---|---|
+| **Beech Heart (home hub)** | centre-west | 7 km² | 1 | The Great Beech start, spring, Mastodon Lick, inner valley. **Four ways out.** | Today's map, in place |
+| **Lookout Plateau (high hub)** | the west strip, full height | 16 km² + bluffs 3 | 4 | Jack pine burns, bogs, Sky-Iron Crater (soft iron, tier 4), **deep caves with copper (tier 3)**, in the style of Pigeon Mountain. The bluff line has 5 ways up plus the scramble. The plateau's north end is the **Frost Gate**. | Today's plateau, plus more of the real plateau to the south |
+| **Ridge Highways** | centre-east | 8 km² | 2–3 | Today's first ridges and Sentinel Knob, elk, cold snaps on the crests | Today's map, squeezed a little |
+| **Summerville Bottoms** | east | 8 km² | 3 (people) | River, swamps, biggest camps plus the hostiles, clay. **Mini-biome: an Atlantic white cedar swamp.** | Today's map |
+| **Taylor's Ridge** | the east edge, full height | 5 km² | 3 | Gaps east (DLC later), **hematite (tier 5)**, Lightning Pine | Today's map, plus its real run to the south |
+| **Open Valleys** | south-centre | 7 km² | 2 | Broad, gentle, grassy and wooded. **The Sink:** a sinkhole with a cave below (mini-biome). | Today's southern flats, part cut |
+| **Florida Plain pocket** | the south edge, past a sandhill rim | 8 km² | 3–4 (heat) | Sand ridges, blue springs and sinkholes, scrub, palmetto; tortoise, glyptodont, gator. **Salt and shells: what the north needs.** | **New** |
+| **Cold Hollows** | NE | 6.5 km² | 4 | The ridge-and-valley running on north and getting colder: spruce in the hollows, cold snaps. **The low road north.** A **hidden sage valley** pocket. | **New** (or real Walker County ridges, stretched) |
+| **Frozen North** | N / NW, under the ice wall | 12 km² | 5 | Tundra, spruce parkland, braided outwash, kettle ponds; Big Bone Lick-style salt lick (mammoth, musk ox, caribou, stag-moose). Endgame. | **New** |
 
-## For research to sanity-check (under the era rule)
-1. **Band 1:** the look (sand ridges, blue springs, scrub, sabal and palmetto at full-glacial temperatures: were palms
-   there, or further south?) and the animals. Which are REAL for the full-glacial Gulf Coastal Plain, and which are STRETCH:
-   giant tortoise, glyptodont, pampathere, capybara, gator, camelids, horse, Columbian mammoth, sabertooth?
-2. **Band 5:** the plant mix at the ice margin (tundra versus spruce parkland, and how close to the ice), and the Big Bone
-   Lick fauna list (mammoth, mastodon, musk ox, stag-moose, caribou, bison, horse) as REAL or STRETCH. Is a visible ice
-   *wall* fair, or was the margin a long low ramp?
-3. **The Frost Gate:** is a sharp climate line acceptable as game flavor?
-4. **Band 2:** do the Summerville Bottoms still read right as "broad open valleys" once squeezed and placed south of the
-   ridges?
+### How it plays
+- **Start in the middle, not at an end.** The Great Beech is a hub with four ways out:
+  - **West / up:** the bluff ways up lead to the plateau, the second hub, high and dangerous.
+  - **East:** the ridge highways lead to the Bottoms (people and trade), then to Taylor's gaps.
+  - **South:** the open valleys lead through the sandhill gap to the Florida pocket.
+  - **North:** two roads lead to the endgame. The **high road** crosses the plateau and goes through the Frost Gate. The
+    **low road** runs up the Cold Hollows. **They meet in the Frozen North, which makes a loop.**
+- **Loops,** not dead ends:
+  - Florida → the river → back up to the Bottoms.
+  - The high road north ↔ the low road north.
+  - The plateau ↔ the valley through 5 ways up.
+- **The river spine** (the Chattooga, Conan-style) runs the length of the map, from the Cold Hollows past the Bottoms to the
+  Florida pocket. You can always follow it home.
+- **Far landmarks:** the ice wall glints on the northern horizon from the plateau, and the Lightning Pine stands on Taylor's.
+- **Metals move your base,** Dune-style:
+  - Copper (deep caves, west and up) → soft iron (crater, plateau) → hematite (Taylor's, east) → the north.
+  - Salt from the south lets you carry food north.
+- **Gates are climate and gear,** Enshrouded-style:
+  - Climbing gates the bluff.
+  - **Heat** gates the south (water and salt).
+  - **Cold** gates the north: tier 4–5 gear and musk-ox wool. Wool comes from the north itself, so the first trip is a
+    short, hard push.
+- **Vertical layering:** the safe high ground is the plateau, but bigger predators live there. The low ground holds people
+  and swamps. Under it all are caves (copper, The Sink).
+- **Danger is a patchwork, not a stripe.** Home 1. Open valleys 2. Ridges 2–3. The Bottoms 3, from people. Florida 3–4,
+  from heat. The plateau and bluffs 4. The Cold Hollows 4. The Frozen North 5.
+
+### What's reused
+- **About 60% of the map is today's real terrain, kept where it is.** North stays north, so nothing rotates.
+- Everything built for the start stays put: the start, the spring, the first sage mark, the bluff and its ways up, Sky-Iron
+  Crater, and the camps. These only shift by a fixed offset, because new land is added on the north side.
+- **Squeezed or cut:** about 0.7 km of the east–west flats and the southernmost 0.8 km of today's flats.
+- **New:** the Frozen North, the Cold Hollows and the Florida pocket.
+  - The plateau and Taylor's continue south on real terrain, through a bigger crop of the same elevation data.
+  - The new regions could be **real analog terrain** (Florida sand ridges and springs; an Alaska glacier front and its
+    outwash) or stylized.
+  - Joe would upload the extra elevation tiles; this workspace can't download them.
+
+### Rough cost (compared with option A, the stripes)
+| Who | Revised layout | Option A (stripes) |
+|---|---|---|
+| Map data (me) | ~7–9 sessions: a bigger real crop and re-seal, plus three new regions and the blends between them | ~7–10 |
+| Build chat (my view) | ~4–6 sessions. **No rotation,** so placed content only shifts. The new work is the same: heat and cold weather, the ice wall, sand and snow ground. | ~5–8 (rotation moves everything) |
+| Art (flag) | The same two new biome kits and 6–8 new animals; the biggest cost either way | same |
+
+### Trade-offs
+- **More real and more fun than the stripes,** but still a stylized world. The Florida pocket and the Frozen North are
+  squeezed next to Chattooga, hundreds of km closer than in reality.
+  - Research's earlier caution about squeezing in the neighbouring regions still applies, more softly.
+  - The lore frame: the Sages' song bending the land, or "the world as it was".
+- **Felt size:** about 45 min jogging corner to corner, and every region within ~20–25 min of home. Good for a hub.
+- **Era:** the Florida pocket and the Frozen North are full-glacial (~25,000–18,000 years ago). They fit Joe's
+  "best of 20k → 9k" rule, but say so in the lore.
+
+## For research (sanity-check under the era rule)
+1. Florida pocket: the look (palms and palmetto at full-glacial temperatures?), and the animals as REAL or STRETCH.
+2. Frozen North and Cold Hollows: the plant mix near the ice; whether a visible ice *wall* is fair or the edge was a low ramp;
+   the Big Bone Lick fauna.
+3. Climate gates (the Frost Gate, heat in the south): OK as game flavor?
+4. An Atlantic white cedar swamp in the Bottoms and deep caves on the plateau: fair at ~12,500 years ago?
 
 ## Decisions for Joe
-1. Five bands, south → north, at ~78 km²: yes, or keep today's map?
-2. Today's map turned 90° (west becomes north): OK?
-3. New bands as real analog terrain or stylized?
-4. Keep the Great Beech start (recommended), or move the start south?
-5. The spine river: in or out?
+1. The hub-and-spokes layout (recommended), option A's stripes, or keep today's map?
+2. Real north kept (recommended): OK?
+3. Two roads north (high and low): yes?
+4. New regions as real analog terrain or stylized?
+5. Florida as a pocket on the south edge (recommended), or bigger?
