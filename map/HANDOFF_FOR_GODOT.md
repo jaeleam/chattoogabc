@@ -320,3 +320,25 @@ Modern lakes and reservoirs are left out (they're not in the terrain).
   - The spawn, Beech Spring (241 m) and the starter pickups are unchanged.
   - Chelsea settled camp: 640 m. Chert quarry: 728 m. Nearest way up (route 3): 701 m.
 - **Merging:** nothing new is marked "do not pull".
+
+## Nov 30 (night #3, PM brief): streams curve all the way; stream-bed gravel layer; ground slots 7–10 wired
+- **Note:** your last map-data merge was dfe313c (18:48). Joe's Beech Spring Run playtest was on that build, so it had
+  none of the stream fixes. Pull this one.
+- **Curves everywhere:**
+  - Every creek and the river now meanders on top of the corner smoothing. The sideways wander is scaled to channel
+    size: about 3 m on 35 m bends for small creeks, up to 8 m on 200 m bends for the river.
+  - The wander tapers to zero over the last 30 m of each reach, so confluences stay joined.
+  - Not one 80 m stretch of any stream is near-straight any more.
+- **Carved fully:** the flat bed and full-height banks from 1a296bd are kept, and so is the continuous downhill bed.
+  97% of stream points hold their water below both bank lips.
+- **Stream-bed layer:** `ground/chattooga_streambed_mask.png`, at the same size as the ground maps.
+  - **R** = bed: the water ribbon of every perennial creek and the river.
+  - **G** = banks: from the water's edge to the bank top, plus 4 m.
+  - **B** = dry gully beds: empty for now, reserved.
+  - The same bed and bank pixels are now **slot 9 (stream_bank_gravel)** in the ground control map. They're painted
+    last, so the plateau and slope rules no longer paint over them.
+  - Excluded: bluff faces (creek pour-offs stay rock) and swamps (stay mud).
+- **Ground slots 7–10 now point at art's textures:** 7 `art/textures/ground_grass_opening.jpg`, 8
+  `ground_bottomland_mud.jpg`, 9 `ground_stream_gravel.jpg` and 10 `ground_ridge_rock.jpg`. The fallbacks are gone.
+- **Still current from 1a296bd:** the Lookout texture rules (lichen only on faces, the brow and outcrops) and the bluff
+  placements in `terrain/chattooga_bluff_faces.json`. Route ids are unchanged since then. Nothing is marked "do not pull".

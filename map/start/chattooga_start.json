@@ -277,12 +277,12 @@
   {
    "name": "Nearest way up",
    "pos_xyz": [
-    2892.0,
-    107.51,
+    2888.0,
+    108.08,
     3440.0
    ],
-   "dist_m": 701,
-   "walk_min": 8.3,
+   "dist_m": 704,
+   "walk_min": 8.4,
    "jog_min": 3.6,
    "why": "the plateau, later"
   }

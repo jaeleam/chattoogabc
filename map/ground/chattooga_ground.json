@@ -47,26 +47,26 @@
   {
    "id": 7,
    "name": "grass_opening",
-   "texture": null,
-   "fallback_slot_until_made": 1
+   "texture": "art/textures/ground_grass_opening.jpg",
+   "fallback_slot_until_made": null
   },
   {
    "id": 8,
    "name": "bottomland_mud_sedge",
-   "texture": null,
-   "fallback_slot_until_made": 4
+   "texture": "art/textures/ground_bottomland_mud.jpg",
+   "fallback_slot_until_made": null
   },
   {
    "id": 9,
    "name": "stream_bank_gravel",
-   "texture": null,
-   "fallback_slot_until_made": 5
+   "texture": "art/textures/ground_stream_gravel.jpg",
+   "fallback_slot_until_made": null
   },
   {
    "id": 10,
    "name": "ridge_rock",
-   "texture": null,
-   "fallback_slot_until_made": 5
+   "texture": "art/textures/ground_ridge_rock.jpg",
+   "fallback_slot_until_made": null
   }
  ],
  "share_pct": {
@@ -74,12 +74,12 @@
   "sandy_opening": 1.6,
   "lichen_sandstone": 2.2,
   "boulder_field": 0.4,
-  "seep_moss": 0.2,
+  "seep_moss": 0.0,
   "limestone_rubble": 0.2,
   "beech_litter": 40.9,
-  "grass_opening": 26.6,
-  "bottomland_mud_sedge": 2.9,
-  "stream_bank_gravel": 0.4,
+  "grass_opening": 26.5,
+  "bottomland_mud_sedge": 3.0,
+  "stream_bank_gravel": 0.7,
   "ridge_rock": 4.5
  },
  "rules": {
@@ -92,7 +92,7 @@
   "beech_litter": "valley default and the whole escarpment slope up to the bluff (leaves all the way up) ",
   "grass_opening": "valley openings incl. the inner-valley floor (PENDING; fallback sandy_opening)",
   "bottomland_mud_sedge": "bottomland thicket and marsh (PENDING; fallback seep_moss)",
-  "stream_bank_gravel": "channel beds and a 5 m bank strip (PENDING; fallback limestone_rubble)",
+  "stream_bank_gravel": "every carved creek/river bed and its banks to the bank top (+4 m), and dry gully beds; see ground/chattooga_streambed_mask.png",
   "ridge_rock": "valley barrens and anything steeper than 35 deg off Lookout (PENDING; fallback limestone_rubble)"
  },
  "boulders": "moved to scatter/chattooga_boulders.png (see scatter/chattooga_scatter.json)",
@@ -191,12 +191,12 @@
    "id": 7,
    "pos_xyz": [
     2772.0,
-    149.22,
+    149.24,
     3186.0
    ],
    "downslope_dir_xz": [
     0.007,
-    0.259
+    0.257
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -206,12 +206,12 @@
    "id": 8,
    "pos_xyz": [
     2634.0,
-    178.75,
+    178.81,
     3450.0
    ],
    "downslope_dir_xz": [
-    0.13,
-    0.69
+    0.133,
+    0.681
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,
@@ -221,11 +221,11 @@
    "id": 9,
    "pos_xyz": [
     2232.0,
-    152.51,
+    152.59,
     3582.0
    ],
    "downslope_dir_xz": [
-    0.235,
+    0.236,
     -0.486
    ],
    "kind": "rock house (big overhang, small group + fire)",
@@ -251,12 +251,12 @@
    "id": 11,
    "pos_xyz": [
     2196.0,
-    178.97,
+    178.98,
     4614.0
    ],
    "downslope_dir_xz": [
     0.211,
-    0.255
+    0.253
    ],
    "kind": "shelter slab (tilted giant block)",
    "artifact_spot": true,

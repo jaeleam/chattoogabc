@@ -83,12 +83,29 @@ def chaikin(xy, it=3):
 def densify(xy, step=3.0):
     seg = np.hypot(*np.diff(xy, axis=0).T); t = np.concatenate([[0], np.cumsum(seg)])
     if t[-1] < step: return xy
-    tt = np.arange(0, t[-1], step); return np.column_stack([np.interp(tt, t, xy[:, 0]), np.interp(tt, t, xy[:, 1])])
-def smooth_geom(g):
-    if isinstance(g, MultiLineString): return MultiLineString([smooth_geom(x) for x in g.geoms])
+    tt = np.append(np.arange(0, t[-1], step), t[-1])                 # keep the end point: junctions stay joined
+    return np.column_stack([np.interp(tt, t, xy[:, 0]), np.interp(tt, t, xy[:, 1])])
+# meander (PM Nov 30 night: still too straight): sideways wander scaled to channel size, wavelength ~12 channel widths
+# (natural meanders), amplitude a few metres; tapered to zero over the last 30 m at each end so confluences stay put
+MEANDER_M = {1: (3.0, 35.0), 2: (3.5, 45.0), 3: (4.5, 60.0), 4: (5.5, 80.0), 5: (6.5, 110.0), 6: (7.5, 150.0), 7: (8.0, 200.0)}
+_mrng = np.random.default_rng(29)
+def meander(xy, order):
+    if len(xy) < 4: return xy
+    amp, L = MEANDER_M.get(int(order), (3.0, 40.0)); amp /= M.SPACING; L /= M.SPACING
+    arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
+    if arc[-1] < 40 / M.SPACING: return xy
+    tg = np.gradient(xy, axis=0); tg /= np.maximum(np.hypot(*tg.T), 1e-6)[:, None]
+    ph = _mrng.uniform(0, 6.28, 3); jit = _mrng.uniform(0.8, 1.25)
+    off = amp * (np.sin(2 * np.pi * arc / (L * jit) + ph[0]) + 0.45 * np.sin(2 * np.pi * arc / (0.55 * L) + ph[1]) + 0.2 * np.sin(2 * np.pi * arc / (0.3 * L) + ph[2])) / 1.3
+    e = 30 / M.SPACING; off *= np.clip(arc / e, 0, 1) * np.clip((arc[-1] - arc) / e, 0, 1)
+    return xy + np.column_stack([-tg[:, 1], tg[:, 0]]) * off[:, None]
+def smooth_geom(g, order=2):
+    if isinstance(g, MultiLineString): return MultiLineString([smooth_geom(x, order) for x in g.geoms])
     xy = np.array(g.coords)
-    return LineString(chaikin(densify(xy, 6.0), 3)) if len(xy) >= 2 else g
-fl['g'] = [smooth_geom(g) for g in fl['g']]
+    if len(xy) < 2: return g
+    xy = chaikin(densify(xy, 6.0), 3)
+    return LineString(chaikin(meander(densify(xy, 2.0), order), 1))
+fl['g'] = [smooth_geom(g, o) for g, o in zip(fl['g'], fl['streamorder'])]
 swamps_g = [to_game(g) for g in swamps.geometry.force_2d()]
 
 # stream class by order: (full width m, depth m) in game units
@@ -250,4 +267,5 @@ json.dump({'coord_note': 'Godot units: X east (map columns), Z south (map rows),
            'width_note': 'width_m is the class width; widths_m gives the width at each point (narrower at riffles, wider at pools)',
            'streams': paths}, open(f'{OUT}/chattooga_streams.json', 'w'), allow_nan=False)
 print('paths', len(paths), 'named', len({p["name"] for p in paths if p["name"]}))
+np.save(f'{WORK}/chan_t.npy', np.minimum(t, 20).astype('float16')); np.save(f'{WORK}/chan_o.npy', ocls.astype('int8')); np.save(f'{WORK}/chan_hw.npy', hw.astype('float16'))
 np.save(f'{WORK}/carved.npy', carved); np.save(f'{WORK}/water.npy', water); np.save(f'{WORK}/swamp.npy', swamp)

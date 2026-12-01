@@ -388,19 +388,19 @@
   },
   {
    "pos_xyz": [
-    10384.0,
-    189.03,
-    2024.0
+    10296.0,
+    206.14,
+    2000.0
    ],
-   "dist_from_start_m": 7012
+   "dist_from_start_m": 6929
   },
   {
    "pos_xyz": [
-    10240.0,
-    178.58,
-    744.0
+    10272.0,
+    167.67,
+    736.0
    ],
-   "dist_from_start_m": 7164
+   "dist_from_start_m": 7197
   }
  ],
  "smelter": {
@@ -416,33 +416,57 @@
  "clay_beds": [
   {
    "pos_xyz": [
-    8960.0,
-    11.96,
-    2476.0
+    8840.0,
+    2.79,
+    3216.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    7310.0,
-    9.44,
-    3656.0
+    8658.0,
+    6.2,
+    4286.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    8798.0,
-    10.39,
-    3674.0
+    7586.0,
+    11.52,
+    3684.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    8360.0,
-    10.61,
-    1076.0
+    8480.0,
+    10.88,
+    2506.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    766.0,
+    195.49,
+    4734.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    3372.0,
+    58.56,
+    2904.0
+   ],
+   "kind": "grey-blue plastic clay in a bank or swamp margin"
+  },
+  {
+   "pos_xyz": [
+    5302.0,
+    30.12,
+    968.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
@@ -451,30 +475,6 @@
     4996.0,
     34.72,
     4444.0
-   ],
-   "kind": "grey-blue plastic clay in a bank or swamp margin"
-  },
-  {
-   "pos_xyz": [
-    6844.0,
-    15.4,
-    2994.0
-   ],
-   "kind": "grey-blue plastic clay in a bank or swamp margin"
-  },
-  {
-   "pos_xyz": [
-    4630.0,
-    36.25,
-    1072.0
-   ],
-   "kind": "grey-blue plastic clay in a bank or swamp margin"
-  },
-  {
-   "pos_xyz": [
-    5300.0,
-    29.41,
-    806.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   }
