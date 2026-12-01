@@ -181,26 +181,26 @@
    "name": "Pokeberries",
    "unknown_name": "Purple berries",
    "type": "food",
-   "food": 0,
    "stack": 40,
    "status": "sick_strong",
-   "later": "purple dye (tier 2+)"
+   "later": "purple dye (tier 2+)",
+   "buff": null
   },
   "nightshade_berries": {
    "name": "Nightshade Berries",
    "unknown_name": "Black berries",
    "type": "food",
-   "food": 0,
    "stack": 40,
-   "status": "sick_mild"
+   "status": "sick_mild",
+   "buff": null
   },
   "mayapple_root": {
    "name": "Mayapple Root",
    "unknown_name": "A root",
    "type": "food",
-   "food": 0,
    "stack": 10,
-   "status": "sick_strong"
+   "status": "sick_strong",
+   "buff": null
   },
   "leaching_bag": {
    "name": "Leaching Bag",
