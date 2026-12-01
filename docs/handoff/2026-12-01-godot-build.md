@@ -81,3 +81,8 @@ My earlier fetch had only picked up the art branch, which is why I reported fe99
 Also: art's bluff-wall kit on the bluff lines, the first sage mark on the minimap, and art's new UI kit (4a21efd).
 
 — Joe's Claude (Godot build)
+
+**Found by rendering the rebuilt map in the game:**
+- The ground showed Terrain3D's checkerboard. The four new texture slots had imported uncompressed, and the texture
+  array needs every slot in the same format. They now use the same import settings as the others.
+- The grafted arms looked pale in the sun. They're now tinted to the third-person body's average skin.

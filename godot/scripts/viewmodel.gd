@@ -115,7 +115,9 @@ func setup(cam: Camera3D, p: TestWalker) -> void:
 	var tint := _skin_tint()
 	# Art's first-person arms (717f3c6, dfd9442): the hand with the survivor's arm grafted on, shoulder to
 	# fingertips, same hand space as the hands (wrist at the origin, fingers +Y). The arm is bent in code.
-	tint = Color(1, 1, 1)                  # art matched the skin at the join
+	# Art matched the skin at the join; match the whole arm to the third-person body's average skin too (in the
+	# game's sun the grafted arm read pale).
+	tint = _skin_tint_for(ARM_R) if ResourceLoader.exists(ARM_R) else tint
 	_hand = _load_hand(ARM_R if ResourceLoader.exists(ARM_R) else "res://assets/models/viewmodel/fp_hand_right.glb", tint)
 	if _hand:
 		camera.add_child(_hand)
@@ -165,6 +167,14 @@ func _skin_tint() -> Color:
 		c = Color(clampf(body.r / hand.r, 0.4, 1.6), clampf(body.g / hand.g, 0.4, 1.6), clampf(body.b / hand.b, 0.4, 1.6))
 	_tint_cache = c
 	return c
+
+
+func _skin_tint_for(path: String) -> Color:
+	var body := _avg_albedo(BODY)
+	var arm := _avg_albedo(path)
+	if body.a <= 0.0 or arm.a <= 0.0:
+		return Color(1, 1, 1)
+	return Color(clampf(body.r / arm.r, 0.5, 1.2), clampf(body.g / arm.g, 0.5, 1.2), clampf(body.b / arm.b, 0.5, 1.2))
 
 
 func _avg_albedo(path: String) -> Color:
