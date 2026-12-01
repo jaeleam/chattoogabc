@@ -6,12 +6,12 @@ Kickoff list (`claude/map-v3-kickoff.md`), with research's tags from `claude/map
 
 | Animal | Where | Size | Role | Notices / flees | Speed (0 → top) | Danger | HP |
 |---|---|---|---|---|---|---|---|
-| Giant tortoise (Hesperotestudo crassiscutata) | coast | large (shell 1.2 m long, 0.6 m tall) | slow big prey (the tutorial's first big kill) | 15 m / doesn’t flee | 0.35 m/s (1.0 s) | none | 160 |
+| Giant tortoise (Hesperotestudo crassiscutata) | coast | large (shell 1.2 m long, 0.6 m tall) | slow big prey (the tutorial's first big kill) | 15 m / doesn't flee | 0.35 m/s (1.0 s) | none | 160 |
 | Gopher tortoise | coast, swamp (dry sand islands) | small (shell 0.3 m long) | small prey, hand-catch | 12 m / 8 m | 0.4 m/s (0.5 s) | none | 10 |
-| American alligator | coast (marked water only), swamp | large (3.5 m long, 0.5 m tall) | water ambush predator | 30 m / doesn’t flee | 4.0 m/s (0.2 s) | 30 | 200 |
+| American alligator | coast (marked water only), swamp | large (3.5 m long, 0.5 m tall) | water ambush predator | 30 m / doesn't flee | 4.0 m/s (0.2 s) | 30 | 200 |
 | Tundra swan | coast (the blue spring and lagoons), swamp (open water), Long Valley ponds on the way | small (1.3 m long, wingspan 2 m) | wary prey; a spectacle | 70 m / 50 m | 16.0 m/s (0.4 s) | none | 12 |
 | Pampathere (Holmesina) | coast, swamp edge | large (1.9 m long, 0.9 m tall) | armoured grazer, defensive when cornered | 25 m / 12 m | 3.0 m/s (0.5 s) | 12 | 150 |
-| Glyptodont (Glyptotherium floridanum) | coast (the set piece) | megafauna (3 m long, 1.5 m tall) | neutral armoured giant: a set piece to watch, not a tier 1 hunt | 30 m / doesn’t flee | 2.0 m/s (1.2 s) | 35 | 700 |
+| Glyptodont (Glyptotherium floridanum) | coast (the set piece) | megafauna (3 m long, 1.5 m tall) | neutral armoured giant: a set piece to watch, not a tier 1 hunt | 30 m / doesn't flee | 2.0 m/s (1.2 s) | 35 | 700 |
 | West Indian manatee | coast (the blue spring run) | megafauna (3 m long) | watch only (Joe): not a target | 6 m / 3 m | 1.0 m/s (2.0 s) | none | — |
 
 ## Giant tortoise (Hesperotestudo crassiscutata)
@@ -91,9 +91,9 @@ Kickoff list (`claude/map-v3-kickoff.md`), with research's tags from `claude/map
 
 ## Glyptodont (Glyptotherium floridanum)
 
-*REAL for Florida, STRETCH for 12,500 years ago.* Group 1–1; prairie and marsh edge near the swamp.
+*REAL for Florida, STRETCH for 12,500 years ago.* Group 2–4; prairie and marsh edge near the swamp.
 
-- **Social:** alone; one or two on the whole coast.
+- **Social:** one small herd of 2-4 on the whole coast, grazing in a loose line (systems design's tutorial calls it a herd).
 - **Active:** day.
 - **When it notices you:** stops grazing, turns its rear and tail toward the player.
 - **Flight:** doesn't flee; carries on grazing if left alone.
