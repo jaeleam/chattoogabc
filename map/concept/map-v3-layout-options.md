@@ -38,3 +38,39 @@ exactly. The sketches are on `map-data` in `map/concept/` (do not pull): `map_v3
   makes the compass river literally the way north.
 - **For the build:** the Narrows needs wading and swimming, which the build already has.
 - **The patch is unaffected.** The changes start at the heart's north edge.
+
+---
+
+## Option C2: C + Joe's canyon + the new tiers (Dec 1, late night)
+**Sketch:** `map/concept/map_v3_option_C2.png`.
+
+**The Gulf:**
+- A canyon between South Lookout and North Lookout. It opens off the Beech Heart and runs west into the plateau.
+- **Real basis:** the "gulfs" cut into Lookout's east face (Chelsea, Lawrence and Neal Gulf, all in the GNIS names file).
+  We have that terrain already.
+- **Inside:** cool cove forest (hemlock, magnolia), seeps and cave mouths.
+- **Walls sealed,** so it adds no new way up onto the plateau and no route north.
+- **It ends at the Drop:** a dry pour-off cliff with a view west over the land beyond. A dead end now; the DLC path west
+  later (Wills Valley and Sand Mountain lie that way).
+- It turns the side mesa into two mesas with a reason to be there.
+
+**Tiers by region (Joe's direction; systems design to confirm):**
+| Tier | Where | What |
+|---|---|---|
+| T1 | Coast | Shell, palmetto, pitch, beach stone tools |
+| T2 | Begins in the swamp, finished in the Beech Heart | Swamp: cane, nets, crude pots. Heart: chert, clay, furs, bow, pottery. **First warmth needed here** (the heart's night cold, 20 on systems design's cold scale) |
+| T3 | Beech Heart | **Copper:** caves in the Gulf's walls (or the eastern hills). A long, rich stay at the base |
+| T4 | The mesas | **Iron.** First the **fallen soft iron** at the Sky-Iron Crater (North Lookout), which makes the first iron pick. Only then can you mine the red **hematite seams** on Lookout's flanks and the Gulf walls (visible early, unmineable with stone or copper); smelt them into hard iron. Hematite there is real-ish: the same iron-ore rock layer as Red Mountain crops out on Lookout's flanks |
+| T5 | The glacier | A **second sky metal, "star nickel"**: a high-nickel meteorite at the ice front, optionally a **pallasite** with green olivine crystals. **Alloy it with Lookout iron into star steel.** Plus the north's cold gear: musk-ox wool, mammoth hide, ivory |
+| — | Taylor's Ridge | Red ochre for trade; otherwise a wall |
+
+**Realism tags (for research to check):**
+- REAL: iron-nickel meteorites, pallasites, hematite on Lookout's flanks.
+- INVENTED: deliberately alloying iron with star nickel.
+
+**Routes north:** unchanged from C: the Narrows, the gorge, and over the mesas. The Gulf is a side pocket.
+
+**Sizes:** Heart ~17 km², mesas ~17, the Gulf ~1.2, the Narrows ~1.3, the Frozen North ~6.
+
+**My cost:** C's ~6–8 sessions, plus ~1 for the Gulf (carved from Lookout's real gulf terrain and sealed like the bluff)
+and the tier sites (copper caves, hematite seams, the ice-front meteorite).
