@@ -436,6 +436,7 @@ OPENING_V3 = {
         "First hunt (systems design's tutorial step): gopher tortoises picked up by hand, then a staged cottontail or bobwhite flush for the first throw.",
         "First big kill: a giant tortoise staged near the player's camp once they have a spear and a lever (the flip).",
         "The armoured giants: a pampathere grazing a prairie opening, and the glyptodont as the set piece near the swamp edge (watch it, don't crowd it).",
+        "Fallback if map data can't move the glyptodont ground away from gator water #1: that gator stays visible but passive (basking, then sliding in, never striking) until tutorial chapter 5 starts.",
         "First danger, readable and avoidable: a basking alligator by marked water. It raises its head, hisses and slides in. The lesson: dark still water is gator water. It never leaves the water to chase.",
     ],
     "swamp_edge": [

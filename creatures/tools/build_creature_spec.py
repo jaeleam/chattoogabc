@@ -45,6 +45,17 @@ ENCOUNTERS = {
         "predator_cap_ambient": "the region's predator share applies to ambient spawns too, not only staged ones: at most 1 predator group within 400 m of the player in danger 2-3 regions, 2 in danger 4",
         "dusk_species_daytime": "until day and night exist, dusk/night species count x0.6 (night-only x0.35)",
     },
+    "arrival_and_stalking_dec1": {
+        "why": "Joe's playtest (Dec 1): staged animals at 48-51 m were inside a walker's notice range (a doe notices a walker at 60 m), so they saw him on arrival and ran; he couldn't get within throwing range of turkeys at all",
+        "arrival_grace": "every staged or ambient-spawned animal arrives unaware (grazing, foraging or walking) and can't notice the player for its first 8 s, unless the player hits it, throws something that lands within 10 m of it, or comes within 10 m",
+        "stage_outside_notice": "the director places prey at no less than the player's current notice range for that species + 5 m (alert_m x the player's speed factor x sight), where that's still inside the readable distance; otherwise it uses the grace. A walking player then sees a deer that hasn't seen him",
+        "flee_scales_too": "the flee distance scales by the same factors as the notice range (flee_m x speed x sight x cover), but never below 4 m. Before, a fixed flee_m larger than the crouched notice range (turkey 25 m vs 14-18 m) made animals bolt the moment they noticed, with no stare",
+        "notice_first": "an animal only flees after it has noticed the player (the alert stare comes first), except on a hit, a nearby landing, or the player inside 6 m",
+        "wary_walk_off": "after the alert stare, an animal that's inside notice range but outside its scaled flee distance walks away at a walk, watching, rather than bolting; it bolts if the player moves faster than a crouch-walk toward it or comes inside the flee distance. That's a second chance for a stalker",
+        "wind_if_added": "if the build adds wind: the player upwind of an animal x1.4 (it smells you), downwind x0.8",
+        "giants_calm": "in the calm phase and within 1,200 m of the start, mastodons and sloths appear only at their staged spot (the Blowing Spring lick), never by ambient spawn or the director. Anywhere, the director never stages a giant closer than its display distance + 20 m (mastodon 55 m+, bull 60 m+). In the calm phase their display lasts 6 s and they charge only inside 10 m",
+        "debug": "show the nearest animal's state (unaware, grace, alert, wary, flee) and its current notice and flee distances on the debug readout, so the stalk can be tuned by playing",
+    },
     "threat_phases": {
         "note": "agreed with systems design's opening (b4369c4). The opening rules end at 35 min or the first sleep, whichever is later",
         "phases": [
@@ -639,6 +650,13 @@ HUNTING = {
         "proposed_deadfall": "for systems design: a figure-4 deadfall (sticks and a flat stone), no cordage needed. Set on a game trail, it catches a cottontail or armadillo overnight. The tier 2 snare replaces it",
         "by_hand": "armadillos can be grabbed if you reach one before it bolts; fish in shallow spring runs can be grabbed or pinned",
     },
+    "turkey_hunting": [
+        "Stalking works with the scaled flee: crouch-walking through grass, a turkey notices at about 18 m in the open and 14 m in semi-open woods, and stares 1-3 s. A stone or spear thrown from 15-20 m while it's unaware or staring hits.",
+        "Stones are the turkey weapon: a full stone (8) kills an alert turkey with a body hit (8 hp); unaware, a half-charge stone is enough (x1.5).",
+        "Roost ambush: at dusk and dawn, flocks roost in trees near water. A roosting turkey notices at x0.5 and only flies down at first light, so a crouched approach under the roost works.",
+        "Flush shots: a flushed turkey climbs slowly for about 1 s; a stone or spear within 10 m can take it then.",
+        "Turkeys are the hard small game on purpose, but every one of these works. Cottontails and gopher tortoises are the easy first hunts.",
+    ],
     "tier1_targets": ["cottontail", "wild turkey", "passenger pigeon", "beautiful armadillo", "giant beaver (on land)", "white-tailed deer (hard)", "fish (shallows)"],
 }
 
@@ -1044,6 +1062,7 @@ def write_docs(out):
           "**A deer with a tier 1 spear:**\n\n"] + [f"- {x}\n" for x in H["deer_with_a_tier1_spear"]] + [
           "\n**Tier 1 methods:**\n\n"] + [f"- **{k.replace('_', ' ').replace('proposed ', 'proposed: ').capitalize()}:** {v}.\n" for k, v in H["tier1_methods"].items()] + [
           "\n**Tier 1 targets:** " + ", ".join(t.replace('_', ' ') for t in H["tier1_targets"]) + ".\n\n",
+          "**Turkeys, the hard small game, and how to get them:**\n\n"] + [f"- {x}\n" for x in H["turkey_hunting"]] + ["\n",
           "## More small game (proposals for animal research and art)\n\n",
           "Joe asked for rabbits *and the like*. The cottontail is built; these would round out tier 1 hunting. Animal research should confirm each for ~12,500 years ago, and art would need to build them. They go through the production manager.\n\n",
           "| Animal | Where | Tier 1 way to get it | Drops | Why |\n|---|---|---|---|---|\n"]
@@ -1119,6 +1138,29 @@ def write_docs(out):
     L.append(f"- **First hour, valley floor:** {TPD['first_hour_valley'][0].upper() + TPD['first_hour_valley'][1:]}.\n- **Forced crossings:** {TPD['forced_crossings']}.\n")
     L.append("\nDire wolf bite is now 10 every 2 s (was 14 every 1.5 s), with at most 2 biting. Two wolves do about 10 damage a second, or 5 with a block: about 20 s to stop them, run for a boulder top or reach fire, instead of 2–3 s.\n")
     (ROOT / "opening.md").write_text("".join(L))
+
+    # ---------------- stalking.md
+    E = out["encounters"]
+    A = E["arrival_and_stalking_dec1"]
+    nz = E["noise"]["player_speed_multiplier"]
+    sight = E["noise"]["sight_multiplier_by_class"]
+    L = [GEN, "# Arrival, stalking and notice distances (Dec 1)\n\n", f"**Why:** {A['why']}.\n\n## Rules\n\n"]
+    for k in ("arrival_grace", "stage_outside_notice", "flee_scales_too", "notice_first", "wary_walk_off", "giants_calm", "wind_if_added", "debug"):
+        L.append(f"- **{k.replace('_', ' ').capitalize()}:** {A[k][0].upper() + A[k][1:]}.\n")
+    L.append("\n## The numbers: where each animal notices you, and where it bolts\n\n"
+             "Notice / flee distance in metres = base × your movement × sight (open 1.3, semi-open 1.0, closed 0.7) × cover (×0.7 crouched in grass, cane or brush). Throwing range: full damage to 25 m, best inside 20 m.\n\n"
+             "| Animal (base notice / flee) | Walking, open | Walking, woods | Crouch-walk, woods | Crouch-walk in grass, open | Crouch-walk in brush, woods | Crouched still in cover, woods |\n|---|---|---|---|---|---|---|\n")
+    cases = [(nz["walk"], sight["open"], 1.0), (nz["walk"], sight["semi"], 1.0), (nz["crouch_walk"], sight["semi"], 1.0),
+             (nz["crouch_walk"], sight["open"], 0.7), (nz["crouch_walk"], sight["semi"], 0.7), (nz["crouch_still"], sight["semi"], 0.7)]
+    for sid in ("white_tailed_deer", "wild_turkey", "elk", "cottontail", "flat_headed_peccary", "gray_fox"):
+        r = sp[sid]
+        cells = []
+        for m, sg, cv in cases:
+            f = m * sg * cv
+            cells.append(f"{r['alert_m'] * f:.0f} / {r['flee_m'] * f:.0f}")
+        L.append(f"| {NAMES[sid]} ({r['alert_m']} / {r['flee_m']}) | " + " | ".join(cells) + " |\n")
+    L.append("\n**Reading it:** a walker is noticed well outside throwing range by every animal. A careful crouch through cover gets inside it: a deer notices a grass-crouching player at about 27 m in the open and 21 m in brushy woods, then stares 2–4 s, so a throw from 20–25 m lands while it's still unaware or staring. A turkey notices at about 18 m in open grass and 14 m in brush, which puts stones and the spear in range. Cottontails freeze rather than flee (their flee distance is small), so they're the easy first hunt.\n")
+    (ROOT / "stalking.md").write_text("".join(L))
 
     # ---------------- hit-zones.md
     Z = out["hit_zones"]

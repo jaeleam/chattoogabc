@@ -6,6 +6,7 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 | File | What | For |
 |---|---|---|
 | [`opening.md`](opening.md) | The first 30 minutes, animal side: what's in view minute by minute, threat phases, predators that warn before they bite | build, systems design |
+| [`stalking.md`](stalking.md) | Arrival grace, staging outside notice range, scaled flee distances, the wary walk-off, giants near the start, and a table of notice and flee distances by movement and cover | build |
 | [`encounters.md`](encounters.md) | Why Joe saw no animals in 30 minutes, and spawn rules by zone and region to get a sighting every 2–3 minutes | build |
 | [`behavior.md`](behavior.md) | Behaviour sheet for all 18 species: herd or loner, role, when they notice and flee, attacks, day or night | build |
 | [`animations.md`](animations.md) | Clip list per animal, in priority order, plus attack, warning and hit-reaction clips | art |
@@ -27,6 +28,7 @@ Megafauna are kept more common than they really were, on purpose (Joe).
 - New small game (squirrel, grouse, raccoon, muskrat, box turtle, waterfowl) and fish species: proposals in `hunting.md` for animal research to confirm and art to build.
 
 ## Change log
+- **Dec 1, evening:** after Joe's playtest: arrival grace (8 s), staging outside notice range, flee distance scaling with notice, the wary walk-off, turkey hunting methods, no giants near the start in the calm phase (`stalking.md`). v3: gator #1 passive until chapter 5 if the glyptodont ground can't move.
 - **Nov 30, 23:xx:** Map v3 started in `creatures/v3/` (do not pull): coast and swamp species, danger by region and act, migration, stealth.
 - **Nov 30, night (2):** flee and charge acceleration per species (deer 0.6 s, as systems design asked in fe99cb9).
 - **Nov 30, late night:** agreed systems design's opening (b4369c4): timeline, the gentle wolf pair, first-hour valley limits, packs of 2–3 near the start, forced crossings prey only, butcher times 3/8/12/20 s, crouch, throw noise.
