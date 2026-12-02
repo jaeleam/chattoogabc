@@ -128,6 +128,8 @@ func _stick_in(a: Dictionary, at: Vector3) -> void:
 
 ## On the ground, in a tree, or broken: a pickup (E) with a minimap marker until it's taken.
 func _land_ground(at: Vector3, normal: Vector3, how: String) -> void:
+	if hunt and hunt.has_method("noise_at"):
+		hunt.noise_at(at, 10.0)
 	var holder := StaticBody3D.new()
 	holder.collision_layer = 4
 	holder.collision_mask = 0

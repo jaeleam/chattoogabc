@@ -450,7 +450,11 @@ func _bend_arm(n: Node3D, shoulder_cam: Vector3, straighten := false) -> void:
 		sk.set_bone_global_pose(b_fo, Transform3D((Basis(q2) * r_fo.basis.orthonormalized()).scaled_local(Vector3(mid, 1, mid)), E.lerp(hand, t)))
 	var b_h := sk.find_bone("hand")
 	if b_h >= 0:
-		sk.set_bone_global_pose(b_h, sk.get_bone_global_rest(b_h))
+		var rh := sk.get_bone_global_rest(b_h)
+		if n.get_meta("fist", false):
+			# Art's closed fist is drawn instead: fold the arm's own hand away inside it.
+			rh = Transform3D(rh.basis.scaled(Vector3.ONE * 0.02), rh.origin)
+		sk.set_bone_global_pose(b_h, rh)
 
 
 # --- What's in hand ------------------------------------------------------------------
@@ -895,6 +899,7 @@ func tick(delta: float) -> void:
 		if _hand:
 			_hand.transform = t * _right_local
 		_place_left(on, id, t, delta)
+	_place_fists(on, id, torch_l)
 	if _arm_r.is_empty():
 		# Upper arms always trail off-screen (Joe: the pike's arms crossed in an X with big upper arms in view).
 		_bend_arm(_hand, _shoulder(false))
@@ -1049,6 +1054,65 @@ func _tick_thrust(delta: float) -> Transform3D:
 		tw.tween_property(camera, "position:z", -0.08, 0.08)
 		tw.tween_property(camera, "position:z", 0.0, 0.3)
 	return Transform3D(_rest.basis, _rest.origin + _rest.basis.y.normalized() * d + Vector3(0, -0.03 * absf(d), 0))
+
+
+# --- Art's closed fists (373b522) --------------------------------------------------------------
+# fp_fist_haft_* and fp_fist_stone_*: static fists, the grip point at the origin, the shaft along the thumb axis
+# (the json gives it; it's a few degrees off the hand's -Z, corrected here). Drawn over art's arm, whose own hand is
+# folded away, for everything gripped: hafts, the pike's two hands, bare fists, the hammerstone.
+var _fists := {}                 # "haft_right" etc. -> Node3D
+var _fist_local := {}            # same keys -> model -> pivot transform
+
+
+func _fist(kind: String, side: String) -> Node3D:
+	var key := kind + "_" + side
+	if _fists.has(key):
+		return _fists[key]
+	var path := "res://assets/models/viewmodel/fp_fist_%s.glb" % key
+	if not ResourceLoader.exists(path):
+		_fists[key] = null
+		return null
+	var n := _load_hand(path, _skin_tint_for(ARM_R) if ResourceLoader.exists(ARM_R) else Color(1, 1, 1))
+	camera.add_child(n)
+	n.visible = false
+	_fists[key] = n
+	# The shaft axis from art's json, in the right hand's own space (the left is its mirror in Z).
+	var axis := Vector3(0.149, 0.039, -0.988)
+	var jp := "res://assets/models/viewmodel/fp_fist_%s_right.json" % kind
+	if FileAccess.file_exists(jp):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(jp))
+		if typeof(d) == TYPE_DICTIONARY and d.has("shaft_axis_godot"):
+			var a: Array = d.shaft_axis_godot
+			axis = Vector3(a[0], a[1], a[2]).normalized()
+	var fix := Basis(Quaternion(axis, Vector3(0, 0, -1)))
+	var rl := Transform3D(HAND_BASIS.scaled(Vector3.ONE * HAND_SCALE) * fix, Vector3.ZERO)
+	_fist_local[key] = rl if side == "right" else Transform3D(MX, Vector3.ZERO) * rl * Transform3D(MZ, Vector3.ZERO)
+	return n
+
+
+func _place_fists(on: bool, id: String, torch_l: bool) -> void:
+	var r_kind := ""
+	if torch_l or id == "" or id in HAFT:
+		r_kind = "haft"
+	elif id == "hammerstone":
+		r_kind = "stone"
+	var l_kind := "haft" if _left and _left.visible else ""
+	for key in _fists:
+		if _fists[key]:
+			(_fists[key] as Node3D).visible = false
+	for side in ["right", "left"]:
+		var kind := r_kind if side == "right" else l_kind
+		var arm: Node3D = _hand if side == "right" else _left
+		if not arm:
+			continue
+		var f := _fist(kind, side) if kind != "" and on else null
+		arm.set_meta("fist", f != null)
+		if f == null:
+			continue
+		var local: Transform3D = _right_local if side == "right" else _left_local
+		var pivot := arm.transform * local.affine_inverse()
+		f.transform = pivot * (_fist_local[kind + "_" + side] as Transform3D)
+		f.visible = true
 
 
 # --- The left hand ------------------------------------------------------------------------

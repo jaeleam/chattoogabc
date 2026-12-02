@@ -356,7 +356,7 @@ func _predator_ok(s: Dictionary, at: Vector3) -> bool:
 		# Giants keep away from the start through the calm phase (first 35 min): 900 m.
 		if GS.play_time < 35.0 * 60.0 and start and start.has_start():
 			var sp: Vector3 = start.spawn
-			if Vector2(at.x - sp.x, at.z - sp.z).length() < 900.0:
+			if Vector2(at.x - sp.x, at.z - sp.z).length() < 1200.0:
 				return false
 		return true
 	if not s.id in PREDATORS:
@@ -449,7 +449,16 @@ func _director() -> void:
 	var cap := float(_enc.get("max_staged_distance_by_sight_class", {}).get(cls, 100))
 	var far := minf(minf(h * float(_enc.get("readable_distance_factor", 50)), cap), float(s.get("staged_max_m", 100)))
 	var near := float(s.get("flee_m", 20)) + 5.0 if not s.id in PREDATORS else 40.0
-	near = minf(near, far * 0.8)
+	# Prey goes at the player's current notice range for it + 5 m, where that's still readable (stalking rules);
+	# otherwise the arrival grace covers it. Giants never closer than their display distance + 20 m.
+	var sight_c := float(_enc.get("noise", {}).get("sight_multiplier_by_class", {}).get(cls, 1.0))
+	var notice_now := float(s.get("alert_m", 40)) * _noise() * sight_c + 5.0
+	if not s.id in PREDATORS and notice_now < far:
+		near = maxf(near, notice_now)
+	if s.id in GIANTS:
+		near = maxf(near, 60.0 if s.id == "mastodon" else 45.0)
+		far = maxf(far, near + 20.0)
+	near = minf(near, far * 0.95)
 	var activity := _activity(s)
 	for i in maxi(int(dr.get("placement_tries", 6)), 12):
 		var ang := deg_to_rad(_rng.randf_range(-float(dr.get("cone_deg", 35)), float(dr.get("cone_deg", 35))))
@@ -548,6 +557,26 @@ func _check_sightings(dt: float) -> void:
 
 
 ## Debug readout for Joe (creature design asked for it).
+## The nearest animal's stalking state (creature design asked for it, to tune by playing).
+func nearest_line() -> String:
+	var best = null
+	var bd := 1e9
+	for g in _groups:
+		for a in g.members:
+			if a.state == "dead" or not is_instance_valid(a.node):
+				continue
+			var d := (a.node as Node3D).global_position.distance_to(target.global_position)
+			if d < bd:
+				bd = d
+				best = a
+	if best == null:
+		return ""
+	var st := String(best.state)
+	if st in ["graze", "bedded", "walk", "hide"]:
+		st = "grace" if GS.play_time < float(best.get("calm_until", 0.0)) else "unaware"
+	return "NEAREST: %s %d m · %s · notices at %d m · flees at %d m" % [String(best.s.get("name", best.id)).to_lower(), int(bd), st, int(best.get("notice_d", 0)), int(best.get("flee_d", 0))]
+
+
 func debug_line() -> String:
 	return "ANIMALS: %ds since last sighting · %d sightings in 10 min · %d groups · director: %d staged, %s" % [int(GS.play_time - last_sighting), sightings.size(), _groups.size(), staged_n, dir_note if dir_note != "" else "waiting"]
 
@@ -665,6 +694,7 @@ func _spawn_group(s: Dictionary, at: Vector2, activity: String) -> Dictionary:
 			"len": float(holder.get_meta("len", 1.0)), "ap": holder.get_meta("ap", null), "male": male, "group": group,
 			"clips": holder.get_meta("clips", {}), "lock_t": 0.0, "bleed_t": 0.0, "aware_t": -1000.0, "wounded": false,
 			"limp": false, "spears": []}
+		a.calm_until = GS.play_time + 8.0          # arrival grace: every new animal arrives unaware for 8 s
 		members.append(a)
 		_hitbox(holder, a)
 		_play(a, "idle")
@@ -877,8 +907,12 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 	var cls: String = ZONE_CLASS.get(_zone_at(p.x, p.z), "semi")
 	var sight := float(_enc.get("noise", {}).get("sight_multiplier_by_class", {}).get(cls, 1.0))
 	var notice := float(s.get("alert_m", 40)) * _noise() * sight * (0.5 if a.state == "bedded" else 1.0)
-	if GS.play_time < float(a.get("staged_until", 0.0)):
-		notice *= 0.7          # a staged group arrives unwary (until creature design's rule lands)
+	# Stalking rules (creature design 5b1fe30): the flee distance scales by the same factors as notice (never under
+	# 4 m); an arrival grace of 8 s; an animal only flees after it has noticed you (the stare first).
+	var flee_d := maxf(float(s.get("flee_m", 10)) * _noise() * sight, 4.0)
+	a.notice_d = notice
+	a.flee_d = flee_d
+	var graced := GS.play_time < float(a.get("calm_until", 0.0)) and d > 10.0
 	if target.flying or target.hovering:
 		notice = 0.0           # animals don't notice or hunt a player in the test flight modes
 		if String(a.state) in ["stalk", "charge"]:
@@ -902,7 +936,7 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 			_settle(a)
 			return
 		"graze", "bedded", "walk":
-			if d < notice and GS.play_time > float(a.get("calm_until", 0.0)):
+			if (d < notice and not graced) or d < 6.0:
 				_alert_group(g)
 				return
 			if a.state == "walk" and goal != Vector3.INF:
@@ -916,7 +950,8 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 		"alert":
 			_face(a, to_p, delta)
 			_play(a, "alert")
-			if float(a.t) > 0.0 and d > float(s.get("flee_m", 10)) * 0.5:
+			var rushing := _approach_speed(to_p) > 1.4
+			if float(a.t) > 0.0 and d > flee_d and not rushing:
 				_settle(a)
 				return
 			if predator:
@@ -924,16 +959,34 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 			elif defensive:
 				a.state = "watch"
 				a.t = 4.0
-			else:
+			elif d < flee_d or rushing:
 				a.state = "flee"
 				a.t = _rng.randf_range(150, 250) / maxf(run_v, 1.0)
+			else:
+				# Wary walk-off: inside notice but outside the flee distance it walks away, watching: a second
+				# chance for a stalker. It bolts if you come inside the flee distance or move in faster than a
+				# crouch-walk.
+				a.state = "wary"
+				a.t = _rng.randf_range(8, 14)
+		"wary":
+			var away := (-to_p).normalized() if d > 0.01 else Vector3.FORWARD
+			if d < flee_d or _approach_speed(to_p) > 1.4:
+				a.state = "flee"
+				a.t = _rng.randf_range(150, 250) / maxf(run_v, 1.0)
+				return
+			if d > notice * 1.2 or float(a.t) <= 0.0:
+				a.state = "graze"
+				a.t = _rng.randf_range(4, 10)
+				return
+			goal = p + away * 15.0
+			speed = walk_v
 		"watch":
 			# Giants and defensive animals hold their ground and charge if crowded.
 			_face(a, to_p, delta)
 			_play(a, "idle")
 			# Only when crowded (Joe: a mastodon flattened him by Beech Spring Run): a giant charges inside 8 m (a
 			# bull mastodon 12 m), or when provoked (hit; hit_animal sets that).
-			var charge_r := {"mastodon": 12.0 if a.male else 8.0, "ground_sloth": 5.0, "flat_headed_peccary": 5.0, "elk": 10.0 if a.male else 0.0}.get(a.id, 0.0) as float
+			var charge_r := {"mastodon": (10.0 if GS.play_time < 35.0 * 60.0 else 12.0) if a.male else 8.0, "ground_sloth": 5.0, "flat_headed_peccary": 5.0, "elk": 10.0 if a.male else 0.0}.get(a.id, 0.0) as float
 			if charge_r > 0.0 and d < charge_r:
 				a.state = "charge"
 				a.t = 25.0 / maxf(run_v, 1.0) + 1.0
@@ -1060,6 +1113,24 @@ func _step(g: Dictionary, a: Dictionary, pp: Vector3, delta: float) -> void:
 	else:
 		_play(a, "walk", clampf(speed / maxf(walk_v, 0.3), 0.6, 2.0))
 	_settle(a)
+
+
+## How fast the player is closing on an animal (m/s, toward it; to_p is animal -> player).
+func _approach_speed(to_p: Vector3) -> float:
+	var v := Vector3(target.velocity.x, 0, target.velocity.z)
+	if to_p.length() < 0.01:
+		return 0.0
+	return v.dot(-to_p.normalized())
+
+
+## A throw landing within `r` m of animals alerts them and their group (stalking rules).
+func noise_at(pos: Vector3, r: float) -> void:
+	for g in _groups:
+		for a in g.members:
+			if a.state in ["graze", "bedded", "walk", "hide", "wary"] and is_instance_valid(a.node) and (a.node as Node3D).global_position.distance_to(pos) < r:
+				a.calm_until = 0.0
+				_alert_group(g, true)
+				break
 
 
 func _face(a: Dictionary, to_p: Vector3, delta: float) -> void:

@@ -68,6 +68,9 @@ func _process(delta: float) -> void:
 		lines.append(_goal)
 	if animals:
 		lines.append(animals.debug_line())
+		var nl: String = animals.nearest_line()
+		if nl != "":
+			lines.append(nl)
 	if _timing or _elapsed > 0.0:
 		var straight := Vector2(p.x - _start.x, p.z - _start.z).length()
 		lines.append("%s %02d:%02d   straight %.2f km · walked %.2f km" % [

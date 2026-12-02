@@ -123,7 +123,8 @@ func _build_water(streams: Array) -> void:
 		var pts: Array = s.points_xyz
 		if pts.size() < 2:
 			continue
-		var widths: Array = s.get("widths_m", [])     # map-data (Nov 30): width per point, riffles and pools
+		# Map data (Dec 1): the water surface width per point (the class width was narrower than the water).
+		var widths: Array = s.get("water_widths_m", s.get("widths_m", []))
 		var min_depth := 0.05  # safety net only; map-data fixed stream heights (Nov 29)
 		var prev_l := Vector3.ZERO
 		var prev_r := Vector3.ZERO

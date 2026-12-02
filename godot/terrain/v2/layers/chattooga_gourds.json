@@ -4,323 +4,17 @@
  "vines": [
   {
    "pos_xyz": [
-    3240.0,
-    66.8,
-    2904.0
+    3246.0,
+    66.67,
+    2896.0
    ],
    "charges": 2,
    "note": "Beech Spring (starting area)"
   },
   {
    "pos_xyz": [
-    6792.0,
-    17.49,
-    2728.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    8736.0,
-    11.99,
-    5024.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    5200.0,
-    37.89,
-    2352.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    744.0,
-    205.68,
-    3904.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    9048.0,
-    11.42,
-    3088.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    5328.0,
-    32.7,
-    792.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    8368.0,
-    10.9,
-    1096.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    8616.0,
-    11.68,
-    2776.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    4016.0,
-    46.15,
-    2488.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    8664.0,
-    13.22,
-    2248.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    3928.0,
-    37.69,
-    1056.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    7424.0,
-    14.05,
-    4200.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    8664.0,
-    16.56,
-    1600.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    3216.0,
-    55.13,
-    2304.0
-   ],
-   "charges": 2,
-   "note": "near a spring"
-  },
-  {
-   "pos_xyz": [
-    7680.0,
-    26.84,
-    3776.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    8472.0,
-    10.03,
-    4176.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    5200.0,
-    39.07,
-    1984.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    6880.0,
-    17.04,
-    3176.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    1512.0,
-    275.55,
-    1016.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    8480.0,
-    14.72,
-    3600.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    5056.0,
-    32.52,
-    4784.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    3112.0,
-    48.31,
-    664.0
-   ],
-   "charges": 2,
-   "note": "near a spring"
-  },
-  {
-   "pos_xyz": [
-    7368.0,
-    13.59,
-    3448.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    5216.0,
-    33.65,
-    1576.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    728.0,
-    302.81,
-    688.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    5288.0,
-    31.46,
-    1176.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    9624.0,
-    23.21,
-    3312.0
-   ],
-   "charges": 2,
-   "note": "near a spring"
-  },
-  {
-   "pos_xyz": [
-    8496.0,
-    14.65,
-    728.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    8784.0,
-    5.61,
-    4656.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    744.0,
-    207.74,
-    4544.0
-   ],
-   "charges": 2,
-   "note": "creek bank"
-  },
-  {
-   "pos_xyz": [
-    8904.0,
-    12.82,
-    3552.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    7024.0,
-    14.73,
-    4216.0
-   ],
-   "charges": 2,
-   "note": "near a spring"
-  },
-  {
-   "pos_xyz": [
-    8904.0,
-    13.05,
-    2504.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    7032.0,
-    16.8,
-    3784.0
-   ],
-   "charges": 2,
-   "note": "swamp edge"
-  },
-  {
-   "pos_xyz": [
-    3624.0,
-    50.48,
+    3600.0,
+    50.45,
     2608.0
    ],
    "charges": 2,
@@ -328,72 +22,378 @@
   },
   {
    "pos_xyz": [
-    4848.0,
-    33.8,
-    1208.0
+    9344.0,
+    46.43,
+    1864.0
    ],
    "charges": 2,
    "note": "swamp edge"
   },
   {
    "pos_xyz": [
-    4976.0,
-    34.99,
-    4408.0
+    7248.0,
+    11.49,
+    3600.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    8648.0,
+    8.57,
+    4448.0
    ],
    "charges": 2,
    "note": "creek bank"
   },
   {
    "pos_xyz": [
-    8288.0,
-    13.15,
-    2176.0
+    8608.0,
+    15.16,
+    1152.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    5120.0,
+    35.43,
+    1408.0
+   ],
+   "charges": 2,
+   "note": "near a spring"
+  },
+  {
+   "pos_xyz": [
+    776.0,
+    217.55,
+    3616.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    6768.0,
+    21.95,
+    2792.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    1656.0,
+    273.75,
+    1224.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    8912.0,
+    5.52,
+    5016.0
    ],
    "charges": 2,
    "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    8968.0,
+    11.53,
+    2456.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    5280.0,
+    38.77,
+    1920.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    9072.0,
+    11.01,
+    3080.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    8400.0,
+    12.64,
+    2488.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    736.0,
+    197.01,
+    4632.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    4576.0,
+    35.74,
+    1000.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    6968.0,
+    14.38,
+    3224.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
   },
   {
    "pos_xyz": [
     8864.0,
-    11.9,
-    4192.0
+    10.17,
+    3864.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    8184.0,
+    16.59,
+    3952.0
    ],
    "charges": 2,
    "note": "creek bank"
   },
   {
    "pos_xyz": [
-    4112.0,
-    49.49,
-    1688.0
+    664.0,
+    210.85,
+    4232.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    5216.0,
+    36.91,
+    2344.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    3216.0,
+    67.1,
+    2232.0
+   ],
+   "charges": 2,
+   "note": "near a spring"
+  },
+  {
+   "pos_xyz": [
+    5072.0,
+    31.95,
+    4824.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    8648.0,
+    14.07,
+    2784.0
    ],
    "charges": 2,
    "note": "swamp edge"
   },
   {
    "pos_xyz": [
-    4520.0,
-    37.55,
-    992.0
+    8592.0,
+    7.14,
+    1712.0
    ],
    "charges": 2,
    "note": "swamp edge"
   },
   {
    "pos_xyz": [
-    8144.0,
-    7.05,
-    3896.0
+    5200.0,
+    29.42,
+    592.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    7800.0,
+    13.95,
+    3760.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    8520.0,
+    11.74,
+    800.0
    ],
    "charges": 2,
    "note": "swamp edge"
   },
   {
    "pos_xyz": [
-    9328.0,
-    45.43,
-    1872.0
+    5352.0,
+    31.25,
+    1104.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    7208.0,
+    10.93,
+    4080.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    4000.0,
+    46.01,
+    2488.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    4968.0,
+    36.16,
+    4464.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    9552.0,
+    22.4,
+    3320.0
+   ],
+   "charges": 2,
+   "note": "near a spring"
+  },
+  {
+   "pos_xyz": [
+    8672.0,
+    14.67,
+    3544.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    7416.0,
+    14.47,
+    3216.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    4128.0,
+    49.71,
+    1760.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    1496.0,
+    279.79,
+    792.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    4016.0,
+    36.97,
+    1064.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    8320.0,
+    12.8,
+    2120.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    3048.0,
+    51.8,
+    640.0
+   ],
+   "charges": 2,
+   "note": "near a spring"
+  },
+  {
+   "pos_xyz": [
+    8736.0,
+    12.54,
+    2032.0
+   ],
+   "charges": 2,
+   "note": "swamp edge"
+  },
+  {
+   "pos_xyz": [
+    928.0,
+    205.41,
+    3984.0
+   ],
+   "charges": 2,
+   "note": "creek bank"
+  },
+  {
+   "pos_xyz": [
+    672.0,
+    312.24,
+    688.0
    ],
    "charges": 2,
    "note": "swamp edge"
