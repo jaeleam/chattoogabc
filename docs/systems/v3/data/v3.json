@@ -1318,8 +1318,10 @@
      "whelk_hammer",
      "shell_scraper",
      "cook_and_eat",
-     "shell_beads"
-    ]
+     "shell_beads",
+     "gourd_carrier_filled"
+    ],
+    "note": "the tracker sends the player back past the spring to fill the gourd before the 1.6 km leg inland"
    },
    {
     "n": 4,
@@ -1332,8 +1334,7 @@
      "throwing_spear",
      "hunt_small",
      "butcher",
-     "glyptodont_watch",
-     "gourd_carrier_filled"
+     "glyptodont_watch"
     ]
    },
    {
