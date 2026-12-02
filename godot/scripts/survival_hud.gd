@@ -4,7 +4,16 @@ extends Control
 ## the hotbar along the bottom, a crosshair, the look prompt, and short messages.
 
 var actions: PlayerActions
-var _bars := {}
+var _meters := {}
+var _stam: ColorRect
+var _compass: Control
+var _sundial: Control
+var _gnomon: TextureRect
+var _plaque: Control
+var _plaque_icon: TextureRect
+var _plaque_text: Label
+var _plaque_tw: Tween
+var _food: Array = []
 var _hot := []
 var _prompt: Label
 var _msgs: VBoxContainer
@@ -34,73 +43,142 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(func(): size = get_viewport_rect().size)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var bars := VBoxContainer.new()
-	bars.anchor_left = 0.0
-	bars.anchor_top = 1.0
-	bars.anchor_bottom = 1.0
-	bars.offset_left = 20
-	bars.offset_top = -118
-	bars.offset_right = 260
-	bars.add_theme_constant_override("separation", 5)
-	add_child(bars)
-	_bar(bars, "health", Color(0.78, 0.22, 0.2))
-	_bar(bars, "stamina", Color(0.85, 0.75, 0.3))
-	_bar(bars, "thirst", Color(0.3, 0.6, 0.9))
-	if GS.COLD_ON:
-		_bar(bars, "body heat", Color(0.95, 0.55, 0.25))     # the thermometer (cold spec)
-		_cold_lbl = Label.new()
-		_cold_lbl.add_theme_font_size_override("font_size", 12)
-		_cold_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
-		_cold_lbl.add_theme_constant_override("outline_size", 3)
-		bars.add_child(_cold_lbl)
+	# --- Lower left: the meters (art's kit). Health, hydration, the food-buff slots (in place of a hunger
+	# meter, systems design's camp-and-food), warmth (body heat). Each hides while full.
+	var mcol := VBoxContainer.new()
+	mcol.anchor_top = 1.0
+	mcol.anchor_bottom = 1.0
+	mcol.offset_left = 18
+	mcol.offset_top = -300
+	mcol.offset_bottom = -18
+	mcol.alignment = BoxContainer.ALIGNMENT_END
+	mcol.add_theme_constant_override("separation", 2)
+	mcol.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(mcol)
+	for m in [["health", UIKit.C_HEALTH], ["hydration", UIKit.C_WATER], ["warmth", UIKit.C_WARM]]:
+		var mt := UIKit.meter(m[0], m[1], 230.0)
+		mcol.add_child(mt)
+		_meters[m[0]] = mt
+		if m[0] == "hydration":
+			mcol.add_child(_food_row())
+	_cold_lbl = UIKit.label("", 12, UIKit.CREAM, true)
+	mcol.add_child(_cold_lbl)
+	# Stamina: a slim line under the crosshair, only while it's spent (the kit has no stamina meter).
+	_stam = ColorRect.new()
+	_stam.set_anchors_preset(Control.PRESET_CENTER)
+	_stam.offset_top = 52
+	_stam.offset_bottom = 55
+	_stam.color = Color(0.95, 0.9, 0.75, 0.7)
+	_stam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_stam)
 
+	# --- Top: the compass heading strip. Upper right: the stone sundial.
+	_compass = CompassStrip.new()
+	_compass.anchor_left = 0.5
+	_compass.anchor_right = 0.5
+	_compass.offset_left = -260
+	_compass.offset_right = 260
+	_compass.offset_top = 10
+	_compass.offset_bottom = 10 + 52
+	add_child(_compass)
+	_sundial = Control.new()
+	_sundial.anchor_left = 1.0
+	_sundial.anchor_right = 1.0
+	_sundial.offset_left = -128
+	_sundial.offset_top = 10
+	_sundial.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_sundial)
+	var disc := UIKit.image("hud/sundial_disc.png", Vector2(108, 115))
+	_sundial.add_child(disc)
+	_gnomon = UIKit.image("hud/sundial_gnomon.png", Vector2(44, 47))
+	# Its pivot is the brass hub at the lower-left end, set on the disc's centre.
+	_gnomon.pivot_offset = Vector2(44 * 0.145, 47 * 0.73)
+	_gnomon.position = Vector2(54, 58) - _gnomon.pivot_offset
+	_sundial.add_child(_gnomon)
+
+	# --- Bottom centre: the hotbar (8 for now), kit niches; the selected one glows.
 	var hot := HBoxContainer.new()
 	hot.anchor_left = 0.5
 	hot.anchor_right = 0.5
 	hot.anchor_top = 1.0
 	hot.anchor_bottom = 1.0
-	hot.offset_left = -284
-	hot.offset_top = -82
-	hot.add_theme_constant_override("separation", 6)
+	hot.offset_left = -Items.HOTBAR * 34
+	hot.offset_top = -78
+	hot.add_theme_constant_override("separation", 2)
+	hot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hot)
 	for i in Items.HOTBAR:
-		var p := Panel.new()
-		p.custom_minimum_size = Vector2(64, 64)
+		var p := Control.new()
+		p.custom_minimum_size = Vector2(66, 66)
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var bg := UIKit.image("hud/hotbar_slot.png", Vector2(66, 66))
+		p.add_child(bg)
+		var full := UIKit.image("frames/item_niche.png", Vector2(66, 66))   # dark inside, so the item reads
+		full.visible = false
+		p.add_child(full)
+		var sel := UIKit.image("hud/hotbar_slot_selected.png", Vector2(78, 78))
+		sel.position = Vector2(-6, -6)
+		sel.visible = false
+		p.add_child(sel)
 		var tex := TextureRect.new()
 		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tex.set_anchors_preset(Control.PRESET_FULL_RECT)
-		tex.offset_left = 4
-		tex.offset_top = 4
-		tex.offset_right = -4
-		tex.offset_bottom = -4
+		tex.position = Vector2(6, 6)
+		tex.size = Vector2(54, 54)
+		tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		p.add_child(tex)
-		var key := Label.new()
-		key.text = str(i + 1)
-		key.position = Vector2(4, 1)
-		key.add_theme_font_size_override("font_size", 12)
+		var key := UIKit.label(str(i + 1), 11, UIKit.CREAM, true)
+		key.position = Vector2(8, 4)
 		p.add_child(key)
-		var n := Label.new()
-		n.set_anchors_preset(Control.PRESET_FULL_RECT)
+		var n := UIKit.label("", 12, UIKit.CREAM, true)
+		n.position = Vector2(4, 8)
+		n.size = Vector2(56, 52)
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		n.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		n.offset_right = -4
-		n.add_theme_font_size_override("font_size", 12)
 		n.autowrap_mode = TextServer.AUTOWRAP_WORD
 		p.add_child(n)
 		hot.add_child(p)
-		_hot.append({"panel": p, "tex": tex, "n": n})
+		_hot.append({"panel": p, "tex": tex, "n": n, "sel": sel, "bg": bg, "full": full})
 
+	# --- Lower right: the pickup plaque, fading out.
+	_plaque = Control.new()
+	_plaque.anchor_left = 1.0
+	_plaque.anchor_right = 1.0
+	_plaque.anchor_top = 1.0
+	_plaque.anchor_bottom = 1.0
+	_plaque.offset_left = -330
+	_plaque.offset_top = -100
+	_plaque.modulate.a = 0.0
+	_plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_plaque)
+	var pl := UIKit.nine("hud/pickup_plaque.png")
+	pl.size = Vector2(470, 122)
+	pl.scale = Vector2.ONE * 0.66
+	_plaque.add_child(pl)
+	_plaque_icon = UIKit.image("", Vector2(52, 52))
+	_plaque_icon.position = Vector2(26, 14)
+	_plaque.add_child(_plaque_icon)
+	_plaque_text = UIKit.label("", 15)
+	_plaque_text.position = Vector2(86, 28)
+	_plaque_text.size = Vector2(210, 24)
+	_plaque.add_child(_plaque_text)
+	GS.item_picked.connect(_on_picked)
+
+	# Frost (art's kit): the overlay creeps in from the corners by the reach map as the cold state rises. Drawn
+	# above the world, under the HUD.
 	_frost = ColorRect.new()
-	_frost.color = Color(0.82, 0.92, 1.0, 0.0)
+	_frost.color = Color(1, 1, 1, 0.0)
 	_frost.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frost.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var fm := ShaderMaterial.new()
 	var sh := Shader.new()
-	sh.code = "shader_type canvas_item;\nvoid fragment() { vec2 d = abs(UV - 0.5) * 2.0; float e = smoothstep(0.55, 1.0, max(d.x, d.y)); COLOR = vec4(COLOR.rgb, COLOR.a * e * 2.5); }"
+	sh.code = "shader_type canvas_item;\nuniform sampler2D frost;\nuniform sampler2D reach;\nuniform float cold = 0.0;\nvoid fragment() { vec4 f = texture(frost, UV); float r = texture(reach, UV).r; float a = f.a * smoothstep(1.0 - cold - 0.04, 1.0 - cold + 0.04, r); COLOR = vec4(f.rgb, a); }"
 	fm.shader = sh
+	fm.set_shader_parameter("frost", UIKit.tex("hud/frost_overlay.png"))
+	fm.set_shader_parameter("reach", UIKit.tex("hud/frost_reach.png"))
 	_frost.material = fm
 	add_child(_frost)
+	move_child(_frost, 0)
 	_hurt = ColorRect.new()
 	_hurt.color = Color(0.7, 0.0, 0.0, 0.0)
 	_hurt.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -187,9 +265,10 @@ func _ready() -> void:
 	_card.anchor_bottom = 0.5
 	_card.offset_left = -400
 	_card.offset_right = -20
-	_card.offset_top = -40
+	_card.offset_top = -70
 	_card.modulate.a = 0.0
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.add_theme_stylebox_override("panel", UIKit.box("frames/panel_frame.png", 0.4))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	_card.add_child(row)
@@ -201,18 +280,12 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.custom_minimum_size = Vector2(280, 0)
 	row.add_child(col)
-	var new_l := Label.new()
-	new_l.text = "NEW ITEM"
-	new_l.add_theme_font_size_override("font_size", 11)
-	new_l.add_theme_color_override("font_color", Color(0.95, 0.8, 0.45))
+	var new_l := UIKit.label("NEW ITEM", 11, UIKit.OCHRE)
 	col.add_child(new_l)
-	_card_name = Label.new()
-	_card_name.add_theme_font_size_override("font_size", 19)
+	_card_name = UIKit.label("", 20)
 	col.add_child(_card_name)
-	_card_desc = Label.new()
+	_card_desc = UIKit.label("", 14, Color(UIKit.INK, 0.9))
 	_card_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_card_desc.add_theme_font_size_override("font_size", 13)
-	_card_desc.modulate = Color(1, 1, 1, 0.85)
 	col.add_child(_card_desc)
 	add_child(_card)
 	_fade = ColorRect.new()
@@ -226,54 +299,76 @@ func _ready() -> void:
 	_refresh_hotbar()
 
 
-func _bar(parent: Control, key: String, col: Color) -> void:
-	var row := HBoxContainer.new()
-	var l := Label.new()
-	l.text = key.capitalize() if key != "thirst" else "Water"
-	l.custom_minimum_size = Vector2(70, 0)
-	l.add_theme_font_size_override("font_size", 13)
-	row.add_child(l)
-	var b := ProgressBar.new()
-	b.custom_minimum_size = Vector2(160, 16)
-	b.show_percentage = false
-	b.max_value = 100
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = col
-	b.add_theme_stylebox_override("fill", fill)
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0, 0, 0, 0.45)
-	b.add_theme_stylebox_override("background", bg)
-	row.add_child(b)
-	parent.add_child(row)
-	_bars[key] = b
-
-
 func _process(_delta: float) -> void:
-	_bars.health.value = GS.health
-	_bars.stamina.value = GS.stamina
-	_bars.thirst.value = GS.thirst
-	if _bars.has("body heat"):
-		_bars["body heat"].value = GS.body_heat
-		var st := GS.cold_state
-		_cold_lbl.text = "%s · warmth %d (clothes %d) vs cold %d" % [st.capitalize(), int(round(GS.warmth_now)), int(GS.clothing_warmth()), int(GS.region_cold)] + (" · wet %ds" % int(GS.wet_t) if GS.wet_t > 0.0 else "") + (" · fire" if GS.by_fire else "")
-		_cold_lbl.modulate = Color(1, 1, 1) if st == "fine" else (Color(0.7, 0.85, 1.0) if st in ["chilled", "cold"] else Color(1, 0.5, 0.45))
-		# Frost at the screen edges: faint when Chilled, heavy when Freezing.
-		_frost.color.a = {"fine": 0.0, "chilled": 0.08, "cold": 0.16, "freezing": 0.28, "hypothermia": 0.36}.get(st, 0.0)
+	_meter_set("health", GS.health / GS.MAX_HEALTH)
+	_meter_set("hydration", GS.thirst / GS.MAX_THIRST)
+	_meter_set("warmth", GS.body_heat / 100.0)
+	var sm := GS.max_stamina()
+	_stam.visible = GS.stamina < sm - 0.5
+	_stam.offset_left = -60.0 * GS.stamina / GS.MAX_STAMINA
+	_stam.offset_right = 60.0 * GS.stamina / GS.MAX_STAMINA
+	var st := GS.cold_state
+	_cold_lbl.visible = GS.COLD_ON and (st != "fine" or GS.wet_t > 0.0)
+	_cold_lbl.text = "%s · warmth %d (clothes %d) vs cold %d" % [st.capitalize(), int(round(GS.warmth_now)), int(GS.clothing_warmth()), int(GS.region_cold)] + (" · wet %ds" % int(GS.wet_t) if GS.wet_t > 0.0 else "") + (" · fire" if GS.by_fire else "")
+	(_frost.material as ShaderMaterial).set_shader_parameter("cold", {"fine": 0.0, "chilled": 0.1, "cold": 0.3, "freezing": 0.6, "hypothermia": 0.9}.get(st, 0.0))
 	_prompt.text = actions.prompt if actions and not GS.ui_open else ""
-	visible = not GS.ui_open   # the inventory screen has its own hotbar row
+	visible = not GS.ui_open   # the inventory screen has its own meters and hotbar
 	for i in _hot.size():
-		(_hot[i].panel as Panel).modulate = Color(1.0, 0.9, 0.55) if i == GS.active else Color(1, 1, 1, 0.8)
+		(_hot[i].sel as Control).visible = i == GS.active
+	# Compass: the way the camera faces (Godot -Z is map north).
+	if actions and actions.player:
+		var f := -actions.player.camera.global_transform.basis.z
+		_compass.set("heading", rad_to_deg(atan2(f.x, -f.z)))
+	# Sundial: there's no day and night yet, so the sun stands at the game's light, mid-afternoon (15:00).
+	_gnomon.rotation = deg_to_rad((15.0 - 12.0) / 12.0 * 180.0 - 45.0)
+
+
+## A meter hides while full (the doc's option) and shows when it drops.
+func _meter_set(key: String, k: float) -> void:
+	var m: Control = _meters[key]
+	UIKit.set_meter(m, k)
+	m.visible = k < 0.995
+
+
+## The three food-buff slots (camp-and-food: Enshrouded-style buffs) in place of the hunger meter. Empty until
+## the cooking and food system lands.
+func _food_row() -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var icon := UIKit.image("icons/meter_nourishment.png", Vector2(40, 32))
+	row.add_child(icon)
+	for i in 3:
+		var n := UIKit.image("frames/item_niche.png", Vector2(34, 34))
+		n.modulate = Color(1, 1, 1, 0.8)
+		row.add_child(n)
+		_food.append(n)
+	return row
+
+
+## The pickup plaque: what you picked up, fading out after a moment.
+func _on_picked(id: String, n: int) -> void:
+	_plaque_icon.texture = UIKit.item_icon(id)
+	_plaque_text.text = "%s%s" % [Items.item_name(id), "  ×%d" % n if n > 1 else ""]
+	if _plaque_tw:
+		_plaque_tw.kill()
+	_plaque.modulate.a = 1.0
+	_plaque_tw = create_tween()
+	_plaque_tw.tween_interval(2.5)
+	_plaque_tw.tween_property(_plaque, "modulate:a", 0.0, 1.0)
 
 
 func _refresh_hotbar() -> void:
 	for i in _hot.size():
 		var s: Dictionary = GS.slots[i]
 		var h: Dictionary = _hot[i]
+		h.bg.visible = s.is_empty()
+		h.full.visible = not s.is_empty()
 		if s.is_empty():
 			h.tex.texture = null
 			h.n.text = ""
 			continue
-		var tex := Icons.icon(s.id)
+		var tex := UIKit.item_icon(s.id)
 		h.tex.texture = tex
 		var txt := ""
 		if Items.get_item(s.id).get("type") == "water":
@@ -288,7 +383,7 @@ func _refresh_hotbar() -> void:
 ## The first time you pick something up: a card with its picture, name and what it's for.
 func _on_discovered(id: String) -> void:
 	var it := Items.get_item(id)
-	_card_icon.texture = Icons.icon(id)
+	_card_icon.texture = UIKit.item_icon(id)
 	_card_name.text = String(it.get("name", id))
 	_card_desc.text = String(it.get("desc", ""))
 	if _card_tw:

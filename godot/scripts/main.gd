@@ -288,13 +288,22 @@ func _views(spec: String) -> void:
 				if not GS.slots[si].is_empty() and Items.get_item(GS.slots[si].id).get("type") == "wear":
 					GS.toggle_wear(si)
 			player.toggle_third_person()
-		if OS.get_environment("INV_TEST") != "" and i == 1:
+		if OS.get_environment("UI_TEST") != "" and i == 1:
+			GS.health = 72.0
+			GS.thirst = 48.0
+			GS.body_heat = 61.0
+			GS.picked_up("chert", 3)
+		if OS.get_environment("INV_TEST") != "" and i == maxi(1, int(OS.get_environment("INV_TEST"))):
 			for si in GS.NSLOTS:
 				if not GS.slots[si].is_empty() and Items.get_item(GS.slots[si].id).get("type") == "wear":
 					GS.toggle_wear(si)
 			inventory.toggle()
 		for f in int(OS.get_environment("VIEW_FRAMES")) if OS.get_environment("VIEW_FRAMES") != "" else 40:
 			await get_tree().process_frame
+		if OS.get_environment("UI_TEST") != "" and i == 1:
+			GS.item_picked.emit("throwing_spear", 2)   # the plaque, just before the shot
+			for f in 3:
+				await get_tree().process_frame
 		if OS.get_environment("ANIMAL_TEST") != "" and i == 1:
 			var an := get_node("Animals") as Animals
 			var fwd := -player.global_transform.basis.z

@@ -13,6 +13,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
+PatchLoader="*res://scripts/patch_loader.gd"
 GS="*res://scripts/game_state.gd"
 
 [display]

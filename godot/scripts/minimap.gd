@@ -43,7 +43,7 @@ func _map_rect() -> Rect2:
 	if _big:
 		var w := minf(vp.x * 0.9, vp.y * 0.9 / aspect)
 		return Rect2((vp - Vector2(w, w * aspect)) * 0.5, Vector2(w, w * aspect))
-	return Rect2(Vector2(vp.x - SMALL_WIDTH - MARGIN, MARGIN), Vector2(SMALL_WIDTH, SMALL_WIDTH * aspect))
+	return Rect2(Vector2(vp.x - SMALL_WIDTH - MARGIN, MARGIN + 132.0), Vector2(SMALL_WIDTH, SMALL_WIDTH * aspect))   # under the sundial
 
 
 func _draw() -> void:

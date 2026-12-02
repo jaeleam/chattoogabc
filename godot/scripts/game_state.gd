@@ -7,6 +7,7 @@ extends Node
 signal changed            # inventory or equipment changed
 signal message(text: String, color: Color)
 signal discovered(id: String)
+signal item_picked(id: String, n: int)        # the pickup plaque
 signal hurt_taken(n: float)          # for the red flash and the flinch
 signal hit_landed(kill: bool)        # a blow landed on an animal: the hit marker
 signal dropped(id: String, n: int)   # no room: the game drops these at the player's feet  # the first time you pick up a kind of item
@@ -361,7 +362,7 @@ func picked_up(id: String, n: int) -> void:
 	if not seen.has(id):
 		seen[id] = true
 		discovered.emit(id)
-	say("Picked up %s%s" % [name, " ×%d" % n if n > 1 else ""])
+	item_picked.emit(id, n)
 
 
 ## Is this spot under a placed camp piece (its footprint plus a margin)? Building over hides gatherables.
