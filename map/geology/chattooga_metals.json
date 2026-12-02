@@ -380,27 +380,27 @@
  "hematite_beds": [
   {
    "pos_xyz": [
-    4248.0,
-    42.9,
-    952.0
+    4120.0,
+    60.27,
+    3032.0
    ],
-   "dist_from_start_m": 2202
+   "dist_from_start_m": 681
   },
   {
    "pos_xyz": [
     10296.0,
-    206.14,
-    2000.0
+    179.54,
+    2040.0
    ],
-   "dist_from_start_m": 6929
+   "dist_from_start_m": 6923
   },
   {
    "pos_xyz": [
-    10272.0,
-    167.67,
+    10256.0,
+    172.16,
     736.0
    ],
-   "dist_from_start_m": 7197
+   "dist_from_start_m": 7182
   }
  ],
  "smelter": {
@@ -416,65 +416,65 @@
  "clay_beds": [
   {
    "pos_xyz": [
-    8840.0,
-    2.79,
-    3216.0
+    6984.0,
+    12.89,
+    3496.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    8658.0,
-    6.2,
-    4286.0
+    8684.0,
+    3.91,
+    4316.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    7586.0,
-    11.52,
-    3684.0
+    8836.0,
+    11.36,
+    2422.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    8480.0,
-    10.88,
-    2506.0
+    8366.0,
+    10.39,
+    948.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    766.0,
-    195.49,
-    4734.0
+    698.0,
+    210.98,
+    3794.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    3372.0,
-    58.56,
-    2904.0
+    5216.0,
+    36.84,
+    2332.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    5302.0,
-    30.12,
-    968.0
+    5078.0,
+    32.37,
+    4790.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   },
   {
    "pos_xyz": [
-    4996.0,
-    34.72,
-    4444.0
+    5312.0,
+    30.35,
+    1170.0
    ],
    "kind": "grey-blue plastic clay in a bank or swamp margin"
   }

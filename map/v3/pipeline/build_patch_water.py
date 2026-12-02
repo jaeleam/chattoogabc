@@ -32,6 +32,14 @@ coast_m = ((w_coast + w_shore) > 0.5) & ~sea
 Hs_ = ndimage.gaussian_filter(H, 25)
 H = np.where(swamp_m, H - 0.6 * smoothstep(-0.5, 1.0, Hs_ - H + 0.3) * w_swamp, H)
 
+# ---------- v1: break up the swamp's north edge: dry fingers reaching in from the heart, and islands ----------
+def fbm2(scale_m, seed):
+    r = np.random.default_rng(seed); n = r.standard_normal((NZ // 8 + 2, NX // 8 + 2))
+    n = ndimage.gaussian_filter(n, max(scale_m / (S * 8) / 3, 0.8)); n = ndimage.zoom(n, 8, order=1)[:NZ, :NX]; return n / n.std()
+dh = ndimage.distance_transform_edt(~(w_heart > 0.5)) * S
+lobes = np.clip(fbm2(380, 41) + 0.55, 0, None) * smoothstep(600, 40, dh) + 0.8 * np.clip(fbm2(160, 42) - 1.0, 0, None)
+H = np.where(swamp_m, H + 1.9 * lobes + 1.3 * np.clip(fbm2(230, 43) - 0.45, 0, None), H)   # dry fingers at the edge + hammock islands everywhere
+
 # ---------- spine river: least-cost route from the heart's NE valley to the sea ----------
 K = 4                                                               # route on an 8 m grid
 Hk = ndimage.zoom(ndimage.gaussian_filter(H, 3), 1 / K, order=1)
@@ -140,6 +148,13 @@ def add(xy, order, name, kind, bends=None):
 spine_s = np.column_stack([ndimage.uniform_filter1d(spine[:, 0], 41, mode='nearest'), ndimage.uniform_filter1d(spine[:, 1], 41, mode='nearest')]); spine_s[0] = spine[0]; spine_s[-1] = spine[-1]
 add(spine_s, 6, 'the meltwater river (spine)', 'river')
 add(spring_run, 2, 'Waking Spring Run', 'spring_run', bends=(22.0, 170))
+def end_in_swamp(cr):
+    inside = np.array([swamp_m[min(int(r), NZ - 1), min(int(c), NX - 1)] for r, c in cr])
+    if not inside.any(): return cr
+    k = int(np.argmax(inside)); k2 = min(len(cr), k + int(60 / (S * K)) + 1)   # creeks spread into the marsh ~60 m after they reach it
+    return cr[:k2]
+creeks = [end_in_swamp(cr) for cr in creeks]
+creeks = [cr for cr in creeks if len(cr) >= 4]
 for cr in creeks:
     a = acc[int(min(cr[-1][0], Fe.shape[0] * K - 1)) // K, int(min(cr[-1][1], Fe.shape[1] * K - 1)) // K]
     rr, cc_ = int(cr[len(cr) // 2][0]), int(cr[len(cr) // 2][1])
@@ -192,8 +207,8 @@ def ridge(points_xz, crest_w=9.0, lift=1.4):
     newH = np.where(crossing, np.maximum(newH, ndimage.maximum_filter(np.where(chan_px, -np.inf, base), 9) - 0.35), newH)
     H = newH
     return xy, m
-cw_west = [(1500, 5500), (1650, 6150), (1450, 6800), (1700, 7500)]
-cw_mid = [(4000, 5500), (3850, 6200), (4150, 6900), (3900, 7550)]
+cw_west = [(1500, 5750), (1650, 6300), (1450, 6850), (1700, 7450)]
+cw_mid = [(4000, 5750), (3850, 6350), (4100, 6950), (3870, 7300), (3800, 7610)]   # v1: passes ~90 m west of the boardwalk pool
 cw1, cw1m = ridge(cw_west); cw2, cw2m = ridge(cw_mid)
 sp_rc = streams[0]['rc']
 sp_swamp = [i for i, (r, c) in enumerate(sp_rc) if swamp_m[min(int(r), NZ - 1), min(int(c), NX - 1)]]
@@ -228,9 +243,14 @@ zone = (w_swamp > 0.25) & (w_heart < 0.5) & ~chan_px & ~sea & (dsp > 40)
 wz = zone.astype(float)
 smooth_t = ndimage.gaussian_filter(H * wz, 30) / np.maximum(ndimage.gaussian_filter(wz, 30), 1e-3)   # smoothed over swamp ground only
 Dv = smooth_t - H
-q = float(np.percentile(Dv[zone], 66))                           # ~34% of the swamp below the table
-table = smooth_t - q
-wet_sw = zone & (H < table - 0.02)
+_gs = np.degrees(np.arctan(np.hypot(*np.gradient(ndimage.gaussian_filter(H, 4), S))))
+_flatok = (_gs < 1.5) & (w_heart < 0.06)
+for _qp in range(66, 20, -3):                                    # lower the table step by step until ~30% of the swamp is wet
+    q = float(np.percentile(Dv[zone], _qp))
+    table = smooth_t - q
+    _gt = np.hypot(*np.gradient(table, S))
+    wet_sw = zone & (H < table - 0.02) & _flatok & (_gt < 0.012)   # standing water only on near-flat ground under a near-level table
+    if wet_sw.sum() >= 0.30 * max(swamp_m.sum(), 1): break
 wet_sw &= ndimage.binary_opening(wet_sw, iterations=1)
 table = np.minimum(table, H + 1.6)                                # sloughs up to ~1.6 m deep
 pool_px = wet_sw
@@ -239,7 +259,7 @@ lb_, npl = ndimage.label(wet_sw); szs = ndimage.sum(wet_sw, lb_, range(1, npl + 
 pools = [{'center_xz': xz(*ndimage.center_of_mass(lb_ == i + 1)), 'area_m2': int(szs[i] * S * S)} for i in np.argsort(szs)[::-1][:40]]
 print('swamp wet share', round(float(wet_sw.sum() / max(swamp_m.sum(), 1)), 2))
 # the trade camp's boardwalk: on dry ground at the swamp's south edge by the middle causeway, overlooking a deep pool 40-80 m off
-TC = (3950.0, 7600.0)
+TC = (3990.0, 7620.0)
 tr, tc_ = int((TC[1] - Z0) / S), int(TC[0] / S)
 dtc = np.hypot(rr_ - tr, cc2 - tc_) * S
 cand = wet_sw & (dtc > 45) & (dtc < 85) & (ndimage.distance_transform_edt(~(cw1m | cw2m)) * S > 35)
@@ -252,16 +272,56 @@ pool_lvl = float(wsurf[pr_, pc_]) if wsurf[pr_, pc_] > -5 else float(H[pr_, pc_]
 basin = pool_lvl - 0.2 - 1.9 * (1 - smoothstep(6, 17, dpool))            # dark open water, ~2 m deep, ~35 m across
 H = np.where(dpool < 18, np.minimum(H, basin), H)
 wsurf = np.where((dpool < 18) & (H < pool_lvl - 0.02), pool_lvl, wsurf)
+cwm_all = cw1m | cw2m
+dcw_px, (cwr, cwc) = ndimage.distance_transform_edt(~cwm_all, return_indices=True)
+def bask_side(r0, c0, rad_m, avoid_pts):
+    """Basking bank on the side away from the causeways/boardwalk: a point rad+4 m out from the centre."""
+    away = np.zeros(2)
+    for ar, ac in avoid_pts:
+        v = np.array([r0 - ar, c0 - ac], float); away += v / max(np.hypot(*v), 1e-6)
+    away /= max(np.hypot(*away), 1e-6)
+    br, bc = r0 + away[0] * (rad_m + 4) / S, c0 + away[1] * (rad_m + 4) / S
+    return int(br), int(bc), away
+near_cw = (int(cwr[pr_, pc_]), int(cwc[pr_, pc_]))
+bkr, bkc, bdir = bask_side(pr_, pc_, 17, [near_cw, (tr, tc_)])
+# a low sunny bank there: dry ground just above the water, sloping into it
+dbk = np.hypot(rr_ - bkr, cc2 - bkc) * S
+H = np.where(dbk < 7, np.maximum(H, pool_lvl + 0.25 - 0.08 * dbk), H)
+wsurf = np.where((dbk < 7) & (H >= pool_lvl), -10.0, wsurf)
 boardwalk_pool = {'center_xz': xz(pr_, pc_), 'water_y': round(pool_lvl, 2), 'radius_m': 17, 'max_depth_m': 2.1, 'trade_camp_xz': list(TC),
-                  'note': 'marked gator water #1: seen from the trade camp boardwalk before the player ever wades'}
+                  'bask_xyz': [round(bkc * S, 1), round(float(H[bkr, bkc]), 2), round(bkr * S + Z0, 1)], 'dist_pool_to_causeway_m': round(float(dcw_px[pr_, pc_] * S), 1),
+                  'note': 'marked gator water #1: seen from the trade camp boardwalk before the player ever wades; the basking bank is on the far side, away from the causeway and the boardwalk'}
+feat = json.load(open(f'{WORK}/patch_coast_features.json'))
+for q in feat['sinkholes']:
+    dq = np.hypot(cc2 * S - q['x'], rr_ * S + Z0 - q['z'])
+    inside = dq < q['radius_m']; bottom = float(H[inside].min())
+    q['bottom_y'] = round(bottom, 2)
+    if bottom < 7.5:                                                    # low sinks reach the water table: a sinkhole pond
+        lvl = bottom + min(2.2, q['depth_m'] * 0.4); q['pond_water_y'] = round(lvl, 2)
+        wsurf = np.where(inside & (H < lvl - 0.02), lvl, wsurf)
+json.dump(feat, open(f'{WORK}/patch_coast_features.json', 'w'), indent=1)
 dep = np.where(wsurf > -5, np.clip(wsurf - H, 0, None), 0.0)
 # marked deep water candidates (gator water): >= 1.5 m deep, >= 600 m², off the causeways and the spring
 deep = (dep >= 1.5) & ~sea & (dsp > 120) & ((w_swamp + w_coast + w_shore) > 0.6)
 far_cw = ndimage.distance_transform_edt(~(cw1m | cw2m)) * S > 30
 deep &= far_cw
 lb, nd = ndimage.label(deep); sz = ndimage.sum(deep, lb, range(1, nd + 1))
-gator = [{'center_xz': xz(*ndimage.center_of_mass(lb == i + 1)), 'area_m2': int(sz[i] * S * S),
-          'max_depth_m': round(float(dep[lb == i + 1].max()), 2)} for i in np.argsort(sz)[::-1] if sz[i] * S * S >= 600][:12]
+deep_all = (dep >= 1.5) & ~sea & (dsp > 120) & ((w_swamp + w_coast + w_shore) > 0.6) & ~(dpool < 30)
+lb, nd = ndimage.label(deep_all); sz = ndimage.sum(deep_all, lb, range(1, nd + 1))
+gator = []
+for i in np.argsort(sz)[::-1]:
+    if sz[i] * S * S < 600 or len(gator) >= 12: continue
+    m_ = lb == i + 1; cr_, cc_ = [float(v) for v in ndimage.center_of_mass(m_)]
+    rad = float(np.sqrt(sz[i] * S * S / np.pi))
+    dmin = float(dcw_px[m_].min() * S)
+    nr, nc = int(cwr[int(cr_), int(cc_)]), int(cwc[int(cr_), int(cc_)])
+    b_r, b_c, away = bask_side(cr_, cc_, rad, [(nr, nc)])
+    g = {'center_xz': xz(cr_, cc_), 'area_m2': int(sz[i] * S * S), 'max_depth_m': round(float(dep[m_].max()), 2),
+         'nearest_causeway_m': round(dmin, 1), 'bask_xz': xz(b_r, b_c)}
+    if dmin < 30:
+        g['no_basking_bank_toward_xz'] = [round(-float(away[1]), 3), round(-float(away[0]), 3)]
+        g['note'] = 'within 30 m of a causeway: no basking bank on the shore facing it; the gator basks on the far side'
+    gator.append(g)
 
 # ---------- outputs ----------
 os.makedirs(f'{OUT}/terrain', exist_ok=True); os.makedirs(f'{OUT}/water', exist_ok=True)

@@ -19,9 +19,9 @@
   ]
  },
  "px_per_class": {
-  "wade_m": 30347,
-  "chest_m": 18317,
-  "swim_m": 18089
+  "wade_m": 50798,
+  "chest_m": 15785,
+  "swim_m": 18066
  },
  "note": "Map v2: creeks are wading depth (0.3-0.6 m), the Chattooga River swims (1-2 m); swamps are shallow pools in their low parts (water_y in swamps.json), mud elsewhere. Map v3 will add the same two files plus marked deep water (gator water) and spring pools."
 }

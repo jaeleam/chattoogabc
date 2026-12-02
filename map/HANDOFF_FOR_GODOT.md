@@ -369,3 +369,25 @@ Concept sketches only (Map v3 five-band idea, Nov 30). Not game data; skip this 
 ## Dec 1: Map v3 test patch v0 (DO NOT PULL, for review)
 `map/v3/` holds the first v3 test patch (coast → Great Swamp → Beech Heart). It's real terrain, stitched, with one
 drainage running to the sea. See `map/v3/README.md`. It isn't for the build yet. Map v2 is unchanged.
+
+## Dec 1 (evening): streams re-carved (no V-trenches); a water height layer and a carve check
+- **The channel profile:** one profile is now shared by every step (`pipeline/channel.py`):
+  - a **flat bed** at least 1.6 m each side of the centre line, so at least 2 cells;
+  - **banks at 1:2.2** (about 24°), never walls;
+  - **water** 0.5–0.7 × the depth class over the flat bed, about **0.3 m under bank tops** where the land beside is low.
+- **Typical channels:** creeks carry 0.2–0.45 m of water, 4–6 m wide, in a gentle trough about 1 m deep. The river
+  carries ~1.9 m of water, ~20 m wide, with ~18° banks.
+- **Pools and fords:**
+  - Pools are wider and riffles narrower (the existing width variation, now used by the carve).
+  - **Shoals (fords):** 7 on the river. The bed rises to ~0.35 m of water under the same water line, and the bed is 1.6×
+    wider over ~30 m. They're the river's guaranteed fords in `fauna/chattooga_fauna.json`; there are 11 fords in all.
+- **Water to draw:**
+  - Every stream in `water/chattooga_streams.json` now has **`water_widths_m`**: the water surface width at each point.
+    If you draw ribbons, use that width; the old class width was narrower than the water.
+  - Even better, use **`water/chattooga_water_surface_meters.exr`**, the water height per cell (−10 = dry). It's rebuilt
+    from the final carve and matches it exactly. Depth is in `water/chattooga_water_depth_mm.png`.
+- **Carve check:** `water/chattooga_carve_check.json` has 80 sample cross-sections.
+  - After importing `terrain/chattooga_height_carved_meters.exr`, sample your terrain at each `centre_xz` and at
+    `bank_offset_m` either side. It should match `terrain_y_*` within ~5 cm, and `water_y` should sit below both banks.
+  - If it doesn't match, the import is resampling or smoothing the carve. Please tell me what you see.
+- **Lookout textures and bluffs:** done since 1a296bd. Both are summarized in `map/LOOKOUT_TEXTURES_AND_BLUFFS.md`.

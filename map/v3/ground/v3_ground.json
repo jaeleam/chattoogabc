@@ -1,0 +1,135 @@
+{
+ "coord_note": "v3 frame; 2 m cells; first row Z = 2600",
+ "format": "as Map v2: R = base slot, G = overlay slot, B = blend 0-127 (Terrain3D: base<<27 | overlay<<22 | blend<<14)",
+ "slots": [
+  {
+   "id": 0,
+   "name": "plateau_duff",
+   "texture": "art/textures/ground_plateau_duff.png",
+   "fallback_slot": null
+  },
+  {
+   "id": 1,
+   "name": "sandy_opening",
+   "texture": "art/textures/ground_sandy_opening.png",
+   "fallback_slot": null
+  },
+  {
+   "id": 2,
+   "name": "lichen_sandstone",
+   "texture": "art/textures/ground_lichen_sandstone.png",
+   "fallback_slot": null
+  },
+  {
+   "id": 3,
+   "name": "boulder_field",
+   "texture": "art/textures/ground_boulder_field.png",
+   "fallback_slot": null
+  },
+  {
+   "id": 4,
+   "name": "seep_moss",
+   "texture": "art/textures/ground_seep_moss.png",
+   "fallback_slot": null
+  },
+  {
+   "id": 5,
+   "name": "limestone_rubble",
+   "texture": "art/textures/ground_limestone_rubble.png",
+   "fallback_slot": null
+  },
+  {
+   "id": 6,
+   "name": "beech_litter",
+   "texture": "art/textures/ground_beech_litter.png",
+   "fallback_slot": null
+  },
+  {
+   "id": 7,
+   "name": "grass_opening",
+   "texture": "art/textures/ground_grass_opening.jpg",
+   "fallback_slot": null
+  },
+  {
+   "id": 8,
+   "name": "bottomland_mud_sedge",
+   "texture": "art/textures/ground_bottomland_mud.jpg",
+   "fallback_slot": null
+  },
+  {
+   "id": 9,
+   "name": "stream_bank_gravel",
+   "texture": "art/textures/ground_stream_gravel.jpg",
+   "fallback_slot": null
+  },
+  {
+   "id": 10,
+   "name": "ridge_rock",
+   "texture": "art/textures/ground_ridge_rock.jpg",
+   "fallback_slot": null
+  },
+  {
+   "id": 11,
+   "name": "beach_sand",
+   "texture": null,
+   "fallback_slot": 1
+  },
+  {
+   "id": 12,
+   "name": "scrub_sand",
+   "texture": null,
+   "fallback_slot": 1
+  },
+  {
+   "id": 13,
+   "name": "wet_prairie",
+   "texture": null,
+   "fallback_slot": 7
+  },
+  {
+   "id": 14,
+   "name": "swamp_muck",
+   "texture": null,
+   "fallback_slot": 8
+  },
+  {
+   "id": 15,
+   "name": "dune_grass_sand",
+   "texture": null,
+   "fallback_slot": 1
+  },
+  {
+   "id": 16,
+   "name": "sea_floor",
+   "texture": null,
+   "fallback_slot": 1
+  }
+ ],
+ "share_pct": {
+  "plateau_duff": 15.4,
+  "sandy_opening": 1.9,
+  "lichen_sandstone": 1.0,
+  "boulder_field": 0.2,
+  "seep_moss": 0.0,
+  "limestone_rubble": 0.1,
+  "beech_litter": 15.8,
+  "grass_opening": 14.1,
+  "bottomland_mud_sedge": 5.6,
+  "stream_bank_gravel": 0.4,
+  "ridge_rock": 0.1,
+  "beach_sand": 0.6,
+  "scrub_sand": 8.7,
+  "wet_prairie": 14.8,
+  "swamp_muck": 8.4,
+  "dune_grass_sand": 2.6,
+  "sea_floor": 10.0
+ },
+ "pending_for_art": [
+  "beach_sand",
+  "scrub_sand",
+  "wet_prairie",
+  "swamp_muck",
+  "dune_grass_sand",
+  "sea_floor"
+ ]
+}

@@ -139,7 +139,12 @@ for k in range(1, n3 + 1):
 # guarantee shallow crossings along the Chattooga about every 1.3 km (the river is a real barrier; fords are the way over)
 _st = json.load(open(f'{MAP}/water/chattooga_streams.json'))['streams']
 _ins = np.load(f'{WORK}/inside.npy') if os.path.exists(f'{WORK}/inside.npy') else np.ones((GH, GW), bool)
-for _s in [x for x in _st if x['order'] >= 7]:
+_shoals = json.load(open(f'{WORK}/shoals.json'))['shoals'] if os.path.exists(f'{WORK}/shoals.json') else []
+for q in _shoals:                                         # the carve shaped these: wide, knee-deep gravel shoals
+    r, c = int(q['pos_xz'][1] / S), int(q['pos_xz'][0] / S)
+    if 0 <= r < GH and 0 <= c < GW and _ins[r, c] and far_enough(r, c, fords, 300):
+        fords.append((r, c)); add('ford', r, c, note='shoal: shallow riffle over gravel, knee-deep crossing (carved: ~0.35 m of water)')
+for _s in ([] if _shoals else [x for x in _st if x['order'] >= 7]):
     acc = 1300.0; last = None
     for x_, y_, z_ in _s['points_xyz']:
         if last is not None: acc += np.hypot(x_ - last[0], z_ - last[1])

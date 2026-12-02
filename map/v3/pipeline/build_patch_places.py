@@ -28,6 +28,7 @@ mesa = ndimage.binary_closing(mesa, iterations=10)
 reg[mesa | ((reg == 3) & (cc * S < 2700) & (ndimage.gaussian_filter(H, 6) > 110))] = 4
 reg[sea] = 0
 reg = ndimage.median_filter(reg, 9)
+np.save(f'{WORK}/patch_mesa_w.npy', ndimage.gaussian_filter((reg == 4).astype('float32'), 40).astype('float16'))   # soft mesa weight (~150 m blend)
 thresholds = []
 for a, b, name in [(1, 2, 'coast → swamp (the fog line)'), (2, 3, 'swamp → Beech Heart (rising onto the terraces)'),
                    (2, 4, 'swamp → South Lookout (the mesa\'s cliff nose)'), (3, 4, 'Beech Heart → South Lookout (the bluff)')]:
@@ -50,7 +51,8 @@ ch2 = best(coast & (dsp > 300) & (dsp < 520) & (rr < sr) & (slope < 10), ridge) 
 shore = (reg == 1) & ndimage.binary_dilation(sea, iterations=4) & ~sea
 ch3 = best(shore & (dsp < 1100), -dsp)                                                                # the tide line, nearest beach
 flat = ndimage.uniform_filter(slope, 25) < 2.5
-ch4 = best(coast & (dsp > 650) & (dsp < 1000) & flat & (np.abs(cc - sc) * S < 900), -np.abs(dsp - 820) - 200 * np.abs(ridge))   # the prairie
+d4 = np.hypot(cc * S - 3760, rr * S + Z0 - 8030)
+ch4 = best(coast & flat & (d4 < 120), -d4)                                                   # v1: ~(3760, 8030), by Old Shell, ~250 m south of v0
 TC = json.load(open(f'{OUT}/water/v3_crossings_and_deep_water.json'))['boardwalk_pool']['trade_camp_xz']
 ch5 = (int((TC[1] - Z0) / S), int(TC[0] / S))
 chapters = [
@@ -69,18 +71,25 @@ def cluster(center, n):
     for _ in range(n * 6):
         if n <= 0: break
         r = int(center[0] + rng.normal(0, 25 / S)); c = int(center[1] + rng.normal(0, 25 / S))
-        if 0 <= r < NZ and 0 <= c < NX and sand[r, c] and all(np.hypot(c * S - b['pos_xyz'][0], r * S + Z0 - b['pos_xyz'][2]) > 15 for b in burrows):
+        if 0 <= r < NZ and 0 <= c < NX and sand[r, c] and np.hypot(r - ch4[0], c - ch4[1]) * S > 30 and all(np.hypot(c * S - b['pos_xyz'][0], r * S + Z0 - b['pos_xyz'][2]) > 15 for b in burrows):
             g = np.array([gy[r, c], gx[r, c]]); g = -g / max(np.hypot(*g), 1e-6)
             burrows.append({'pos_xyz': P(r, c), 'facing_xz': [round(float(g[1]), 2), round(float(g[0]), 2)]}); n -= 1
-near4 = best(sand & (np.hypot(rr - ch4[0], cc - ch4[1]) * S < 150), ridge)
+sand_save = sand
+sand = coast & (slope < 8) & (ndimage.distance_transform_edt(~wet) * S > 25) & (np.hypot(rr - ch4[0], cc - ch4[1]) * S < 150)   # around chapter 4: any dry, gentle ground
+near4 = best(sand & (np.hypot(rr - ch4[0], cc - ch4[1]) * S > 50), ridge)
 cluster(near4 if near4 else ch4, 6)
+sand = sand_save
 cands = np.argwhere(sand[::40, ::40]) * 40
 for k in rng.permutation(len(cands))[:14]: cluster(tuple(cands[k]), int(rng.integers(3, 7)))
 
 # ---------- the glyptodont carapace shelter (one), and the live herd's set-piece ground ----------
-car = best(coast & flat & (np.hypot(rr - ch4[0], cc - ch4[1]) * S > 120) & (np.hypot(rr - ch4[0], cc - ch4[1]) * S < 320), -np.abs(ridge))
+car = best(coast & flat & (np.hypot(rr - ch4[0], cc - ch4[1]) * S > 60) & (np.hypot(rr - ch4[0], cc - ch4[1]) * S < 120), -np.abs(ridge))
 dsw = ndimage.distance_transform_edt(reg != 2) * S                       # distance to the swamp
-herd = best(coast & flat & (np.hypot(rr - ch4[0], cc - ch4[1]) * S > 300) & (np.hypot(rr - ch4[0], cc - ch4[1]) * S < 800) & (dsw > 120), -dsw - 0.3 * np.abs(cc - ch4[1]) * S)   # near the swamp edge, not by the spring
+BP = json.load(open(f'{OUT}/water/v3_crossings_and_deep_water.json'))['boardwalk_pool']['center_xz']
+d_ch4 = np.hypot(rr - ch4[0], cc - ch4[1]) * S; d_car = np.hypot(rr - car[0], cc - car[1]) * S
+d_bp = np.hypot(cc * S - BP[0], rr * S + Z0 - BP[1])
+herd = best(coast & flat & (d_ch4 > 120) & (d_ch4 < 150) & (dsw > 250) & (d_bp > 350), -np.abs(d_car - 100) + 0.2 * d_bp)
+watch = None
 landmarks = [{'name': 'Old Shell (glyptodont carapace)', 'kind': 'shelter', 'pos_xyz': P(*car), 'size_m': [3.2, 2.2, 1.5],
               'note': 'a half-buried glyptodont carapace, enterable; rest and respawn point like the rock shelters; in sight of the live herd'},
              {'name': 'Glyptodont grazing ground', 'kind': 'set_piece_area', 'pos_xyz': P(*herd), 'radius_m': 90,
@@ -88,7 +97,12 @@ landmarks = [{'name': 'Old Shell (glyptodont carapace)', 'kind': 'shelter', 'pos
 
 # ---------- start points per act ----------
 GB = (3415.0, 4200.0)                      # Map v2's Great Beech, carried over (v2 Z 3000 + 1200)
-starts = {'act1_waking': {'pos_xyz': P(sr + int(8 / S), sc + int(10 / S)), 'facing': 'toward the spring pool, the sea behind'},
+SPR = json.load(open(f'{OUT}/water/v3_springs.json'))['springs'][0]
+dpool_s = np.hypot(rr - sr, cc - sc) * S
+okw = (~wet) & (H >= SPR['water_y'] + 0.3) & (dpool_s > SPR['radius_m'] + 3) & (dpool_s < SPR['radius_m'] + 9) & (slope < 12)
+wk = best(okw, -np.abs(dpool_s - (SPR['radius_m'] + 5)) - 0.05 * np.abs(rr - (sr + 10)) * S)
+starts = {'act1_waking': {'pos_xyz': P(*wk), 'facing': 'toward the spring pool, the sea behind',
+                          'height_above_spring_water_m': round(float(H[wk] - SPR['water_y']), 2), 'dist_from_pool_edge_m': round(float(dpool_s[wk] - SPR['radius_m']), 1)},
           'act3_start_at_base': {'pos_xyz': P(int((GB[1] - Z0) / S), int((GB[0] + 25) / S)), 'facing': '-X (west): the Great Beech, South Lookout behind',
                                  'note': 'the "Start at the base" option and the arrival point after the swamp'}}
 
@@ -101,5 +115,6 @@ json.dump({'coord_note': 'v3 frame', 'burrows': burrows, 'guaranteed_near_chapte
 json.dump({'coord_note': 'v3 frame', 'landmarks': landmarks}, open(f'{OUT}/poi/v3_landmarks.json', 'w'), indent=1)
 for c in chapters: print('  ch', c['n'], c['place'], c['dist_from_spring_m'], 'm')
 n4 = sum(np.hypot(b['pos_xyz'][0] - chapters[3]['pos_xyz'][0], b['pos_xyz'][2] - chapters[3]['pos_xyz'][2]) < 150 for b in burrows)
-print('burrows within 150 m of ch4', n4, '| herd ground', landmarks[1]['pos_xyz'])
+print('burrows within 150 m of ch4', n4, '| herd ground', landmarks[1]['pos_xyz'], '| ch4-herd m', int(np.hypot(*(np.array(landmarks[1]['pos_xyz'])[[0,2]] - np.array(chapters[3]['pos_xyz'])[[0,2]]))), '| carapace-herd m', int(np.hypot(*(np.array(landmarks[1]['pos_xyz'])[[0,2]] - np.array(landmarks[0]['pos_xyz'])[[0,2]]))))
+print('waking start', starts['act1_waking'])
 print('burrows', len(burrows), '| thresholds', len(thresholds), '| carapace', landmarks[0]['pos_xyz'])
