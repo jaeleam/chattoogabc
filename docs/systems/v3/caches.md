@@ -51,18 +51,20 @@ Systems design chat, Nov 30, 2026, night. **Status: DO NOT PULL** (Map v3). Data
 | **Frozen North** | musk ox wool lining | mammoth ivory, 4 musk ox wool, a caribou parka | salted meat, spruce gum, peat | mammoth hide, ivory, bone, a broken spruce sledge | ivory points, sinew | bone, wool tufts, peat |
 
 ## 5. The Point Codex (a top-10 idea, carried by the caches)
-Every Sage cache and some kill sites hold a **point** for the Codex: a real projectile point type from the region. Collected points are
-shown in a Codex page (art and name), are worth 10 in trade, and **a full region set** unlocks that point style as a look for your own
-spear and arrow tips (cosmetic). The list for research to check:
-| Region | Points |
-|---|---|
-| Coast | Suwannee, Simpson |
-| Great Swamp | Bolen (a later Early Archaic type: tag it a stretch) |
-| Beech Heart | Clovis, Cumberland |
-| South Lookout | Quad |
-| North Lookout | Dalton |
-| Taylor's flank | Beaver Lake |
-| Routes north and Frozen North | Gainey, Crowfield (Great Lakes fluted types; research to confirm or swap) |
+Real projectile point types, in research's order (claude/research-review-systems-v3.md). **Fluted = oldest, notched = newest.**
+Collected points show on a Codex page (art, name, age), are worth 10 in trade, and **completing a tier** unlocks that point's look for your own
+spear and arrow tips (cosmetic). 14 points in 9 tiers:
+| Tier | Points (ids `point_<name>`) | Age (approx., years ago) | Where it's found |
+|---|---|---|---|
+| 0 | Page-Ladson (pre-Clovis) | ~14,550 | **Coast:** one hidden find in the sinkhole wall at the waking spring. The rarest. |
+| 1 | Clovis | 13,050–12,750 | **Frozen North** Sage cache (Clovis points are known from Big Bone Lick) |
+| 2 | Cumberland, Redstone | ~12,800–12,500 | South Lookout and North Lookout Sage caches |
+| 3 | Suwannee, Simpson | ~12,800–12,000 | Coast Sage cache (Suwannee); coast kill site (Simpson) |
+| 4 | Quad, Beaver Lake | ~12,600–11,150 | Beech Heart's two Sage caches |
+| 5 | Dalton, Hardaway | ~12,600–11,200 | Routes north Sage cache (Dalton) and Beech Heart kill sites; Taylor's Sage cache (Hardaway) |
+| 6 | Bolen | ~11,900–11,000 | Swamp Sage cache |
+| 7 | Early Side-Notched | ~11,950–10,950 | Swamp kill sites; carried by the swamp's hostiles |
+| 8 | Kirk, Palmer | ~10,150–7,750 | **The drowned village:** Kirk in the ruin, Palmer from its leader. "The newest people", coming in with the rising sea (fits lore). |
 
 ## 6. Star-sign stones (ties to art's region star signs)
 The 9 Sage caches each hold the **star-sign stone** of their region (Beech Heart has two halves of one). They're key items: no weight, no

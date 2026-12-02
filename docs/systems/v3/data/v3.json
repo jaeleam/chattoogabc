@@ -407,12 +407,8 @@
   "mammoth_hide": {
    "name": "Mammoth Hide",
    "type": "res",
-   "stack": 5
-  },
-  "mammoth_hide_strip": {
-   "name": "Mammoth Hide Strip",
-   "type": "res",
-   "stack": 20
+   "stack": 5,
+   "use": "tent covers, shields, floor mats (later)"
   },
   "lick_salt": {
    "name": "Lick Salt",
@@ -491,65 +487,103 @@
     "max_stamina": 5
    }
   },
-  "point_suwannee": {
-   "name": "Suwannee Point",
+  "point_page_ladson": {
+   "name": "Page Ladson Point",
    "type": "codex",
    "stack": 1,
-   "value": 10
-  },
-  "point_simpson": {
-   "name": "Simpson Point",
-   "type": "codex",
-   "stack": 1,
-   "value": 10
-  },
-  "point_bolen": {
-   "name": "Bolen Point",
-   "type": "codex",
-   "stack": 1,
-   "value": 10
+   "value": 10,
+   "codex_tier": 0
   },
   "point_clovis": {
    "name": "Clovis Point",
    "type": "codex",
    "stack": 1,
-   "value": 10
+   "value": 10,
+   "codex_tier": 1
   },
   "point_cumberland": {
    "name": "Cumberland Point",
    "type": "codex",
    "stack": 1,
-   "value": 10
+   "value": 10,
+   "codex_tier": 2
+  },
+  "point_redstone": {
+   "name": "Redstone Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10,
+   "codex_tier": 2
+  },
+  "point_suwannee": {
+   "name": "Suwannee Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10,
+   "codex_tier": 3
+  },
+  "point_simpson": {
+   "name": "Simpson Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10,
+   "codex_tier": 3
   },
   "point_quad": {
    "name": "Quad Point",
    "type": "codex",
    "stack": 1,
-   "value": 10
-  },
-  "point_dalton": {
-   "name": "Dalton Point",
-   "type": "codex",
-   "stack": 1,
-   "value": 10
+   "value": 10,
+   "codex_tier": 4
   },
   "point_beaver_lake": {
    "name": "Beaver Lake Point",
    "type": "codex",
    "stack": 1,
-   "value": 10
+   "value": 10,
+   "codex_tier": 4
   },
-  "point_gainey": {
-   "name": "Gainey Point",
+  "point_dalton": {
+   "name": "Dalton Point",
    "type": "codex",
    "stack": 1,
-   "value": 10
+   "value": 10,
+   "codex_tier": 5
   },
-  "point_crowfield": {
-   "name": "Crowfield Point",
+  "point_hardaway": {
+   "name": "Hardaway Point",
    "type": "codex",
    "stack": 1,
-   "value": 10
+   "value": 10,
+   "codex_tier": 5
+  },
+  "point_bolen": {
+   "name": "Bolen Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10,
+   "codex_tier": 6
+  },
+  "point_early_side_notched": {
+   "name": "Early Side Notched Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10,
+   "codex_tier": 7
+  },
+  "point_kirk": {
+   "name": "Kirk Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10,
+   "codex_tier": 8
+  },
+  "point_palmer": {
+   "name": "Palmer Point",
+   "type": "codex",
+   "stack": 1,
+   "value": 10,
+   "codex_tier": 8
   },
   "fur_hood": {
    "name": "Fur Hood",
@@ -596,7 +630,22 @@
    "type": "upgrade",
    "stack": 5,
    "warmth": 2,
-   "applies_to": "any worn piece, once"
+   "applies_to": "any worn piece, once",
+   "tag": "STRETCH: game material"
+  },
+  "wolf_ruff": {
+   "name": "Wolf-Fur Ruff",
+   "type": "upgrade",
+   "stack": 1,
+   "warmth": 3,
+   "applies_to": "fur_hood"
+  },
+  "outer_parka": {
+   "name": "Outer Parka (fur out)",
+   "type": "upgrade",
+   "stack": 1,
+   "warmth": 10,
+   "applies_to": "caribou_parka"
   }
  },
  "recipes_v3": [
@@ -902,7 +951,7 @@
    "out": "mukluks",
    "n": 1,
    "cost": {
-    "mammoth_hide_strip": 1,
+    "hide_large": 1,
     "#cured_fur_any": 1,
     "sinew": 2
    },
@@ -910,19 +959,35 @@
     "sewing_kit"
    ],
    "station": null,
-   "time_s": 6
+   "time_s": 6,
+   "note": "sole from musk ox, bison or stag-moose hide (hide_large)"
   },
   {
-   "out": "mammoth_hide_strip",
-   "n": 4,
+   "out": "wolf_ruff",
+   "n": 1,
    "cost": {
-    "mammoth_hide": 1
+    "cured_fur_wolf": 1,
+    "sinew": 1
    },
    "tools": [
-    "butchering_knife"
+    "sewing_kit"
    ],
    "station": null,
    "time_s": 4
+  },
+  {
+   "out": "outer_parka",
+   "n": 1,
+   "cost": {
+    "cured_fur_caribou": 2,
+    "leather": 1,
+    "sinew": 2
+   },
+   "tools": [
+    "sewing_kit"
+   ],
+   "station": null,
+   "time_s": 8
   },
   {
    "out": "wool_lining",
@@ -1205,7 +1270,8 @@
    "tier3": 32,
    "tier4": 36,
    "north": 60,
-   "north_lined": 70
+   "north_lined": 70,
+   "north_full": 83
   },
   "modifiers": {
    "crest_wind": 5,
@@ -1334,7 +1400,7 @@
      "throwing_spear",
      "hunt_small",
      "butcher",
-     "glyptodont_watch"
+     "glyptodont_watch (a pair or small group)"
     ]
    },
    {
@@ -1480,32 +1546,33 @@
    "beech_heart": {
     "star_stone_beech_heart": 1,
     "knapping_kit": 1,
-    "point_clovis|point_cumberland": 1
+    "point_quad": 1,
+    "_second_cache": "point_beaver_lake"
    },
    "south_lookout": {
     "star_stone_south_lookout": 1,
     "copper_awl": 1,
-    "point_quad": 1
+    "point_cumberland": 1
    },
    "north_lookout": {
     "star_stone_north_lookout": 1,
     "sky_iron_awl": 1,
-    "point_dalton": 1
+    "point_redstone": 1
    },
    "taylors": {
     "star_stone_taylors": 1,
     "red_ochre": 10,
-    "point_beaver_lake": 1
+    "point_hardaway": 1
    },
    "routes_north": {
     "star_stone_routes_north": 1,
     "fur_mittens": 1,
-    "point_gainey": 1
+    "point_dalton": 1
    },
    "frozen_north": {
     "star_stone_frozen_north": 1,
     "wool_lining": 1,
-    "point_crowfield": 1
+    "point_clovis": 1
    }
   },
   "_note_ids": "copper_awl and sky_iron_awl get ids when tiers 3-4 are specced; tables below list ids where they exist",
@@ -1562,7 +1629,7 @@
     "hunting": {
      "cane_spear": 3,
      "bone": 2,
-     "point_bolen": 1
+     "point_early_side_notched": 1
     },
     "scavenge": {
      "cane": 2,
@@ -1594,7 +1661,8 @@
      "spear_point": 1,
      "arrowhead": 4,
      "sinew": 2,
-     "antler": 1
+     "antler": 1,
+     "point_dalton": 1
     },
     "scavenge": {
      "chert": 1,
@@ -1720,7 +1788,7 @@
     },
     "hunting": {
      "sinew": 2,
-     "point_crowfield": 1
+     "bone": 2
     },
     "scavenge": {
      "bone": 1,
@@ -1728,6 +1796,27 @@
      "peat": 1
     }
    }
+  },
+  "special_finds": {
+   "point_page_ladson": "coast: one hidden find in the sinkhole wall at the waking spring (map data); the rarest",
+   "point_kirk": "the drowned village ruin (fixed)",
+   "point_palmer": "the drowned village leader (drop)",
+   "point_early_side_notched": "also carried by swamp hostiles"
+  },
+  "codex": {
+   "rule": "fluted = oldest, notched = newest",
+   "tiers": [
+    "page_ladson",
+    "clovis",
+    "cumberland|redstone",
+    "suwannee|simpson",
+    "quad|beaver_lake",
+    "dalton|hardaway",
+    "bolen",
+    "early_side_notched",
+    "kirk|palmer"
+   ],
+   "complete_tier_unlocks": "that tier's point look for your own tips (cosmetic)"
   },
   "star_ring": {
    "bonus_per_stone": {

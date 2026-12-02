@@ -27,6 +27,7 @@ your **body heat** drains, slowly enough to push in for a while and get back out
 | Tier 4 mail and fur mantle set | **36** | the routes north; a cold snap needs a fire |
 | **North cold gear** (new, needs the tier 2 sewing kit and North materials) | **60** | the Frozen North by day |
 | North cold gear + **musk ox wool linings** | **70** | the ice front by day; nights with fire |
+| Fully kitted: linings + **outer fur-out parka** + **wolf ruff** | **83** | the ice front at night without a fire, briefly |
 
 **North cold gear** (each piece also gives the protection of tier 2 furs):
 | Piece | Slot | Recipe (sewing kit) | Warmth |
@@ -35,10 +36,13 @@ your **body heat** drains, slowly enough to push in for a while and get back out
 | Caribou parka | chest | 3 cured caribou fur + 2 leather + 3 sinew | 24 |
 | Fur mittens | hands | 1 cured fur (any) + 1 sinew | 6 |
 | Fur trousers | legs | 2 cured caribou fur + 1 leather + 2 sinew | 12 |
-| Mukluks | feet | 1 mammoth hide strip (sole) + 1 cured fur + 2 sinew | 10 |
-| Musk ox wool lining (×1 per piece, up to 5) | any of the five | 2 musk ox wool + 1 sinew | +2 each |
+| Mukluks | feet | 1 large hide (sole: **musk ox, bison or stag-moose**) + 1 cured fur + 2 sinew | 10 |
+| Musk ox wool lining (×1 per piece, up to 5) | any of the five | 2 musk ox wool + 1 sinew | +2 each (a game material: STRETCH) |
+| **Wolf-fur ruff** (optional) | on the hood | 1 cured wolf fur + 1 sinew | +3 |
+| **Outer parka, fur out** (optional) | over the caribou parka | 2 cured caribou fur + 1 leather + 2 sinew | +10 |
 
 Metal armour (tier 3–4) counts its fur parts as above; it isn't warmer for being metal.
+The set follows recent Arctic caribou clothing (research's review): fur-in parka with a fur-out parka over it for deep cold, a wolf ruff round the hood, mittens not gloves, tough-hide soles. Mammoth hide is too thick to sew: it's for tent covers, shields and mats later.
 
 ## 2. Cold (the place)
 | Region | Day | Night |
@@ -92,4 +96,4 @@ Nothing is ever walled off: a player can always try.
 - **Build:** the meter, thermometer, region crossing banner, frost and shiver effects; wet status from swimming (the breath-meter work).
 - **Creature design:** caribou, musk ox and mammoth as the sources of cold-gear materials; herds moving south in cold snaps (already planned).
 - **Art:** north cold gear set (hood, parka, mittens, trousers, mukluks) on the survivor; frost overlay; thermometer icon.
-- **Research:** caribou and musk ox clothing ethnography to check the set (and whether mukluk soles from mammoth hide pass the sniff test).
+- **Research:** done (claude/research-review-systems-v3.md): soles from musk ox, bison or stag-moose hide; ruff and outer parka added.
