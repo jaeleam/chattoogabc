@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcky1ihlbjcfb"
-path="res://.godot/imported/whitetail_doe_anim_keyed_ORM_33948d84-577f-4232-9cce-42ba5fd9333a.png-460b7e20b4b224eef4fb3414666c953e.ctex"
+path.s3tc="res://.godot/imported/whitetail_doe_anim_keyed_ORM_33948d84-577f-4232-9cce-42ba5fd9333a.png-460b7e20b4b224eef4fb3414666c953e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c6fe2a64fbf83a0c382e0dc48dff9c98"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/whitetail_doe_anim_keyed_ORM_33948d84-577f-4232-9cce-42ba5fd9333a.png"
-dest_files=["res://.godot/imported/whitetail_doe_anim_keyed_ORM_33948d84-577f-4232-9cce-42ba5fd9333a.png-460b7e20b4b224eef4fb3414666c953e.ctex"]
+dest_files=["res://.godot/imported/whitetail_doe_anim_keyed_ORM_33948d84-577f-4232-9cce-42ba5fd9333a.png-460b7e20b4b224eef4fb3414666c953e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

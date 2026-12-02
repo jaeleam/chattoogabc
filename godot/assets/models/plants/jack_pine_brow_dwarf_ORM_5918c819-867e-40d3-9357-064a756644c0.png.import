@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2givttmlbasy"
-path="res://.godot/imported/jack_pine_brow_dwarf_ORM_5918c819-867e-40d3-9357-064a756644c0.png-8925ddbeb8e2fdbeef87864ccb255dde.ctex"
+path.s3tc="res://.godot/imported/jack_pine_brow_dwarf_ORM_5918c819-867e-40d3-9357-064a756644c0.png-8925ddbeb8e2fdbeef87864ccb255dde.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "222cef9ef30807e22031c4cb38da85cf"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/jack_pine_brow_dwarf_ORM_5918c819-867e-40d3-9357-064a756644c0.png"
-dest_files=["res://.godot/imported/jack_pine_brow_dwarf_ORM_5918c819-867e-40d3-9357-064a756644c0.png-8925ddbeb8e2fdbeef87864ccb255dde.ctex"]
+dest_files=["res://.godot/imported/jack_pine_brow_dwarf_ORM_5918c819-867e-40d3-9357-064a756644c0.png-8925ddbeb8e2fdbeef87864ccb255dde.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

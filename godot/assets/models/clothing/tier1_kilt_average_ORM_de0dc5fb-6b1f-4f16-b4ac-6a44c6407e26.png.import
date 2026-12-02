@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o2qxu370okwv"
-path="res://.godot/imported/tier1_kilt_average_ORM_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.png-5952758cb018f8c19b25f349b2416bb7.ctex"
+path.s3tc="res://.godot/imported/tier1_kilt_average_ORM_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.png-5952758cb018f8c19b25f349b2416bb7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5c7d69e80a4054e0b03b26f1b11c8b38"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/clothing/tier1_kilt_average_ORM_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.png"
-dest_files=["res://.godot/imported/tier1_kilt_average_ORM_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.png-5952758cb018f8c19b25f349b2416bb7.ctex"]
+dest_files=["res://.godot/imported/tier1_kilt_average_ORM_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.png-5952758cb018f8c19b25f349b2416bb7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

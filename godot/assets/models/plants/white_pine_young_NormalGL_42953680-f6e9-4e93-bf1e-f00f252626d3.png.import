@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnaiuxsb1yq30"
-path="res://.godot/imported/white_pine_young_NormalGL_42953680-f6e9-4e93-bf1e-f00f252626d3.png-8843a960aa007c62239e20de9d072351.ctex"
+path.s3tc="res://.godot/imported/white_pine_young_NormalGL_42953680-f6e9-4e93-bf1e-f00f252626d3.png-8843a960aa007c62239e20de9d072351.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "df5191b0dbd2e23d42bceac9e9189b5b"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/white_pine_young_NormalGL_42953680-f6e9-4e93-bf1e-f00f252626d3.png"
-dest_files=["res://.godot/imported/white_pine_young_NormalGL_42953680-f6e9-4e93-bf1e-f00f252626d3.png-8843a960aa007c62239e20de9d072351.ctex"]
+dest_files=["res://.godot/imported/white_pine_young_NormalGL_42953680-f6e9-4e93-bf1e-f00f252626d3.png-8843a960aa007c62239e20de9d072351.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blse1ckovxyes"
-path="res://.godot/imported/chert_nodule_broken_Color_fd6c7e35-b70b-4cce-a5cc-5d7a4c3f4ebf.jpg-053068b0d0a03dfdbea513e28bd4f617.ctex"
+path.s3tc="res://.godot/imported/chert_nodule_broken_Color_fd6c7e35-b70b-4cce-a5cc-5d7a4c3f4ebf.jpg-053068b0d0a03dfdbea513e28bd4f617.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "17a8226dcb405d2c20b9aebb5748efca"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/scatter/chert_nodule_broken_Color_fd6c7e35-b70b-4cce-a5cc-5d7a4c3f4ebf.jpg"
-dest_files=["res://.godot/imported/chert_nodule_broken_Color_fd6c7e35-b70b-4cce-a5cc-5d7a4c3f4ebf.jpg-053068b0d0a03dfdbea513e28bd4f617.ctex"]
+dest_files=["res://.godot/imported/chert_nodule_broken_Color_fd6c7e35-b70b-4cce-a5cc-5d7a4c3f4ebf.jpg-053068b0d0a03dfdbea513e28bd4f617.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

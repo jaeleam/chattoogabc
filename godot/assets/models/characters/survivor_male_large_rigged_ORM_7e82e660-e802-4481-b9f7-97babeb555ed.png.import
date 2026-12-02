@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwry8vy322rh5"
-path="res://.godot/imported/survivor_male_large_rigged_ORM_7e82e660-e802-4481-b9f7-97babeb555ed.png-f997ef62774587e475f3f2cebc52c4fe.ctex"
+path.s3tc="res://.godot/imported/survivor_male_large_rigged_ORM_7e82e660-e802-4481-b9f7-97babeb555ed.png-f997ef62774587e475f3f2cebc52c4fe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "efe2eaaf47169f5790d1fbd37ba1cfdd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/survivor_male_large_rigged_ORM_7e82e660-e802-4481-b9f7-97babeb555ed.png"
-dest_files=["res://.godot/imported/survivor_male_large_rigged_ORM_7e82e660-e802-4481-b9f7-97babeb555ed.png-f997ef62774587e475f3f2cebc52c4fe.ctex"]
+dest_files=["res://.godot/imported/survivor_male_large_rigged_ORM_7e82e660-e802-4481-b9f7-97babeb555ed.png-f997ef62774587e475f3f2cebc52c4fe.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

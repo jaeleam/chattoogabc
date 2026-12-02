@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ocu7d6by605e"
-path="res://.godot/imported/sandstone_boulder_medium_pillar_ORM_7321a808-d96d-42bf-88b4-7d9823314f39.png-d0873fa91a5ee12464a8f47a7263d8b1.ctex"
+path.s3tc="res://.godot/imported/sandstone_boulder_medium_pillar_ORM_7321a808-d96d-42bf-88b4-7d9823314f39.png-d0873fa91a5ee12464a8f47a7263d8b1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8d0d71ec7b9e011c461f4544faeb2649"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/rocks/sandstone_boulder_medium_pillar_ORM_7321a808-d96d-42bf-88b4-7d9823314f39.png"
-dest_files=["res://.godot/imported/sandstone_boulder_medium_pillar_ORM_7321a808-d96d-42bf-88b4-7d9823314f39.png-d0873fa91a5ee12464a8f47a7263d8b1.ctex"]
+dest_files=["res://.godot/imported/sandstone_boulder_medium_pillar_ORM_7321a808-d96d-42bf-88b4-7d9823314f39.png-d0873fa91a5ee12464a8f47a7263d8b1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

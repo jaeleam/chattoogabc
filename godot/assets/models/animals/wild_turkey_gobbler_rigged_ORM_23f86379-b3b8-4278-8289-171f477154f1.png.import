@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckv2fdswv11v0"
-path="res://.godot/imported/wild_turkey_gobbler_rigged_ORM_23f86379-b3b8-4278-8289-171f477154f1.png-4e20f977f20c55767514c9c370fc148e.ctex"
+path.s3tc="res://.godot/imported/wild_turkey_gobbler_rigged_ORM_23f86379-b3b8-4278-8289-171f477154f1.png-4e20f977f20c55767514c9c370fc148e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c74c024ca7dba315d154298e2d902155"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/wild_turkey_gobbler_rigged_ORM_23f86379-b3b8-4278-8289-171f477154f1.png"
-dest_files=["res://.godot/imported/wild_turkey_gobbler_rigged_ORM_23f86379-b3b8-4278-8289-171f477154f1.png-4e20f977f20c55767514c9c370fc148e.ctex"]
+dest_files=["res://.godot/imported/wild_turkey_gobbler_rigged_ORM_23f86379-b3b8-4278-8289-171f477154f1.png-4e20f977f20c55767514c9c370fc148e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

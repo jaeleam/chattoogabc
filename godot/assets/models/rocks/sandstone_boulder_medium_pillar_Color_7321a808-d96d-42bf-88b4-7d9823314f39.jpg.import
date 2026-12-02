@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://536skhs5ue4g"
-path="res://.godot/imported/sandstone_boulder_medium_pillar_Color_7321a808-d96d-42bf-88b4-7d9823314f39.jpg-d6c20615954a39c73815a21ebf3ee0e3.ctex"
+path.s3tc="res://.godot/imported/sandstone_boulder_medium_pillar_Color_7321a808-d96d-42bf-88b4-7d9823314f39.jpg-d6c20615954a39c73815a21ebf3ee0e3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7604d75bd9db56ca3f08679182999289"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/rocks/sandstone_boulder_medium_pillar_Color_7321a808-d96d-42bf-88b4-7d9823314f39.jpg"
-dest_files=["res://.godot/imported/sandstone_boulder_medium_pillar_Color_7321a808-d96d-42bf-88b4-7d9823314f39.jpg-d6c20615954a39c73815a21ebf3ee0e3.ctex"]
+dest_files=["res://.godot/imported/sandstone_boulder_medium_pillar_Color_7321a808-d96d-42bf-88b4-7d9823314f39.jpg-d6c20615954a39c73815a21ebf3ee0e3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

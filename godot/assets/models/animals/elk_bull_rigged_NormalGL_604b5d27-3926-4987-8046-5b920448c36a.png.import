@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drw4tu7x8hnnf"
-path="res://.godot/imported/elk_bull_rigged_NormalGL_604b5d27-3926-4987-8046-5b920448c36a.png-3917d2bb37e1cc3db0dc413766c4d777.ctex"
+path.s3tc="res://.godot/imported/elk_bull_rigged_NormalGL_604b5d27-3926-4987-8046-5b920448c36a.png-3917d2bb37e1cc3db0dc413766c4d777.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3194a495c8453765dd1b8cdf4189eb68"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/elk_bull_rigged_NormalGL_604b5d27-3926-4987-8046-5b920448c36a.png"
-dest_files=["res://.godot/imported/elk_bull_rigged_NormalGL_604b5d27-3926-4987-8046-5b920448c36a.png-3917d2bb37e1cc3db0dc413766c4d777.ctex"]
+dest_files=["res://.godot/imported/elk_bull_rigged_NormalGL_604b5d27-3926-4987-8046-5b920448c36a.png-3917d2bb37e1cc3db0dc413766c4d777.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

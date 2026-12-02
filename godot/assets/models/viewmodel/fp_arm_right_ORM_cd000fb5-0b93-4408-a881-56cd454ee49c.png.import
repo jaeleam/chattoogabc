@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byx5locooho1i"
-path="res://.godot/imported/fp_arm_right_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-eb1746322b27184def129c1ddf3ba37c.ctex"
+path.s3tc="res://.godot/imported/fp_arm_right_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-eb1746322b27184def129c1ddf3ba37c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "975b6f53a608d6774a5091b5f4b0995d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/viewmodel/fp_arm_right_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png"
-dest_files=["res://.godot/imported/fp_arm_right_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-eb1746322b27184def129c1ddf3ba37c.ctex"]
+dest_files=["res://.godot/imported/fp_arm_right_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-eb1746322b27184def129c1ddf3ba37c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

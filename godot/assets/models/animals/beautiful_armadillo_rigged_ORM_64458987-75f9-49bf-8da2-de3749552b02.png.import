@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxrr83riyl2fc"
-path="res://.godot/imported/beautiful_armadillo_rigged_ORM_64458987-75f9-49bf-8da2-de3749552b02.png-5aa9b7a4ccaf534d3cdab1e4c3baaf4b.ctex"
+path.s3tc="res://.godot/imported/beautiful_armadillo_rigged_ORM_64458987-75f9-49bf-8da2-de3749552b02.png-5aa9b7a4ccaf534d3cdab1e4c3baaf4b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3c6d66fd29b3a42f3695626a7937f080"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/beautiful_armadillo_rigged_ORM_64458987-75f9-49bf-8da2-de3749552b02.png"
-dest_files=["res://.godot/imported/beautiful_armadillo_rigged_ORM_64458987-75f9-49bf-8da2-de3749552b02.png-5aa9b7a4ccaf534d3cdab1e4c3baaf4b.ctex"]
+dest_files=["res://.godot/imported/beautiful_armadillo_rigged_ORM_64458987-75f9-49bf-8da2-de3749552b02.png-5aa9b7a4ccaf534d3cdab1e4c3baaf4b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

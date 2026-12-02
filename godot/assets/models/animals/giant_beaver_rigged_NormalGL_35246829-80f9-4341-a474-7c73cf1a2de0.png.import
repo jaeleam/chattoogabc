@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcw7145wxwonn"
-path="res://.godot/imported/giant_beaver_rigged_NormalGL_35246829-80f9-4341-a474-7c73cf1a2de0.png-b99c824dcda432b1711ebc5cd0f523dc.ctex"
+path.s3tc="res://.godot/imported/giant_beaver_rigged_NormalGL_35246829-80f9-4341-a474-7c73cf1a2de0.png-b99c824dcda432b1711ebc5cd0f523dc.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "92d014b0aceb7ca80d0d9f39ffc3c137"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/giant_beaver_rigged_NormalGL_35246829-80f9-4341-a474-7c73cf1a2de0.png"
-dest_files=["res://.godot/imported/giant_beaver_rigged_NormalGL_35246829-80f9-4341-a474-7c73cf1a2de0.png-b99c824dcda432b1711ebc5cd0f523dc.ctex"]
+dest_files=["res://.godot/imported/giant_beaver_rigged_NormalGL_35246829-80f9-4341-a474-7c73cf1a2de0.png-b99c824dcda432b1711ebc5cd0f523dc.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

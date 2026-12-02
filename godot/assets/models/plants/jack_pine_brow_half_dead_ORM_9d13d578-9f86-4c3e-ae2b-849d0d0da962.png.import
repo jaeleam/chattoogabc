@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cap03vbq0ekyr"
-path="res://.godot/imported/jack_pine_brow_half_dead_ORM_9d13d578-9f86-4c3e-ae2b-849d0d0da962.png-30c962c307c1ddec5afa4623bb1e96d1.ctex"
+path.s3tc="res://.godot/imported/jack_pine_brow_half_dead_ORM_9d13d578-9f86-4c3e-ae2b-849d0d0da962.png-30c962c307c1ddec5afa4623bb1e96d1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "29e6ac4222607ee3f784a67082c9c680"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/jack_pine_brow_half_dead_ORM_9d13d578-9f86-4c3e-ae2b-849d0d0da962.png"
-dest_files=["res://.godot/imported/jack_pine_brow_half_dead_ORM_9d13d578-9f86-4c3e-ae2b-849d0d0da962.png-30c962c307c1ddec5afa4623bb1e96d1.ctex"]
+dest_files=["res://.godot/imported/jack_pine_brow_half_dead_ORM_9d13d578-9f86-4c3e-ae2b-849d0d0da962.png-30c962c307c1ddec5afa4623bb1e96d1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

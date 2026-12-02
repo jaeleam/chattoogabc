@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o78ub14pn3ky"
-path="res://.godot/imported/tier1_digging_stick_Color_7385b41a-db42-4127-ad1a-5729886dc162.jpg-1bf6ba0219f37fcecac4275b157e30f6.ctex"
+path.s3tc="res://.godot/imported/tier1_digging_stick_Color_7385b41a-db42-4127-ad1a-5729886dc162.jpg-1bf6ba0219f37fcecac4275b157e30f6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3585f2ea2b748cf1fb3a2f49bca91588"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_digging_stick_Color_7385b41a-db42-4127-ad1a-5729886dc162.jpg"
-dest_files=["res://.godot/imported/tier1_digging_stick_Color_7385b41a-db42-4127-ad1a-5729886dc162.jpg-1bf6ba0219f37fcecac4275b157e30f6.ctex"]
+dest_files=["res://.godot/imported/tier1_digging_stick_Color_7385b41a-db42-4127-ad1a-5729886dc162.jpg-1bf6ba0219f37fcecac4275b157e30f6.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

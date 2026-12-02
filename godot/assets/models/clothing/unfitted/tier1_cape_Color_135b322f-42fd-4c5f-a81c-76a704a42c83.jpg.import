@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xj4can58b6f3"
-path="res://.godot/imported/tier1_cape_Color_135b322f-42fd-4c5f-a81c-76a704a42c83.jpg-47c9983bc00148735356b32b88551dfb.ctex"
+path.s3tc="res://.godot/imported/tier1_cape_Color_135b322f-42fd-4c5f-a81c-76a704a42c83.jpg-47c9983bc00148735356b32b88551dfb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "68f4a73981871c9a048e1fd0a836519f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/clothing/unfitted/tier1_cape_Color_135b322f-42fd-4c5f-a81c-76a704a42c83.jpg"
-dest_files=["res://.godot/imported/tier1_cape_Color_135b322f-42fd-4c5f-a81c-76a704a42c83.jpg-47c9983bc00148735356b32b88551dfb.ctex"]
+dest_files=["res://.godot/imported/tier1_cape_Color_135b322f-42fd-4c5f-a81c-76a704a42c83.jpg-47c9983bc00148735356b32b88551dfb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

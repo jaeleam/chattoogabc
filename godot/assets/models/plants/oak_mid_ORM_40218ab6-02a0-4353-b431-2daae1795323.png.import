@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce0p86x1kb523"
-path="res://.godot/imported/oak_mid_ORM_40218ab6-02a0-4353-b431-2daae1795323.png-d3df2037b0738a9c0e3717be762f7754.ctex"
+path.s3tc="res://.godot/imported/oak_mid_ORM_40218ab6-02a0-4353-b431-2daae1795323.png-d3df2037b0738a9c0e3717be762f7754.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6046a77a52fabe678be817db3d411df6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/oak_mid_ORM_40218ab6-02a0-4353-b431-2daae1795323.png"
-dest_files=["res://.godot/imported/oak_mid_ORM_40218ab6-02a0-4353-b431-2daae1795323.png-d3df2037b0738a9c0e3717be762f7754.ctex"]
+dest_files=["res://.godot/imported/oak_mid_ORM_40218ab6-02a0-4353-b431-2daae1795323.png-d3df2037b0738a9c0e3717be762f7754.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

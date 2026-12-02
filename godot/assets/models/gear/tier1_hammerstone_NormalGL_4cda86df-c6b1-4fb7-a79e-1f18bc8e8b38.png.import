@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnfvp8hvxols0"
-path="res://.godot/imported/tier1_hammerstone_NormalGL_4cda86df-c6b1-4fb7-a79e-1f18bc8e8b38.png-aff6ea279adcd541d1a058d3dc3314fb.ctex"
+path.s3tc="res://.godot/imported/tier1_hammerstone_NormalGL_4cda86df-c6b1-4fb7-a79e-1f18bc8e8b38.png-aff6ea279adcd541d1a058d3dc3314fb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5b487770292714976a6ba2991a80401e"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_hammerstone_NormalGL_4cda86df-c6b1-4fb7-a79e-1f18bc8e8b38.png"
-dest_files=["res://.godot/imported/tier1_hammerstone_NormalGL_4cda86df-c6b1-4fb7-a79e-1f18bc8e8b38.png-aff6ea279adcd541d1a058d3dc3314fb.ctex"]
+dest_files=["res://.godot/imported/tier1_hammerstone_NormalGL_4cda86df-c6b1-4fb7-a79e-1f18bc8e8b38.png-aff6ea279adcd541d1a058d3dc3314fb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

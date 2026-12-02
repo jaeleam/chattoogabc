@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bksaprd8jpi7p"
-path="res://.godot/imported/beech_snag_Color_7a381616-b6a1-4264-b974-3c492f7df1d6.jpg-b842f7e0fddbc73e42ac3d913c9865a9.ctex"
+path.s3tc="res://.godot/imported/beech_snag_Color_7a381616-b6a1-4264-b974-3c492f7df1d6.jpg-b842f7e0fddbc73e42ac3d913c9865a9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7c1b45fc2cacc9f032e7b2cfe2b0e56c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/beech_snag_Color_7a381616-b6a1-4264-b974-3c492f7df1d6.jpg"
-dest_files=["res://.godot/imported/beech_snag_Color_7a381616-b6a1-4264-b974-3c492f7df1d6.jpg-b842f7e0fddbc73e42ac3d913c9865a9.ctex"]
+dest_files=["res://.godot/imported/beech_snag_Color_7a381616-b6a1-4264-b974-3c492f7df1d6.jpg-b842f7e0fddbc73e42ac3d913c9865a9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

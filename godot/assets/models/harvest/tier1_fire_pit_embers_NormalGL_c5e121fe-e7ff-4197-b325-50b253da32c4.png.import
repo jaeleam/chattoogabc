@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bywu0e41t0b5x"
-path="res://.godot/imported/tier1_fire_pit_embers_NormalGL_c5e121fe-e7ff-4197-b325-50b253da32c4.png-8d047d7fc19fa72262c724215f4b87c0.ctex"
+path.s3tc="res://.godot/imported/tier1_fire_pit_embers_NormalGL_c5e121fe-e7ff-4197-b325-50b253da32c4.png-8d047d7fc19fa72262c724215f4b87c0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f668e89c47ce8948b38eed1a5f740786"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/harvest/tier1_fire_pit_embers_NormalGL_c5e121fe-e7ff-4197-b325-50b253da32c4.png"
-dest_files=["res://.godot/imported/tier1_fire_pit_embers_NormalGL_c5e121fe-e7ff-4197-b325-50b253da32c4.png-8d047d7fc19fa72262c724215f4b87c0.ctex"]
+dest_files=["res://.godot/imported/tier1_fire_pit_embers_NormalGL_c5e121fe-e7ff-4197-b325-50b253da32c4.png-8d047d7fc19fa72262c724215f4b87c0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

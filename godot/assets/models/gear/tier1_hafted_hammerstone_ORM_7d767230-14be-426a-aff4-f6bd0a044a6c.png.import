@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckoh2x5qeveyb"
-path="res://.godot/imported/tier1_hafted_hammerstone_ORM_7d767230-14be-426a-aff4-f6bd0a044a6c.png-c4a5727dc55ceb6a3423e381abe6d887.ctex"
+path.s3tc="res://.godot/imported/tier1_hafted_hammerstone_ORM_7d767230-14be-426a-aff4-f6bd0a044a6c.png-c4a5727dc55ceb6a3423e381abe6d887.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ac9d35877411132ce9c48afb32c69428"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_hafted_hammerstone_ORM_7d767230-14be-426a-aff4-f6bd0a044a6c.png"
-dest_files=["res://.godot/imported/tier1_hafted_hammerstone_ORM_7d767230-14be-426a-aff4-f6bd0a044a6c.png-c4a5727dc55ceb6a3423e381abe6d887.ctex"]
+dest_files=["res://.godot/imported/tier1_hafted_hammerstone_ORM_7d767230-14be-426a-aff4-f6bd0a044a6c.png-c4a5727dc55ceb6a3423e381abe6d887.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

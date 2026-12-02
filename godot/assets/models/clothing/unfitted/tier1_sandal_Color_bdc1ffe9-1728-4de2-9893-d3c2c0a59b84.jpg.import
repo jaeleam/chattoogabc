@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://h162r0oympv6"
-path="res://.godot/imported/tier1_sandal_Color_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.jpg-9ad7d119c9d4980ebb5ca5f24f597b10.ctex"
+path.s3tc="res://.godot/imported/tier1_sandal_Color_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.jpg-9ad7d119c9d4980ebb5ca5f24f597b10.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9e4558dc6d8858c2117d9387e4072f1e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/clothing/unfitted/tier1_sandal_Color_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.jpg"
-dest_files=["res://.godot/imported/tier1_sandal_Color_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.jpg-9ad7d119c9d4980ebb5ca5f24f597b10.ctex"]
+dest_files=["res://.godot/imported/tier1_sandal_Color_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.jpg-9ad7d119c9d4980ebb5ca5f24f597b10.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

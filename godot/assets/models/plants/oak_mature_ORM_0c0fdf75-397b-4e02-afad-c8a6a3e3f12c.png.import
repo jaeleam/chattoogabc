@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://becndpn6d1cy8"
-path="res://.godot/imported/oak_mature_ORM_0c0fdf75-397b-4e02-afad-c8a6a3e3f12c.png-b99d60608fd9c1f83be562e2cf9ac881.ctex"
+path.s3tc="res://.godot/imported/oak_mature_ORM_0c0fdf75-397b-4e02-afad-c8a6a3e3f12c.png-b99d60608fd9c1f83be562e2cf9ac881.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d72ce0f81b1bc7668480a024dcd75e1d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/oak_mature_ORM_0c0fdf75-397b-4e02-afad-c8a6a3e3f12c.png"
-dest_files=["res://.godot/imported/oak_mature_ORM_0c0fdf75-397b-4e02-afad-c8a6a3e3f12c.png-b99d60608fd9c1f83be562e2cf9ac881.ctex"]
+dest_files=["res://.godot/imported/oak_mature_ORM_0c0fdf75-397b-4e02-afad-c8a6a3e3f12c.png-b99d60608fd9c1f83be562e2cf9ac881.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

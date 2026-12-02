@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8fw12mon6uid"
-path="res://.godot/imported/tier1_cape_average_NormalGL_135b322f-42fd-4c5f-a81c-76a704a42c83.png-fcc539e7537a2dcf280e5cf856aa5729.ctex"
+path.s3tc="res://.godot/imported/tier1_cape_average_NormalGL_135b322f-42fd-4c5f-a81c-76a704a42c83.png-fcc539e7537a2dcf280e5cf856aa5729.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5a629971f03ebe4cc23253c1ea2ffb15"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/clothing/tier1_cape_average_NormalGL_135b322f-42fd-4c5f-a81c-76a704a42c83.png"
-dest_files=["res://.godot/imported/tier1_cape_average_NormalGL_135b322f-42fd-4c5f-a81c-76a704a42c83.png-fcc539e7537a2dcf280e5cf856aa5729.ctex"]
+dest_files=["res://.godot/imported/tier1_cape_average_NormalGL_135b322f-42fd-4c5f-a81c-76a704a42c83.png-fcc539e7537a2dcf280e5cf856aa5729.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

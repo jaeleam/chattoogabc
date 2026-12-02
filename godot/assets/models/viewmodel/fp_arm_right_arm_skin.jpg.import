@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0bmsd87tt1u1"
-path="res://.godot/imported/fp_arm_right_arm_skin.jpg-3e13129d7565e1526a13137c0bef30e1.ctex"
+path.s3tc="res://.godot/imported/fp_arm_right_arm_skin.jpg-3e13129d7565e1526a13137c0bef30e1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bfa32e54bd32348f4a47cc7623e7539a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/viewmodel/fp_arm_right_arm_skin.jpg"
-dest_files=["res://.godot/imported/fp_arm_right_arm_skin.jpg-3e13129d7565e1526a13137c0bef30e1.ctex"]
+dest_files=["res://.godot/imported/fp_arm_right_arm_skin.jpg-3e13129d7565e1526a13137c0bef30e1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

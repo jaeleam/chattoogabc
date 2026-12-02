@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bytdoq1wlctsf"
-path="res://.godot/imported/tier1_throwing_spear_broken_spear_ash_tile.jpg-6bd40b6727363dec0ab61c6484f71e39.ctex"
+path.s3tc="res://.godot/imported/tier1_throwing_spear_broken_spear_ash_tile.jpg-6bd40b6727363dec0ab61c6484f71e39.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7b1f0e05fa40b6bbac1e495582c9b96f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_throwing_spear_broken_spear_ash_tile.jpg"
-dest_files=["res://.godot/imported/tier1_throwing_spear_broken_spear_ash_tile.jpg-6bd40b6727363dec0ab61c6484f71e39.ctex"]
+dest_files=["res://.godot/imported/tier1_throwing_spear_broken_spear_ash_tile.jpg-6bd40b6727363dec0ab61c6484f71e39.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nyackasbkq8q"
-path="res://.godot/imported/beech_mid_Color_da20dfd7-9913-4b67-a87b-7fb3809fa9ba.jpg-072e7a98d9b190e4ca18d7a049025caa.ctex"
+path.s3tc="res://.godot/imported/beech_mid_Color_da20dfd7-9913-4b67-a87b-7fb3809fa9ba.jpg-072e7a98d9b190e4ca18d7a049025caa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2bab43b743c439b227ad298e64edce9a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/beech_mid_Color_da20dfd7-9913-4b67-a87b-7fb3809fa9ba.jpg"
-dest_files=["res://.godot/imported/beech_mid_Color_da20dfd7-9913-4b67-a87b-7fb3809fa9ba.jpg-072e7a98d9b190e4ca18d7a049025caa.ctex"]
+dest_files=["res://.godot/imported/beech_mid_Color_da20dfd7-9913-4b67-a87b-7fb3809fa9ba.jpg-072e7a98d9b190e4ca18d7a049025caa.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

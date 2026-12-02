@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddee1gxi6fu08"
-path="res://.godot/imported/hophornbeam_young_Color_b274a140-bef8-494b-85be-d18bcaf1160e.jpg-6c203951b33fcbbfe83c657553a4efac.ctex"
+path.s3tc="res://.godot/imported/hophornbeam_young_Color_b274a140-bef8-494b-85be-d18bcaf1160e.jpg-6c203951b33fcbbfe83c657553a4efac.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d6938167a6c2faf819437d667bae37e5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/hophornbeam_young_Color_b274a140-bef8-494b-85be-d18bcaf1160e.jpg"
-dest_files=["res://.godot/imported/hophornbeam_young_Color_b274a140-bef8-494b-85be-d18bcaf1160e.jpg-6c203951b33fcbbfe83c657553a4efac.ctex"]
+dest_files=["res://.godot/imported/hophornbeam_young_Color_b274a140-bef8-494b-85be-d18bcaf1160e.jpg-6c203951b33fcbbfe83c657553a4efac.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhleq1f7y7bac"
-path="res://.godot/imported/jack_pine_brow_creeping_Color_39446093-f436-4440-9b9c-d9b59fcc86f5.jpg-fc05c4497bb795994d9dde352849a09a.ctex"
+path.s3tc="res://.godot/imported/jack_pine_brow_creeping_Color_39446093-f436-4440-9b9c-d9b59fcc86f5.jpg-fc05c4497bb795994d9dde352849a09a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "aa14d6e69df116b5b1a14ef28725ff7e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/jack_pine_brow_creeping_Color_39446093-f436-4440-9b9c-d9b59fcc86f5.jpg"
-dest_files=["res://.godot/imported/jack_pine_brow_creeping_Color_39446093-f436-4440-9b9c-d9b59fcc86f5.jpg-fc05c4497bb795994d9dde352849a09a.ctex"]
+dest_files=["res://.godot/imported/jack_pine_brow_creeping_Color_39446093-f436-4440-9b9c-d9b59fcc86f5.jpg-fc05c4497bb795994d9dde352849a09a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

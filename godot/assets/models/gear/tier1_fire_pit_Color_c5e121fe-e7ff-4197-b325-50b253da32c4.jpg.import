@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1tu2xxvjauvx"
-path="res://.godot/imported/tier1_fire_pit_Color_c5e121fe-e7ff-4197-b325-50b253da32c4.jpg-45b5a942ad7eaa7e9628c4915e6b8733.ctex"
+path.s3tc="res://.godot/imported/tier1_fire_pit_Color_c5e121fe-e7ff-4197-b325-50b253da32c4.jpg-45b5a942ad7eaa7e9628c4915e6b8733.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5b59769f8c55d90fd043f598fc6c1063"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_fire_pit_Color_c5e121fe-e7ff-4197-b325-50b253da32c4.jpg"
-dest_files=["res://.godot/imported/tier1_fire_pit_Color_c5e121fe-e7ff-4197-b325-50b253da32c4.jpg-45b5a942ad7eaa7e9628c4915e6b8733.ctex"]
+dest_files=["res://.godot/imported/tier1_fire_pit_Color_c5e121fe-e7ff-4197-b325-50b253da32c4.jpg-45b5a942ad7eaa7e9628c4915e6b8733.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj8xm85whobg"
-path="res://.godot/imported/grass_arching.png-6dedd7b7b2348ef357079f0fab0ce077.ctex"
+path.s3tc="res://.godot/imported/grass_arching.png-6dedd7b7b2348ef357079f0fab0ce077.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cards/grass_arching.png"
-dest_files=["res://.godot/imported/grass_arching.png-6dedd7b7b2348ef357079f0fab0ce077.ctex"]
+dest_files=["res://.godot/imported/grass_arching.png-6dedd7b7b2348ef357079f0fab0ce077.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

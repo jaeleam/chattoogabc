@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4kicc2y4vtsm"
-path="res://.godot/imported/jack_pine_brow_split_trunk_Color_2997825d-9a0d-4341-8f29-060a81b125ae.jpg-bab6eb84d26484c07f1d611522e8784c.ctex"
+path.s3tc="res://.godot/imported/jack_pine_brow_split_trunk_Color_2997825d-9a0d-4341-8f29-060a81b125ae.jpg-bab6eb84d26484c07f1d611522e8784c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8fcfe2c0b0009994c214a7eae0ae65fe"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/jack_pine_brow_split_trunk_Color_2997825d-9a0d-4341-8f29-060a81b125ae.jpg"
-dest_files=["res://.godot/imported/jack_pine_brow_split_trunk_Color_2997825d-9a0d-4341-8f29-060a81b125ae.jpg-bab6eb84d26484c07f1d611522e8784c.ctex"]
+dest_files=["res://.godot/imported/jack_pine_brow_split_trunk_Color_2997825d-9a0d-4341-8f29-060a81b125ae.jpg-bab6eb84d26484c07f1d611522e8784c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

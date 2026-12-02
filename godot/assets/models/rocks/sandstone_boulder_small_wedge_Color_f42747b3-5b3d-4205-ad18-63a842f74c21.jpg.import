@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6ie1khconfoq"
-path="res://.godot/imported/sandstone_boulder_small_wedge_Color_f42747b3-5b3d-4205-ad18-63a842f74c21.jpg-98be470f614252531d046af25c845bd4.ctex"
+path.s3tc="res://.godot/imported/sandstone_boulder_small_wedge_Color_f42747b3-5b3d-4205-ad18-63a842f74c21.jpg-98be470f614252531d046af25c845bd4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "32c7fbcc4048c77eb79c27bff9777b45"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/rocks/sandstone_boulder_small_wedge_Color_f42747b3-5b3d-4205-ad18-63a842f74c21.jpg"
-dest_files=["res://.godot/imported/sandstone_boulder_small_wedge_Color_f42747b3-5b3d-4205-ad18-63a842f74c21.jpg-98be470f614252531d046af25c845bd4.ctex"]
+dest_files=["res://.godot/imported/sandstone_boulder_small_wedge_Color_f42747b3-5b3d-4205-ad18-63a842f74c21.jpg-98be470f614252531d046af25c845bd4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

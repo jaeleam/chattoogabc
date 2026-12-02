@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6r8u6hh0p7dy"
-path="res://.godot/imported/elk_cow_rigged_ORM_566e5560-5c2f-4955-b23f-b7f2bbd7f940.png-45c362a774d6bf16ff054a1bed8e24d6.ctex"
+path.s3tc="res://.godot/imported/elk_cow_rigged_ORM_566e5560-5c2f-4955-b23f-b7f2bbd7f940.png-45c362a774d6bf16ff054a1bed8e24d6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6d242540c03f4329f989362a39e1d7ca"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/elk_cow_rigged_ORM_566e5560-5c2f-4955-b23f-b7f2bbd7f940.png"
-dest_files=["res://.godot/imported/elk_cow_rigged_ORM_566e5560-5c2f-4955-b23f-b7f2bbd7f940.png-45c362a774d6bf16ff054a1bed8e24d6.ctex"]
+dest_files=["res://.godot/imported/elk_cow_rigged_ORM_566e5560-5c2f-4955-b23f-b7f2bbd7f940.png-45c362a774d6bf16ff054a1bed8e24d6.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctcevmrcpmc58"
-path="res://.godot/imported/sedge_tussock_a.png-bfae825c9be9ea2b845cffc30bcdee34.ctex"
+path.s3tc="res://.godot/imported/sedge_tussock_a.png-bfae825c9be9ea2b845cffc30bcdee34.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/cards/sedge_tussock_a.png"
-dest_files=["res://.godot/imported/sedge_tussock_a.png-bfae825c9be9ea2b845cffc30bcdee34.ctex"]
+dest_files=["res://.godot/imported/sedge_tussock_a.png-bfae825c9be9ea2b845cffc30bcdee34.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

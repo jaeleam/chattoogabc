@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crey2s0kc2vn"
-path="res://.godot/imported/reed_basket_lidded_Color_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.jpg-a3277525f9c9267d10f9831fe235c88b.ctex"
+path.s3tc="res://.godot/imported/reed_basket_lidded_Color_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.jpg-a3277525f9c9267d10f9831fe235c88b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4d591c9d5662a86b2d79a4de9a80ec47"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/camp/reed_basket_lidded_Color_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.jpg"
-dest_files=["res://.godot/imported/reed_basket_lidded_Color_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.jpg-a3277525f9c9267d10f9831fe235c88b.ctex"]
+dest_files=["res://.godot/imported/reed_basket_lidded_Color_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.jpg-a3277525f9c9267d10f9831fe235c88b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

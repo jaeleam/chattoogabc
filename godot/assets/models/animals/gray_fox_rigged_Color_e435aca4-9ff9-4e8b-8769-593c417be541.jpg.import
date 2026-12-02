@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csbs7k3v8tvle"
-path="res://.godot/imported/gray_fox_rigged_Color_e435aca4-9ff9-4e8b-8769-593c417be541.jpg-0680da6a880e015bec1b6615246a15a3.ctex"
+path.s3tc="res://.godot/imported/gray_fox_rigged_Color_e435aca4-9ff9-4e8b-8769-593c417be541.jpg-0680da6a880e015bec1b6615246a15a3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "83758bcf9889aaded846ac13ba0ec7cf"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/gray_fox_rigged_Color_e435aca4-9ff9-4e8b-8769-593c417be541.jpg"
-dest_files=["res://.godot/imported/gray_fox_rigged_Color_e435aca4-9ff9-4e8b-8769-593c417be541.jpg-0680da6a880e015bec1b6615246a15a3.ctex"]
+dest_files=["res://.godot/imported/gray_fox_rigged_Color_e435aca4-9ff9-4e8b-8769-593c417be541.jpg-0680da6a880e015bec1b6615246a15a3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqgymu1pxuot5"
-path="res://.godot/imported/venison_haunch_cooked_Color_c17a37cf-3b43-4634-a8c7-53edd28274ba.jpg-da941f71e17095fcf0bca18773506d04.ctex"
+path.s3tc="res://.godot/imported/venison_haunch_cooked_Color_c17a37cf-3b43-4634-a8c7-53edd28274ba.jpg-da941f71e17095fcf0bca18773506d04.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "60d1bf1c4396a45964bbcee20f835eca"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/camp/venison_haunch_cooked_Color_c17a37cf-3b43-4634-a8c7-53edd28274ba.jpg"
-dest_files=["res://.godot/imported/venison_haunch_cooked_Color_c17a37cf-3b43-4634-a8c7-53edd28274ba.jpg-da941f71e17095fcf0bca18773506d04.ctex"]
+dest_files=["res://.godot/imported/venison_haunch_cooked_Color_c17a37cf-3b43-4634-a8c7-53edd28274ba.jpg-da941f71e17095fcf0bca18773506d04.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

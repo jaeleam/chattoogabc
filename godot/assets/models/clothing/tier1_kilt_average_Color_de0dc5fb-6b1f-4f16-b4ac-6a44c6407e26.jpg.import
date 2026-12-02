@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7c4e28s5mekr"
-path="res://.godot/imported/tier1_kilt_average_Color_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.jpg-b15a4a5dde26024cad3d20f9875fce36.ctex"
+path.s3tc="res://.godot/imported/tier1_kilt_average_Color_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.jpg-b15a4a5dde26024cad3d20f9875fce36.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6753948865946866ebacd4533cc298f0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/clothing/tier1_kilt_average_Color_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.jpg"
-dest_files=["res://.godot/imported/tier1_kilt_average_Color_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.jpg-b15a4a5dde26024cad3d20f9875fce36.ctex"]
+dest_files=["res://.godot/imported/tier1_kilt_average_Color_de0dc5fb-6b1f-4f16-b4ac-6a44c6407e26.jpg-b15a4a5dde26024cad3d20f9875fce36.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

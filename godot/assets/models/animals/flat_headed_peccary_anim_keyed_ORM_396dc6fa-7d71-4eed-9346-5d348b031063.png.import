@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc1y3t4f2kmxc"
-path="res://.godot/imported/flat_headed_peccary_anim_keyed_ORM_396dc6fa-7d71-4eed-9346-5d348b031063.png-143b3ded06c41689c613cfb068d0662d.ctex"
+path.s3tc="res://.godot/imported/flat_headed_peccary_anim_keyed_ORM_396dc6fa-7d71-4eed-9346-5d348b031063.png-143b3ded06c41689c613cfb068d0662d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ef44f74209f3aa34b90dbae8ed4beb67"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/flat_headed_peccary_anim_keyed_ORM_396dc6fa-7d71-4eed-9346-5d348b031063.png"
-dest_files=["res://.godot/imported/flat_headed_peccary_anim_keyed_ORM_396dc6fa-7d71-4eed-9346-5d348b031063.png-143b3ded06c41689c613cfb068d0662d.ctex"]
+dest_files=["res://.godot/imported/flat_headed_peccary_anim_keyed_ORM_396dc6fa-7d71-4eed-9346-5d348b031063.png-143b3ded06c41689c613cfb068d0662d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

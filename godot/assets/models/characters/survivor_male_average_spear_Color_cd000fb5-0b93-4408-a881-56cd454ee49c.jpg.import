@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjweioq16l2b2"
-path="res://.godot/imported/survivor_male_average_spear_Color_cd000fb5-0b93-4408-a881-56cd454ee49c.jpg-edfdd82f36687f838a3ebfcd63074c03.ctex"
+path.s3tc="res://.godot/imported/survivor_male_average_spear_Color_cd000fb5-0b93-4408-a881-56cd454ee49c.jpg-edfdd82f36687f838a3ebfcd63074c03.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d548b139a5410cfc24b45168f34a86ce"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/survivor_male_average_spear_Color_cd000fb5-0b93-4408-a881-56cd454ee49c.jpg"
-dest_files=["res://.godot/imported/survivor_male_average_spear_Color_cd000fb5-0b93-4408-a881-56cd454ee49c.jpg-edfdd82f36687f838a3ebfcd63074c03.ctex"]
+dest_files=["res://.godot/imported/survivor_male_average_spear_Color_cd000fb5-0b93-4408-a881-56cd454ee49c.jpg-edfdd82f36687f838a3ebfcd63074c03.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

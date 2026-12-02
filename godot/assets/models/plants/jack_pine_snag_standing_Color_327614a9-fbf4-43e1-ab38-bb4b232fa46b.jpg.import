@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://df7wr8tyirfrs"
-path="res://.godot/imported/jack_pine_snag_standing_Color_327614a9-fbf4-43e1-ab38-bb4b232fa46b.jpg-12b97f1ae1eccb43ae7d76a413ded94b.ctex"
+path.s3tc="res://.godot/imported/jack_pine_snag_standing_Color_327614a9-fbf4-43e1-ab38-bb4b232fa46b.jpg-12b97f1ae1eccb43ae7d76a413ded94b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6d66c183106f69e3ab44ea05ed2254db"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/jack_pine_snag_standing_Color_327614a9-fbf4-43e1-ab38-bb4b232fa46b.jpg"
-dest_files=["res://.godot/imported/jack_pine_snag_standing_Color_327614a9-fbf4-43e1-ab38-bb4b232fa46b.jpg-12b97f1ae1eccb43ae7d76a413ded94b.ctex"]
+dest_files=["res://.godot/imported/jack_pine_snag_standing_Color_327614a9-fbf4-43e1-ab38-bb4b232fa46b.jpg-12b97f1ae1eccb43ae7d76a413ded94b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

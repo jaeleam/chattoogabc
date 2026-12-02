@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyd38k365cgfn"
-path="res://.godot/imported/tier1_digging_stick_ORM_7385b41a-db42-4127-ad1a-5729886dc162.png-e3c7903abed4615e6f9516643e39ce5f.ctex"
+path.s3tc="res://.godot/imported/tier1_digging_stick_ORM_7385b41a-db42-4127-ad1a-5729886dc162.png-e3c7903abed4615e6f9516643e39ce5f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5972a790a82211fb590aac64c7d68264"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_digging_stick_ORM_7385b41a-db42-4127-ad1a-5729886dc162.png"
-dest_files=["res://.godot/imported/tier1_digging_stick_ORM_7385b41a-db42-4127-ad1a-5729886dc162.png-e3c7903abed4615e6f9516643e39ce5f.ctex"]
+dest_files=["res://.godot/imported/tier1_digging_stick_ORM_7385b41a-db42-4127-ad1a-5729886dc162.png-e3c7903abed4615e6f9516643e39ce5f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

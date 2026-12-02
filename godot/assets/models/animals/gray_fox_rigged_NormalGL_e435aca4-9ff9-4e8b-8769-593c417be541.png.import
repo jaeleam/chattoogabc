@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnd4bt7k7g0o1"
-path="res://.godot/imported/gray_fox_rigged_NormalGL_e435aca4-9ff9-4e8b-8769-593c417be541.png-7aac1cda6ee4662af8cd700a82b4c51b.ctex"
+path.s3tc="res://.godot/imported/gray_fox_rigged_NormalGL_e435aca4-9ff9-4e8b-8769-593c417be541.png-7aac1cda6ee4662af8cd700a82b4c51b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8b5ffe6ae8077d6569eae3b7d6468427"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/gray_fox_rigged_NormalGL_e435aca4-9ff9-4e8b-8769-593c417be541.png"
-dest_files=["res://.godot/imported/gray_fox_rigged_NormalGL_e435aca4-9ff9-4e8b-8769-593c417be541.png-7aac1cda6ee4662af8cd700a82b4c51b.ctex"]
+dest_files=["res://.godot/imported/gray_fox_rigged_NormalGL_e435aca4-9ff9-4e8b-8769-593c417be541.png-7aac1cda6ee4662af8cd700a82b4c51b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

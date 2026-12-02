@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5ngjrqkov50b"
-path="res://.godot/imported/beech_snag_NormalGL_7a381616-b6a1-4264-b974-3c492f7df1d6.png-ae3ce2bc822157965aa56cf2a14d5ef8.ctex"
+path.s3tc="res://.godot/imported/beech_snag_NormalGL_7a381616-b6a1-4264-b974-3c492f7df1d6.png-ae3ce2bc822157965aa56cf2a14d5ef8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "adca3d822bd1cd77c47d4725bb945a40"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/beech_snag_NormalGL_7a381616-b6a1-4264-b974-3c492f7df1d6.png"
-dest_files=["res://.godot/imported/beech_snag_NormalGL_7a381616-b6a1-4264-b974-3c492f7df1d6.png-ae3ce2bc822157965aa56cf2a14d5ef8.ctex"]
+dest_files=["res://.godot/imported/beech_snag_NormalGL_7a381616-b6a1-4264-b974-3c492f7df1d6.png-ae3ce2bc822157965aa56cf2a14d5ef8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

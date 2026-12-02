@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwy1q1m1r4txf"
-path="res://.godot/imported/giant_beaver_anim_keyed_ORM_35246829-80f9-4341-a474-7c73cf1a2de0.png-bc87710118a6f74864c9f7aa45613d20.ctex"
+path.s3tc="res://.godot/imported/giant_beaver_anim_keyed_ORM_35246829-80f9-4341-a474-7c73cf1a2de0.png-bc87710118a6f74864c9f7aa45613d20.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0c1ebe50816b4b7d84dcd2c085b3800c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/giant_beaver_anim_keyed_ORM_35246829-80f9-4341-a474-7c73cf1a2de0.png"
-dest_files=["res://.godot/imported/giant_beaver_anim_keyed_ORM_35246829-80f9-4341-a474-7c73cf1a2de0.png-bc87710118a6f74864c9f7aa45613d20.ctex"]
+dest_files=["res://.godot/imported/giant_beaver_anim_keyed_ORM_35246829-80f9-4341-a474-7c73cf1a2de0.png-bc87710118a6f74864c9f7aa45613d20.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

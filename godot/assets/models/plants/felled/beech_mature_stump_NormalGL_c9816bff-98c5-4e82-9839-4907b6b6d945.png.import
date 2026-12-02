@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csjfcogohbx01"
-path="res://.godot/imported/beech_mature_stump_NormalGL_c9816bff-98c5-4e82-9839-4907b6b6d945.png-90dce27ca97912f5f7223aa37b109cd1.ctex"
+path.s3tc="res://.godot/imported/beech_mature_stump_NormalGL_c9816bff-98c5-4e82-9839-4907b6b6d945.png-90dce27ca97912f5f7223aa37b109cd1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "957a9a9ee9c337329021cd1cffb353ad"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/felled/beech_mature_stump_NormalGL_c9816bff-98c5-4e82-9839-4907b6b6d945.png"
-dest_files=["res://.godot/imported/beech_mature_stump_NormalGL_c9816bff-98c5-4e82-9839-4907b6b6d945.png-90dce27ca97912f5f7223aa37b109cd1.ctex"]
+dest_files=["res://.godot/imported/beech_mature_stump_NormalGL_c9816bff-98c5-4e82-9839-4907b6b6d945.png-90dce27ca97912f5f7223aa37b109cd1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djklvpee3ab6i"
-path="res://.godot/imported/chert_nodule_Color_83f4c058-0c5d-4bda-856f-7abbf053b955.jpg-383b9af064e330e0ed5711e2ba891eeb.ctex"
+path.s3tc="res://.godot/imported/chert_nodule_Color_83f4c058-0c5d-4bda-856f-7abbf053b955.jpg-383b9af064e330e0ed5711e2ba891eeb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9c2c650c27956504df7084dbd57c0ba5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/scatter/chert_nodule_Color_83f4c058-0c5d-4bda-856f-7abbf053b955.jpg"
-dest_files=["res://.godot/imported/chert_nodule_Color_83f4c058-0c5d-4bda-856f-7abbf053b955.jpg-383b9af064e330e0ed5711e2ba891eeb.ctex"]
+dest_files=["res://.godot/imported/chert_nodule_Color_83f4c058-0c5d-4bda-856f-7abbf053b955.jpg-383b9af064e330e0ed5711e2ba891eeb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

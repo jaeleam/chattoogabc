@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6y32rig5uhq"
-path="res://.godot/imported/whitetail_buck_anim_keyed_ORM_64e41d1c-5089-4caf-b26b-8abe53552afd.png-46f79ce4cb3a470efbc159c1b6cb23a8.ctex"
+path.s3tc="res://.godot/imported/whitetail_buck_anim_keyed_ORM_64e41d1c-5089-4caf-b26b-8abe53552afd.png-46f79ce4cb3a470efbc159c1b6cb23a8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7243088cc5cbc4e47d8ac8de4858e966"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/whitetail_buck_anim_keyed_ORM_64e41d1c-5089-4caf-b26b-8abe53552afd.png"
-dest_files=["res://.godot/imported/whitetail_buck_anim_keyed_ORM_64e41d1c-5089-4caf-b26b-8abe53552afd.png-46f79ce4cb3a470efbc159c1b6cb23a8.ctex"]
+dest_files=["res://.godot/imported/whitetail_buck_anim_keyed_ORM_64e41d1c-5089-4caf-b26b-8abe53552afd.png-46f79ce4cb3a470efbc159c1b6cb23a8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

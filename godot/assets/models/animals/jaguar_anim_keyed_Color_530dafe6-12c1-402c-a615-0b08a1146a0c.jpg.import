@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxkhv0jcnqx4j"
-path="res://.godot/imported/jaguar_anim_keyed_Color_530dafe6-12c1-402c-a615-0b08a1146a0c.jpg-d76b05a76210b3d1d79714573dc9bdc0.ctex"
+path.s3tc="res://.godot/imported/jaguar_anim_keyed_Color_530dafe6-12c1-402c-a615-0b08a1146a0c.jpg-d76b05a76210b3d1d79714573dc9bdc0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "35e60c90b3d5efe2430489d930421308"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/jaguar_anim_keyed_Color_530dafe6-12c1-402c-a615-0b08a1146a0c.jpg"
-dest_files=["res://.godot/imported/jaguar_anim_keyed_Color_530dafe6-12c1-402c-a615-0b08a1146a0c.jpg-d76b05a76210b3d1d79714573dc9bdc0.ctex"]
+dest_files=["res://.godot/imported/jaguar_anim_keyed_Color_530dafe6-12c1-402c-a615-0b08a1146a0c.jpg-d76b05a76210b3d1d79714573dc9bdc0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be0f5xjhhjknf"
-path="res://.godot/imported/mastodon_cow_rigged_Color_d2bec9ac-1a64-433c-a17f-54223307b900.jpg-e6d7a0759689dcac6cb9e3a3c54218b9.ctex"
+path.s3tc="res://.godot/imported/mastodon_cow_rigged_Color_d2bec9ac-1a64-433c-a17f-54223307b900.jpg-e6d7a0759689dcac6cb9e3a3c54218b9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dad3735ce5c60848dbe19ebf35f3395e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/mastodon_cow_rigged_Color_d2bec9ac-1a64-433c-a17f-54223307b900.jpg"
-dest_files=["res://.godot/imported/mastodon_cow_rigged_Color_d2bec9ac-1a64-433c-a17f-54223307b900.jpg-e6d7a0759689dcac6cb9e3a3c54218b9.ctex"]
+dest_files=["res://.godot/imported/mastodon_cow_rigged_Color_d2bec9ac-1a64-433c-a17f-54223307b900.jpg-e6d7a0759689dcac6cb9e3a3c54218b9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

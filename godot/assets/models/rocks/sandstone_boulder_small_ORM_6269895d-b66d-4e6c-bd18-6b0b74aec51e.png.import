@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://35mtu0mdgt5y"
-path="res://.godot/imported/sandstone_boulder_small_ORM_6269895d-b66d-4e6c-bd18-6b0b74aec51e.png-ba8a3faf7d00dbe7b87865953bce541c.ctex"
+path.s3tc="res://.godot/imported/sandstone_boulder_small_ORM_6269895d-b66d-4e6c-bd18-6b0b74aec51e.png-ba8a3faf7d00dbe7b87865953bce541c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "64e79f26e7c3e7f9fb06ef36909b1f7d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/rocks/sandstone_boulder_small_ORM_6269895d-b66d-4e6c-bd18-6b0b74aec51e.png"
-dest_files=["res://.godot/imported/sandstone_boulder_small_ORM_6269895d-b66d-4e6c-bd18-6b0b74aec51e.png-ba8a3faf7d00dbe7b87865953bce541c.ctex"]
+dest_files=["res://.godot/imported/sandstone_boulder_small_ORM_6269895d-b66d-4e6c-bd18-6b0b74aec51e.png-ba8a3faf7d00dbe7b87865953bce541c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

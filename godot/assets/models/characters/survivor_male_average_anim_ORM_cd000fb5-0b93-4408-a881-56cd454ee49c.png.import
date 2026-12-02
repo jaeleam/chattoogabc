@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfcdqu7avm6wo"
-path="res://.godot/imported/survivor_male_average_anim_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-55edda8e92c2b4140d55d38f27de29dd.ctex"
+path.s3tc="res://.godot/imported/survivor_male_average_anim_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-55edda8e92c2b4140d55d38f27de29dd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b57c18f7d92310cde964bc4b64ab60c2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/survivor_male_average_anim_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png"
-dest_files=["res://.godot/imported/survivor_male_average_anim_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-55edda8e92c2b4140d55d38f27de29dd.ctex"]
+dest_files=["res://.godot/imported/survivor_male_average_anim_ORM_cd000fb5-0b93-4408-a881-56cd454ee49c.png-55edda8e92c2b4140d55d38f27de29dd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

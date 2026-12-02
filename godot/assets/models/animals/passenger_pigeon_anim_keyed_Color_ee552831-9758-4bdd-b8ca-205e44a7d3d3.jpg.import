@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dahl0nuual3vd"
-path="res://.godot/imported/passenger_pigeon_anim_keyed_Color_ee552831-9758-4bdd-b8ca-205e44a7d3d3.jpg-8638a38a98eb8d2d0ec67180385abcad.ctex"
+path.s3tc="res://.godot/imported/passenger_pigeon_anim_keyed_Color_ee552831-9758-4bdd-b8ca-205e44a7d3d3.jpg-8638a38a98eb8d2d0ec67180385abcad.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6d1432b1b8d59fde28ae820d49945027"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/passenger_pigeon_anim_keyed_Color_ee552831-9758-4bdd-b8ca-205e44a7d3d3.jpg"
-dest_files=["res://.godot/imported/passenger_pigeon_anim_keyed_Color_ee552831-9758-4bdd-b8ca-205e44a7d3d3.jpg-8638a38a98eb8d2d0ec67180385abcad.ctex"]
+dest_files=["res://.godot/imported/passenger_pigeon_anim_keyed_Color_ee552831-9758-4bdd-b8ca-205e44a7d3d3.jpg-8638a38a98eb8d2d0ec67180385abcad.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

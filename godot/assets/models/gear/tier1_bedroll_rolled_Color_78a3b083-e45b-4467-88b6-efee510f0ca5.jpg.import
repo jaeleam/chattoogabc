@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bopqy5ml65b1b"
-path="res://.godot/imported/tier1_bedroll_rolled_Color_78a3b083-e45b-4467-88b6-efee510f0ca5.jpg-e9b7fbe6d3b3d0cc4971cba0c316a4ed.ctex"
+path.s3tc="res://.godot/imported/tier1_bedroll_rolled_Color_78a3b083-e45b-4467-88b6-efee510f0ca5.jpg-e9b7fbe6d3b3d0cc4971cba0c316a4ed.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "80b309f563e6f0dc15b39d61da251c51"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_bedroll_rolled_Color_78a3b083-e45b-4467-88b6-efee510f0ca5.jpg"
-dest_files=["res://.godot/imported/tier1_bedroll_rolled_Color_78a3b083-e45b-4467-88b6-efee510f0ca5.jpg-e9b7fbe6d3b3d0cc4971cba0c316a4ed.ctex"]
+dest_files=["res://.godot/imported/tier1_bedroll_rolled_Color_78a3b083-e45b-4467-88b6-efee510f0ca5.jpg-e9b7fbe6d3b3d0cc4971cba0c316a4ed.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl7vl0o8siknm"
-path="res://.godot/imported/tier1_gourd_carrier_NormalGL_23c2ae5a-8b44-4c10-8003-fd90693ed225.png-51225d8d46f00a2209fee3eba2ea5d38.ctex"
+path.s3tc="res://.godot/imported/tier1_gourd_carrier_NormalGL_23c2ae5a-8b44-4c10-8003-fd90693ed225.png-51225d8d46f00a2209fee3eba2ea5d38.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8acfa85fcb0466460a1164c517fb2983"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_gourd_carrier_NormalGL_23c2ae5a-8b44-4c10-8003-fd90693ed225.png"
-dest_files=["res://.godot/imported/tier1_gourd_carrier_NormalGL_23c2ae5a-8b44-4c10-8003-fd90693ed225.png-51225d8d46f00a2209fee3eba2ea5d38.ctex"]
+dest_files=["res://.godot/imported/tier1_gourd_carrier_NormalGL_23c2ae5a-8b44-4c10-8003-fd90693ed225.png-51225d8d46f00a2209fee3eba2ea5d38.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

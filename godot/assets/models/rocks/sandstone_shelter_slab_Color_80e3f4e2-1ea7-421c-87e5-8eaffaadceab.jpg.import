@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvgq7adhfon6p"
-path="res://.godot/imported/sandstone_shelter_slab_Color_80e3f4e2-1ea7-421c-87e5-8eaffaadceab.jpg-cd101ba89d010f6fd3aa216437869f47.ctex"
+path.s3tc="res://.godot/imported/sandstone_shelter_slab_Color_80e3f4e2-1ea7-421c-87e5-8eaffaadceab.jpg-cd101ba89d010f6fd3aa216437869f47.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b4d5ac245776af5ab09a1fdedcdb4581"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/rocks/sandstone_shelter_slab_Color_80e3f4e2-1ea7-421c-87e5-8eaffaadceab.jpg"
-dest_files=["res://.godot/imported/sandstone_shelter_slab_Color_80e3f4e2-1ea7-421c-87e5-8eaffaadceab.jpg-cd101ba89d010f6fd3aa216437869f47.ctex"]
+dest_files=["res://.godot/imported/sandstone_shelter_slab_Color_80e3f4e2-1ea7-421c-87e5-8eaffaadceab.jpg-cd101ba89d010f6fd3aa216437869f47.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

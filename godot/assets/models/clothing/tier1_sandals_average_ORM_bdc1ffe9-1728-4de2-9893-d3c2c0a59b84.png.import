@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckxe1wvd6rnln"
-path="res://.godot/imported/tier1_sandals_average_ORM_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.png-cffb826587a8333df0573b15d28f6e52.ctex"
+path.s3tc="res://.godot/imported/tier1_sandals_average_ORM_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.png-cffb826587a8333df0573b15d28f6e52.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6d0641955e308a743579fdce3a859ac6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/clothing/tier1_sandals_average_ORM_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.png"
-dest_files=["res://.godot/imported/tier1_sandals_average_ORM_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.png-cffb826587a8333df0573b15d28f6e52.ctex"]
+dest_files=["res://.godot/imported/tier1_sandals_average_ORM_bdc1ffe9-1728-4de2-9893-d3c2c0a59b84.png-cffb826587a8333df0573b15d28f6e52.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://df8excemwys6w"
-path="res://.godot/imported/buried_cache_open_ORM_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-9349a032c5b6ddaefad6021693c87e22.ctex"
+path.s3tc="res://.godot/imported/buried_cache_open_ORM_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-9349a032c5b6ddaefad6021693c87e22.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "57ef2f26a4ff89be77a72ffcae14e39d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/camp/buried_cache_open_ORM_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png"
-dest_files=["res://.godot/imported/buried_cache_open_ORM_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-9349a032c5b6ddaefad6021693c87e22.ctex"]
+dest_files=["res://.godot/imported/buried_cache_open_ORM_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-9349a032c5b6ddaefad6021693c87e22.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

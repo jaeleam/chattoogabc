@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0aq0g74s3xru"
-path="res://.godot/imported/stripped_bark_decal.png-5431a282a17897ff96f65df52d14f35a.ctex"
+path.s3tc="res://.godot/imported/stripped_bark_decal.png-5431a282a17897ff96f65df52d14f35a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/harvest/stripped_bark_decal.png"
-dest_files=["res://.godot/imported/stripped_bark_decal.png-5431a282a17897ff96f65df52d14f35a.ctex"]
+dest_files=["res://.godot/imported/stripped_bark_decal.png-5431a282a17897ff96f65df52d14f35a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

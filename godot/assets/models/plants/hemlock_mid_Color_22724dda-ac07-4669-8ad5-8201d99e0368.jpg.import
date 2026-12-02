@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://n2jjm6uh56qa"
-path="res://.godot/imported/hemlock_mid_Color_22724dda-ac07-4669-8ad5-8201d99e0368.jpg-873f21371c2f5a768bdf3240a3d50ade.ctex"
+path.s3tc="res://.godot/imported/hemlock_mid_Color_22724dda-ac07-4669-8ad5-8201d99e0368.jpg-873f21371c2f5a768bdf3240a3d50ade.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c983ac59e596083fe72dd0925ce1137c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/hemlock_mid_Color_22724dda-ac07-4669-8ad5-8201d99e0368.jpg"
-dest_files=["res://.godot/imported/hemlock_mid_Color_22724dda-ac07-4669-8ad5-8201d99e0368.jpg-873f21371c2f5a768bdf3240a3d50ade.ctex"]
+dest_files=["res://.godot/imported/hemlock_mid_Color_22724dda-ac07-4669-8ad5-8201d99e0368.jpg-873f21371c2f5a768bdf3240a3d50ade.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vulghravip7r"
-path="res://.godot/imported/short_faced_bear_anim_keyed_NormalGL_9af46976-7c9c-447a-9585-f774a6970d38.png-35d0b7ea4757bdf338ecbdac137c7777.ctex"
+path.s3tc="res://.godot/imported/short_faced_bear_anim_keyed_NormalGL_9af46976-7c9c-447a-9585-f774a6970d38.png-35d0b7ea4757bdf338ecbdac137c7777.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e187d3269fb123cc47c1e0644483f04f"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/short_faced_bear_anim_keyed_NormalGL_9af46976-7c9c-447a-9585-f774a6970d38.png"
-dest_files=["res://.godot/imported/short_faced_bear_anim_keyed_NormalGL_9af46976-7c9c-447a-9585-f774a6970d38.png-35d0b7ea4757bdf338ecbdac137c7777.ctex"]
+dest_files=["res://.godot/imported/short_faced_bear_anim_keyed_NormalGL_9af46976-7c9c-447a-9585-f774a6970d38.png-35d0b7ea4757bdf338ecbdac137c7777.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

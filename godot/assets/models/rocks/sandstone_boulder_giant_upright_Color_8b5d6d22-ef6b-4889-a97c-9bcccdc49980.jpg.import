@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5amoeb3gwqei"
-path="res://.godot/imported/sandstone_boulder_giant_upright_Color_8b5d6d22-ef6b-4889-a97c-9bcccdc49980.jpg-8095f1bd7f9d9dcb004137430d8536aa.ctex"
+path.s3tc="res://.godot/imported/sandstone_boulder_giant_upright_Color_8b5d6d22-ef6b-4889-a97c-9bcccdc49980.jpg-8095f1bd7f9d9dcb004137430d8536aa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f27ebb71572be4eaf8f484cf8f842ddf"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/rocks/sandstone_boulder_giant_upright_Color_8b5d6d22-ef6b-4889-a97c-9bcccdc49980.jpg"
-dest_files=["res://.godot/imported/sandstone_boulder_giant_upright_Color_8b5d6d22-ef6b-4889-a97c-9bcccdc49980.jpg-8095f1bd7f9d9dcb004137430d8536aa.ctex"]
+dest_files=["res://.godot/imported/sandstone_boulder_giant_upright_Color_8b5d6d22-ef6b-4889-a97c-9bcccdc49980.jpg-8095f1bd7f9d9dcb004137430d8536aa.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

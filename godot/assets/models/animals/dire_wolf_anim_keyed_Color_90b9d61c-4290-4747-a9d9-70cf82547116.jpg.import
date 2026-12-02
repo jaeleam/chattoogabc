@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bucdd08t6g5ep"
-path="res://.godot/imported/dire_wolf_anim_keyed_Color_90b9d61c-4290-4747-a9d9-70cf82547116.jpg-ff1d88525c0c4a8ab0acf4252ed000d5.ctex"
+path.s3tc="res://.godot/imported/dire_wolf_anim_keyed_Color_90b9d61c-4290-4747-a9d9-70cf82547116.jpg-ff1d88525c0c4a8ab0acf4252ed000d5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6fb38c8e6c7559836a2ff950f4d580bf"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/dire_wolf_anim_keyed_Color_90b9d61c-4290-4747-a9d9-70cf82547116.jpg"
-dest_files=["res://.godot/imported/dire_wolf_anim_keyed_Color_90b9d61c-4290-4747-a9d9-70cf82547116.jpg-ff1d88525c0c4a8ab0acf4252ed000d5.ctex"]
+dest_files=["res://.godot/imported/dire_wolf_anim_keyed_Color_90b9d61c-4290-4747-a9d9-70cf82547116.jpg-ff1d88525c0c4a8ab0acf4252ed000d5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

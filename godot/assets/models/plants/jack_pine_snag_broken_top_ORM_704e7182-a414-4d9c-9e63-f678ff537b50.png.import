@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8dyex5midbpt"
-path="res://.godot/imported/jack_pine_snag_broken_top_ORM_704e7182-a414-4d9c-9e63-f678ff537b50.png-422069bf67bfdef2d15aaa9f66fb1143.ctex"
+path.s3tc="res://.godot/imported/jack_pine_snag_broken_top_ORM_704e7182-a414-4d9c-9e63-f678ff537b50.png-422069bf67bfdef2d15aaa9f66fb1143.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4b122a9290d3b5b860c2a74a1e616c7a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plants/jack_pine_snag_broken_top_ORM_704e7182-a414-4d9c-9e63-f678ff537b50.png"
-dest_files=["res://.godot/imported/jack_pine_snag_broken_top_ORM_704e7182-a414-4d9c-9e63-f678ff537b50.png-422069bf67bfdef2d15aaa9f66fb1143.ctex"]
+dest_files=["res://.godot/imported/jack_pine_snag_broken_top_ORM_704e7182-a414-4d9c-9e63-f678ff537b50.png-422069bf67bfdef2d15aaa9f66fb1143.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

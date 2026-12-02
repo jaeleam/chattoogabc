@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj6gjxxp6wtme"
-path="res://.godot/imported/fp_fist_haft_right_Color_1d54a7f6-b7ff-4bc3-bd2a-b7435af652bc.jpg-38581b36927235934a1e4cbb70e0a50b.ctex"
+path.s3tc="res://.godot/imported/fp_fist_haft_right_Color_1d54a7f6-b7ff-4bc3-bd2a-b7435af652bc.jpg-38581b36927235934a1e4cbb70e0a50b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3b7c28c6c0874eb1a145093aac2a1079"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/viewmodel/fp_fist_haft_right_Color_1d54a7f6-b7ff-4bc3-bd2a-b7435af652bc.jpg"
-dest_files=["res://.godot/imported/fp_fist_haft_right_Color_1d54a7f6-b7ff-4bc3-bd2a-b7435af652bc.jpg-38581b36927235934a1e4cbb70e0a50b.ctex"]
+dest_files=["res://.godot/imported/fp_fist_haft_right_Color_1d54a7f6-b7ff-4bc3-bd2a-b7435af652bc.jpg-38581b36927235934a1e4cbb70e0a50b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

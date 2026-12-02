@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy3wh514mpbs"
-path="res://.godot/imported/reed_basket_lidded_NormalGL_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-758b82293bde75be239d8aa77ad5763e.ctex"
+path.s3tc="res://.godot/imported/reed_basket_lidded_NormalGL_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-758b82293bde75be239d8aa77ad5763e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e4d5178f50dae153572579e3bad7d58c"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/camp/reed_basket_lidded_NormalGL_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png"
-dest_files=["res://.godot/imported/reed_basket_lidded_NormalGL_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-758b82293bde75be239d8aa77ad5763e.ctex"]
+dest_files=["res://.godot/imported/reed_basket_lidded_NormalGL_5aff2c22-bc4b-4ea8-9b6b-5bcb6f002d49.png-758b82293bde75be239d8aa77ad5763e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

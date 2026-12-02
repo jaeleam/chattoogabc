@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqv1eu7cgo0e0"
-path="res://.godot/imported/tier1_cordage_coil__cord.jpg-796c2a3a51d9f74210bd2a936bf62738.ctex"
+path.s3tc="res://.godot/imported/tier1_cordage_coil__cord.jpg-796c2a3a51d9f74210bd2a936bf62738.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "adb1a77484b97ad01e671cd0a4ae0cdd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/harvest/tier1_cordage_coil__cord.jpg"
-dest_files=["res://.godot/imported/tier1_cordage_coil__cord.jpg-796c2a3a51d9f74210bd2a936bf62738.ctex"]
+dest_files=["res://.godot/imported/tier1_cordage_coil__cord.jpg-796c2a3a51d9f74210bd2a936bf62738.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

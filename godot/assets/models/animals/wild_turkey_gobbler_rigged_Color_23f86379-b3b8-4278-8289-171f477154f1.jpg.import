@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2ca4kudqesd5"
-path="res://.godot/imported/wild_turkey_gobbler_rigged_Color_23f86379-b3b8-4278-8289-171f477154f1.jpg-b5596a301bc27b2f9daee6e5bd927ec4.ctex"
+path.s3tc="res://.godot/imported/wild_turkey_gobbler_rigged_Color_23f86379-b3b8-4278-8289-171f477154f1.jpg-b5596a301bc27b2f9daee6e5bd927ec4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f8358c25788b21f0d14d13d8561f6646"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/wild_turkey_gobbler_rigged_Color_23f86379-b3b8-4278-8289-171f477154f1.jpg"
-dest_files=["res://.godot/imported/wild_turkey_gobbler_rigged_Color_23f86379-b3b8-4278-8289-171f477154f1.jpg-b5596a301bc27b2f9daee6e5bd927ec4.ctex"]
+dest_files=["res://.godot/imported/wild_turkey_gobbler_rigged_Color_23f86379-b3b8-4278-8289-171f477154f1.jpg-b5596a301bc27b2f9daee6e5bd927ec4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

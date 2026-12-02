@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7yoxw0xbhi1g"
-path="res://.godot/imported/tier1_bedroll_folded_NormalGL_114f65fe-ecca-4e85-9db8-ccf7209813cc.png-6b7cad092680de01a226606148453462.ctex"
+path.s3tc="res://.godot/imported/tier1_bedroll_folded_NormalGL_114f65fe-ecca-4e85-9db8-ccf7209813cc.png-6b7cad092680de01a226606148453462.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "79df8fa6fcd1ae39d245319fe88ec555"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_bedroll_folded_NormalGL_114f65fe-ecca-4e85-9db8-ccf7209813cc.png"
-dest_files=["res://.godot/imported/tier1_bedroll_folded_NormalGL_114f65fe-ecca-4e85-9db8-ccf7209813cc.png-6b7cad092680de01a226606148453462.ctex"]
+dest_files=["res://.godot/imported/tier1_bedroll_folded_NormalGL_114f65fe-ecca-4e85-9db8-ccf7209813cc.png-6b7cad092680de01a226606148453462.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

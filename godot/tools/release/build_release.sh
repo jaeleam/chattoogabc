@@ -22,7 +22,7 @@ if [ "$KIND" = base ]; then
   "$GD" --headless --path . --export-release "Windows" "$OUT/base_$N/SevenSages/SevenSages.exe"
   cp "$OUT/base_$N/SevenSages/SevenSages.pck" "$OUT/packs/base_$N.pck"
   ( cd "$OUT/base_$N" && rm -f "../SevenSages_base_$N.zip" && zip -qr -9 "../SevenSages_base_$N.zip" SevenSages )
-  echo "base_$N $(date -I) $(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo -)" >> "$OUT/manifest.txt"
+  echo "base_$N $(date -I) $(git -C /home/claude/chattoogabc rev-parse --short HEAD 2>/dev/null || echo -)" >> "$OUT/manifest.txt"
   echo "$N" > "$OUT/current_base"
   ls -la "$OUT/SevenSages_base_$N.zip"
 else
@@ -33,6 +33,6 @@ else
   "$GD" --headless --path . --export-patch "Windows" "$OUT/patch_$N/patches/patch_$N.pck" --patches "$PREV"
   cp "$OUT/patch_$N/patches/patch_$N.pck" "$OUT/packs/b${B}_patch_$N.pck"
   ( cd "$OUT/patch_$N" && rm -f "../SevenSages_patch_$N.zip" && zip -qr -9 "../SevenSages_patch_$N.zip" patches )
-  echo "patch_$N on base_$B $(date -I) $(git -C "$PROJ" rev-parse --short HEAD 2>/dev/null || echo -)" >> "$OUT/manifest.txt"
+  echo "patch_$N on base_$B $(date -I) $(git -C /home/claude/chattoogabc rev-parse --short HEAD 2>/dev/null || echo -)" >> "$OUT/manifest.txt"
   ls -la "$OUT/SevenSages_patch_$N.zip"
 fi

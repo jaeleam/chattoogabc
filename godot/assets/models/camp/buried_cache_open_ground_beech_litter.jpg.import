@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca4ephqo18701"
-path="res://.godot/imported/buried_cache_open_ground_beech_litter.jpg-7f9d3a4b27e7a2b8a2d89d6d5a3e6aa2.ctex"
+path.s3tc="res://.godot/imported/buried_cache_open_ground_beech_litter.jpg-7f9d3a4b27e7a2b8a2d89d6d5a3e6aa2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b3f1de5fbde34c828becb169d184d345"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/camp/buried_cache_open_ground_beech_litter.jpg"
-dest_files=["res://.godot/imported/buried_cache_open_ground_beech_litter.jpg-7f9d3a4b27e7a2b8a2d89d6d5a3e6aa2.ctex"]
+dest_files=["res://.godot/imported/buried_cache_open_ground_beech_litter.jpg-7f9d3a4b27e7a2b8a2d89d6d5a3e6aa2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

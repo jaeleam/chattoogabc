@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cptoqr33c45im"
-path="res://.godot/imported/mastodon_bull_rigged_Color_eff6989b-785e-4fbe-95ff-e0a92be6cdfb.jpg-dd50ad9eb28e09bb9fa88d04108cb670.ctex"
+path.s3tc="res://.godot/imported/mastodon_bull_rigged_Color_eff6989b-785e-4fbe-95ff-e0a92be6cdfb.jpg-dd50ad9eb28e09bb9fa88d04108cb670.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "44bc6c3cb02083c10a99c7b8f78bd0f3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/mastodon_bull_rigged_Color_eff6989b-785e-4fbe-95ff-e0a92be6cdfb.jpg"
-dest_files=["res://.godot/imported/mastodon_bull_rigged_Color_eff6989b-785e-4fbe-95ff-e0a92be6cdfb.jpg-dd50ad9eb28e09bb9fa88d04108cb670.ctex"]
+dest_files=["res://.godot/imported/mastodon_bull_rigged_Color_eff6989b-785e-4fbe-95ff-e0a92be6cdfb.jpg-dd50ad9eb28e09bb9fa88d04108cb670.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

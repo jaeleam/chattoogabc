@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcmj66o2o7uox"
-path="res://.godot/imported/jeffersons_ground_sloth_rigged_ORM_83271700-2252-44b6-96fd-fad24fd2806f.png-59182e8105302b9e9ddaf07d4662ca52.ctex"
+path.s3tc="res://.godot/imported/jeffersons_ground_sloth_rigged_ORM_83271700-2252-44b6-96fd-fad24fd2806f.png-59182e8105302b9e9ddaf07d4662ca52.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2384aa42c6b05331ee5ee2ed8e63f8d9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/jeffersons_ground_sloth_rigged_ORM_83271700-2252-44b6-96fd-fad24fd2806f.png"
-dest_files=["res://.godot/imported/jeffersons_ground_sloth_rigged_ORM_83271700-2252-44b6-96fd-fad24fd2806f.png-59182e8105302b9e9ddaf07d4662ca52.ctex"]
+dest_files=["res://.godot/imported/jeffersons_ground_sloth_rigged_ORM_83271700-2252-44b6-96fd-fad24fd2806f.png-59182e8105302b9e9ddaf07d4662ca52.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

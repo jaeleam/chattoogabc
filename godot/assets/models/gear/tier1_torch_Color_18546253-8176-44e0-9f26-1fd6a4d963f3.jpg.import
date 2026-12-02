@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dafunejsnvbgb"
-path="res://.godot/imported/tier1_torch_Color_18546253-8176-44e0-9f26-1fd6a4d963f3.jpg-2674bfff8999631bffd9b5dee7ef6c59.ctex"
+path.s3tc="res://.godot/imported/tier1_torch_Color_18546253-8176-44e0-9f26-1fd6a4d963f3.jpg-2674bfff8999631bffd9b5dee7ef6c59.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6ce1f0e115b3b6eee12c2816f09eee43"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_torch_Color_18546253-8176-44e0-9f26-1fd6a4d963f3.jpg"
-dest_files=["res://.godot/imported/tier1_torch_Color_18546253-8176-44e0-9f26-1fd6a4d963f3.jpg-2674bfff8999631bffd9b5dee7ef6c59.ctex"]
+dest_files=["res://.godot/imported/tier1_torch_Color_18546253-8176-44e0-9f26-1fd6a4d963f3.jpg-2674bfff8999631bffd9b5dee7ef6c59.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

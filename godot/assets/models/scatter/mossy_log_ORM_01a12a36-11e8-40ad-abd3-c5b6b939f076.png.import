@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://60swn8b5gbgu"
-path="res://.godot/imported/mossy_log_ORM_01a12a36-11e8-40ad-abd3-c5b6b939f076.png-fb66168fe2b605fc549e6485f57756a5.ctex"
+path.s3tc="res://.godot/imported/mossy_log_ORM_01a12a36-11e8-40ad-abd3-c5b6b939f076.png-fb66168fe2b605fc549e6485f57756a5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "10d8a46c0c1ad7ccc4c18212778c29c4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/scatter/mossy_log_ORM_01a12a36-11e8-40ad-abd3-c5b6b939f076.png"
-dest_files=["res://.godot/imported/mossy_log_ORM_01a12a36-11e8-40ad-abd3-c5b6b939f076.png-fb66168fe2b605fc549e6485f57756a5.ctex"]
+dest_files=["res://.godot/imported/mossy_log_ORM_01a12a36-11e8-40ad-abd3-c5b6b939f076.png-fb66168fe2b605fc549e6485f57756a5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

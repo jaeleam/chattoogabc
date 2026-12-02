@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0j2aj5k0sbmc"
-path="res://.godot/imported/flat_headed_peccary_rigged_Color_396dc6fa-7d71-4eed-9346-5d348b031063.jpg-b035f9cb90911b24d36acba09f402ed1.ctex"
+path.s3tc="res://.godot/imported/flat_headed_peccary_rigged_Color_396dc6fa-7d71-4eed-9346-5d348b031063.jpg-b035f9cb90911b24d36acba09f402ed1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ed4a04a73faeaecc0472e9b108fc705b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/flat_headed_peccary_rigged_Color_396dc6fa-7d71-4eed-9346-5d348b031063.jpg"
-dest_files=["res://.godot/imported/flat_headed_peccary_rigged_Color_396dc6fa-7d71-4eed-9346-5d348b031063.jpg-b035f9cb90911b24d36acba09f402ed1.ctex"]
+dest_files=["res://.godot/imported/flat_headed_peccary_rigged_Color_396dc6fa-7d71-4eed-9346-5d348b031063.jpg-b035f9cb90911b24d36acba09f402ed1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

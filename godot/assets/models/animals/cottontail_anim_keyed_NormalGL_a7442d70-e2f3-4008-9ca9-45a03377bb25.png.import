@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4yce7kpkvrcu"
-path="res://.godot/imported/cottontail_anim_keyed_NormalGL_a7442d70-e2f3-4008-9ca9-45a03377bb25.png-3d281d737e8be6e847281f05375af5be.ctex"
+path.s3tc="res://.godot/imported/cottontail_anim_keyed_NormalGL_a7442d70-e2f3-4008-9ca9-45a03377bb25.png-3d281d737e8be6e847281f05375af5be.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d13d0f690ed67aa9b10dcf83b23e939c"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/cottontail_anim_keyed_NormalGL_a7442d70-e2f3-4008-9ca9-45a03377bb25.png"
-dest_files=["res://.godot/imported/cottontail_anim_keyed_NormalGL_a7442d70-e2f3-4008-9ca9-45a03377bb25.png-3d281d737e8be6e847281f05375af5be.ctex"]
+dest_files=["res://.godot/imported/cottontail_anim_keyed_NormalGL_a7442d70-e2f3-4008-9ca9-45a03377bb25.png-3d281d737e8be6e847281f05375af5be.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

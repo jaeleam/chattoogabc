@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2hs5k5oab1lu"
-path="res://.godot/imported/tier1_tent_ORM_9bc3dff7-946e-4a26-ad04-a174f6ab3dcc.png-c95edd6b4937136702eda010b2923c35.ctex"
+path.s3tc="res://.godot/imported/tier1_tent_ORM_9bc3dff7-946e-4a26-ad04-a174f6ab3dcc.png-c95edd6b4937136702eda010b2923c35.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b074e7f303ee9ffa06e7e6577b8889de"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/gear/tier1_tent_ORM_9bc3dff7-946e-4a26-ad04-a174f6ab3dcc.png"
-dest_files=["res://.godot/imported/tier1_tent_ORM_9bc3dff7-946e-4a26-ad04-a174f6ab3dcc.png-c95edd6b4937136702eda010b2923c35.ctex"]
+dest_files=["res://.godot/imported/tier1_tent_ORM_9bc3dff7-946e-4a26-ad04-a174f6ab3dcc.png-c95edd6b4937136702eda010b2923c35.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
