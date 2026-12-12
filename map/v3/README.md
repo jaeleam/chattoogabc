@@ -1,5 +1,5 @@
-# map/v3: DO NOT PULL
-Map v3 work in progress. Map v2 under map/ stays live until Joe switches.
+# map/v3: PULL (Joe switched the game to Map v3, Dec 12, 2026)
+The game now runs this test patch (godot branch, `scenes/main_v3.tscn`). Map v2 under map/ stays in the repo for comparison (F2 in game).
 
 ## Test patch v0 (Dec 1): coast → Great Swamp → Beech Heart
 Rebuild: `bash map/v3/pipeline/run_patch.sh` (after `map/pipeline/run_all.sh`). Preview: `v3_test_patch_preview.png`.
@@ -49,3 +49,35 @@ Rebuild: `bash map/v3/pipeline/run_patch.sh` (after `map/pipeline/run_all.sh`). 
 - **Scatter:** `scatter/v3_trees.png`, `v3_undergrowth.png` (**B** = palmetto or cane), `v3_pickups.png` (**A** =
   shells; coast stones only at the spring run and the sinks), `v3_keep_clear.png` and `v3_scatter.json` (formats,
   species 1–19, budget).
+
+## Test patch v1.1 (Dec 12): the beach act's settlements (Joe's Option A, the drop-in)
+Rebuild: `python3 map/v3/pipeline/build_patch_settlements.py map` (reads only the published v1 files, so no work/ folder
+is needed). Output: `poi/v3_settlements.json`. Terrain, water and every other v1 file are unchanged.
+- **Pads:** each has a footprint polygon, a level height (`level_y`), a kind and a danger. The build flattens the
+  footprint to `level_y` and blends to the natural ground over `blend_m` (14 m), never into water. Each pad starts at
+  the spec's rough spot and moves to the nearest place where the whole footprint plus 6 m is dry, above the tide and
+  levels with little cut or fill.
+
+| Place | Kind | Centre (km) | Size | Level Y | Moved from spec | Danger |
+|---|---|---|---|---|---|---|
+| the fishing village | village | (3.45, 9.05) | 120 × 90 m | 5.32 | 0 m | 1 |
+| the seers' hut | hut | (3.53, 8.54) | 30 × 24 m | 6.99 | 32 m | 1 |
+| the river-mouth town | town | (6.68, 8.87) | 250 × 200 m | 5.56 | 193 m | 1 |
+| the scrub-ridge village | hostile village | (0.80, 8.00) | 140 × 110 m | 28.42 | 0 m | 2 |
+| the prairie village | hostile village | (7.35, 7.75) | 140 × 110 m | 5.80 | 0 m | 3 |
+| the raiders' island camp | raider camp | (4.22, 6.66) | 90 × 70 m | 10.43 | 283 m | 3 |
+| the village watch post | watch post | (3.99, 7.62) | 40 × 30 m | 7.75 | 0 m | 2 |
+| the stranger's wreck | wreck (not flattened) | (2.352, 9.116) | 18 × 6 m | 1.01 | 97 m | 1 |
+
+- **Moves:** the town moved ~190 m north-west of the spec spot (the river mouth itself is wet marsh) and the raiders'
+  camp moved ~280 m west to the nearest dry island that is 50–320 m off the middle causeway. The wreck moved ~100 m to
+  dry sand above the tide.
+- **Jetties:** the village's runs south into the sea (~76 m); the town's is a short landing on the river mouth.
+- **The wreck and the new start:** `starts.act1_wreck` (16 m up the beach from the wreck, facing it and the sea)
+  replaces `starts.act1_waking`. `act2_watch_post` and `act3_start_at_base` are the swamp and heart act starts.
+- **The raid route:** the middle causeway from its north end, past the watch post (the old trade camp), across the
+  prairie to the village (3.7 km), plus a spur from the causeway to the camp.
+- **Danger:** coast 1, swamp 3, Beech Heart 2, South Lookout 3; village, seers, town and wreck 1; watch post and the
+  scrub-ridge village 2; the prairie village and the raiders' camp 3 (the act's best loot).
+- **Retired:** the survival tutorial's 5 chapter spots and the waking-spring start (`start/v3_coast_tutorial.json`
+  stays in the repo but the game no longer reads it).

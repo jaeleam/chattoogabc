@@ -1,7 +1,7 @@
 class_name Minimap
 extends Control
 ## Corner map with your position and heading; Tab opens the full map.
-## Image: res://terrain/<map>/minimap.png (built by tools/prototype/build_minimap.py),
+## Image: res://terrain/<map>/minimap.png (or .webp) (built by tools/prototype/build_minimap.py),
 ## covering the whole map with its NW corner at the top-left.
 
 const SMALL_WIDTH := 360.0
@@ -16,8 +16,10 @@ var _big := false
 func setup(map_name: String, p: Node3D) -> void:
 	player = p
 	var dir := MapConfig.map_dir(map_name)
-	if ResourceLoader.exists(dir + "/minimap.png"):
-		_tex = load(dir + "/minimap.png")
+	for ext in ["png", "webp"]:   # Map v3's is WebP (kept out of LFS)
+		if ResourceLoader.exists(dir + "/minimap." + ext):
+			_tex = load(dir + "/minimap." + ext)
+			break
 	if FileAccess.file_exists(dir + "/minimap.json"):
 		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "/minimap.json"))
 		_world = Vector2(d.world_w, d.world_h)

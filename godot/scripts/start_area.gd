@@ -19,6 +19,8 @@ func load_map(map_name: String) -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string(p))
 	var s: Array = data.spawn.pos_xyz
 	spawn = Vector3(s[0], s[1], s[2])
+	if data.spawn.has("yaw_deg"):       # Map v3: the start says which way you face
+		spawn_facing = float(data.spawn.yaw_deg)
 	goals = data.get("first_goals", [])
 
 

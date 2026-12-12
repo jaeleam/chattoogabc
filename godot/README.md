@@ -1,7 +1,8 @@
 # Chattooga Valley: Godot project
 
-The Seven Sages Region 1 north map: the real Chattooga Valley terrain, condensed, walkable in first person.
-Built from **map v2** (branch `map-data`, folder `map/`; spec in `map/README.md`).
+The game now runs **Map v3, the coast test patch** (Joe's switch, Dec 12, 2026): the beach act of the fantasy RPG,
+coast → Great Swamp → Beech Heart, from `map/v3/` (test patch v1 + v1.1 settlements). Map v2, the Chattooga Valley
+(`map/`), stays in the project; F2 switches between the two.
 
 | | |
 |---|---|
@@ -15,14 +16,15 @@ The built terrain is committed, so it opens and plays straight away.
 
 1. Open `godot/project.godot` in Godot 4.7.2.
 2. The first open imports assets and restarts once for the Terrain3D plugin. That's normal.
-3. Press F5. You start on the Lookout Mountain plateau, facing east.
+3. Press F5. You start on the beach beside the stranger's wreck, facing the sea. The fishing village is ~1.1 km east.
 
 ## Maps
 | Map | Scene | What it is |
 |---|---|---|
+| **Map v3 (coast)**, the main scene | `scenes/main_v3.tscn` | **8 × 10 km frame**; the playable patch is Z 2600–10000 (4000 × 3700 at 2 m; the 1300 rows north of it are padding behind the edge). Sea at Y 0 with waves, the blue spring, swamp pools, the meltwater river, 145k trees, the 7 settlement pads flattened and grey-boxed, the wreck, the raid route (M), regions with act, danger and cold. Built from `map/v3` by `tools/rebuild_v3.sh`; checked by `tools/v3_check.tscn`. Its own save (`user://save_v3.json`). |
 | **Map v2** | `scenes/main.tscn` | **11.52 × 5.90 km** (5759 × 2948 at 2 m), 18 Terrain3D regions, heights 0–377 m. Near-real heights, uneven west–east squeeze with the strip under Lookout at near-real width, walkable ridge crests, Lookout bluff with four ways up, playable edge from `chattooga_bounds.json`. Built from map-data `623093e`. |
 
-The earlier comparison maps (v1, the widened test and the 10.47 km v2) are retired; F2 does nothing until there's something to compare.
+The earlier comparison maps (v1, the widened test and the 10.47 km v2) are retired. F2 switches between v3 and v2.
 
 ## What's placed from the map-data layers (v2)
 All positions come straight from the JSON files (X east, Z south, meters, NW corner at the origin). Copies live in `terrain/v2/layers/`.

@@ -1,0 +1,90 @@
+{
+ "coord_note": "v3 frame",
+ "chosen": "Joe's Option A (Dec 12): the stranger wakes beside the wreck",
+ "spawn": {
+  "pos_xyz": [
+   2350.0,
+   1.8,
+   9100.1
+  ],
+  "yaw_deg": -172.9,
+  "facing": "back toward the wreck and the sea"
+ },
+ "arrival_text": "You wake on wet sand beside the wreck of your ship. Smoke rises from a village to the east.",
+ "spring": {
+  "pos_xyz": [
+   3500.0,
+   6.59,
+   8550.0
+  ],
+  "note": "the waking spring (Juniper Springs analog)"
+ },
+ "starter_pickups": {
+  "sticks": [
+   [
+    2330.1,
+    1.65,
+    9110.8
+   ],
+   [
+    2325.1,
+    4.26,
+    9092.4
+   ],
+   [
+    2338.0,
+    3.26,
+    9093.6
+   ],
+   [
+    2363.6,
+    2.14,
+    9090.9
+   ],
+   [
+    2381.7,
+    0.84,
+    9108.7
+   ],
+   [
+    2310.2,
+    3.34,
+    9101.1
+   ],
+   [
+    2318.5,
+    4.2,
+    9094.3
+   ],
+   [
+    2343.4,
+    2.22,
+    9099.0
+   ]
+  ]
+ },
+ "safe_start": {
+  "radius_m": 400,
+  "minutes": 20
+ },
+ "first_goals": [
+  {
+   "name": "the fishing village",
+   "pos_xyz": [
+    3450.0,
+    5.32,
+    9050.0
+   ],
+   "why": "smoke on the beach to the east"
+  },
+  {
+   "name": "the seers' hut",
+   "pos_xyz": [
+    3530.0,
+    6.99,
+    8540.0
+   ],
+   "why": "the seers at the blue spring have been waiting for you"
+  }
+ ]
+}

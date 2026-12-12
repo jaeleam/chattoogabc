@@ -64,6 +64,14 @@ var _hz := {}                           # creature design hit_zones
 var last_sighting := 0.0
 var dir_note := ""
 var regions_ref: Regions
+## Region difficulty lock (Joe, Dec 12): animals' health and the damage they do, by the danger where they spawn
+## (index = danger 0-5; 0 and 1 are the base game). Loot scales with it once there is loot to scale.
+const DANGER_HP := [1.0, 1.0, 1.25, 1.5, 1.8, 2.2]
+const DANGER_DMG := [1.0, 1.0, 1.2, 1.4, 1.7, 2.0]
+
+
+func _danger(at: Vector3) -> int:
+	return clampi(regions_ref.danger_at(at), 0, 5) if regions_ref else 0
 var _work_at := Vector3.INF
 var _work_t := 0.0                     # what the director last did, for the readout
 var staged_n := 0
@@ -689,11 +697,13 @@ func _spawn_group(s: Dictionary, at: Vector2, activity: String) -> Dictionary:
 			hp = float(hp_tab.get("buck", hp_tab.get("bull", hp)))
 		elif path.contains("doe") or path.contains("cow"):
 			hp = float(hp_tab.get("doe", hp_tab.get("cow", hp)))
+		var dg := _danger(holder.position)
+		hp *= DANGER_HP[dg]
 		var a := {"node": holder, "id": s.id, "s": s, "state": "walk" if activity == "cross" else activity, "t": _rng.randf_range(0, 6),
 			"goal": Vector3.INF, "hp": hp, "max_hp": hp, "bleed": 0.0, "atk_t": 0.0, "h": float(holder.get_meta("h", 1.0)),
 			"len": float(holder.get_meta("len", 1.0)), "ap": holder.get_meta("ap", null), "male": male, "group": group,
 			"clips": holder.get_meta("clips", {}), "lock_t": 0.0, "bleed_t": 0.0, "aware_t": -1000.0, "wounded": false,
-			"limp": false, "spears": []}
+			"limp": false, "spears": [], "danger": dg}
 		a.calm_until = GS.play_time + 8.0          # arrival grace: every new animal arrives unaware for 8 s
 		members.append(a)
 		_hitbox(holder, a)
@@ -1171,6 +1181,7 @@ func _attack_player(a: Dictionary) -> void:
 	if a.id in ["dire_wolf", "wolf"]:
 		dmg = minf(dmg, 10.0)          # balance pass: 10 every 2 s, at most 2 biting
 		a.atk_t = maxf(float(a.atk_t), 2.0)
+	dmg *= DANGER_DMG[int(a.get("danger", 0))]
 	_play(a, "attack")
 	# The blow lands on the clip's hit frame (clips.json), and only if you're still there: in reach on the
 	# ground and at its height (Joe: wolves hit him while he hovered 38 m up).

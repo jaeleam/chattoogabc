@@ -1,0 +1,5 @@
+{
+ "coord_note": "Godot X east, Z south, metres; v3 map frame (8 x 10 km, NW-corner origin); this test patch covers Z 2600-10000 (its first row is Z = 2600)",
+ "sea_level_y": 0.0,
+ "note": "sea cells: surface 0 in v3_water_surface_meters.exr"
+}
