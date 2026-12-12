@@ -24,6 +24,7 @@ var _pickups: Pickups
 
 
 func _ready() -> void:
+	GS.use_map_save(map_name)
 	info = MapConfig.load_info(map_name)
 	places.load_map(map_name)
 	var origin := MapConfig.world_origin(info)
@@ -56,6 +57,16 @@ func _ready() -> void:
 
 	await get_tree().process_frame  # let Terrain3D load its regions
 	layers.build(MapConfig.map_dir(map_name) + "/layers", places)
+	# Map v3: the beach act's settlements (grey boxes on their flattened pads), the wreck and the raid route.
+	var st := Settlements.new()
+	st.name = "Settlements"
+	add_child(st)
+	if st.setup(map_name, terrain, layers):
+		var pts := st.survey_points()
+		pts.append_array(survey_points)
+		survey_points = pts
+	else:
+		st.queue_free()
 	_setup_play()
 	var save := GS.load_game() if GS.has_save() and not _test_run() else {}
 	if save.has("pos") and save.pos != Vector3.ZERO:
@@ -71,7 +82,8 @@ func _ready() -> void:
 
 func _go_to_start() -> void:
 	player.place_at(Vector2(start.spawn.x, start.spawn.z), start.spawn_facing)
-	GS.say("The Great Beech. Beech Spring is just west, under the bluff.", Color(0.95, 0.85, 0.5))
+	GS.say(String(start.data.get("arrival_text", "The Great Beech. Beech Spring is just west, under the bluff.")),
+		Color(0.95, 0.85, 0.5))
 
 
 func _test_run() -> bool:
@@ -135,6 +147,7 @@ func _setup_play() -> void:
 	rg.name = "Regions"
 	add_child(rg)
 	rg.setup(map_name, player, places)
+	rg.settlements = get_node_or_null("Settlements") as Settlements
 	var an_node := get_node_or_null("Animals")
 	if an_node:
 		an_node.regions_ref = rg

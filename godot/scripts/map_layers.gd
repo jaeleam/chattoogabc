@@ -61,6 +61,8 @@ func build(layers_dir: String, _places: Places) -> void:
 	var swamps = _load(layers_dir + "/chattooga_swamps.json")
 	if swamps:
 		_build_swamps(swamps.swamps)
+	if FileAccess.file_exists(layers_dir + "/sea_outline.json"):
+		_build_sea(_load(layers_dir + "/sea_outline.json"))
 	var res = _load(layers_dir + "/chattooga_resources.json")
 	if res:
 		_build_sites(res.sites)
@@ -197,6 +199,45 @@ func _build_swamps(swamps: Array) -> void:
 	print("MapLayers: %d of %d swamp patches drawn" % [n, swamps.size()])
 
 
+## Map v3's sea: a water plane at sea level over the sea's outline (grown a little under the beach) and the
+## open water past the south edge. Waves and foam are in the shader (shaders/sea_water.gdshader).
+func _build_sea(sea: Dictionary) -> void:
+	var y := float(sea.get("sea_level_y", 0.0))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_normal(Vector3.UP)
+	var polys: Array = sea.get("outlines_xz", []).duplicate()
+	if sea.has("open_sea_xz"):
+		polys.append(sea.open_sea_xz)
+	var n := 0
+	for outline in polys:
+		var poly := PackedVector2Array()
+		for pt in outline:
+			poly.append(Vector2(pt[0], pt[1]))
+		var tris := Geometry2D.triangulate_polygon(poly)
+		if tris.is_empty():
+			tris = Geometry2D.triangulate_delaunay(poly)   # a self-touching outline: fall back, may overfill
+		for i in tris:
+			st.add_vertex(Vector3(poly[i].x, y, poly[i].y))
+		if not tris.is_empty():
+			n += 1
+	var mi := MeshInstance3D.new()
+	mi.name = "Sea"
+	mi.mesh = st.commit()
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/sea_water.gdshader")
+	var dm := _layers_dir.get_base_dir() + "/" + String(sea.get("depth_map", ""))
+	if sea.has("depth_map") and ResourceLoader.exists(dm):
+		mat.set_shader_parameter("depth_map", load(dm) as Texture2D)
+		var r: Array = sea.get("depth_map_rect_xz", [0, 0, 8000, 10000])
+		mat.set_shader_parameter("depth_rect", Vector4(r[0], r[1], r[2], r[3]))
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.custom_aabb = AABB(Vector3(-20000, y - 5.0, -20000), Vector3(60000, 10.0, 80000))
+	add_child(mi)
+	print("MapLayers: sea drawn from %d of %d outlines" % [n, polys.size()])
+
+
 # --- Gameplay layer ------------------------------------------------------------
 
 const POI_COLOR := {
@@ -206,6 +247,7 @@ const POI_COLOR := {
 	"deadfall_tangle": Color(0.5, 0.35, 0.2), "canebrake": Color(0.6, 0.75, 0.3),
 	"slough": Color(0.3, 0.5, 0.55), "beaver_dam": Color(0.55, 0.4, 0.25),
 	"caprock_pavement": Color(0.85, 0.8, 0.7), "plateau_bog": Color(0.4, 0.6, 0.35),
+	"pine_island": Color(0.35, 0.55, 0.3),
 }
 
 

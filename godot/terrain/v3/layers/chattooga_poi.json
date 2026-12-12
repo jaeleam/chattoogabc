@@ -1,0 +1,210 @@
+{
+ "regions": [
+  {
+   "id": 0,
+   "name": "The Sea",
+   "gameplay": "sea",
+   "danger_1to5": 1
+  },
+  {
+   "id": 1,
+   "name": "The Coast",
+   "gameplay": "coast",
+   "danger_1to5": 1
+  },
+  {
+   "id": 2,
+   "name": "The Great Swamp",
+   "gameplay": "swamp",
+   "danger_1to5": 3
+  },
+  {
+   "id": 3,
+   "name": "The Beech Heart",
+   "gameplay": "beech_heart",
+   "danger_1to5": 2
+  },
+  {
+   "id": 4,
+   "name": "South Lookout",
+   "gameplay": "south_lookout",
+   "danger_1to5": 3
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "Old Shell (glyptodont carapace)",
+   "kind": "shelter",
+   "pos_xyz": [
+    3726.0,
+    5.81,
+    7922.0
+   ],
+   "size_m": [
+    3.2,
+    2.2,
+    1.5
+   ],
+   "note": "a half-buried glyptodont carapace, enterable; rest and respawn point like the rock shelters; in sight of the live herd",
+   "silhouette_height_m": 0.0
+  },
+  {
+   "name": "Glyptodont grazing ground",
+   "kind": "set_piece_area",
+   "pos_xyz": [
+    3646.0,
+    6.02,
+    7982.0
+   ],
+   "radius_m": 90,
+   "note": "the live glyptodont set piece (watch it, don't crowd it); creature design spawns here",
+   "silhouette_height_m": 0.0
+  }
+ ],
+ "pois": [
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    2200.0,
+    13.874153137207031,
+    7300.0
+   ]
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7600.0,
+    0.03575582802295685,
+    8400.0
+   ]
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    4150.0,
+    -3.1872870922088623,
+    8350.0
+   ]
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    6550.0,
+    2.3049204349517822,
+    7850.0
+   ]
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    500.0,
+    20.24079704284668,
+    7350.0
+   ]
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    5050.0,
+    2.5302255153656006,
+    7850.0
+   ]
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    7050.0,
+    -0.36178746819496155,
+    7900.0
+   ]
+  },
+  {
+   "type": "sinkhole",
+   "pos_xyz": [
+    200.0,
+    22.78316879272461,
+    7850.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    5520.0,
+    4.462401866912842,
+    8420.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    4380.0,
+    7.459568023681641,
+    8000.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    4860.0,
+    6.4670233726501465,
+    8120.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    7020.0,
+    9.562309265136719,
+    8240.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    6300.0,
+    5.417144775390625,
+    8720.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    7920.0,
+    5.772439002990723,
+    8120.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    7500.0,
+    12.60107707977295,
+    7400.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    5280.0,
+    7.68314266204834,
+    7880.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    7440.0,
+    7.995998382568359,
+    8720.0
+   ]
+  },
+  {
+   "type": "pine_island",
+   "pos_xyz": [
+    7020.0,
+    7.413375377655029,
+    7520.0
+   ]
+  }
+ ]
+}

@@ -13,6 +13,7 @@ signal cold_warning(cold: float, warmth: float)
 
 var player: Node3D
 var places: Places
+var settlements: Settlements   ## Map v3: a settlement's own danger counts near it
 var _regions: Array = []
 var _cur := ""
 var _t := 0.0
@@ -64,8 +65,13 @@ func _v2_cold(area: String) -> float:
 	return float((v2.get(key, [10, 20]) as Array)[0])
 
 
+## The region difficulty lock (Joe, Dec 12): the danger here is the region's, or a settlement's if that's higher
+## (the raiders' camp and the hostile villages are more dangerous than the coast around them).
 func danger_at(pos: Vector3) -> int:
-	return int(at(pos).get("danger", 0))
+	var d := int(at(pos).get("danger", 0))
+	if settlements:
+		d = maxi(d, settlements.danger_at(pos))
+	return d
 
 
 ## Each act's start point (where you wake on a new game or after death before a bedroll), once reached.

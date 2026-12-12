@@ -3,7 +3,7 @@ ways up, ridge paths and town names. Covers the whole map, NW corner top-left.
 
   python3 build_minimap.py --heights H_16BIT.png --hmax 377.1 --layers DIR --places PLACES.json --out OUT.png [--width 1600]
 """
-import argparse, json
+import argparse, json, os
 import numpy as np, cv2
 
 
@@ -15,6 +15,8 @@ def main():
     ap.add_argument("--places", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--width", type=int, default=1600)
+    ap.add_argument("--sea-mask", default="", help="PNG, nonzero = sea (Map v3), at the heightmap's size")
+    ap.add_argument("--blank-north-m", type=float, default=0.0, help="grey out the map north of this Z (v3: 2600)")
     a = ap.parse_args()
     H = cv2.imread(a.heights, cv2.IMREAD_UNCHANGED).astype(np.float32) / 65535 * a.hmax
     rows, cols = H.shape
@@ -29,6 +31,12 @@ def main():
     low = np.array([0.55, 0.60, 0.50]); high = np.array([0.80, 0.74, 0.60])  # RGB
     rgb = (low * (1 - t) + high * t) * shade[..., None]
     img = np.ascontiguousarray((rgb[..., ::-1] * 255).clip(0, 255).astype(np.uint8))  # BGR
+    if a.sea_mask:
+        sea = cv2.resize(cv2.imread(a.sea_mask, cv2.IMREAD_GRAYSCALE), (W, Hh), interpolation=cv2.INTER_AREA) > 127
+        img[sea] = (150, 115, 70)
+
+    if a.blank_north_m > 0:
+        img[: int(round(a.blank_north_m / px))] = (150, 150, 145)
 
     def P(x, z):
         return int(round(x / px)), int(round(z / px))
@@ -38,17 +46,16 @@ def main():
         if len(p) > 1:
             cv2.polylines(img, [p], False, color, thick, cv2.LINE_AA)
 
-    import os
     L = lambda f: json.load(open(f"{a.layers}/{f}")) if os.path.exists(f"{a.layers}/{f}") else {}
     for sw in L("chattooga_swamps.json").get("swamps", []):
         p = np.array([P(*q) for q in sw["outline_xz"]], np.int32)
         cv2.fillPoly(img, [p], (110, 120, 70), cv2.LINE_AA)
     for s in L("chattooga_streams.json")["streams"]:
-        lines(s["points_xyz"], (150, 110, 60), 3 if s["order"] >= 7 else (2 if s["order"] >= 5 else 1))
+        lines(s["points_xyz"], (150, 110, 60), 3 if s.get("order", 1) >= 6 else (2 if s.get("order", 1) >= 5 else 1))
     fauna = L("chattooga_fauna.json")
     for r in fauna.get("ridgelines", []):
         lines(r["points_xyz"], (40, 140, 230), 1)
-    for r in L("chattooga_escarpment.json")["routes"]:
+    for r in L("chattooga_escarpment.json").get("routes", []):
         lines(r["points_xyz"], (40, 220, 255), 2)
         b = P(r["bottom_xyz"][0], r["bottom_xyz"][2])
         cv2.putText(img, f"Way up {r['id']}", (b[0] + 6, b[1] + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (20, 20, 20), 3, cv2.LINE_AA)
@@ -78,8 +85,9 @@ def main():
     for km in range(0, int(world_h // 1000) + 1):
         z = int(km * 1000 / px)
         cv2.line(img, (0, z), (8, z), (30, 30, 30), 1)
-    cv2.imwrite(a.out, img)
-    json.dump({"world_w": world_w, "world_h": world_h, "width": W, "height": Hh}, open(a.out.replace(".png", ".json"), "w"))
+    cv2.imwrite(a.out, img, [cv2.IMWRITE_WEBP_QUALITY, 92] if a.out.endswith(".webp") else [])
+    json.dump({"world_w": world_w, "world_h": world_h, "width": W, "height": Hh},
+              open(os.path.splitext(a.out)[0] + ".json", "w"))
     print(f"wrote {a.out} {W}x{Hh} ({px:.2f} m/px)")
 
 

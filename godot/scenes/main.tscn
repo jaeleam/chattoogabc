@@ -32,6 +32,7 @@ fog_depth_end = 24000.0
 
 [node name="Main" type="Node3D" unique_id=1364650252]
 script = ExtResource("1_o6xl0")
+switch_scene = "res://scenes/main_v3.tscn"
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=775650871]
 region_size = 1024

@@ -287,7 +287,9 @@ func _build_journal(pg: Control) -> void:
 
 func _build_map(pg: Control) -> void:
 	_frame(Rect2(250, 216, 1420, 690), pg)
-	var p := "res://terrain/v2/minimap.png"
+	var p := "res://terrain/%s/minimap.png" % GS.map_name
+	if not ResourceLoader.exists(p):
+		p = p.get_basename() + ".webp"
 	if ResourceLoader.exists(p):
 		var t := UIKit.image("", Vector2(1340, 620))
 		t.texture = load(p)

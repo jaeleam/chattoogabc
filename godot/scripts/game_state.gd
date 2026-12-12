@@ -12,7 +12,15 @@ signal hurt_taken(n: float)          # for the red flash and the flinch
 signal hit_landed(kill: bool)        # a blow landed on an animal: the hit marker
 signal dropped(id: String, n: int)   # no room: the game drops these at the player's feet  # the first time you pick up a kind of item
 
-const SAVE_PATH := "user://chattooga_save.json"
+const SAVE_PATH := "user://chattooga_save.json"   # Map v2's save (kept so old saves still load there)
+## Each map keeps its own save, so a Map v2 position never drops you somewhere odd on Map v3. main.gd sets it.
+var save_path := SAVE_PATH
+var map_name := "v2"
+
+
+func use_map_save(map: String) -> void:
+	map_name = map
+	save_path = SAVE_PATH if map == "v2" else "user://save_%s.json" % map
 const NSLOTS := Items.HOTBAR + Items.PACK
 
 ## Cold is coded but off until Joe turns it on (Nov 29). When on, warmth drains with the
@@ -384,20 +392,20 @@ func save_game(player_pos: Vector3, yaw: float) -> void:
 	var d := {"version": SAVE_VERSION, "slots": slots, "active": active, "equip": equip, "health": health,
 		"stamina": stamina, "thirst": thirst, "warmth": warmth, "placed": placed, "picked": picked.keys(),
 		"bed": bed, "play_time": play_time, "goals_done": goals_done.keys(), "seen": seen.keys(), "gather": gather, "act": act, "acts": acts.keys(), "body_heat": body_heat, "pos": [player_pos.x, player_pos.y, player_pos.z], "yaw": yaw}
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(save_path)
 
 
 ## Returns {"pos": Vector3, "yaw": float} or {} if there's no save.
 func load_game() -> Dictionary:
 	if not has_save():
 		return {}
-	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	var d = JSON.parse_string(FileAccess.get_file_as_string(save_path))
 	if typeof(d) != TYPE_DICTIONARY or int(d.get("version", 0)) < SAVE_VERSION:
 		return {}
 	slots = d.get("slots", slots)
@@ -439,4 +447,4 @@ func load_game() -> Dictionary:
 
 func delete_save() -> void:
 	if has_save():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))

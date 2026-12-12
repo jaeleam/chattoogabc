@@ -20,15 +20,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--map", required=True)
     ap.add_argument("--godot", required=True)
+    ap.add_argument("--name", default="v2", help="map folder under GODOT/terrain/ (v3: --map GODOT/data/v3)")
     a = ap.parse_args()
     M, G = a.map, a.godot
-    out = f"{G}/terrain/v2"
+    out = f"{G}/terrain/{a.name}"
 
     c = cv2.imread(f"{M}/ground/chattooga_ground_control.png", cv2.IMREAD_UNCHANGED)
     R, Gc, B = c[:, :, 2].astype(np.uint32), c[:, :, 1].astype(np.uint32), c[:, :, 0].astype(np.uint32)
     ctrl = (R << 27) | (Gc << 22) | (B << 14)
     os.makedirs(f"{G}/data/ground", exist_ok=True)
-    ctrl.astype(np.uint32).tofile(f"{G}/data/ground/control_terrain3d.bin")
+    ctrl.astype(np.uint32).tofile(f"{G}/data/ground/control_terrain3d.bin" if a.name == "v2"
+                                  else f"{G}/data/ground/control_terrain3d_{a.name}.bin")
 
     kc = cv2.imread(f"{M}/scatter/chattooga_keep_clear.png", cv2.IMREAD_UNCHANGED)
     # G = 255: no grass either (water, trail treads, ways up, camp centres), at 2 m, one bit per cell.

@@ -1,0 +1,1 @@
+{"gather_8m": [1000, 1250], "no_grass_2m": [4000, 5000], "keep_clear_4m": [2000, 2500], "pickups_8m": [1000, 1250], "pickups_scale": "value/10 = per 100 m2; channels sticks, stones"}

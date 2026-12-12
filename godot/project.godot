@@ -8,7 +8,7 @@ config_version=5
 
 config/name="Chattooga Valley"
 config/description="Seven Sages — real-terrain map of the Chattooga Valley, NW Georgia (~15,000 years ago)."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/main_v3.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

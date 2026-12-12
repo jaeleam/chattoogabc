@@ -212,7 +212,12 @@ func _make_ground_assets(ground_json: String) -> Terrain3DAssets:
 	var tints := {"sandy_opening": Color(0.74, 0.71, 0.65), "limestone_rubble": Color(0.80, 0.82, 0.85),
 		"beech_litter": Color(0.95, 0.88, 0.82), "grass_opening": Color(0.60, 0.55, 0.40),
 		"bottomland_mud_sedge": Color(0.50, 0.46, 0.30), "stream_bank_gravel": Color(0.85, 0.85, 0.88),
-		"ridge_rock": Color(0.88, 0.85, 0.80)}
+		"ridge_rock": Color(0.88, 0.85, 0.80),
+		# Map v3's coast slots, on stand-ins until art paints them: pale beach, grey-tan scrub sand,
+		# green-olive prairie, dark swamp muck, dune grass, and a sea floor that reads under the water.
+		"beach_sand": Color(0.80, 0.77, 0.68), "scrub_sand": Color(0.64, 0.61, 0.52),
+		"wet_prairie": Color(0.62, 0.62, 0.46), "swamp_muck": Color(0.36, 0.34, 0.25),
+		"dune_grass_sand": Color(0.66, 0.64, 0.52), "sea_floor": Color(0.55, 0.54, 0.48)}
 	var a := Terrain3DAssets.new()
 	for sl in slots:
 		var src: Dictionary = sl

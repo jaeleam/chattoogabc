@@ -80,6 +80,15 @@ def trunk_r(name, h):
     return float(np.clip(h * TRUNK_RH.get(name, 0.04) * 0.9, 0.12, 1.6))
 
 def tree_model(species, h, rng):
+    # Map v3's coast and swamp trees, on the nearest built model until their own exist.
+    if species == 15:                   # sand pine: small, scrubby
+        return "white_pine_young"
+    if species == 16:                   # slash pine: tall, open crown
+        return "white_pine_mid" if h < 22 else "white_pine_mature"
+    if species == 17:                   # scrub oak: shrubby (scaled down to its 2-6 m)
+        return "oak_mid"
+    if species in (18, 19):             # cabbage palm (stand-in), red/sweet bay
+        return "hophornbeam_young" if h < 9 else "hophornbeam_mature"
     if species == 14:
         return rng.choice(["beech_snag", "jp_snag_standing", "jp_snag_broken"])
     if species == 6:
